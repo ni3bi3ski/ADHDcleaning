@@ -122,7 +122,7 @@ struct TaskListView: View {
                                     }
                                 }
                             } header: {
-                                SectionHeader(
+                                FrequencySectionHeader(
                                     frequency: freq, tasks: tasks,
                                     isExpanded: expandedSections.contains(freq)
                                 ) {
@@ -202,8 +202,8 @@ struct ModernFilterChip: View {
     }
 }
 
-// MARK: - Section Header
-private struct SectionHeader: View {
+// MARK: - Frequency Section Header
+private struct FrequencySectionHeader: View {
     let frequency: TaskFrequency
     let tasks: [CleaningTask]
     let isExpanded: Bool
