@@ -8,7 +8,7 @@ extension View {
     }
 }
 
-struct AppSectionHeader: View {
+struct SectionHeader: View {
     let title: String
     var systemImage: String? = nil
     var trailing: String? = nil
