@@ -3,6 +3,7 @@ import SwiftUI
 struct ContentView: View {
     @StateObject private var vm       = AppViewModel()
     @ObservedObject private var settings = SettingsStore.shared
+    @Environment(\.scenePhase) private var scenePhase
     @State private var selectedTab    = 0
 
     var body: some View {
@@ -28,6 +29,10 @@ struct ContentView: View {
                 .tag(4)
         }
         .tint(settings.colorFor(settings.accentColorName))
+        .onAppear { vm.checkDailyReset() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { vm.checkDailyReset() }
+        }
     }
 }
 
@@ -111,6 +116,18 @@ private struct HomeTab: View {
                     .frame(maxWidth: .infinity)
                 }
             }
+            .overlay(alignment: .top) { bannerOverlay }
+            .overlay {
+                if vm.showLevelUpBanner {
+                    ConfettiView()
+                        .ignoresSafeArea()
+                        .allowsHitTesting(false)
+                        .transition(.opacity)
+                }
+            }
+            .onChange(of: vm.showLevelUpBanner) { _, isShown in
+                if isShown { Haptics.success() }
+            }
             .toolbar(.hidden, for: .navigationBar)
             .sheet(isPresented: $showStatsSheet) {
                 StatsTabView(vm: vm)
@@ -119,6 +136,36 @@ private struct HomeTab: View {
                 ShopView(vm: vm)
             }
         }
+    }
+
+    // MARK: - Bannery (awans, kara, osiągnięcie, wyzwanie)
+    @ViewBuilder
+    private var bannerOverlay: some View {
+        VStack(spacing: 8) {
+            if vm.showDailyPenaltyBanner {
+                PenaltyBannerView(hpLost: vm.dailyPenaltyAmount)
+                    .padding(.horizontal, 16)
+                    .transition(.move(edge: .top).combined(with: .opacity))
+            }
+            if vm.showLevelUpBanner {
+                LevelUpBannerView(level: vm.levelUpValue)
+                    .transition(.scale.combined(with: .opacity))
+            }
+            if vm.showAchievementBanner, let ach = vm.newlyUnlockedAchievement {
+                AchievementBannerView(achievement: ach)
+                    .transition(.move(edge: .top).combined(with: .opacity))
+            }
+            if vm.showChallengeCompletedBanner {
+                ChallengeCompletedBannerView()
+                    .transition(.move(edge: .top).combined(with: .opacity))
+            }
+        }
+        .padding(.top, 8)
+        .animation(.spring(response: 0.4, dampingFraction: 0.75), value: vm.showDailyPenaltyBanner)
+        .animation(.spring(response: 0.4, dampingFraction: 0.75), value: vm.showLevelUpBanner)
+        .animation(.spring(response: 0.4, dampingFraction: 0.75), value: vm.showAchievementBanner)
+        .animation(.spring(response: 0.4, dampingFraction: 0.75), value: vm.showChallengeCompletedBanner)
+        .allowsHitTesting(false)
     }
 
     // MARK: - Nagłówek
