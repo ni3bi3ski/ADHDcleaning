@@ -48,7 +48,7 @@ private enum SynthWave {
     case noise
 }
 
-final class GameAudio {
+final class GameAudio: @unchecked Sendable {
     static let shared = GameAudio()
 
     enum Effect: Hashable {
@@ -57,6 +57,7 @@ final class GameAudio {
     }
 
     private let engine = AVAudioEngine()
+    private let audioQueue = DispatchQueue(label: "game.audio", qos: .userInitiated)
     private let musicNode = AVAudioPlayerNode()
     private let sfxNode = AVAudioPlayerNode()
     private let sampleRate: Double = 22050
@@ -94,6 +95,10 @@ final class GameAudio {
     // MARK: API
     func play(_ effect: Effect) {
         guard GameStore.shared.sfxOn else { return }
+        audioQueue.async { [self] in playOnQueue(effect) }
+    }
+
+    private func playOnQueue(_ effect: Effect) {
         configure()
         startEngine()
         let buffer: AVAudioPCMBuffer
@@ -110,6 +115,10 @@ final class GameAudio {
 
     func startMusic() {
         guard GameStore.shared.musicOn else { return }
+        audioQueue.async { [self] in startMusicOnQueue() }
+    }
+
+    private func startMusicOnQueue() {
         configure()
         if musicBuffer == nil { musicBuffer = makeBuffer(renderMusic()) }
         guard let buffer = musicBuffer else { return }
@@ -120,7 +129,7 @@ final class GameAudio {
     }
 
     func stopMusic() {
-        musicNode.stop()
+        audioQueue.async { [self] in musicNode.stop() }
     }
 
     func musicSettingChanged() {
@@ -128,14 +137,19 @@ final class GameAudio {
     }
 
     func pause() {
-        guard configured else { return }
-        musicNode.pause()
-        engine.pause()
+        audioQueue.async { [self] in
+            guard configured else { return }
+            musicNode.pause()
+            engine.pause()
+        }
     }
 
     func resume() {
-        guard configured else { return }
-        if GameStore.shared.musicOn { startMusic() }
+        let musicOn = GameStore.shared.musicOn
+        audioQueue.async { [self] in
+            guard configured else { return }
+            if musicOn { startMusicOnQueue() }
+        }
     }
 
     // MARK: Bufory
