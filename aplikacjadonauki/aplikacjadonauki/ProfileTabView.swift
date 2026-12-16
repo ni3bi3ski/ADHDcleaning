@@ -2,16 +2,22 @@ import SwiftUI
 
 struct ProfileTabView: View {
     @ObservedObject var vm: AppViewModel
+    @ObservedObject var settings: SettingsStore
     @State private var showShop         = false
     @State private var showAchievements = false
     @State private var showEditProfile  = false
     @State private var showResetAlert   = false
+    @State private var showSettings     = false
+    @State private var showDressingRoom = false
+    @State private var showTitlePicker  = false
+    @State private var showClassPicker  = false
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 20) {
                     profileHeader
+                    characterSection
                     quickStatsRow
                     challengeSection
                     achievementsPreview
@@ -25,6 +31,12 @@ struct ProfileTabView: View {
             .navigationTitle("Profil")
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button { showSettings = true } label: {
+                        Image(systemName: "gearshape.fill")
+                            .font(.title3).foregroundColor(.secondary)
+                    }
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         showEditProfile = true
@@ -37,6 +49,10 @@ struct ProfileTabView: View {
             .sheet(isPresented: $showShop)         { ShopView(vm: vm) }
             .sheet(isPresented: $showAchievements) { AchievementsView(vm: vm) }
             .sheet(isPresented: $showEditProfile)  { EditProfileView(vm: vm) }
+            .sheet(isPresented: $showSettings)     { SettingsView(settings: settings, vm: vm) }
+            .sheet(isPresented: $showDressingRoom) { AvatarDressingRoomView(vm: vm) }
+            .sheet(isPresented: $showTitlePicker)  { TitlePickerView(vm: vm) }
+            .sheet(isPresented: $showClassPicker)  { ClassPickerView(vm: vm) }
             .alert("Reset wszystkiego?", isPresented: $showResetAlert) {
                 Button("Resetuj", role: .destructive) { vm.resetAll() }
                 Button("Anuluj", role: .cancel) {}
@@ -76,6 +92,53 @@ struct ProfileTabView: View {
         .background(RoundedRectangle(cornerRadius: 20).fill(Color(.systemBackground)))
         .shadow(color: .black.opacity(0.06), radius: 6, x: 0, y: 2)
         .padding(.horizontal)
+    }
+
+    // MARK: - Postać
+    private var characterSection: some View {
+        VStack(spacing: 0) {
+            characterRow(icon: "tshirt.fill", color: .teal, title: "Szatnia awatara",
+                         subtitle: "\(vm.profile.equippedAvatar.keys.filter { $0 != .body }.count) elementów ubrania") {
+                showDressingRoom = true
+            }
+            Divider().padding(.leading, 62)
+            characterRow(icon: "crown.fill", color: .purple, title: "Tytuł",
+                         subtitle: vm.profile.displayTitle) {
+                showTitlePicker = true
+            }
+            Divider().padding(.leading, 62)
+            characterRow(icon: "shield.lefthalf.filled", color: .orange, title: "Klasa",
+                         subtitle: vm.profile.playerClass.icon + " " + vm.profile.playerClass.rawValue) {
+                showClassPicker = true
+            }
+        }
+        .padding(.vertical, 4)
+        .background(RoundedRectangle(cornerRadius: 16).fill(Color(.systemBackground)))
+        .shadow(color: .black.opacity(0.05), radius: 4, x: 0, y: 2)
+        .padding(.horizontal)
+    }
+
+    private func characterRow(icon: String, color: Color, title: String, subtitle: String,
+                              action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 14) {
+                Image(systemName: icon)
+                    .font(.body)
+                    .foregroundColor(.white)
+                    .frame(width: 34, height: 34)
+                    .background(RoundedRectangle(cornerRadius: 9).fill(color))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).font(.subheadline.weight(.semibold)).foregroundColor(.primary)
+                    Text(subtitle).font(.caption).foregroundStyle(.secondary)
+                }
+                Spacer()
+                Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 10)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(PressableStyle())
     }
 
     // MARK: - Quick Stats

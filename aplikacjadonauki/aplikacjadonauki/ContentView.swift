@@ -23,7 +23,7 @@ struct ContentView: View {
                 .tabItem { Label("Sklep", systemImage: "bag.fill") }
                 .tag(3)
 
-            ProfileTabView(vm: vm)
+            ProfileTabView(vm: vm, settings: settings)
                 .tabItem { Label("Profil", systemImage: "person.fill") }
                 .tag(4)
         }

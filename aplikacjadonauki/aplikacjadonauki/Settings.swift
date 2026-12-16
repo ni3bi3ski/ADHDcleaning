@@ -108,14 +108,7 @@ struct SettingsView: View {
                 titleVisibility: .visible
             ) {
                 Button("Resetuj", role: .destructive) {
-                    vm.experience = 0
-                    vm.gold = 0
-                    vm.streak = 0
-                    vm.tasks = vm.tasks.map {
-                        var t = $0
-                        t.isDone = false
-                        return t
-                    }
+                    vm.resetAll()
                     dismiss()
                 }
                 Button("Anuluj", role: .cancel) {}
