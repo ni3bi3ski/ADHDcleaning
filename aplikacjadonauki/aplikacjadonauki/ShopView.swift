@@ -28,7 +28,7 @@ struct ShopView: View {
             ScrollView {
                 VStack(spacing: 22) {
                     if !isPresented {
-                        TabTitleHeader(title: "Sklep 🛍️") {
+                        TabTitleHeader(title: "") {
                             Button { showAddItem = true } label: {
                                 Image(systemName: "plus.circle.fill")
                                     .font(.system(size: 34))

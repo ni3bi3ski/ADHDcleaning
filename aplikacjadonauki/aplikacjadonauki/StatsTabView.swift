@@ -4,7 +4,7 @@ import Charts
 struct StatsTabView: View {
     @ObservedObject var vm: AppViewModel
     @State private var allocTick = 0
-    @Environment(\.isPresented) private var isPresented
+    @Environment(\.isPresented) private var isPresented // HUD-bez-naglowkow
 
     private let skillInfo: [(name: String, icon: String, text: String, color: Color)] = [
         ("TurboClean",  "bolt.circle.fill",         "+50% XP za każde zadanie",     .yellow),
@@ -18,9 +18,6 @@ struct StatsTabView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 18) {
-                    if !isPresented {
-                        TabTitleHeader(title: "Statystyki")
-                    }
                     HeaderCardView(
                         level: vm.level,
                         streak: vm.streak,

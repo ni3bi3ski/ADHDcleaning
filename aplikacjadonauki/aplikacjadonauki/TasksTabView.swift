@@ -41,11 +41,9 @@ struct TasksTabView: View {
         }
     }
 
-    // MARK: - Nagłówek (własny, bo HUD zasłania pasek nawigacji)
+    // MARK: - Przycisk dodawania (HUD-bez-naglowkow)
     private var questsHeader: some View {
         HStack {
-            Text("Questy")
-                .font(.largeTitle.weight(.bold))
             Spacer()
             Button {
                 showAddTask = true

@@ -1,6 +1,6 @@
 import SwiftUI
 
-// MARK: - Własny nagłówek zakładek (HUD zasłania systemowy pasek nawigacji)
+// MARK: - Odstęp pod HUD i przyciski zakładek (HUD-bez-naglowkow)
 var hudTopInset: CGFloat {
     UIDevice.current.userInterfaceIdiom == .pad ? 8 : 64
 }
@@ -16,8 +16,10 @@ struct TabTitleHeader<Trailing: View>: View {
 
     var body: some View {
         HStack {
-            Text(title)
-                .font(.largeTitle.weight(.bold))
+            if !title.isEmpty {
+                Text(title)
+                    .font(.largeTitle.weight(.bold))
+            }
             Spacer()
             trailing()
         }
@@ -51,20 +53,6 @@ struct ProfileTabView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 18) {
-                    TabTitleHeader(title: "Profil") {
-                        HStack(spacing: 16) {
-                            Button { showSettings = true } label: {
-                                Image(systemName: "gearshape.fill")
-                                    .font(.title2).foregroundColor(.secondary)
-                            }
-                            .accessibilityLabel("Ustawienia")
-                            Button { showEditProfile = true } label: {
-                                Image(systemName: "pencil.circle.fill")
-                                    .font(.title2).foregroundColor(accent)
-                            }
-                            .accessibilityLabel("Edytuj profil")
-                        }
-                    }
                     heroCard
                     statTiles
                     characterSection
