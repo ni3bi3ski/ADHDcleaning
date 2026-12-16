@@ -6,6 +6,7 @@ struct ContentView: View {
     @State private var selectedTab    = 0
     @ObservedObject private var game = GameStore.shared
     @State private var showTitle      = true
+    @AppStorage("fantasy.font") private var fantasyFont = FantasyFont.standard.rawValue
 
     var body: some View {
         TabView(selection: $selectedTab) {
@@ -30,7 +31,7 @@ struct ContentView: View {
                 .tag(4)
         }
         .tint(settings.colorFor(settings.accentColorName))
-        .fontDesign(game.theme == .fantasy ? Font.Design.serif : Font.Design.rounded)
+        .fontDesign(game.theme == .fantasy ? (FantasyFont(rawValue: fantasyFont) ?? .standard).design : Font.Design.rounded)
         .preferredColorScheme(game.theme == .fantasy ? ColorScheme.dark : nil)
         .onAppear { vm.ensureAvatarExtras() }
         .onChange(of: vm.shopItems.count) { _, _ in vm.ensureAvatarExtras() }

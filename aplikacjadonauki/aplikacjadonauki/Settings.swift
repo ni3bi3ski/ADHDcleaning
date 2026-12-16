@@ -49,6 +49,8 @@ struct SettingsView: View {
                     }
                 }
 
+                FantasyFontSection()
+
                 AccountSyncSection(vm: vm)
 
                 GameSettingsSection()

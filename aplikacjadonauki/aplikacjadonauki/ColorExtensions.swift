@@ -4231,6 +4231,50 @@ struct ProgressTimelineCard: View {
     }
 }
 
+// MARK: - Czcionka w motywie Fantasy
+enum FantasyFont: String, CaseIterable, Identifiable {
+    case standard, serif, rounded, mono
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .standard: return "Standardowa"
+        case .serif:    return "Szeryfowa (dawna)"
+        case .rounded:  return "Zaokrąglona"
+        case .mono:     return "Maszynowa"
+        }
+    }
+
+    var design: Font.Design {
+        switch self {
+        case .standard: return .default
+        case .serif:    return .serif
+        case .rounded:  return .rounded
+        case .mono:     return .monospaced
+        }
+    }
+}
+
+struct FantasyFontSection: View {
+    @AppStorage("fantasy.font") private var choice = FantasyFont.standard.rawValue
+
+    var body: some View {
+        Section {
+            Picker("Czcionka", selection: $choice) {
+                ForEach(FantasyFont.allCases) { f in
+                    Text(f.title).tag(f.rawValue)
+                }
+            }
+            Text("Bohater ratuje królestwo przed kurzem")
+                .font(.system(.body, design: (FantasyFont(rawValue: choice) ?? .standard).design))
+        } header: {
+            Text("Czcionka w motywie Fantasy")
+        } footer: {
+            Text("Zmiana działa tylko w motywie Fantasy.")
+        }
+    }
+}
+
 struct ConfettiBurst: View {
     let trigger: Int
     @State private var phase = 0
