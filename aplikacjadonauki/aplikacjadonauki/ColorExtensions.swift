@@ -3317,6 +3317,7 @@ final class PomodoroEngine: ObservableObject {
         let p = min(max(stored, 0), Self.presets.count - 1)
         preset = p
         remaining = TimeInterval(Self.presets[p].work * 60)
+        PomodoroLive.end()
     }
 
     func duration(for phase: Phase) -> TimeInterval {
@@ -3339,9 +3340,10 @@ final class PomodoroEngine: ObservableObject {
         running = true
         ticker?.invalidate()
         ticker = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in
-            Task { @MainActor in self?.tick() }
+            Task { @MainActor [weak self] in self?.tick() }
         }
         scheduleEndNotification(after: remaining)
+        pushLive()
     }
 
     func pause() {
@@ -3351,6 +3353,7 @@ final class PomodoroEngine: ObservableObject {
         running = false
         endDate = nil
         UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ["pomodoro.end"])
+        pushLive()
     }
 
     func reset() {
@@ -3358,6 +3361,7 @@ final class PomodoroEngine: ObservableObject {
         phase = .work
         series = 0
         remaining = duration(for: .work)
+        PomodoroLive.end()
     }
 
     func skipBreak() {
@@ -3365,6 +3369,12 @@ final class PomodoroEngine: ObservableObject {
         pause()
         phase = .work
         remaining = duration(for: .work)
+        PomodoroLive.end()
+    }
+
+    private func pushLive() {
+        PomodoroLive.sync(phase: phase, running: running, remaining: remaining,
+                          total: duration(for: phase), series: series, endDate: endDate)
     }
 
     private func stopTicker() {
@@ -3399,6 +3409,7 @@ final class PomodoroEngine: ObservableObject {
         case .shortBreak, .longBreak:
             phase = .work
             remaining = duration(for: .work)
+            PomodoroLive.end()
         }
         HapticManager.notification(true)
         SoundManager.shared.playMagic()
