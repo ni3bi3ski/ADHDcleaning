@@ -1,4 +1,5 @@
 import SwiftUI
+import Combine
 
 extension Color {
     /// Appkowe kolory po nazwie (Achievement.color, TaskCategory.colorName)
@@ -378,9 +379,11 @@ struct GainPopOverlay: View {
 
 struct AppBackground: View {
     var accent: Color = .blue
+    @ObservedObject private var game = GameStore.shared
     var body: some View {
         ZStack(alignment: .top) {
             Color(.systemGroupedBackground)
+            if game.theme == .fantasy { FantasyBackdrop() }
             LinearGradient(
                 colors: [accent.opacity(0.24), accent.opacity(0.06), .clear],
                 startPoint: .top, endPoint: .bottom
@@ -399,6 +402,7 @@ struct AppBackground: View {
 struct CardModifier: ViewModifier {
     var accent: Color
     var padding: CGFloat
+    @ObservedObject private var game = GameStore.shared
     func body(content: Content) -> some View {
         content
             .padding(padding)
@@ -409,7 +413,7 @@ struct CardModifier: ViewModifier {
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 22, style: .continuous)
-                    .strokeBorder(accent.opacity(0.18), lineWidth: 1)
+                    .strokeBorder(game.theme == .fantasy ? FantasyPalette.gold.opacity(0.6) : accent.opacity(0.18), lineWidth: game.theme == .fantasy ? 1.5 : 1)
             )
     }
 }
@@ -426,6 +430,974 @@ struct PressableStyle: ButtonStyle {
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
             .opacity(configuration.isPressed ? 0.92 : 1)
             .animation(.snappy(duration: 0.18), value: configuration.isPressed)
+    }
+}
+
+// MARK: - Game systems: nagrody, skrzynie, motyw fantasy, samouczek
+
+private func gc(_ r: Double, _ g: Double, _ b: Double) -> Color { Color(red: r, green: g, blue: b) }
+
+enum GameTheme: String, CaseIterable, Identifiable {
+    case classic, fantasy
+    var id: String { rawValue }
+    var title: String { self == .classic ? "Klasyczny" : "Fantasy 🏰" }
+}
+
+enum FantasyPalette {
+    static let gold = Color(red: 0.93, green: 0.74, blue: 0.30)
+}
+
+enum ChestTier: String, CaseIterable, Identifiable {
+    case wooden, silver, golden
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .wooden: return "Drewniana skrzynia"
+        case .silver: return "Srebrna skrzynia"
+        case .golden: return "Złota skrzynia"
+        }
+    }
+
+    var tint: Color {
+        switch self {
+        case .wooden: return gc(0.62, 0.40, 0.20)
+        case .silver: return gc(0.62, 0.66, 0.76)
+        case .golden: return gc(0.95, 0.75, 0.20)
+        }
+    }
+
+    var palette: [Character: Color] {
+        switch self {
+        case .wooden:
+            return ["L": gc(0.62, 0.40, 0.20), "b": gc(0.50, 0.32, 0.16), "B": gc(0.30, 0.18, 0.08),
+                    "g": gc(0.98, 0.82, 0.30), "k": gc(0.10, 0.07, 0.10), "y": gc(1.0, 0.92, 0.55)]
+        case .silver:
+            return ["L": gc(0.80, 0.82, 0.88), "b": gc(0.65, 0.68, 0.76), "B": gc(0.40, 0.42, 0.50),
+                    "g": gc(0.98, 0.85, 0.40), "k": gc(0.10, 0.07, 0.10), "y": gc(0.85, 0.95, 1.0)]
+        case .golden:
+            return ["L": gc(0.98, 0.82, 0.30), "b": gc(0.90, 0.68, 0.15), "B": gc(0.55, 0.38, 0.05),
+                    "g": gc(0.40, 0.70, 0.95), "k": gc(0.10, 0.07, 0.10), "y": gc(1.0, 0.97, 0.70)]
+        }
+    }
+}
+
+struct Loot {
+    let emoji: String
+    let title: String
+    let detail: String
+}
+
+enum DailyReward {
+    case gold(Int)
+    case goldXP(Int, Int)
+    case chest(ChestTier)
+
+    var label: String {
+        switch self {
+        case .gold(let g):          return "\(g) 🪙"
+        case .goldXP(let g, let x): return "\(g)🪙 \(x)XP"
+        case .chest(let t):
+            switch t {
+            case .wooden: return "Skrzynia"
+            case .silver: return "Srebrna"
+            case .golden: return "Złota"
+            }
+        }
+    }
+}
+
+// MARK: GameStore
+final class GameStore: ObservableObject {
+    static let shared = GameStore()
+
+    @Published var theme: GameTheme { didSet { UserDefaults.standard.set(theme.rawValue, forKey: "game.theme") } }
+    @Published var sfxOn: Bool { didSet { UserDefaults.standard.set(sfxOn, forKey: "game.sfx") } }
+    @Published var musicOn: Bool {
+        didSet {
+            UserDefaults.standard.set(musicOn, forKey: "game.music")
+            GameAudio.shared.musicSettingChanged()
+        }
+    }
+    @Published var tutorialDone: Bool { didSet { UserDefaults.standard.set(tutorialDone, forKey: "game.tutorialDone") } }
+    @Published var welcomeChestGiven: Bool { didSet { UserDefaults.standard.set(welcomeChestGiven, forKey: "game.welcomeChest") } }
+    @Published var chests: [String: Int] { didSet { UserDefaults.standard.set(chests, forKey: "game.chests") } }
+    @Published var claimedCount: Int { didSet { UserDefaults.standard.set(claimedCount, forKey: "game.claimedCount") } }
+    @Published var lastClaim: String { didSet { UserDefaults.standard.set(lastClaim, forKey: "game.lastClaim") } }
+
+    @Published var showRewards = false
+    @Published var showTutorial = false
+    @Published var toast: String? = nil
+
+    static let dailyCalendar: [DailyReward] = [
+        .gold(20), .gold(30), .chest(.wooden), .goldXP(40, 30), .chest(.silver), .gold(80), .chest(.golden),
+    ]
+
+    private init() {
+        let d = UserDefaults.standard
+        theme = GameTheme(rawValue: d.string(forKey: "game.theme") ?? "") ?? .classic
+        sfxOn = d.object(forKey: "game.sfx") as? Bool ?? true
+        musicOn = d.object(forKey: "game.music") as? Bool ?? true
+        tutorialDone = d.bool(forKey: "game.tutorialDone")
+        welcomeChestGiven = d.bool(forKey: "game.welcomeChest")
+        chests = d.dictionary(forKey: "game.chests") as? [String: Int] ?? [:]
+        claimedCount = d.integer(forKey: "game.claimedCount")
+        lastClaim = d.string(forKey: "game.lastClaim") ?? ""
+    }
+
+    // MARK: Daty
+    private static func dayString(_ date: Date) -> String {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.dateFormat = "yyyy-MM-dd"
+        return f.string(from: date)
+    }
+    private var todayString: String { Self.dayString(Date()) }
+    private var yesterdayString: String {
+        Self.dayString(Calendar.current.date(byAdding: .day, value: -1, to: Date()) ?? Date())
+    }
+
+    var canClaimToday: Bool { lastClaim != todayString }
+
+    var effectiveClaimed: Int {
+        if lastClaim == todayString { return claimedCount }
+        if lastClaim == yesterdayString { return claimedCount >= 7 ? 0 : claimedCount }
+        return 0
+    }
+
+    // MARK: Skrzynie
+    func chestCount(_ tier: ChestTier) -> Int { chests[tier.rawValue] ?? 0 }
+    var totalChests: Int { ChestTier.allCases.reduce(0) { $0 + chestCount($1) } }
+
+    func addChest(_ tier: ChestTier, count: Int = 1) {
+        chests[tier.rawValue, default: 0] += count
+    }
+
+    func showToast(_ text: String) {
+        toast = text
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2.8) { [weak self] in
+            if self?.toast == text { self?.toast = nil }
+        }
+    }
+
+    // MARK: Nagroda dzienna
+    func claimDaily(vm: AppViewModel) -> DailyReward? {
+        guard canClaimToday else { return nil }
+        let idx = min(effectiveClaimed, Self.dailyCalendar.count - 1)
+        let reward = Self.dailyCalendar[idx]
+        switch reward {
+        case .gold(let g):
+            vm.gold += g
+        case .goldXP(let g, let x):
+            vm.gold += g
+            Self.addXP(vm, x)
+        case .chest(let tier):
+            addChest(tier)
+        }
+        claimedCount = idx + 1
+        lastClaim = todayString
+        return reward
+    }
+
+    // MARK: Otwieranie skrzyń
+    func openChest(_ tier: ChestTier, vm: AppViewModel) -> Loot? {
+        guard chestCount(tier) > 0 else { return nil }
+        chests[tier.rawValue, default: 0] -= 1
+        return Self.roll(tier, vm: vm)
+    }
+
+    private static func addXP(_ vm: AppViewModel, _ amount: Int) {
+        let oldLevel = vm.level
+        vm.experience += amount
+        let newLevel = vm.level
+        if newLevel > oldLevel {
+            vm.levelUpValue = newLevel
+            vm.profile.pointsToAllocate += (newLevel - oldLevel)
+            withAnimation { vm.showLevelUpBanner = true }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 8) {
+                withAnimation { vm.showLevelUpBanner = false }
+            }
+        }
+    }
+
+    private static func roll(_ tier: ChestTier, vm: AppViewModel) -> Loot {
+        let r = Int.random(in: 1...100)
+        let goldCut: Int, xpCut: Int, hpCut: Int
+        let goldRange: ClosedRange<Int>, xpRange: ClosedRange<Int>
+        switch tier {
+        case .wooden: goldCut = 60; xpCut = 85; hpCut = 95; goldRange = 20...50;   xpRange = 15...30
+        case .silver: goldCut = 45; xpCut = 75; hpCut = 85; goldRange = 50...120;  xpRange = 40...80
+        case .golden: goldCut = 35; xpCut = 65; hpCut = 70; goldRange = 120...250; xpRange = 100...180
+        }
+
+        if r <= goldCut {
+            let g = Int.random(in: goldRange)
+            vm.gold += g
+            return Loot(emoji: "🪙", title: "+\(g) złota", detail: "Idealne na zakupy w sklepie!")
+        }
+        if r <= xpCut {
+            let x = Int.random(in: xpRange)
+            addXP(vm, x)
+            return Loot(emoji: "⚡️", title: "+\(x) XP", detail: "Zastrzyk doświadczenia")
+        }
+        if r <= hpCut {
+            let heal = 25
+            vm.playerHP = min(100, vm.playerHP + heal)
+            return Loot(emoji: "❤️", title: "+\(heal) HP", detail: "Eliksir życia")
+        }
+        let candidates = vm.shopItems.filter { $0.category == .avatar && !$0.isPurchased }
+        if let pick = candidates.randomElement(),
+           let idx = vm.shopItems.firstIndex(where: { $0.id == pick.id }) {
+            vm.shopItems[idx].isPurchased = true
+            let emoji = pick.icon == "scissors" ? "✂️" : (pick.icon == "person.fill" ? "🎨" : "👕")
+            return Loot(emoji: emoji, title: pick.title, detail: "Nowy przedmiot awatara! Załóż go w szatni.")
+        }
+        let g = Int.random(in: goldRange) * 2
+        vm.gold += g
+        return Loot(emoji: "🪙", title: "+\(g) złota", detail: "Masz już wszystkie ubrania — bonus w złocie!")
+    }
+}
+
+// MARK: - Pixel grid (skrzynie, maskotka)
+struct PixelGridView: View {
+    let rows: [String]
+    let palette: [Character: Color]
+    var size: CGFloat = 64
+
+    var body: some View {
+        let cols = max(1, rows.first?.count ?? 1)
+        let count = max(1, rows.count)
+        let height = size * CGFloat(count) / CGFloat(cols)
+        return Canvas { ctx, sz in
+            let unit = max(1, floor(min(sz.width / CGFloat(cols), sz.height / CGFloat(count))))
+            let ox = (sz.width - unit * CGFloat(cols)) / 2
+            let oy = (sz.height - unit * CGFloat(count)) / 2
+            for (r, row) in rows.enumerated() {
+                for (c, ch) in row.enumerated() {
+                    guard ch != ".", let color = palette[ch] else { continue }
+                    let rect = CGRect(x: ox + CGFloat(c) * unit, y: oy + CGFloat(r) * unit, width: unit, height: unit)
+                    ctx.fill(Path(rect), with: .color(color))
+                }
+            }
+        }
+        .frame(width: size, height: height)
+    }
+}
+
+enum GameSprites {
+    static let chestClosed: [String] = [
+        "................",
+        "..LLLLLLLLLLLL..",
+        ".LLLLLLLLLLLLLL.",
+        ".LLLLLLLLLLLLLL.",
+        ".BBBBBBBBBBBBBB.",
+        ".bbbbbbggbbbbbb.",
+        ".bbbbbbggbbbbbb.",
+        ".bbbbbbbbbbbbbb.",
+        ".bbbbbbbbbbbbbb.",
+        ".BBBBBBBBBBBBBB.",
+        "................",
+        "................",
+    ]
+    static let chestOpen: [String] = [
+        "..LLLLLLLLLLLL..",
+        "..LBBBBBBBBBBL..",
+        "..LLLLLLLLLLLL..",
+        "................",
+        ".kkkkkkkkkkkkkk.",
+        ".kkyyyyyyyyyykk.",
+        ".bbbbbbbbbbbbbb.",
+        ".bbbbbbggbbbbbb.",
+        ".bbbbbbggbbbbbb.",
+        ".bbbbbbbbbbbbbb.",
+        ".BBBBBBBBBBBBBB.",
+        "................",
+    ]
+    static let mascot: [String] = [
+        "................",
+        ".......bb.......",
+        ".......bb.......",
+        ".......bb.......",
+        ".......bb.......",
+        "......BBBB......",
+        ".....yyyyyy.....",
+        "....yyyyyyyy....",
+        "...yyyeyyeyyy...",
+        "...yyyyyyyyyy...",
+        "...yyyymmyyyy...",
+        "..yyyyyyyyyyyy..",
+        "..yyyyyyyyyyyy..",
+        "..dyyyyyyyyyyd..",
+        "..d.dd.dd.dd.d..",
+        "................",
+    ]
+}
+
+struct PixelChestView: View {
+    let tier: ChestTier
+    var open: Bool = false
+    var size: CGFloat = 64
+
+    var body: some View {
+        PixelGridView(rows: open ? GameSprites.chestOpen : GameSprites.chestClosed,
+                      palette: tier.palette, size: size)
+    }
+}
+
+struct PixelMascotView: View {
+    var size: CGFloat = 96
+    @State private var bob = false
+
+    var body: some View {
+        PixelGridView(
+            rows: GameSprites.mascot,
+            palette: ["b": gc(0.55, 0.36, 0.18), "B": gc(0.85, 0.25, 0.25), "y": gc(0.98, 0.82, 0.35),
+                      "d": gc(0.86, 0.64, 0.20), "e": gc(0.12, 0.10, 0.15), "m": gc(0.80, 0.30, 0.30)],
+            size: size
+        )
+        .offset(y: bob ? -6 : 4)
+        .rotationEffect(.degrees(bob ? -4 : 4))
+        .animation(.easeInOut(duration: 1.1).repeatForever(autoreverses: true), value: bob)
+        .onAppear { bob = true }
+    }
+}
+
+// MARK: - Karta nagród na ekranie głównym
+struct RewardsCard: View {
+    @ObservedObject var vm: AppViewModel
+    var accent: Color
+    @ObservedObject private var game = GameStore.shared
+
+    var body: some View {
+        Button {
+            HapticManager.impact(.light)
+            game.showRewards = true
+        } label: {
+            HStack(spacing: 12) {
+                PixelChestView(tier: game.canClaimToday ? .golden : .wooden, open: false, size: 46)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(game.canClaimToday ? "Nagroda dnia czeka!" : "Nagrody i skrzynie")
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(Color.primary)
+                    Text("Drewniane \(game.chestCount(.wooden)) · Srebrne \(game.chestCount(.silver)) · Złote \(game.chestCount(.golden))")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer()
+                if game.canClaimToday {
+                    Text("ODBIERZ")
+                        .font(.system(size: 10, weight: .black))
+                        .foregroundStyle(Color.white)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 5)
+                        .background(Capsule().fill(accent))
+                } else {
+                    Image(systemName: "chevron.right")
+                        .font(.caption)
+                        .foregroundStyle(.tertiary)
+                }
+            }
+            .card(accent: accent, padding: 12)
+        }
+        .buttonStyle(PressableStyle())
+    }
+}
+
+// MARK: - Centrum nagród (kalendarz + skrzynie)
+struct RewardsCenterView: View {
+    @ObservedObject var vm: AppViewModel
+    @ObservedObject private var game = GameStore.shared
+    @Environment(\.dismiss) private var dismiss
+    @State private var opening: ChestTier? = nil
+    @State private var claimTick = 0
+
+    var body: some View {
+        NavigationStack {
+            ZStack {
+                ScrollView {
+                    VStack(spacing: 18) {
+                        dailyCard
+                        chestsCard
+                    }
+                    .padding(16)
+                }
+                ConfettiBurst(trigger: claimTick)
+                    .allowsHitTesting(false)
+
+                if let tier = opening {
+                    ChestOpenOverlay(tier: tier, vm: vm) { opening = nil }
+                        .transition(.opacity)
+                        .zIndex(5)
+                }
+            }
+            .background(Color(.systemGroupedBackground))
+            .navigationTitle("Nagrody")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Gotowe") { dismiss() }.bold()
+                }
+            }
+            .animation(.easeInOut(duration: 0.25), value: opening == nil)
+        }
+    }
+
+    private var dailyCard: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                Label("Nagroda dzienna", systemImage: "calendar.badge.clock")
+                    .font(.headline)
+                Spacer()
+                Text("Dzień \(min(7, game.canClaimToday ? game.effectiveClaimed + 1 : game.claimedCount))/7")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(.secondary)
+            }
+
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 10) {
+                ForEach(0..<GameStore.dailyCalendar.count, id: \.self) { index in
+                    dayCell(index)
+                }
+            }
+
+            if game.canClaimToday {
+                Button {
+                    if let reward = game.claimDaily(vm: vm) {
+                        claimTick += 1
+                        GameAudio.shared.play(.reward)
+                        HapticManager.notification(true)
+                        game.showToast("🎁 Odebrano: \(reward.label)")
+                    }
+                } label: {
+                    Text("Odbierz nagrodę: \(GameStore.dailyCalendar[min(game.effectiveClaimed, 6)].label)")
+                        .font(.subheadline.weight(.heavy))
+                        .foregroundStyle(Color.white)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 12)
+                        .background(Capsule().fill(Color.accentColor))
+                }
+                .buttonStyle(PressableStyle())
+            } else {
+                Text("Dzisiejsza nagroda odebrana. Wróć jutro po kolejną!")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity)
+            }
+        }
+        .card(accent: .orange)
+    }
+
+    private func dayCell(_ index: Int) -> some View {
+        let reward = GameStore.dailyCalendar[index]
+        let claimed = index < game.effectiveClaimed
+        let isNext = game.canClaimToday && index == game.effectiveClaimed
+        return VStack(spacing: 4) {
+            Text("Dzień \(index + 1)")
+                .font(.system(size: 10, weight: .bold))
+                .foregroundStyle(.secondary)
+            ZStack {
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .fill(isNext ? Color.orange.opacity(0.18) : Color(.systemFill))
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .strokeBorder(isNext ? Color.orange : Color.clear, lineWidth: 2)
+                rewardIcon(reward)
+                    .opacity(claimed ? 0.35 : 1)
+                if claimed {
+                    Image(systemName: "checkmark.circle.fill")
+                        .font(.title3)
+                        .foregroundStyle(Color.green)
+                }
+            }
+            .frame(height: 52)
+            Text(reward.label)
+                .font(.system(size: 10, weight: .semibold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+        }
+    }
+
+    @ViewBuilder
+    private func rewardIcon(_ reward: DailyReward) -> some View {
+        switch reward {
+        case .gold:
+            Text("🪙").font(.title2)
+        case .goldXP:
+            Text("💰").font(.title2)
+        case .chest(let tier):
+            PixelChestView(tier: tier, open: false, size: 36)
+        }
+    }
+
+    private var chestsCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Label("Twoje skrzynie", systemImage: "shippingbox.fill")
+                .font(.headline)
+            Text("Skrzynie dostajesz za awanse, osiągnięcia i czasem za ukończone questy.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+
+            ForEach(ChestTier.allCases) { tier in
+                HStack(spacing: 14) {
+                    PixelChestView(tier: tier, open: false, size: 54)
+                        .frame(width: 60)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(tier.title).font(.subheadline.weight(.bold))
+                        Text("Posiadasz: \(game.chestCount(tier))")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    Button {
+                        HapticManager.impact(.medium)
+                        opening = tier
+                    } label: {
+                        Text("Otwórz")
+                            .font(.subheadline.weight(.bold))
+                            .foregroundStyle(Color.white)
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 8)
+                            .background(Capsule().fill(game.chestCount(tier) > 0 ? tier.tint : Color.gray.opacity(0.4)))
+                    }
+                    .buttonStyle(PressableStyle())
+                    .disabled(game.chestCount(tier) == 0)
+                }
+            }
+        }
+        .card(accent: .purple)
+    }
+}
+
+// MARK: - Otwieranie skrzyni
+struct ChestOpenOverlay: View {
+    let tier: ChestTier
+    @ObservedObject var vm: AppViewModel
+    var onClose: () -> Void
+
+    @ObservedObject private var game = GameStore.shared
+    @State private var stage = 0
+    @State private var shake = false
+    @State private var loot: Loot? = nil
+    @State private var tick = 0
+
+    var body: some View {
+        ZStack {
+            Color.black.opacity(0.78).ignoresSafeArea()
+
+            VStack(spacing: 22) {
+                Spacer()
+                Text(stage == 0 ? "Dotknij skrzyni, aby ją otworzyć" : (stage == 1 ? "Otwieranie…" : "Zdobycz!"))
+                    .font(.headline)
+                    .foregroundStyle(Color.white.opacity(0.9))
+
+                PixelChestView(tier: tier, open: stage == 2, size: 210)
+                    .rotationEffect(.degrees(stage == 1 ? (shake ? 7 : -7) : 0))
+                    .scaleEffect(stage == 2 ? 1.08 : 1)
+                    .shadow(color: tier.tint.opacity(stage == 2 ? 0.8 : 0.3), radius: stage == 2 ? 36 : 14)
+                    .onTapGesture { if stage == 0 { startOpening() } }
+                    .animation(.spring(response: 0.4, dampingFraction: 0.6), value: stage)
+
+                if stage == 2, let loot {
+                    VStack(spacing: 6) {
+                        Text(loot.emoji).font(.system(size: 54))
+                        Text(loot.title)
+                            .font(.title2.weight(.heavy))
+                            .foregroundStyle(Color.white)
+                        Text(loot.detail)
+                            .font(.subheadline)
+                            .foregroundStyle(Color.white.opacity(0.8))
+                            .multilineTextAlignment(.center)
+                    }
+                    .padding(.horizontal, 30)
+                    .transition(.scale.combined(with: .opacity))
+
+                    Button { onClose() } label: {
+                        Text("Super!")
+                            .font(.headline)
+                            .foregroundStyle(Color.black)
+                            .padding(.horizontal, 44)
+                            .padding(.vertical, 12)
+                            .background(Capsule().fill(Color.white))
+                    }
+                    .buttonStyle(PressableStyle())
+                }
+                Spacer()
+            }
+
+            ConfettiBurst(trigger: tick)
+                .allowsHitTesting(false)
+        }
+        .animation(.spring(response: 0.45, dampingFraction: 0.75), value: stage)
+    }
+
+    private func startOpening() {
+        stage = 1
+        GameAudio.shared.play(.chestShake)
+        HapticManager.impact(.heavy)
+        withAnimation(.easeInOut(duration: 0.08).repeatForever(autoreverses: true)) { shake = true }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+            let result = game.openChest(tier, vm: vm)
+            withAnimation(.easeOut(duration: 0.1)) { shake = false }
+            loot = result
+            stage = 2
+            tick += 1
+            GameAudio.shared.play(.chestOpen)
+            HapticManager.notification(true)
+        }
+    }
+}
+
+// MARK: - Samouczek z maskotką
+struct TutorialStep: Identifiable {
+    let id = UUID()
+    let title: String
+    let text: String
+}
+
+struct TutorialOverlay: View {
+    var onFinish: () -> Void
+    var onSkip: () -> Void
+    @State private var index = 0
+
+    private let steps: [TutorialStep] = [
+        TutorialStep(title: "Cześć, jestem Miotek! 🧹",
+                     text: "Zamienimy sprzątanie i ogarnianie życia w grę. Każde zrobione zadanie to punkty, złoto i rozwój Twojej postaci."),
+        TutorialStep(title: "Questy to Twoje zadania",
+                     text: "W zakładce Questy odhaczasz zadania. Im trudniejsze, tym rzadsze: Zwykłe, Rzadkie albo Epickie. Więcej XP i złota!"),
+        TutorialStep(title: "Pasek na górze",
+                     text: "Widzisz tam poziom, życie ❤️ i XP. Pomijanie zadań odbiera HP, a robienie ich daje XP i złoto 🪙. Awans to nowy poziom i skrzynia."),
+        TutorialStep(title: "Awatar i sklep",
+                     text: "Wydawaj złoto na ubrania, fryzury i pety. Twoja postać cieszy się, gdy kończysz questa, a smuci, gdy HP spada."),
+        TutorialStep(title: "Nagrody i skrzynie",
+                     text: "Codziennie czeka nagroda, a skrzynie dają losowy łup: złoto, XP, eliksiry, a nawet nowe ubrania."),
+        TutorialStep(title: "Do dzieła!",
+                     text: "Zacznij od jednego małego questa. Na start dostajesz w prezencie drewnianą skrzynię 🎁"),
+    ]
+
+    var body: some View {
+        ZStack {
+            Color.black.opacity(0.68).ignoresSafeArea()
+
+            VStack(spacing: 14) {
+                HStack {
+                    Spacer()
+                    Button("Pomiń") { onSkip() }
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Color.white.opacity(0.85))
+                }
+                .padding(.horizontal, 22)
+                .padding(.top, 8)
+
+                Spacer()
+
+                PixelMascotView(size: 128)
+
+                VStack(alignment: .leading, spacing: 12) {
+                    Text(steps[index].title)
+                        .font(.title3.weight(.heavy))
+                    Text(steps[index].text)
+                        .font(.body)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+
+                    HStack(spacing: 6) {
+                        ForEach(0..<steps.count, id: \.self) { i in
+                            Capsule()
+                                .fill(i == index ? Color.accentColor : Color.gray.opacity(0.3))
+                                .frame(width: i == index ? 22 : 8, height: 8)
+                        }
+                    }
+
+                    HStack {
+                        if index > 0 {
+                            Button("Wstecz") { index -= 1 }
+                                .font(.subheadline.weight(.semibold))
+                        }
+                        Spacer()
+                        Button {
+                            if index < steps.count - 1 {
+                                GameAudio.shared.play(.tap)
+                                index += 1
+                            } else {
+                                onFinish()
+                            }
+                        } label: {
+                            Text(index < steps.count - 1 ? "Dalej" : "Zaczynam!")
+                                .font(.subheadline.weight(.heavy))
+                                .foregroundStyle(Color.white)
+                                .padding(.horizontal, 26)
+                                .padding(.vertical, 10)
+                                .background(Capsule().fill(Color.accentColor))
+                        }
+                        .buttonStyle(PressableStyle())
+                    }
+                }
+                .padding(20)
+                .background(
+                    RoundedRectangle(cornerRadius: 24, style: .continuous)
+                        .fill(Color(.systemBackground))
+                )
+                .padding(.horizontal, 20)
+                .id(index)
+                .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
+                                        removal: .move(edge: .leading).combined(with: .opacity)))
+
+                Spacer().frame(height: 36)
+            }
+        }
+        .animation(.spring(response: 0.4, dampingFraction: 0.85), value: index)
+    }
+}
+
+// MARK: - Motyw fantasy
+struct FantasyBackdrop: View {
+    private let stars: [(x: Double, y: Double, s: CGFloat)] = (0..<70).map { i in
+        let a = abs(sin(Double(i) * 12.9898) * 43758.5453).truncatingRemainder(dividingBy: 1)
+        let b = abs(sin(Double(i) * 78.233) * 12345.6789).truncatingRemainder(dividingBy: 1)
+        return (a, b, i % 5 == 0 ? 3 : 2)
+    }
+
+    var body: some View {
+        ZStack {
+            LinearGradient(
+                colors: [gc(0.07, 0.04, 0.15), gc(0.13, 0.07, 0.24), gc(0.05, 0.05, 0.12)],
+                startPoint: .top, endPoint: .bottom
+            )
+            GeometryReader { geo in
+                ZStack {
+                    Canvas { ctx, size in
+                        for star in stars {
+                            let rect = CGRect(x: star.x * Double(size.width), y: star.y * Double(size.height),
+                                              width: Double(star.s), height: Double(star.s))
+                            ctx.fill(Path(rect), with: .color(Color.white.opacity(0.35)))
+                        }
+                    }
+                    Circle()
+                        .fill(gc(0.95, 0.85, 0.55).opacity(0.14))
+                        .frame(width: 180, height: 180)
+                        .blur(radius: 30)
+                        .position(x: geo.size.width * 0.82, y: 90)
+                }
+            }
+        }
+        .ignoresSafeArea()
+    }
+}
+
+struct FantasyFrame: View {
+    var body: some View {
+        Canvas { ctx, size in
+            let outer = CGRect(origin: .zero, size: size).insetBy(dx: 3, dy: 3)
+            ctx.stroke(Path(roundedRect: outer, cornerRadius: 48),
+                       with: .color(FantasyPalette.gold.opacity(0.75)), lineWidth: 1.5)
+            let inner = outer.insetBy(dx: 5, dy: 5)
+            ctx.stroke(Path(roundedRect: inner, cornerRadius: 43),
+                       with: .color(FantasyPalette.gold.opacity(0.28)), lineWidth: 1)
+            let points = [
+                CGPoint(x: size.width / 2, y: 3), CGPoint(x: size.width / 2, y: size.height - 3),
+                CGPoint(x: 3, y: size.height / 2), CGPoint(x: size.width - 3, y: size.height / 2),
+            ]
+            for p in points {
+                var d = Path()
+                d.move(to: CGPoint(x: p.x, y: p.y - 6))
+                d.addLine(to: CGPoint(x: p.x + 6, y: p.y))
+                d.addLine(to: CGPoint(x: p.x, y: p.y + 6))
+                d.addLine(to: CGPoint(x: p.x - 6, y: p.y))
+                d.closeSubpath()
+                ctx.fill(d, with: .color(FantasyPalette.gold))
+            }
+        }
+        .ignoresSafeArea()
+        .allowsHitTesting(false)
+    }
+}
+
+struct EmberField: View {
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 0.06)) { timeline in
+            Canvas { ctx, size in
+                let t = timeline.date.timeIntervalSinceReferenceDate
+                let w = Double(size.width)
+                let h = Double(size.height)
+                for i in 0..<18 {
+                    let seed = Double(i) * 12.9898
+                    let rx = abs(sin(seed) * 43758.5453).truncatingRemainder(dividingBy: 1)
+                    let ry = abs(sin(seed * 1.7) * 24634.6345).truncatingRemainder(dividingBy: 1)
+                    let speed = 14 + ry * 22
+                    let span = h + 20
+                    let progress = (t * speed + ry * h).truncatingRemainder(dividingBy: span) / span
+                    let y = h - progress * span
+                    let x = rx * w + sin(t * 0.8 + seed) * 10
+                    let s: Double = i % 3 == 0 ? 3 : 2
+                    let alpha = max(0, 1 - progress) * 0.7
+                    ctx.fill(Path(CGRect(x: x, y: y, width: s, height: s)),
+                             with: .color(Color.orange.opacity(alpha)))
+                }
+            }
+        }
+        .ignoresSafeArea()
+        .allowsHitTesting(false)
+    }
+}
+
+// MARK: - Sekcja ustawień
+struct GameSettingsSection: View {
+    @ObservedObject private var game = GameStore.shared
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        Group {
+            Section("Motyw") {
+                Picker("Motyw", selection: $game.theme) {
+                    ForEach(GameTheme.allCases) { theme in
+                        Text(theme.title).tag(theme)
+                    }
+                }
+                .pickerStyle(.segmented)
+            }
+
+            Section {
+                Toggle("Efekty dźwiękowe", isOn: $game.sfxOn)
+                Toggle("Muzyka w tle", isOn: $game.musicOn)
+            } header: {
+                Text("Dźwięk")
+            } footer: {
+                Text("Dźwięki respektują przełącznik wyciszenia w telefonie.")
+            }
+
+            Section("Gra") {
+                Button {
+                    dismiss()
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
+                        GameStore.shared.showRewards = true
+                    }
+                } label: {
+                    Label("Nagrody i skrzynie", systemImage: "gift.fill")
+                }
+                Button {
+                    dismiss()
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
+                        withAnimation { GameStore.shared.showTutorial = true }
+                    }
+                } label: {
+                    Label("Pokaż samouczek ponownie", systemImage: "questionmark.bubble.fill")
+                }
+            }
+        }
+    }
+}
+
+// MARK: - Warstwa gry (łączy wszystko z ContentView)
+struct GameLayer: ViewModifier {
+    @ObservedObject var vm: AppViewModel
+    @Binding var selectedTab: Int
+    var showTitle: Bool
+
+    @ObservedObject private var game = GameStore.shared
+    @Environment(\.scenePhase) private var scenePhase
+
+    func body(content: Content) -> some View {
+        content
+            .overlay {
+                if game.theme == .fantasy {
+                    ZStack {
+                        EmberField()
+                        FantasyFrame()
+                    }
+                    .allowsHitTesting(false)
+                }
+            }
+            .overlay(alignment: .top) {
+                Group {
+                    if let text = game.toast {
+                        Text(text)
+                            .font(.subheadline.weight(.bold))
+                            .foregroundStyle(Color.white)
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 10)
+                            .background(Capsule().fill(Color.black.opacity(0.82)))
+                            .overlay(Capsule().strokeBorder(Color.white.opacity(0.2), lineWidth: 1))
+                            .padding(.top, 74)
+                            .transition(.move(edge: .top).combined(with: .opacity))
+                    }
+                }
+                .animation(.spring(response: 0.4, dampingFraction: 0.8), value: game.toast)
+                .allowsHitTesting(false)
+            }
+            .overlay {
+                if game.showTutorial {
+                    TutorialOverlay(
+                        onFinish: { finishTutorial(switchTab: true) },
+                        onSkip: { finishTutorial(switchTab: false) }
+                    )
+                    .transition(.opacity)
+                    .zIndex(15)
+                }
+            }
+            .sheet(isPresented: $game.showRewards) {
+                RewardsCenterView(vm: vm)
+                    .presentationDetents([.large])
+            }
+            .onChange(of: showTitle) { _, isShowing in
+                if !isShowing { startFlow() }
+            }
+            .onChange(of: vm.level) { old, new in
+                guard new > old else { return }
+                game.addChest(new % 5 == 0 ? .golden : .wooden)
+                game.showToast(new % 5 == 0 ? "🎁 Złota skrzynia za awans!" : "🎁 Drewniana skrzynia za awans!")
+            }
+            .onChange(of: vm.profile.totalTasksCompleted) { old, new in
+                guard new > old, Int.random(in: 1...100) <= 10 else { return }
+                game.addChest(.wooden)
+                game.showToast("🎁 Znalazłeś drewnianą skrzynię!")
+            }
+            .onChange(of: vm.showAchievementBanner) { _, isOn in
+                guard isOn else { return }
+                GameAudio.shared.play(.achievement)
+                game.addChest(.silver)
+                game.showToast("🏆 Srebrna skrzynia za osiągnięcie!")
+            }
+            .onChange(of: vm.showLevelUpBanner) { _, isOn in
+                if isOn { GameAudio.shared.play(.levelUp) }
+            }
+            .onChange(of: vm.gold) { old, new in
+                if new < old { GameAudio.shared.play(.purchase) }
+            }
+            .onChange(of: scenePhase) { _, phase in
+                switch phase {
+                case .active:
+                    GameAudio.shared.resume()
+                    if !showTitle && game.tutorialDone && !game.showTutorial && game.canClaimToday {
+                        game.showRewards = true
+                    }
+                case .background:
+                    GameAudio.shared.pause()
+                default:
+                    break
+                }
+            }
+    }
+
+    private func startFlow() {
+        GameAudio.shared.startMusic()
+        if !game.tutorialDone {
+            withAnimation { game.showTutorial = true }
+        } else if game.canClaimToday {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { game.showRewards = true }
+        }
+    }
+
+    private func finishTutorial(switchTab: Bool) {
+        withAnimation { game.showTutorial = false }
+        game.tutorialDone = true
+        if !game.welcomeChestGiven {
+            game.welcomeChestGiven = true
+            game.addChest(.wooden)
+            game.showToast("🎁 Prezent powitalny: drewniana skrzynia!")
+        }
+        GameAudio.shared.play(.reward)
+        if switchTab { selectedTab = 1 }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
+            if game.canClaimToday { game.showRewards = true }
+        }
     }
 }
 

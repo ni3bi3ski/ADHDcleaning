@@ -4,6 +4,7 @@ struct ContentView: View {
     @StateObject private var vm       = AppViewModel()
     @StateObject private var settings = SettingsStore()
     @State private var selectedTab    = 0
+    @ObservedObject private var game = GameStore.shared
     @State private var showTitle      = true
 
     var body: some View {
@@ -29,7 +30,8 @@ struct ContentView: View {
                 .tag(4)
         }
         .tint(settings.colorFor(settings.accentColorName))
-        .fontDesign(.rounded)
+        .fontDesign(game.theme == .fantasy ? Font.Design.serif : Font.Design.rounded)
+        .preferredColorScheme(game.theme == .fantasy ? ColorScheme.dark : nil)
         .onAppear { vm.ensureAvatarExtras() }
         .onChange(of: vm.shopItems.count) { _, _ in vm.ensureAvatarExtras() }
         .safeAreaInset(edge: .top, spacing: 0) {
@@ -69,6 +71,7 @@ struct ContentView: View {
             }
         }
         .animation(.easeInOut(duration: 0.3), value: vm.showLevelUpBanner)
+        .modifier(GameLayer(vm: vm, selectedTab: $selectedTab, showTitle: showTitle))
         .overlay {
             if showTitle {
                 TitleScreenView(
@@ -109,6 +112,7 @@ private struct HomeTab: View {
                     VStack(spacing: 18) {
                         heroCard
                         mascotCard
+                        RewardsCard(vm: vm, accent: accentColor)
                         if vm.profile.pointsToAllocate > 0 { allocateCard }
                         statsRow
                         quickTaskCard

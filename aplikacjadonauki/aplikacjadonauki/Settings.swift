@@ -49,6 +49,8 @@ struct SettingsView: View {
                     }
                 }
 
+                GameSettingsSection()
+
                 // MARK: - Konto
                 Section("Konto") {
                     HStack {
