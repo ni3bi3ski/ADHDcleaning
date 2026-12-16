@@ -12,8 +12,7 @@ struct StatsTabView: View {
                         streak: vm.streak,
                         experience: vm.experience,
                         levelProgress: vm.levelProgress,
-                        xpForNextLevel: vm.xpForNextLevel,
-                        onShowStats: {}
+                        xpForNextLevel: vm.xpForNextLevel
                     )
                     .padding(.horizontal)
 

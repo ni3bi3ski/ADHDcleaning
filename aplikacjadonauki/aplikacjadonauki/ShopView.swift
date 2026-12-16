@@ -3,6 +3,7 @@ import SwiftUI
 struct ShopView: View {
     @ObservedObject var vm: AppViewModel
     @Environment(\.dismiss) var dismiss
+    @Environment(\.isPresented) private var isPresented
     @State private var showAddItem       = false
     @State private var selectedCategory: ShopCategory? = nil
 
@@ -39,9 +40,11 @@ struct ShopView: View {
             .navigationTitle("Sklep 🛍️")
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button("Zamknij") { dismiss() }
-                        .fontWeight(.semibold)
+                if isPresented {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button("Zamknij") { dismiss() }
+                            .fontWeight(.semibold)
+                    }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { showAddItem = true } label: {
@@ -190,7 +193,9 @@ struct ShopView: View {
                     ShopItemRow(item: item, gold: vm.gold) {
                         withAnimation(.spring(response: 0.3)) {
                             if item.isPurchased {
-                                vm.resetShopItem(item)
+                                if item.category == .reward || item.isConsumable || item.isCustom {
+                                    vm.resetShopItem(item)
+                                }
                             } else {
                                 vm.buyItem(item)
                             }
@@ -226,7 +231,7 @@ private struct ShopItemRow: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(item.title)
                     .font(.body).bold()
-                    .strikethrough(item.isPurchased, color: .secondary)
+                    .strikethrough(item.isPurchased && (item.category == .reward || item.isConsumable || item.isCustom), color: .secondary)
                     .foregroundColor(item.isPurchased ? .secondary : .primary)
 
                 if !item.description.isEmpty {
@@ -258,7 +263,7 @@ private struct ShopItemRow: View {
                 if item.isPurchased {
                     HStack(spacing: 4) {
                         Image(systemName: "checkmark.circle.fill")
-                        Text("Użyte")
+                        Text((item.category == .reward || item.isConsumable || item.isCustom) ? "Użyte" : "Masz")
                     }
                     .font(.caption).bold()
                     .foregroundColor(.green)

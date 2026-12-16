@@ -28,6 +28,12 @@ struct ContentView: View {
                 .tag(4)
         }
         .tint(settings.colorFor(settings.accentColorName))
+        .fontDesign(.rounded)
+        .overlay(alignment: .top) {
+            GainPopOverlay(experience: vm.experience, gold: vm.gold)
+                .padding(.top, 120)
+        }
+        .sensoryFeedback(.selection, trigger: selectedTab)
     }
 }
 
@@ -46,19 +52,13 @@ private struct HomeTab: View {
     var body: some View {
         NavigationStack {
             ZStack(alignment: .top) {
-                LinearGradient(
-                    colors: [
-                        accentColor.opacity(0.18),
-                        Color(.systemGroupedBackground)
-                    ],
-                    startPoint: .top,
-                    endPoint: .center
-                )
-                .ignoresSafeArea()
+                AppBackground(accent: accentColor)
+                SparkleField(color: accentColor)
 
                 ScrollView(showsIndicators: false) {
                     VStack(spacing: 18) {
                         heroCard
+                        mascotCard
                         if vm.profile.pointsToAllocate > 0 { allocateCard }
                         statsRow
                         quickTaskCard
@@ -70,6 +70,9 @@ private struct HomeTab: View {
                     .padding(.bottom, 32)
                 }
             }
+            .overlay(alignment: .center) {
+                ConfettiBurst(trigger: vm.todayTasksCompleted)
+            }
             .toolbar(.hidden, for: .navigationBar)
             .sheet(isPresented: $showStatsSheet) {
                 StatsTabView(vm: vm)
@@ -78,6 +81,19 @@ private struct HomeTab: View {
                 ShopView(vm: vm)
             }
         }
+    }
+
+    // MARK: - Maskotka
+    private var mascotCard: some View {
+        let emoji = vm.profile.pets.first?.icon ?? "🧹"
+        let message: String = {
+            if vm.playerHP <= 25 { return "Uwaga, HP na wykończeniu! Zrób coś małego 💊" }
+            if vm.pendingTasks.isEmpty { return "Wszystko zrobione. Jesteś legendą! 🏆" }
+            if !vm.hasSpunWheelToday { return "Hej! Koło nagród czeka na Ciebie 🎡" }
+            if vm.streak >= 3 { return "Seria \(vm.streak)! Nie psuj jej 🔥" }
+            return "Jedno małe zadanie. Dasz radę! 💪"
+        }()
+        return MascotView(emoji: emoji, message: message, accent: accentColor)
     }
 
     // MARK: - Hero Card
@@ -111,6 +127,8 @@ private struct HomeTab: View {
                             )
                             .frame(width: 58, height: 58)
                             .shadow(color: accentColor.opacity(0.5), radius: 10, x: 0, y: 4)
+                        PulseRing(color: accentColor)
+                            .frame(width: 58, height: 58)
                         VStack(spacing: 0) {
                             Text("LVL")
                                 .font(.system(size: 9, weight: .bold))
@@ -134,7 +152,8 @@ private struct HomeTab: View {
                                 Image(systemName: "flame.fill")
                                     .foregroundColor(.orange)
                                     .font(.subheadline)
-                                Text("\(vm.streak)t")
+                                    .symbolEffect(.pulse)
+                                Text("\(vm.streak) tyg.")
                                     .font(.subheadline).bold()
                                     .foregroundColor(.orange)
                             }
@@ -164,10 +183,12 @@ private struct HomeTab: View {
                             .frame(height: 8)
 
                             HStack {
-                                Text("\(vm.experience) XP")
+                                Text(vm.isMasterLevel ? "\(vm.experience) XP" : "\(Int(Double(vm.xpForNextLevel) * vm.levelProgress)) XP")
                                     .font(.caption2).foregroundStyle(.secondary)
+                                    .contentTransition(.numericText())
+                                    .animation(.snappy, value: vm.experience)
                                 Spacer()
-                                Text("\(vm.xpForNextLevel) XP")
+                                Text(vm.isMasterLevel ? "MAX" : "\(vm.xpForNextLevel) XP")
                                     .font(.caption2).foregroundStyle(.secondary)
                             }
                         }
@@ -217,6 +238,8 @@ private struct HomeTab: View {
                             .font(.title3).foregroundColor(.yellow)
                         Text("\(vm.gold)")
                             .font(.title3).bold().foregroundColor(.yellow)
+                            .contentTransition(.numericText())
+                            .animation(.snappy, value: vm.gold)
                         Text("Gold").font(.caption2).foregroundStyle(.secondary)
                     }
                     .frame(maxWidth: .infinity)
@@ -265,7 +288,7 @@ private struct HomeTab: View {
                         .strokeBorder(Color.yellow.opacity(0.35), lineWidth: 1))
             )
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PressableStyle())
     }
 
     // MARK: - Stats Row
@@ -330,7 +353,7 @@ private struct HomeTab: View {
                                 .padding(.horizontal, 18).padding(.vertical, 8)
                                 .background(Capsule().fill(accentColor))
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(PressableStyle())
                     }
                 }
                 .padding(16)
@@ -370,7 +393,7 @@ private struct HomeTab: View {
                             .strokeBorder(vm.hasSpunWheelToday ? Color.gray.opacity(0.15) : Color.purple.opacity(0.3), lineWidth: 1))
                 )
             }
-            .buttonStyle(.plain)
+            .buttonStyle(PressableStyle())
             .disabled(vm.hasSpunWheelToday)
 
             // Chaos Mode
@@ -395,7 +418,7 @@ private struct HomeTab: View {
                             .strokeBorder(vm.chaosModeActive ? Color.red.opacity(0.3) : Color.orange.opacity(0.2), lineWidth: 1))
                 )
             }
-            .buttonStyle(.plain)
+            .buttonStyle(PressableStyle())
 
             // Sklep
             Button {
@@ -416,7 +439,7 @@ private struct HomeTab: View {
                             .strokeBorder(Color.yellow.opacity(0.25), lineWidth: 1))
                 )
             }
-            .buttonStyle(.plain)
+            .buttonStyle(PressableStyle())
         }
     }
 

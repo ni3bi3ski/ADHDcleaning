@@ -15,6 +15,7 @@ struct TasksTabView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 16) {
+                    progressHeader
                     bannersSection
                     wheelSection
                     chaosModeSection
@@ -23,7 +24,11 @@ struct TasksTabView: View {
                 }
                 .padding(.vertical, 12)
             }
-            .background(Color(.systemGroupedBackground).ignoresSafeArea())
+            .background(AppBackground(accent: .orange))
+            .overlay(alignment: .top) {
+                ConfettiBurst(trigger: vm.todayTasksCompleted)
+                    .padding(.top, 140)
+            }
             .navigationTitle("Zadania")
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
@@ -44,6 +49,52 @@ struct TasksTabView: View {
                 vm.checkDailyReset()
             }
         }
+    }
+
+    // MARK: - Postęp dnia
+    private var progressHeader: some View {
+        let daily = vm.tasks.filter { $0.frequency == .daily }
+        let done  = daily.filter { $0.isDone }.count
+        let p     = daily.isEmpty ? 0.0 : Double(done) / Double(daily.count)
+        let message: String = {
+            if daily.isEmpty { return "Dodaj pierwsze zadanie" }
+            if p >= 1 { return "Wszystko zrobione! 🎉" }
+            if done == 0 { return "Zacznij od najmniejszego zadania" }
+            if p >= 0.5 { return "Ponad połowa, jedziesz! 🔥" }
+            return "Dobrze Ci idzie, tak trzymaj"
+        }()
+        return HStack(spacing: 18) {
+            ZStack {
+                Circle().stroke(Color.orange.opacity(0.18), lineWidth: 11)
+                Circle()
+                    .trim(from: 0, to: p)
+                    .stroke(
+                        LinearGradient(colors: [.orange, .yellow],
+                                       startPoint: .topLeading, endPoint: .bottomTrailing),
+                        style: StrokeStyle(lineWidth: 11, lineCap: .round)
+                    )
+                    .rotationEffect(.degrees(-90))
+                Text("\(Int(p * 100))%")
+                    .font(.headline.weight(.heavy))
+                    .contentTransition(.numericText())
+            }
+            .frame(width: 78, height: 78)
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Dzisiaj")
+                    .font(.title3.weight(.bold))
+                Text("\(done) z \(daily.count) zadań dziennych")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                Text(message)
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Color.orange)
+            }
+            Spacer(minLength: 0)
+        }
+        .card(accent: .orange)
+        .padding(.horizontal)
+        .animation(.snappy, value: done)
     }
 
     // MARK: - Bannery
@@ -110,7 +161,7 @@ struct TasksTabView: View {
                         .strokeBorder(vm.hasSpunWheelToday ? Color.gray.opacity(0.15) : Color.purple.opacity(0.25), lineWidth: 1)
                 )
             }
-            .buttonStyle(.plain)
+            .buttonStyle(PressableStyle())
             .disabled(vm.hasSpunWheelToday)
             .padding(.horizontal)
 
@@ -166,7 +217,7 @@ struct TasksTabView: View {
                     .strokeBorder(vm.chaosModeActive ? Color.red.opacity(0.25) : Color.orange.opacity(0.2), lineWidth: 1)
             )
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PressableStyle())
         .padding(.horizontal)
     }
 
@@ -209,7 +260,7 @@ struct TasksTabView: View {
                             .background(Capsule().fill(Color.blue))
                             .foregroundColor(.white)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(PressableStyle())
                 }
                 .frame(maxWidth: .infinity)
                 .padding(40)
@@ -231,6 +282,15 @@ struct TasksTabView: View {
                             onToggle: { vm.toggle(task: task) }
                         )
                         .padding(.horizontal)
+                        .contextMenu {
+                            if task.isCustom {
+                                Button(role: .destructive) {
+                                    vm.deleteTask(at: IndexSet(integer: 0), in: [task])
+                                } label: {
+                                    Label("Usuń zadanie", systemImage: "trash")
+                                }
+                            }
+                        }
                     }
                 }
 
@@ -247,6 +307,15 @@ struct TasksTabView: View {
                             onToggle: { vm.toggle(task: task) }
                         )
                         .padding(.horizontal)
+                        .contextMenu {
+                            if task.isCustom {
+                                Button(role: .destructive) {
+                                    vm.deleteTask(at: IndexSet(integer: 0), in: [task])
+                                } label: {
+                                    Label("Usuń zadanie", systemImage: "trash")
+                                }
+                            }
+                        }
                     }
                 }
 
@@ -263,6 +332,15 @@ struct TasksTabView: View {
                             onToggle: { vm.toggle(task: task) }
                         )
                         .padding(.horizontal)
+                        .contextMenu {
+                            if task.isCustom {
+                                Button(role: .destructive) {
+                                    vm.deleteTask(at: IndexSet(integer: 0), in: [task])
+                                } label: {
+                                    Label("Usuń zadanie", systemImage: "trash")
+                                }
+                            }
+                        }
                     }
                 }
             }

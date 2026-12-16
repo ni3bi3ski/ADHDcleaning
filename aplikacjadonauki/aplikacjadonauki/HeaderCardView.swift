@@ -7,7 +7,7 @@ struct HeaderCardView: View {
     let experience: Int
     let levelProgress: Double
     let xpForNextLevel: Int
-    let onShowStats: () -> Void
+    var onShowStats: (() -> Void)? = nil
 
     var isMasterLevel: Bool { level >= 10 }
 
@@ -31,8 +31,15 @@ struct HeaderCardView: View {
         }
     }
 
+    private var streakWord: String {
+        if streak == 1 { return "tydzień" }
+        let last = streak % 10
+        let last100 = streak % 100
+        return (2...4).contains(last) && !(12...14).contains(last100) ? "tygodnie" : "tygodni"
+    }
+
     private var xpRemaining: Int {
-        isMasterLevel ? 0 : max(0, xpForNextLevel - (experience % max(xpForNextLevel, 1)))
+        isMasterLevel ? 0 : max(0, Int((Double(xpForNextLevel) * (1 - levelProgress)).rounded(.up)))
     }
 
     var body: some View {
@@ -107,18 +114,20 @@ struct HeaderCardView: View {
                         .background(.ultraThinMaterial)
                         .clipShape(Capsule())
 
-                        Button(action: onShowStats) {
-                            HStack(spacing: 4) {
-                                Image(systemName: "chart.bar.fill")
-                                Text("Statystyki")
+                        if let action = onShowStats {
+                            Button(action: action) {
+                                HStack(spacing: 4) {
+                                    Image(systemName: "chart.bar.fill")
+                                    Text("Statystyki")
+                                }
+                                .font(.caption).bold()
+                                .foregroundColor(.white)
+                                .padding(.horizontal, 12).padding(.vertical, 6)
+                                .background(.ultraThinMaterial)
+                                .clipShape(Capsule())
                             }
-                            .font(.caption).bold()
-                            .foregroundColor(.white)
-                            .padding(.horizontal, 12).padding(.vertical, 6)
-                            .background(.ultraThinMaterial)
-                            .clipShape(Capsule())
+                            .buttonStyle(.plain)
                         }
-                        .buttonStyle(.plain)
                     }
                 }
 
@@ -127,7 +136,7 @@ struct HeaderCardView: View {
                     Text("🔥")
                         .font(.title3)
                     VStack(alignment: .leading, spacing: 1) {
-                        Text("Seria \(streak) \(streak == 1 ? "dzień" : "dni") z rzędu")
+                        Text("Seria \(streak) \(streakWord) z rzędu")
                             .font(.subheadline).bold()
                             .foregroundColor(.white)
                         if streak >= 7 {

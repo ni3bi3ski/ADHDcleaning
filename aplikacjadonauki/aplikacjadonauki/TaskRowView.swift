@@ -8,90 +8,95 @@ struct TaskRowView: View {
     let difficulty: TaskDifficulty
     let onToggle: () -> Void
 
-    var body: some View {
-        HStack(spacing: 14) {
+    private var tint: Color { category.swiftUIColor }
 
-            // Checkbox
-            Button(action: onToggle) {
-                ZStack {
-                    Circle()
-                        .fill(isDone ? Color.green : Color.clear)
-                        .frame(width: 28, height: 28)
-                    Circle()
-                        .strokeBorder(
-                            isDone ? Color.green : Color.gray.opacity(0.4),
-                            lineWidth: 2
-                        )
-                        .frame(width: 28, height: 28)
-                    if isDone {
-                        Image(systemName: "checkmark")
-                            .font(.system(size: 13, weight: .bold))
-                            .foregroundColor(.white)
+    var body: some View {
+        Button(action: onToggle) {
+            HStack(spacing: 14) {
+                checkbox
+
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(title)
+                        .font(.body.weight(isDone ? .regular : .semibold))
+                        .strikethrough(isDone, color: .secondary)
+                        .foregroundStyle(isDone ? AnyShapeStyle(.tertiary) : AnyShapeStyle(.primary))
+                        .lineLimit(2)
+                        .multilineTextAlignment(.leading)
+
+                    HStack(spacing: 6) {
+                        Image(systemName: category.icon)
+                        Text(category.rawValue)
+                        Text("·")
+                        Text("\(difficulty.icon) \(difficulty.rawValue)")
                     }
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                }
+
+                Spacer(minLength: 8)
+
+                if isDone {
+                    Image(systemName: "checkmark.seal.fill")
+                        .font(.title3)
+                        .foregroundStyle(Color.green.opacity(0.55))
+                } else {
+                    Text("+\(exp) XP")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(Color.white)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 5)
+                        .background(
+                            Capsule().fill(
+                                LinearGradient(colors: [tint, tint.opacity(0.7)],
+                                               startPoint: .leading, endPoint: .trailing)
+                            )
+                        )
                 }
             }
-            .buttonStyle(.plain)
+            .padding(.leading, 20)
+            .padding(.trailing, 14)
+            .padding(.vertical, 12)
+            .frame(minHeight: 66)
+            .background { rowBackground }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(PressableStyle())
+        .sensoryFeedback(isDone ? SensoryFeedback.success : SensoryFeedback.impact(weight: .light),
+                         trigger: isDone)
+        .animation(.snappy, value: isDone)
+    }
 
-            // Ikona kategorii
-            Image(systemName: category.icon)
-                .font(.caption)
-                .foregroundColor(category.swiftUIColor.opacity(0.8))  // FIX: .swiftUIColor
-
-            // Tytuł + trudność
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title)
-                    .font(.body)
-                    .fontWeight(isDone ? .regular : .semibold)
-                    .strikethrough(isDone, color: .secondary)
-                    .foregroundStyle(isDone ? AnyShapeStyle(.tertiary) : AnyShapeStyle(.primary))
-                    .lineLimit(2)
-                Text("\(difficulty.icon) \(difficulty.rawValue)")
-                    .font(.caption2)
-                    .foregroundStyle(.tertiary)
-            }
-
-            Spacer()
-
-            // XP badge
-            if !isDone {
-                Text("+\(exp) XP")
-                    .font(.caption).bold()
-                    .foregroundColor(.white)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(
-                        Capsule()
-                            .fill(
-                                LinearGradient(
-                                    colors: [.blue, .purple],
-                                    startPoint: .leading,
-                                    endPoint: .trailing
-                                )
-                            )
-                    )
-            } else {
-                Image(systemName: "checkmark.seal.fill")
-                    .foregroundColor(.green.opacity(0.4))
-                    .font(.caption)
+    private var checkbox: some View {
+        ZStack {
+            Circle()
+                .strokeBorder(isDone ? Color.green : tint.opacity(0.55), lineWidth: 2.5)
+                .frame(width: 30, height: 30)
+            if isDone {
+                Circle()
+                    .fill(Color.green)
+                    .frame(width: 30, height: 30)
+                Image(systemName: "checkmark")
+                    .font(.system(size: 14, weight: .heavy))
+                    .foregroundStyle(Color.white)
+                    .symbolEffect(.bounce, value: isDone)
             }
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 12)
-        .background(
-            RoundedRectangle(cornerRadius: 14)
-                .fill(isDone ? Color.green.opacity(0.05) : Color(.systemBackground))
-                .shadow(
-                    color: isDone ? .clear : Color.black.opacity(0.06),
-                    radius: 6, x: 0, y: 2
-                )
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 14)
-                .strokeBorder(
-                    isDone ? Color.green.opacity(0.15) : Color.gray.opacity(0.1),
-                    lineWidth: 1
-                )
-        )
-        .animation(.easeInOut(duration: 0.2), value: isDone)
+    }
+
+    private var rowBackground: some View {
+        RoundedRectangle(cornerRadius: 18, style: .continuous)
+            .fill(isDone ? Color.green.opacity(0.07) : Color(.secondarySystemGroupedBackground))
+            .overlay(alignment: .leading) {
+                Capsule()
+                    .fill(isDone ? Color.green.opacity(0.5) : tint)
+                    .frame(width: 4)
+                    .padding(.vertical, 12)
+                    .padding(.leading, 6)
+            }
+            .overlay(
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .strokeBorder(tint.opacity(isDone ? 0 : 0.14), lineWidth: 1)
+            )
+            .shadow(color: Color.black.opacity(isDone ? 0 : 0.06), radius: 8, x: 0, y: 3)
     }
 }

@@ -113,7 +113,7 @@ struct TaskListView: View {
                                             .contextMenu {
                                                 if task.isCustom {
                                                     Button(role: .destructive) {
-                                                        vm.tasks.removeAll { $0.id == task.id }
+                                                        vm.deleteTask(at: IndexSet(integer: 0), in: [task])
                                                     } label: {
                                                         Label("Usuń zadanie", systemImage: "trash")
                                                     }

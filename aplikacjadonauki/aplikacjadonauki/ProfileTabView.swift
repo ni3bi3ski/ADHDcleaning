@@ -91,8 +91,8 @@ struct ProfileTabView: View {
             StatPill(
                 icon: "flame.fill",
                 color: .orange,
-                label: "Streak",
-                value: "\(vm.streak)"
+                label: "Seria",
+                value: "\(vm.streak) tyg."
             )
             Divider().frame(height: 40)
             StatPill(
@@ -147,8 +147,9 @@ struct ProfileTabView: View {
                 if !vm.unlockedAchievements.isEmpty {
                     HStack(spacing: 6) {
                         ForEach(vm.unlockedAchievements.prefix(5)) { ach in
-                            Text(ach.icon)
+                            Image(systemName: ach.icon)
                                 .font(.title3)
+                                .foregroundColor(ach.swiftUIColor)
                                 .padding(6)
                                 .background(Circle().fill(Color.yellow.opacity(0.1)))
                         }
