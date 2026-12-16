@@ -27,13 +27,23 @@ struct ShopView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 22) {
+                    if !isPresented {
+                        TabTitleHeader(title: "Sklep 🛍️") {
+                            Button { showAddItem = true } label: {
+                                Image(systemName: "plus.circle.fill")
+                                    .font(.system(size: 34))
+                                    .foregroundColor(.blue)
+                            }
+                            .accessibilityLabel("Dodaj nagrodę")
+                        }
+                    }
                     goldCard
                     categoryFilter
                     ForEach(groupedItems, id: \.0.rawValue) { group in
                         shopSection(category: group.0, items: group.1)
                     }
                 }
-                .padding(.vertical, 16)
+                .padding(.top, isPresented ? 16 : hudTopInset)
                 .padding(.bottom, 40)
             }
             .background(AppBackground(accent: .orange))
@@ -42,8 +52,9 @@ struct ShopView: View {
                     .padding(.top, 160)
             }
             .overlay(alignment: .top) { toastView }
-            .navigationTitle("Sklep 🛍️")
+            .navigationTitle(isPresented ? "Sklep 🛍️" : "")
             .navigationBarTitleDisplayMode(.large)
+            .toolbar(isPresented ? Visibility.automatic : Visibility.hidden, for: .navigationBar)
             .toolbar {
                 if isPresented {
                     ToolbarItem(placement: .topBarLeading) {
@@ -113,7 +124,7 @@ struct ShopView: View {
                 .padding(.vertical, 10)
                 .background(Capsule().fill(Color.green.gradient))
                 .shadow(color: Color.green.opacity(0.4), radius: 10, x: 0, y: 4)
-                .padding(.top, 8)
+                .padding(.top, isPresented ? 8 : hudTopInset)
                 .transition(.move(edge: .top).combined(with: .opacity))
         }
     }

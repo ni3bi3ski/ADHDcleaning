@@ -1,5 +1,36 @@
 import SwiftUI
 
+// MARK: - Własny nagłówek zakładek (HUD zasłania systemowy pasek nawigacji)
+var hudTopInset: CGFloat {
+    UIDevice.current.userInterfaceIdiom == .pad ? 8 : 64
+}
+
+struct TabTitleHeader<Trailing: View>: View {
+    let title: String
+    let trailing: () -> Trailing
+
+    init(title: String, @ViewBuilder trailing: @escaping () -> Trailing) {
+        self.title = title
+        self.trailing = trailing
+    }
+
+    var body: some View {
+        HStack {
+            Text(title)
+                .font(.largeTitle.weight(.bold))
+            Spacer()
+            trailing()
+        }
+        .padding(.horizontal, 20)
+    }
+}
+
+extension TabTitleHeader where Trailing == EmptyView {
+    init(title: String) {
+        self.init(title: title, trailing: { EmptyView() })
+    }
+}
+
 struct ProfileTabView: View {
     @ObservedObject var vm: AppViewModel
     @ObservedObject var settings: SettingsStore
@@ -20,6 +51,20 @@ struct ProfileTabView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 18) {
+                    TabTitleHeader(title: "Profil") {
+                        HStack(spacing: 16) {
+                            Button { showSettings = true } label: {
+                                Image(systemName: "gearshape.fill")
+                                    .font(.title2).foregroundColor(.secondary)
+                            }
+                            .accessibilityLabel("Ustawienia")
+                            Button { showEditProfile = true } label: {
+                                Image(systemName: "pencil.circle.fill")
+                                    .font(.title2).foregroundColor(accent)
+                            }
+                            .accessibilityLabel("Edytuj profil")
+                        }
+                    }
                     heroCard
                     statTiles
                     characterSection
@@ -34,27 +79,11 @@ struct ProfileTabView: View {
                     editProfileButton
                     dangerZone
                 }
-                .padding(.vertical, 12)
+                .padding(.top, hudTopInset)
+                .padding(.bottom, 12)
             }
             .background(AppBackground(accent: accent))
-            .navigationTitle("Profil")
-            .navigationBarTitleDisplayMode(.large)
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button { showSettings = true } label: {
-                        Image(systemName: "gearshape.fill")
-                            .font(.title3).foregroundColor(.secondary)
-                    }
-                    .accessibilityLabel("Ustawienia")
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button { showEditProfile = true } label: {
-                        Image(systemName: "pencil.circle.fill")
-                            .font(.title3).foregroundColor(accent)
-                    }
-                    .accessibilityLabel("Edytuj profil")
-                }
-            }
+            .toolbar(.hidden, for: .navigationBar)
             .sheet(isPresented: $showShop)         { ShopView(vm: vm) }
             .sheet(isPresented: $showAchievements) { AchievementsView(vm: vm) }
             .sheet(isPresented: $showEditProfile)  { EditProfileView(vm: vm) }

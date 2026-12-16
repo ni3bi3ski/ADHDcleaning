@@ -4,6 +4,7 @@ import Charts
 struct StatsTabView: View {
     @ObservedObject var vm: AppViewModel
     @State private var allocTick = 0
+    @Environment(\.isPresented) private var isPresented
 
     private let skillInfo: [(name: String, icon: String, text: String, color: Color)] = [
         ("TurboClean",  "bolt.circle.fill",         "+50% XP za każde zadanie",     .yellow),
@@ -17,6 +18,9 @@ struct StatsTabView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 18) {
+                    if !isPresented {
+                        TabTitleHeader(title: "Statystyki")
+                    }
                     HeaderCardView(
                         level: vm.level,
                         streak: vm.streak,
@@ -37,12 +41,13 @@ struct StatsTabView: View {
                     ProgressTimelineCard(vm: vm)
                     focusCard
                 }
-                .padding(.vertical, 12)
+                .padding(.top, isPresented ? 12 : hudTopInset)
                 .padding(.bottom, 24)
             }
             .background(AppBackground(accent: .purple))
-            .navigationTitle("Statystyki")
+            .navigationTitle(isPresented ? "Statystyki" : "")
             .navigationBarTitleDisplayMode(.large)
+            .toolbar(isPresented ? Visibility.automatic : Visibility.hidden, for: .navigationBar)
             .sensoryFeedback(.impact(weight: .medium), trigger: allocTick)
         }
     }
