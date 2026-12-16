@@ -93,6 +93,7 @@ struct ContentView: View {
             }
         }
         .animation(.easeInOut(duration: 0.4), value: vm.profile.characterCreated)
+        .environment(\.avatarRace, vm.profile.race)
     }
 }
 

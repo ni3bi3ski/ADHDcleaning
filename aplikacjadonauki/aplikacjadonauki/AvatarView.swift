@@ -551,6 +551,116 @@ private func drawPixels(_ ctx: inout GraphicsContext, rows: [String], palette: [
     }
 }
 
+// MARK: - Cechy ras (uszy, broda, kły, płetwy)
+private struct AvatarRaceKey: EnvironmentKey {
+    static let defaultValue: PlayerRace? = nil
+}
+
+extension EnvironmentValues {
+    var avatarRace: PlayerRace? {
+        get { self[AvatarRaceKey.self] }
+        set { self[AvatarRaceKey.self] = newValue }
+    }
+}
+
+enum RaceSprites {
+    static let elfEars: [String] = [
+        "................",
+        "................",
+        "................",
+        "..s..........s..",
+        "..ss........ss..",
+        "...s........s...",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+    ]
+    static let dwarfBeard: [String] = [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "....bbb..bbb....",
+        ".....bbbbbb.....",
+        "......bbbb......",
+        ".......bb.......",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+    ]
+    static let orcFace: [String] = [
+        "................",
+        "................",
+        "................",
+        "................",
+        ".....dd..dd.....",
+        "................",
+        "................",
+        "......w..w......",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+    ]
+    static let tritonFins: [String] = [
+        "................",
+        "................",
+        "................",
+        "..f..........f..",
+        "..ff........ff..",
+        "..ff........ff..",
+        "...f........f...",
+        "................",
+        ".....g....g.....",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+    ]
+}
+
+private func drawRaceFeatures(_ ctx: inout GraphicsContext, race: PlayerRace?, skin: Color, hair: Color,
+                              origin: CGPoint, unit: CGFloat, bob: Int) {
+    guard let race else { return }
+    switch race {
+    case .human:
+        break
+    case .elf:
+        drawPixels(&ctx, rows: RaceSprites.elfEars, palette: ["s": skin],
+                   origin: origin, unit: unit, bob: bob)
+    case .dwarf:
+        drawPixels(&ctx, rows: RaceSprites.dwarfBeard, palette: ["b": hair],
+                   origin: origin, unit: unit, bob: bob)
+    case .orc:
+        drawPixels(&ctx, rows: RaceSprites.orcFace,
+                   palette: ["d": pixelShade(skin, 0.6), "w": pc(0.97, 0.96, 0.90)],
+                   origin: origin, unit: unit, bob: bob)
+    case .triton:
+        drawPixels(&ctx, rows: RaceSprites.tritonFins,
+                   palette: ["f": pixelShade(skin, 0.8), "g": pixelShade(skin, 0.65)],
+                   origin: origin, unit: unit, bob: bob)
+    }
+}
+
 // MARK: - Sprite awatara (bez tła)
 struct PixelAvatarSprite: View {
     let equipped: [AvatarLayer: AvatarItem]
@@ -558,6 +668,7 @@ struct PixelAvatarSprite: View {
     var animated: Bool = true
     var mood: AvatarMood = .normal
     var time: Double? = nil
+    @Environment(\.avatarRace) private var race
 
     var body: some View {
         if let time {
@@ -640,6 +751,9 @@ struct PixelAvatarSprite: View {
                                origin: origin, unit: unit, bob: bob)
                 }
             }
+
+            drawRaceFeatures(&ctx, race: race, skin: skinColor, hair: hairColor,
+                             origin: origin, unit: unit, bob: bob)
 
             drawPixels(&ctx, rows: hairRows(equipped[.hair]),
                        palette: ["h": hairColor, "H": pixelShade(hairColor, 1.35)],

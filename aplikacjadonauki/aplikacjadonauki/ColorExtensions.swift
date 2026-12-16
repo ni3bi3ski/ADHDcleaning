@@ -2463,6 +2463,7 @@ struct CharacterCreationView: View {
                 header
                 PixelAvatarSprite(equipped: preview, size: 120, animated: true)
                     .frame(width: 120, height: 120)
+                    .environment(\.avatarRace, race)
                     .background(Circle().fill(Color.white.opacity(0.08)))
                 ScrollView(showsIndicators: false) {
                     stepContent
