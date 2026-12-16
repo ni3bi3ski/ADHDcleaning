@@ -1,6 +1,7 @@
 import SwiftUI
 import AudioToolbox
 import AVFoundation
+import WidgetKit
 
 // MARK: - HapticManager
 class HapticManager {
@@ -290,6 +291,45 @@ final class GameAudio {
             for i in 0..<out.count { out[i] *= gain }
         }
         return out
+    }
+}
+
+// MARK: - WidgetBridge (snapshot dla widżetu na ekran blokady)
+enum WidgetBridge {
+    static var groupID: String { "group." + (Bundle.main.bundleIdentifier ?? "app") }
+
+    struct Snapshot: Codable {
+        var name: String
+        var level: Int
+        var hp: Int
+        var streak: Int
+        var gold: Int
+        var missionsDone: Int
+        var missionsTotal: Int
+        var bossName: String
+        var bossHP: Int
+        var bossMax: Int
+    }
+
+    static func update(vm: AppViewModel, game: GameStore) {
+        let state = game.missionState
+        let boss = game.boss
+        let snapshot = Snapshot(
+            name: vm.profile.name,
+            level: vm.level,
+            hp: vm.playerHP,
+            streak: vm.streak,
+            gold: vm.gold,
+            missionsDone: state?.missions.filter { $0.done }.count ?? 0,
+            missionsTotal: state?.missions.count ?? 0,
+            bossName: boss.map { BossCatalog.name($0.kind) } ?? "",
+            bossHP: boss?.hp ?? 0,
+            bossMax: boss?.maxHP ?? 0
+        )
+        guard let defaults = UserDefaults(suiteName: groupID),
+              let data = try? JSONEncoder().encode(snapshot) else { return }
+        defaults.set(data, forKey: "heroSnapshot")
+        WidgetCenter.shared.reloadAllTimelines()
     }
 }
 

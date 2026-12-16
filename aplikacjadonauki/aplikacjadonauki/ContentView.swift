@@ -10,23 +10,23 @@ struct ContentView: View {
     var body: some View {
         TabView(selection: $selectedTab) {
             HomeTab(vm: vm, settings: settings)
-                .tabItem { Label("Główna", systemImage: "house.fill") }
+                .tabItem { Label { Text("Główna") } icon: { PixelTabIcon.image(.home) } }
                 .tag(0)
 
             TasksTabView(vm: vm)
-                .tabItem { Label("Questy", systemImage: "flag.fill") }
+                .tabItem { Label { Text("Questy") } icon: { PixelTabIcon.image(.quests) } }
                 .tag(1)
 
             StatsTabView(vm: vm)
-                .tabItem { Label("Statystyki", systemImage: "chart.bar.fill") }
+                .tabItem { Label { Text("Statystyki") } icon: { PixelTabIcon.image(.stats) } }
                 .tag(2)
 
             ShopView(vm: vm)
-                .tabItem { Label("Sklep", systemImage: "bag.fill") }
+                .tabItem { Label { Text("Sklep") } icon: { PixelTabIcon.image(.shop) } }
                 .tag(3)
 
             ProfileTabView(vm: vm, settings: settings)
-                .tabItem { Label("Profil", systemImage: "person.fill") }
+                .tabItem { Label { Text("Profil") } icon: { PixelTabIcon.image(.profile) } }
                 .tag(4)
         }
         .tint(settings.colorFor(settings.accentColorName))
@@ -113,6 +113,8 @@ private struct HomeTab: View {
                         heroCard
                         mascotCard
                         RewardsCard(vm: vm, accent: accentColor)
+                        MissionsCard(vm: vm, accent: accentColor)
+                        BossCard(vm: vm, accent: accentColor)
                         if vm.profile.pointsToAllocate > 0 { allocateCard }
                         statsRow
                         quickTaskCard

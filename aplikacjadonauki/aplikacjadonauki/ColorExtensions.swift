@@ -107,10 +107,8 @@ struct GameHUD: View {
 
     private func hudBar(value: Double, color: Color, icon: String, text: String) -> some View {
         HStack(spacing: 6) {
-            Image(systemName: icon)
-                .font(.system(size: 10, weight: .bold))
-                .foregroundStyle(color)
-                .frame(width: 12)
+            PixelIconView(kind: icon == "heart.fill" ? .heart : .bolt, size: 16)
+                .frame(width: 16)
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
                     Capsule().fill(Color(.systemFill))
@@ -131,7 +129,7 @@ struct GameHUD: View {
 
     private func hudChip(icon: String, text: String, color: Color) -> some View {
         HStack(spacing: 4) {
-            Text(icon).font(.system(size: 13))
+            PixelIconView(kind: icon == "🪙" ? .coin : .flame, size: 16)
             Text(text)
                 .font(.system(size: 13, weight: .heavy, design: .rounded))
                 .contentTransition(.numericText())
@@ -384,6 +382,7 @@ struct AppBackground: View {
         ZStack(alignment: .top) {
             Color(.systemGroupedBackground)
             if game.theme == .fantasy { FantasyBackdrop() }
+            PixelSkyScene()
             LinearGradient(
                 colors: [accent.opacity(0.24), accent.opacity(0.06), .clear],
                 startPoint: .top, endPoint: .bottom
@@ -525,6 +524,11 @@ final class GameStore: ObservableObject {
     @Published var claimedCount: Int { didSet { UserDefaults.standard.set(claimedCount, forKey: "game.claimedCount") } }
     @Published var lastClaim: String { didSet { UserDefaults.standard.set(lastClaim, forKey: "game.lastClaim") } }
 
+    @Published var missionState: MissionState? = nil
+    @Published var boss: BossState? = nil
+    @Published var bossHitTick = 0
+    var missionsLoaded = false
+    var bossLoaded = false
     @Published var showRewards = false
     @Published var showTutorial = false
     @Published var toast: String? = nil
@@ -1355,6 +1359,11 @@ struct GameLayer: ViewModifier {
                 game.addChest(.silver)
                 game.showToast("🏆 Srebrna skrzynia za osiągnięcie!")
             }
+            .onChange(of: vm.profile.totalTasksCompleted) { old, new in
+                if (1...3).contains(new - old) { game.hitBoss(quests: new - old, vm: vm) }
+            }
+            .onChange(of: missionTrigger) { _, _ in game.refreshMissions(vm: vm) }
+            .onChange(of: widgetTrigger) { _, _ in WidgetBridge.update(vm: vm, game: game) }
             .onChange(of: vm.showLevelUpBanner) { _, isOn in
                 if isOn { GameAudio.shared.play(.levelUp) }
             }
@@ -1365,18 +1374,38 @@ struct GameLayer: ViewModifier {
                 switch phase {
                 case .active:
                     GameAudio.shared.resume()
+                    if !showTitle {
+                        game.refreshMissions(vm: vm)
+                        game.refreshBoss(vm: vm)
+                    }
                     if !showTitle && game.tutorialDone && !game.showTutorial && game.canClaimToday {
                         game.showRewards = true
                     }
                 case .background:
                     GameAudio.shared.pause()
+                    WidgetBridge.update(vm: vm, game: game)
                 default:
                     break
                 }
             }
     }
 
+    private var missionTrigger: MissionTrigger {
+        MissionTrigger(tasks: vm.profile.totalTasksCompleted, xp: vm.experience,
+                       gold: vm.profile.totalGoldEarned,
+                       hard: vm.tasks.filter { $0.isDone && $0.difficulty == .hard }.count)
+    }
+
+    private var widgetTrigger: WidgetTrigger {
+        WidgetTrigger(hp: vm.playerHP, streak: vm.streak, level: vm.level, gold: vm.gold,
+                      missions: game.missionState?.missions.filter { $0.done }.count ?? 0,
+                      bossHP: game.boss?.hp ?? 0)
+    }
+
     private func startFlow() {
+        game.refreshMissions(vm: vm)
+        game.refreshBoss(vm: vm)
+        WidgetBridge.update(vm: vm, game: game)
         GameAudio.shared.startMusic()
         if !game.tutorialDone {
             withAnimation { game.showTutorial = true }
@@ -1398,6 +1427,754 @@ struct GameLayer: ViewModifier {
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
             if game.canClaimToday { game.showRewards = true }
         }
+    }
+}
+
+// MARK: - Misje dnia, boss tygodnia, pixelowe ikony i niebo
+
+struct DailyMission: Codable, Identifiable {
+    enum Kind: String, Codable { case quests, xp, gold, hard }
+    var kind: Kind
+    var target: Int
+    var done: Bool = false
+
+    var id: String { kind.rawValue }
+
+    static func questWord(_ n: Int) -> String {
+        n == 1 ? "quest" : ((2...4).contains(n) ? "questy" : "questów")
+    }
+
+    var title: String {
+        switch kind {
+        case .quests: return "Ukończ \(target) \(Self.questWord(target))"
+        case .xp:     return "Zdobądź \(target) XP"
+        case .gold:   return "Zarób \(target) złota"
+        case .hard:   return target == 1 ? "Pokonaj 1 trudny quest" : "Pokonaj \(target) trudne questy"
+        }
+    }
+
+    var emoji: String {
+        switch kind {
+        case .quests: return "✅"
+        case .xp:     return "⚡️"
+        case .gold:   return "🪙"
+        case .hard:   return "💀"
+        }
+    }
+}
+
+struct MissionBaseline: Codable {
+    var tasks: Int
+    var xp: Int
+    var gold: Int
+    var hard: Int
+}
+
+struct MissionState: Codable {
+    var day: String
+    var missions: [DailyMission]
+    var base: MissionBaseline
+    var chestGiven: Bool
+}
+
+struct BossState: Codable {
+    var weekKey: String
+    var kind: Int
+    var maxHP: Int
+    var hp: Int
+    var defeated: Bool
+    var lastHit: Int
+}
+
+struct MissionTrigger: Equatable {
+    let tasks: Int
+    let xp: Int
+    let gold: Int
+    let hard: Int
+}
+
+struct WidgetTrigger: Equatable {
+    let hp: Int
+    let streak: Int
+    let level: Int
+    let gold: Int
+    let missions: Int
+    let bossHP: Int
+}
+
+enum BossCatalog {
+    static let names = ["Pyłowy Golem", "Skarpetowy Potwór", "Zlew Slime", "Pralniany Duch"]
+
+    static func name(_ kind: Int) -> String { names[((kind % names.count) + names.count) % names.count] }
+
+    static func rows(_ kind: Int) -> [String] {
+        switch ((kind % 4) + 4) % 4 {
+        case 0:  return golem
+        case 1:  return monster
+        case 2:  return slime
+        default: return ghost
+        }
+    }
+
+    static func palette(_ kind: Int) -> [Character: Color] {
+        let dark = gc(0.12, 0.10, 0.15)
+        switch ((kind % 4) + 4) % 4 {
+        case 0:
+            return ["d": gc(0.38, 0.36, 0.40), "g": gc(0.62, 0.60, 0.64), "e": gc(0.95, 0.25, 0.20), "m": dark]
+        case 1:
+            return ["p": gc(0.55, 0.30, 0.78), "e": gc(1.0, 0.85, 0.20), "w": gc(0.98, 0.98, 1.0)]
+        case 2:
+            return ["c": gc(0.30, 0.78, 0.85), "w": gc(0.96, 0.96, 0.98), "e": dark, "m": gc(0.12, 0.40, 0.48)]
+        default:
+            return ["w": gc(0.94, 0.95, 1.0), "e": dark, "m": gc(0.45, 0.30, 0.55)]
+        }
+    }
+
+    static let golem: [String] = [
+        "................",
+        "....dddddddd....",
+        "...dggggggggd...",
+        "...dgeeggeegd...",
+        "...dgeeggeegd...",
+        "...dggggggggd...",
+        "...dgmmmmmmgd...",
+        "....dddddddd....",
+        "..dddggggggddd..",
+        "..ddggggggggdd..",
+        "..ddggggggggdd..",
+        "...dddggggddd...",
+        "....ddd..ddd....",
+        "....ddd..ddd....",
+        "...dddd..dddd...",
+        "................",
+    ]
+    static let monster: [String] = [
+        "................",
+        "...p........p...",
+        "...pp......pp...",
+        "...pppppppppp...",
+        "..pppppppppppp..",
+        "..ppeeppppeepp..",
+        "..ppeeppppeepp..",
+        "..pppppppppppp..",
+        "..ppwwppppwwpp..",
+        "..pppwppppwppp..",
+        "..pppppppppppp..",
+        "...pppppppppp...",
+        "...pp.pppp.pp...",
+        "...pp......pp...",
+        "................",
+        "................",
+    ]
+    static let slime: [String] = [
+        "................",
+        "................",
+        "....wwwwwwww....",
+        "......wwww......",
+        ".....cccccc.....",
+        "...cccccccccc...",
+        "..cccccccccccc..",
+        "..cceecccceecc..",
+        "..cceecccceecc..",
+        "..cccccccccccc..",
+        "..ccmmmmmmmmcc..",
+        ".cccccccccccccc.",
+        ".cccccccccccccc.",
+        "..cccccccccccc..",
+        "................",
+        "................",
+    ]
+    static let ghost: [String] = [
+        "................",
+        ".....wwwwww.....",
+        "...wwwwwwwwww...",
+        "..wwwwwwwwwwww..",
+        "..wwweewweewww..",
+        "..wwweewweewww..",
+        "..wwwwwwwwwwww..",
+        "..wwwwmmmmwwww..",
+        "..wwwwmmmmwwww..",
+        "..wwwwwwwwwwww..",
+        "..wwwwwwwwwwww..",
+        "..wwwwwwwwwwww..",
+        "..www.wwww.www..",
+        "..ww..ww.ww.ww..",
+        "................",
+        "................",
+    ]
+}
+
+// MARK: Logika misji i bossa
+extension GameStore {
+    private static func hardDoneCount(_ vm: AppViewModel) -> Int {
+        vm.tasks.filter { $0.isDone && $0.difficulty == .hard }.count
+    }
+
+    private static func makeMissions(day: String, vm: AppViewModel) -> MissionState {
+        var list = [DailyMission(kind: .quests, target: [3, 4, 5].randomElement() ?? 3)]
+        var extras: [DailyMission] = [
+            DailyMission(kind: .xp, target: 60 + 20 * Int.random(in: 0...3)),
+            DailyMission(kind: .gold, target: 30 + 10 * Int.random(in: 0...3)),
+            DailyMission(kind: .hard, target: Int.random(in: 1...2)),
+        ]
+        extras.shuffle()
+        list.append(contentsOf: extras.prefix(2))
+        let base = MissionBaseline(tasks: vm.profile.totalTasksCompleted,
+                                   xp: vm.experience,
+                                   gold: vm.profile.totalGoldEarned,
+                                   hard: hardDoneCount(vm))
+        return MissionState(day: day, missions: list, base: base, chestGiven: false)
+    }
+
+    func missionProgress(_ mission: DailyMission, base: MissionBaseline, vm: AppViewModel) -> Int {
+        if mission.done { return mission.target }
+        let value: Int
+        switch mission.kind {
+        case .quests: value = vm.profile.totalTasksCompleted - base.tasks
+        case .xp:     value = vm.experience - base.xp
+        case .gold:   value = vm.profile.totalGoldEarned - base.gold
+        case .hard:   value = Self.hardDoneCount(vm) - base.hard
+        }
+        return max(0, value)
+    }
+
+    private func saveMissions() {
+        if let state = missionState, let data = try? JSONEncoder().encode(state) {
+            UserDefaults.standard.set(data, forKey: "game.missions")
+        }
+    }
+
+    func refreshMissions(vm: AppViewModel) {
+        let today = todayString
+        if !missionsLoaded {
+            missionsLoaded = true
+            if let data = UserDefaults.standard.data(forKey: "game.missions"),
+               let decoded = try? JSONDecoder().decode(MissionState.self, from: data) {
+                missionState = decoded
+            }
+        }
+        var changed = false
+        if missionState == nil || missionState?.day != today {
+            missionState = Self.makeMissions(day: today, vm: vm)
+            changed = true
+        }
+        guard var state = missionState else { return }
+
+        for i in state.missions.indices where !state.missions[i].done {
+            if missionProgress(state.missions[i], base: state.base, vm: vm) >= state.missions[i].target {
+                state.missions[i].done = true
+                changed = true
+                showToast("✅ Misja: \(state.missions[i].title)")
+                GameAudio.shared.play(.coin)
+            }
+        }
+        if state.missions.allSatisfy({ $0.done }) && !state.chestGiven {
+            state.chestGiven = true
+            changed = true
+            addChest(.silver)
+            showToast("🎁 Misje dnia ukończone! Srebrna skrzynia")
+            GameAudio.shared.play(.reward)
+        }
+        if changed {
+            missionState = state
+            saveMissions()
+        }
+    }
+
+    // MARK: Boss tygodnia
+    private static func weekKey() -> String {
+        let c = Calendar.current
+        let d = Date()
+        return "\(c.component(.yearForWeekOfYear, from: d))-W\(c.component(.weekOfYear, from: d))"
+    }
+
+    private func saveBoss() {
+        if let b = boss, let data = try? JSONEncoder().encode(b) {
+            UserDefaults.standard.set(data, forKey: "game.boss")
+        }
+    }
+
+    func refreshBoss(vm: AppViewModel) {
+        if !bossLoaded {
+            bossLoaded = true
+            if let data = UserDefaults.standard.data(forKey: "game.boss"),
+               let decoded = try? JSONDecoder().decode(BossState.self, from: data) {
+                boss = decoded
+            }
+        }
+        let key = Self.weekKey()
+        if boss == nil || boss?.weekKey != key {
+            let week = Calendar.current.component(.weekOfYear, from: Date())
+            let hp = 300 + vm.level * 40
+            boss = BossState(weekKey: key, kind: week % BossCatalog.names.count,
+                             maxHP: hp, hp: hp, defeated: false, lastHit: 0)
+            saveBoss()
+        }
+    }
+
+    func hitBoss(quests: Int, vm: AppViewModel) {
+        refreshBoss(vm: vm)
+        guard var b = boss, !b.defeated, quests > 0 else { return }
+        var total = 0
+        var crit = false
+        for _ in 0..<quests {
+            var dmg = 25
+            if Int.random(in: 1...100) <= 10 { dmg *= 2; crit = true }
+            total += dmg
+        }
+        b.hp = max(0, b.hp - total)
+        b.lastHit = total
+        if b.hp == 0 { b.defeated = true }
+        boss = b
+        saveBoss()
+        bossHitTick += 1
+        let name = BossCatalog.name(b.kind)
+        if b.defeated {
+            addChest(.golden)
+            vm.gold += 100
+            Self.addXP(vm, 100)
+            GameAudio.shared.play(.levelUp)
+            showToast("🏆 \(name) pokonany! Złota skrzynia i 100 🪙")
+        } else {
+            GameAudio.shared.play(.tap)
+            showToast("⚔️ \(name): -\(total)\(crit ? " KRYTYK!" : "")")
+        }
+    }
+}
+
+// MARK: - Karty na ekranie głównym
+struct MissionsCard: View {
+    @ObservedObject var vm: AppViewModel
+    var accent: Color
+    @ObservedObject private var game = GameStore.shared
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Label("Misje dnia", systemImage: "target")
+                    .font(.headline)
+                Spacer()
+                if let state = game.missionState {
+                    Text("\(state.missions.filter { $0.done }.count)/\(state.missions.count)")
+                        .font(.caption.weight(.heavy))
+                        .foregroundStyle(accent)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 4)
+                        .background(Capsule().fill(accent.opacity(0.14)))
+                }
+            }
+
+            if let state = game.missionState {
+                ForEach(state.missions) { mission in
+                    missionRow(mission, base: state.base)
+                }
+                HStack(spacing: 8) {
+                    PixelChestView(tier: .silver, open: false, size: 26)
+                    Text(state.chestGiven ? "Srebrna skrzynia odebrana!" : "Wszystkie 3 = srebrna skrzynia")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                }
+            } else {
+                Text("Przygotowuję misje…")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .card(accent: accent)
+    }
+
+    private func missionRow(_ mission: DailyMission, base: MissionBaseline) -> some View {
+        let progress = min(mission.target, game.missionProgress(mission, base: base, vm: vm))
+        let fraction = mission.target > 0 ? Double(progress) / Double(mission.target) : 0
+        return HStack(spacing: 10) {
+            Text(mission.done ? "✔️" : mission.emoji)
+                .font(.title3)
+                .frame(width: 30)
+            VStack(alignment: .leading, spacing: 5) {
+                HStack {
+                    Text(mission.title)
+                        .font(.subheadline.weight(.semibold))
+                        .strikethrough(mission.done)
+                        .foregroundStyle(mission.done ? Color.secondary : Color.primary)
+                    Spacer()
+                    Text("\(progress)/\(mission.target)")
+                        .font(.caption2.weight(.bold))
+                        .foregroundStyle(.secondary)
+                }
+                GeometryReader { geo in
+                    ZStack(alignment: .leading) {
+                        Capsule().fill(Color(.systemFill))
+                        Capsule()
+                            .fill(mission.done ? Color.green : accent)
+                            .frame(width: geo.size.width * CGFloat(fraction))
+                            .animation(.spring(response: 0.5), value: progress)
+                    }
+                }
+                .frame(height: 6)
+            }
+        }
+    }
+}
+
+struct BossCard: View {
+    @ObservedObject var vm: AppViewModel
+    var accent: Color
+    @ObservedObject private var game = GameStore.shared
+    @State private var hit = false
+
+    var body: some View {
+        Group {
+            if let boss = game.boss {
+                content(boss)
+            } else {
+                EmptyView()
+            }
+        }
+        .onChange(of: game.bossHitTick) { _, _ in
+            withAnimation(.spring(response: 0.15, dampingFraction: 0.4)) { hit = true }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                withAnimation(.easeOut(duration: 0.2)) { hit = false }
+            }
+        }
+    }
+
+    private func content(_ boss: BossState) -> some View {
+        let fraction = boss.maxHP > 0 ? Double(boss.hp) / Double(boss.maxHP) : 0
+        return VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Label("Boss tygodnia", systemImage: "flame.fill")
+                    .font(.headline)
+                Spacer()
+                if boss.defeated {
+                    Text("POKONANY")
+                        .font(.system(size: 10, weight: .black))
+                        .foregroundStyle(Color.white)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 4)
+                        .background(Capsule().fill(Color.green))
+                }
+            }
+
+            HStack(spacing: 16) {
+                TimelineView(.animation(minimumInterval: 0.25)) { timeline in
+                    let t = timeline.date.timeIntervalSinceReferenceDate
+                    PixelGridView(rows: BossCatalog.rows(boss.kind),
+                                  palette: BossCatalog.palette(boss.kind),
+                                  size: 88)
+                        .offset(x: hit ? 8 : 0, y: boss.defeated ? 0 : (Int(t * 2) % 2 == 0 ? 0 : -3))
+                        .colorMultiply(hit ? Color.red : Color.white)
+                        .saturation(boss.defeated ? 0 : 1)
+                        .opacity(boss.defeated ? 0.45 : 1)
+                }
+                .frame(width: 96, height: 96)
+
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(BossCatalog.name(boss.kind))
+                        .font(.title3.weight(.heavy))
+                    GeometryReader { geo in
+                        ZStack(alignment: .leading) {
+                            Capsule().fill(Color(.systemFill))
+                            Capsule()
+                                .fill(LinearGradient(colors: [Color.red, Color.orange],
+                                                     startPoint: .leading, endPoint: .trailing))
+                                .frame(width: geo.size.width * CGFloat(fraction))
+                                .animation(.spring(response: 0.5), value: boss.hp)
+                        }
+                    }
+                    .frame(height: 12)
+                    Text("\(boss.hp) / \(boss.maxHP) HP")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(.secondary)
+                    Text(boss.defeated ? "Nagroda odebrana: złota skrzynia 🎁"
+                                       : "Każdy ukończony quest zadaje obrażenia ⚔️")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
+        .card(accent: .red)
+    }
+}
+
+// MARK: - Pixelowe ikony
+enum PixelIconKind { case heart, bolt, coin, flame }
+
+struct PixelIconView: View {
+    let kind: PixelIconKind
+    var size: CGFloat = 14
+
+    private var rows: [String] {
+        switch kind {
+        case .heart: return PixelIconSprites.heart
+        case .bolt:  return PixelIconSprites.bolt
+        case .coin:  return PixelIconSprites.coin
+        case .flame: return PixelIconSprites.flame
+        }
+    }
+
+    private var palette: [Character: Color] {
+        switch kind {
+        case .heart: return ["r": gc(0.92, 0.22, 0.28), "w": gc(1.0, 0.75, 0.78)]
+        case .bolt:  return ["y": gc(1.0, 0.82, 0.20)]
+        case .coin:  return ["y": gc(1.0, 0.82, 0.25), "o": gc(0.78, 0.52, 0.10), "w": gc(1.0, 0.96, 0.70)]
+        case .flame: return ["r": gc(0.95, 0.30, 0.15), "o": gc(1.0, 0.60, 0.15), "y": gc(1.0, 0.90, 0.35)]
+        }
+    }
+
+    var body: some View {
+        PixelGridView(rows: rows, palette: palette, size: size)
+    }
+}
+
+enum PixelIconSprites {
+    static let heart: [String] = [
+        ".rr..rr.",
+        "rrrrrrrr",
+        "rwrrrrrr",
+        "rrrrrrrr",
+        ".rrrrrr.",
+        "..rrrr..",
+        "...rr...",
+        "........",
+    ]
+    static let bolt: [String] = [
+        "....yyy.",
+        "...yyy..",
+        "..yyy...",
+        ".yyyyyy.",
+        "...yyy..",
+        "..yy....",
+        ".yy.....",
+        "y.......",
+    ]
+    static let coin: [String] = [
+        "..oooo..",
+        ".oyyyyo.",
+        "oywyyyyo",
+        "oyyyyyyo",
+        "oyyyyyyo",
+        "oyyyyyyo",
+        ".oyyyyo.",
+        "..oooo..",
+    ]
+    static let flame: [String] = [
+        "...r....",
+        "..rr.r..",
+        "..rrrr..",
+        ".rrooor.",
+        ".rooyyor",
+        ".rooyyor",
+        ".rrooorr",
+        "..rrrrr.",
+    ]
+}
+
+enum PixelTabIcon {
+    enum Kind { case home, quests, stats, shop, profile }
+
+    private static func rows(_ kind: Kind) -> [String] {
+        switch kind {
+        case .home:    return TabIconSprites.home
+        case .quests:  return TabIconSprites.quests
+        case .stats:   return TabIconSprites.stats
+        case .shop:    return TabIconSprites.shop
+        case .profile: return TabIconSprites.profile
+        }
+    }
+
+    static func image(_ kind: Kind) -> Image {
+        let grid = rows(kind)
+        let unit: CGFloat = 2
+        let side = unit * 12
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 3
+        format.opaque = false
+        let renderer = UIGraphicsImageRenderer(size: CGSize(width: side, height: side), format: format)
+        let ui = renderer.image { context in
+            UIColor.black.setFill()
+            for (r, row) in grid.enumerated() {
+                for (c, ch) in row.enumerated() where ch == "#" {
+                    context.cgContext.fill(CGRect(x: CGFloat(c) * unit, y: CGFloat(r) * unit, width: unit, height: unit))
+                }
+            }
+        }
+        return Image(uiImage: ui.withRenderingMode(.alwaysTemplate))
+    }
+}
+
+enum TabIconSprites {
+    static let home: [String] = [
+        "............",
+        ".....##.....",
+        "....####....",
+        "...######...",
+        "..########..",
+        ".##########.",
+        "..########..",
+        "..###..###..",
+        "..###..###..",
+        "..###..###..",
+        "............",
+        "............",
+    ]
+    static let quests: [String] = [
+        ".#..........",
+        ".#####......",
+        ".#######....",
+        ".#########..",
+        ".#######....",
+        ".#####......",
+        ".#..........",
+        ".#..........",
+        ".#..........",
+        ".#..........",
+        ".#..........",
+        ".###........",
+    ]
+    static let stats: [String] = [
+        "............",
+        "............",
+        "............",
+        "........##..",
+        "........##..",
+        ".....##.##..",
+        ".....##.##..",
+        "..##.##.##..",
+        "..##.##.##..",
+        "..##.##.##..",
+        "............",
+        "############",
+    ]
+    static let shop: [String] = [
+        "............",
+        "....####....",
+        "...#....#...",
+        "...#....#...",
+        "..########..",
+        "..########..",
+        "..########..",
+        "..########..",
+        "..########..",
+        "..########..",
+        "..########..",
+        "............",
+    ]
+    static let profile: [String] = [
+        "............",
+        "....####....",
+        "...######...",
+        "...######...",
+        "...######...",
+        "....####....",
+        "............",
+        "..########..",
+        ".##########.",
+        ".##########.",
+        ".##########.",
+        "............",
+    ]
+}
+
+// MARK: - Animowane pixelowe niebo
+struct PixelSkyScene: View {
+    @ObservedObject private var game = GameStore.shared
+
+    private static let cloud: [String] = [
+        "....####........",
+        "..########......",
+        ".############...",
+        "################",
+    ]
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 0.12)) { timeline in
+            Canvas { ctx, size in
+                let t = timeline.date.timeIntervalSinceReferenceDate
+                let hour = Calendar.current.component(.hour, from: Date())
+                let night = game.theme == .fantasy || hour >= 20 || hour < 6
+                let px: Double = 4
+                let w = Double(size.width)
+                let h = Double(size.height)
+
+                let top: (r: Double, g: Double, b: Double) = night ? (r: 0.05, g: 0.04, b: 0.17) : (r: 0.42, g: 0.70, b: 0.97)
+                let bottom: (r: Double, g: Double, b: Double) = night ? (r: 0.24, g: 0.14, b: 0.38) : (r: 0.82, g: 0.93, b: 0.96)
+                let bands = 14
+                for i in 0..<bands {
+                    let f = Double(i) / Double(bands - 1)
+                    let color = Color(red: top.r + (bottom.r - top.r) * f,
+                                      green: top.g + (bottom.g - top.g) * f,
+                                      blue: top.b + (bottom.b - top.b) * f)
+                    ctx.fill(Path(CGRect(x: 0, y: h * Double(i) / Double(bands), width: w, height: h / Double(bands) + 1)),
+                             with: .color(color))
+                }
+
+                if night {
+                    for i in 0..<36 {
+                        let a = abs(sin(Double(i) * 12.9898) * 43758.5453).truncatingRemainder(dividingBy: 1)
+                        let b = abs(sin(Double(i) * 78.233) * 12345.6789).truncatingRemainder(dividingBy: 1)
+                        let alpha = 0.35 + 0.65 * abs(sin(t * 1.3 + Double(i)))
+                        let sx = (a * w / px).rounded() * px
+                        let sy = (b * h * 0.7 / px).rounded() * px
+                        ctx.fill(Path(CGRect(x: sx, y: sy, width: px, height: px)),
+                                 with: .color(Color.white.opacity(alpha * 0.8)))
+                    }
+                }
+
+                let cx = w * 0.82
+                let cy = 62.0
+                for dy in -6...6 {
+                    for dx in -6...6 where dx * dx + dy * dy <= 36 {
+                        if night && ((dx - 3) * (dx - 3) + (dy + 1) * (dy + 1) <= 20) { continue }
+                        let color = night ? Color(red: 0.95, green: 0.94, blue: 0.80) : Color(red: 1.0, green: 0.88, blue: 0.35)
+                        ctx.fill(Path(CGRect(x: cx + Double(dx) * px, y: cy + Double(dy) * px, width: px, height: px)),
+                                 with: .color(color))
+                    }
+                }
+
+                for k in 0..<3 {
+                    let speed = 6.0 + Double(k) * 4
+                    let span = w + 140
+                    let x = (t * speed + Double(k) * 130).truncatingRemainder(dividingBy: span) - 80
+                    let y = 40.0 + Double(k) * 36
+                    for (r, row) in Self.cloud.enumerated() {
+                        for (c, ch) in row.enumerated() where ch == "#" {
+                            ctx.fill(Path(CGRect(x: x + Double(c) * px, y: y + Double(r) * px, width: px, height: px)),
+                                     with: .color(Color.white.opacity(night ? 0.12 : 0.85)))
+                        }
+                    }
+                }
+
+                var xx = 0.0
+                while xx < w {
+                    let far = 26 + 10 * sin(xx * 0.02) + 6 * sin(xx * 0.05 + 1.3)
+                    let near = 14 + 8 * sin(xx * 0.03 + 2.0) + 4 * sin(xx * 0.08)
+                    ctx.fill(Path(CGRect(x: xx, y: h - far - 8, width: px, height: far)),
+                             with: .color(night ? Color(red: 0.12, green: 0.10, blue: 0.26) : Color(red: 0.55, green: 0.80, blue: 0.55)))
+                    ctx.fill(Path(CGRect(x: xx, y: h - near - 8, width: px, height: near)),
+                             with: .color(night ? Color(red: 0.08, green: 0.07, blue: 0.18) : Color(red: 0.38, green: 0.68, blue: 0.42)))
+                    xx += px
+                }
+
+                if game.theme == .fantasy {
+                    let base = h - 30
+                    let castle = Color(red: 0.06, green: 0.05, blue: 0.14)
+                    ctx.fill(Path(CGRect(x: w * 0.10, y: base - 36, width: 36, height: 36)), with: .color(castle))
+                    ctx.fill(Path(CGRect(x: w * 0.10 - 8, y: base - 56, width: 16, height: 56)), with: .color(castle))
+                    ctx.fill(Path(CGRect(x: w * 0.10 + 28, y: base - 52, width: 16, height: 52)), with: .color(castle))
+                    ctx.fill(Path(CGRect(x: w * 0.10 - 8, y: base - 64, width: 16, height: 8)), with: .color(castle))
+                    ctx.fill(Path(CGRect(x: w * 0.10 + 28, y: base - 60, width: 16, height: 8)), with: .color(castle))
+                }
+            }
+        }
+        .frame(height: 230)
+        .mask(
+            LinearGradient(stops: [.init(color: .black, location: 0),
+                                   .init(color: .black, location: 0.7),
+                                   .init(color: .clear, location: 1)],
+                           startPoint: .top, endPoint: .bottom)
+        )
+        .opacity(0.9)
+        .allowsHitTesting(false)
     }
 }
 

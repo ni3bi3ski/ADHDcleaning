@@ -7,16 +7,63 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		5F90F35F30D2D747004F513B /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5F90F35E30D2D747004F513B /* WidgetKit.framework */; };
+		5F90F36030D2D747004F513B /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C886488D2F4E2F5200DFB910 /* SwiftUI.framework */; };
+		5F90F36D30D2D748004F513B /* ADHDWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 5F90F35D30D2D747004F513B /* ADHDWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		C886487F2F4E202F00DFB910 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = C886487E2F4E202F00DFB910 /* FirebaseAuth */; };
 		C88648812F4E202F00DFB910 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = C88648802F4E202F00DFB910 /* FirebaseFirestore */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		5F90F36B30D2D748004F513B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C88648192F4DD2D100DFB910 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5F90F35C30D2D747004F513B;
+			remoteInfo = ADHDWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		5F90F37230D2D748004F513B /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				5F90F36D30D2D748004F513B /* ADHDWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		5F90F35D30D2D747004F513B /* ADHDWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ADHDWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		5F90F35E30D2D747004F513B /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		C88648212F4DD2D100DFB910 /* aplikacjadonauki.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = aplikacjadonauki.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C886488D2F4E2F5200DFB910 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		5F90F36E30D2D748004F513B /* Exceptions for "ADHDWidget" folder in "ADHDWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 5F90F35C30D2D747004F513B /* ADHDWidgetExtension */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		5F90F36130D2D747004F513B /* ADHDWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				5F90F36E30D2D748004F513B /* Exceptions for "ADHDWidget" folder in "ADHDWidgetExtension" target */,
+			);
+			path = ADHDWidget;
+			sourceTree = "<group>";
+		};
 		C88648232F4DD2D100DFB910 /* aplikacjadonauki */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = aplikacjadonauki;
@@ -25,6 +72,15 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		5F90F35A30D2D747004F513B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5F90F36030D2D747004F513B /* SwiftUI.framework in Frameworks */,
+				5F90F35F30D2D747004F513B /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C886481E2F4DD2D100DFB910 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -41,6 +97,7 @@
 			isa = PBXGroup;
 			children = (
 				C88648232F4DD2D100DFB910 /* aplikacjadonauki */,
+				5F90F36130D2D747004F513B /* ADHDWidget */,
 				C886488A2F4E2F5200DFB910 /* Frameworks */,
 				C88648222F4DD2D100DFB910 /* Products */,
 			);
@@ -50,6 +107,7 @@
 			isa = PBXGroup;
 			children = (
 				C88648212F4DD2D100DFB910 /* aplikacjadonauki.app */,
+				5F90F35D30D2D747004F513B /* ADHDWidgetExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -58,6 +116,7 @@
 			isa = PBXGroup;
 			children = (
 				C886488D2F4E2F5200DFB910 /* SwiftUI.framework */,
+				5F90F35E30D2D747004F513B /* WidgetKit.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -65,6 +124,28 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		5F90F35C30D2D747004F513B /* ADHDWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5F90F36F30D2D748004F513B /* Build configuration list for PBXNativeTarget "ADHDWidgetExtension" */;
+			buildPhases = (
+				5F90F35930D2D747004F513B /* Sources */,
+				5F90F35A30D2D747004F513B /* Frameworks */,
+				5F90F35B30D2D747004F513B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				5F90F36130D2D747004F513B /* ADHDWidget */,
+			);
+			name = ADHDWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = ADHDWidgetExtension;
+			productReference = 5F90F35D30D2D747004F513B /* ADHDWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		C88648202F4DD2D100DFB910 /* aplikacjadonauki */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = C886482C2F4DD2D200DFB910 /* Build configuration list for PBXNativeTarget "aplikacjadonauki" */;
@@ -72,10 +153,12 @@
 				C886481D2F4DD2D100DFB910 /* Sources */,
 				C886481E2F4DD2D100DFB910 /* Frameworks */,
 				C886481F2F4DD2D100DFB910 /* Resources */,
+				5F90F37230D2D748004F513B /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				5F90F36C30D2D748004F513B /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				C88648232F4DD2D100DFB910 /* aplikacjadonauki */,
@@ -96,9 +179,12 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2620;
+				LastSwiftUpdateCheck = 2730;
 				LastUpgradeCheck = 2630;
 				TargetAttributes = {
+					5F90F35C30D2D747004F513B = {
+						CreatedOnToolsVersion = 27.3;
+					};
 					C88648202F4DD2D100DFB910 = {
 						CreatedOnToolsVersion = 26.2;
 					};
@@ -122,11 +208,19 @@
 			projectRoot = "";
 			targets = (
 				C88648202F4DD2D100DFB910 /* aplikacjadonauki */,
+				5F90F35C30D2D747004F513B /* ADHDWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		5F90F35B30D2D747004F513B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C886481F2F4DD2D100DFB910 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -137,6 +231,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		5F90F35930D2D747004F513B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C886481D2F4DD2D100DFB910 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -146,7 +247,77 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		5F90F36C30D2D748004F513B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5F90F35C30D2D747004F513B /* ADHDWidgetExtension */;
+			targetProxy = 5F90F36B30D2D748004F513B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		5F90F37030D2D748004F513B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 57NRQ8ZN36;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ADHDWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = ADHDWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.3;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = kafejka.aplikacjadonauki.ADHDWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5F90F37130D2D748004F513B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 57NRQ8ZN36;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ADHDWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = ADHDWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.3;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = kafejka.aplikacjadonauki.ADHDWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		C886482A2F4DD2D200DFB910 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -361,6 +532,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		5F90F36F30D2D748004F513B /* Build configuration list for PBXNativeTarget "ADHDWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5F90F37030D2D748004F513B /* Debug */,
+				5F90F37130D2D748004F513B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		C886481C2F4DD2D100DFB910 /* Build configuration list for PBXProject "aplikacjadonauki" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
