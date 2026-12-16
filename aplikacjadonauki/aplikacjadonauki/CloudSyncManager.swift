@@ -106,16 +106,15 @@ final class AuthManager: ObservableObject {
 
     private static func describe(_ error: Error) -> String {
         let ns = error as NSError
-        if let code = AuthErrorCode.Code(rawValue: ns.code) {
-            switch code {
-            case .invalidEmail:       return "Niepoprawny adres e-mail."
-            case .emailAlreadyInUse:  return "Ten e-mail ma już konto. Użyj „Zaloguj”."
-            case .weakPassword:       return "Hasło jest za słabe (min. 6 znaków)."
-            case .wrongPassword, .invalidCredential, .userNotFound:
-                return "Zły e-mail lub hasło."
-            case .networkError:       return "Brak połączenia z internetem."
-            case .tooManyRequests:    return "Za dużo prób. Spróbuj za chwilę."
-            default:                  break
+        if ns.domain == "FIRAuthErrorDomain" {
+            switch ns.code {
+            case 17008: return "Niepoprawny adres e-mail."
+            case 17007: return "Ten e-mail ma już konto. Użyj „Zaloguj”."
+            case 17026: return "Hasło jest za słabe (min. 6 znaków)."
+            case 17009, 17004, 17011: return "Zły e-mail lub hasło."
+            case 17020: return "Brak połączenia z internetem."
+            case 17010: return "Za dużo prób. Spróbuj za chwilę."
+            default: break
             }
         }
         return ns.localizedDescription
