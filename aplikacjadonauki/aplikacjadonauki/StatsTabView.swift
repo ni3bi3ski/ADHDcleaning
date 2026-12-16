@@ -1,12 +1,22 @@
 import SwiftUI
+import Charts
 
 struct StatsTabView: View {
     @ObservedObject var vm: AppViewModel
+    @State private var allocTick = 0
+
+    private let skillInfo: [(name: String, icon: String, text: String, color: Color)] = [
+        ("TurboClean",  "bolt.circle.fill",         "+50% XP za każde zadanie",     .yellow),
+        ("GoldRush",    "dollarsign.circle.fill",   "+50% złota za zadanie",        .orange),
+        ("FocusMaster", "brain.head.profile",       "Focus Timer daje 30 XP",       .teal),
+        ("IronWill",    "shield.lefthalf.filled",   "Kary HP zmniejszone o 50%",    .blue),
+        ("LuckyStrike", "sparkles",                 "10% szansy na potrójne XP",    .green),
+    ]
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 20) {
+                VStack(spacing: 18) {
                     HeaderCardView(
                         level: vm.level,
                         streak: vm.streak,
@@ -23,230 +33,323 @@ struct StatsTabView: View {
                     statsGrid
                     classSection
                     skillsSection
-                    weeklyHistorySection
-                    focusSessionsSection
+                    historyCard
+                    focusCard
                 }
                 .padding(.vertical, 12)
+                .padding(.bottom, 24)
             }
-            .background(Color(.systemGroupedBackground).ignoresSafeArea())
+            .background(AppBackground(accent: .purple))
             .navigationTitle("Statystyki")
             .navigationBarTitleDisplayMode(.large)
+            .sensoryFeedback(.impact(weight: .medium), trigger: allocTick)
+        }
+    }
+
+    private func color(for stat: PlayerStat) -> Color {
+        switch stat {
+        case .strength:     return .red
+        case .intelligence: return .blue
+        case .dexterity:    return .green
+        case .perception:   return .teal
+        case .willpower:    return .orange
+        case .charisma:     return .pink
         }
     }
 
     // MARK: - Alokacja punktów
     private var allocateSection: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: 14) {
             HStack {
-                Image(systemName: "plus.circle.fill").foregroundColor(.yellow)
-                Text("\(vm.profile.pointsToAllocate) punkt(y) do rozdania!")
-                    .font(.headline).bold()
+                Image(systemName: "plus.circle.fill")
+                    .font(.title3)
+                    .foregroundColor(.yellow)
+                Text("\(vm.profile.pointsToAllocate) pkt do rozdania!")
+                    .font(.headline)
                 Spacer()
             }
-            LazyVGrid(
-                columns: Array(repeating: GridItem(.flexible()), count: 3),
-                spacing: 10
-            ) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 10) {
                 ForEach(PlayerStat.allCases, id: \.self) { stat in
-                    Button { vm.allocatePoint(to: stat) } label: {
+                    let c = color(for: stat)
+                    Button {
+                        vm.allocatePoint(to: stat)
+                        allocTick += 1
+                    } label: {
                         VStack(spacing: 4) {
                             Text(stat.icon).font(.title2)
                             Text(stat.rawValue)
-                                .font(.caption2).bold()
+                                .font(.caption.weight(.semibold))
                                 .multilineTextAlignment(.center)
-                            Text("+1").font(.caption2).foregroundStyle(.secondary)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.7)
+                            Text("+1")
+                                .font(.caption2.weight(.heavy))
+                                .foregroundStyle(Color.white)
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 2)
+                                .background(Capsule().fill(c.gradient))
                         }
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, 10)
-                        .background(RoundedRectangle(cornerRadius: 12).fill(Color.blue.opacity(0.1)))
-                        .overlay(RoundedRectangle(cornerRadius: 12)
-                            .strokeBorder(Color.blue.opacity(0.3), lineWidth: 1))
+                        .padding(.vertical, 12)
+                        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(c.opacity(0.12)))
+                        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
+                            .strokeBorder(c.opacity(0.35), lineWidth: 1))
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(PressableStyle())
                     .disabled(vm.profile.pointsToAllocate == 0)
                 }
             }
         }
-        .padding()
-        .background(RoundedRectangle(cornerRadius: 16).fill(Color.yellow.opacity(0.08)))
-        .overlay(RoundedRectangle(cornerRadius: 16)
-            .strokeBorder(Color.yellow.opacity(0.3), lineWidth: 1))
+        .card(accent: .yellow)
         .padding(.horizontal)
     }
 
-    // MARK: - Stats Grid
+    // MARK: - Atrybuty
     private var statsGrid: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Atrybuty").font(.headline).bold()
+            Label("Atrybuty", systemImage: "chart.bar.xaxis")
+                .font(.headline)
                 .padding(.horizontal)
-            LazyVGrid(
-                columns: Array(repeating: GridItem(.flexible()), count: 2),
-                spacing: 12
-            ) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 2), spacing: 12) {
                 ForEach(PlayerStat.allCases, id: \.self) { stat in
                     let value = vm.profile.stats[stat] ?? 1
-                    VStack(spacing: 6) {
-                        Text(stat.icon).font(.largeTitle)
-                        Text(stat.rawValue).font(.subheadline).bold()
+                    let c = color(for: stat)
+                    VStack(spacing: 8) {
+                        Text(stat.icon)
+                            .font(.system(size: 30))
+                            .frame(width: 56, height: 56)
+                            .background(Circle().fill(c.opacity(0.14)))
+                        Text(stat.rawValue)
+                            .font(.subheadline.weight(.bold))
                         Text(stat.description)
-                            .font(.caption2).foregroundStyle(.secondary)
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
-                        Text("\(value)")
-                            .font(.title2).bold().foregroundStyle(.tint)
-                        ProgressView(value: Double(min(value, 10)), total: 10).tint(.blue)
+                            .lineLimit(2)
+                            .frame(minHeight: 28)
+                        Text(value >= 10 ? "MAX" : "\(value)")
+                            .font(.title2.weight(.heavy))
+                            .foregroundColor(c)
+                            .contentTransition(.numericText())
+                        ProgressView(value: Double(min(value, 10)), total: 10)
+                            .tint(c)
                     }
                     .frame(maxWidth: .infinity)
-                    .padding()
-                    .background(RoundedRectangle(cornerRadius: 16).fill(Color(.systemBackground)))
-                    .shadow(color: .black.opacity(0.05), radius: 4, x: 0, y: 2)
+                    .padding(14)
+                    .background(
+                        RoundedRectangle(cornerRadius: 20, style: .continuous)
+                            .fill(Color(.secondarySystemGroupedBackground))
+                            .shadow(color: c.opacity(0.14), radius: 8, x: 0, y: 3)
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 20, style: .continuous)
+                            .strokeBorder(c.opacity(0.18), lineWidth: 1)
+                    )
+                    .animation(.snappy, value: value)
                 }
             }
             .padding(.horizontal)
         }
     }
 
-    // MARK: - Class
+    // MARK: - Klasa
     private var classSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Klasa").font(.headline).bold()
+            Label("Klasa", systemImage: "shield.lefthalf.filled")
+                .font(.headline)
             ForEach(PlayerClass.allCases, id: \.self) { cls in
                 let isSelected = vm.profile.playerClass == cls
                 Button { vm.profile.playerClass = cls } label: {
                     HStack(spacing: 12) {
-                        Text(cls.icon).font(.title3)
+                        Text(cls.icon)
+                            .font(.title2)
+                            .frame(width: 44, height: 44)
+                            .background(RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                .fill(isSelected ? Color.blue.opacity(0.15) : Color(.systemFill)))
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(cls.rawValue).font(.subheadline).bold()
-                            Text(cls.description).font(.caption2).foregroundStyle(.secondary)
+                            Text(cls.rawValue).font(.subheadline.weight(.bold)).foregroundColor(.primary)
+                            Text(cls.description).font(.caption).foregroundStyle(.secondary)
                         }
                         Spacer()
-                        if isSelected {
-                            Image(systemName: "checkmark.circle.fill").foregroundColor(.blue)
-                        }
+                        Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                            .font(.title3)
+                            .foregroundColor(isSelected ? .blue : Color(.tertiaryLabel))
                     }
-                    .padding(.horizontal, 14).padding(.vertical, 10)
+                    .padding(10)
                     .background(
-                        RoundedRectangle(cornerRadius: 12)
-                            .fill(isSelected ? Color.blue.opacity(0.1) : Color(.systemFill))
+                        RoundedRectangle(cornerRadius: 16, style: .continuous)
+                            .fill(isSelected ? Color.blue.opacity(0.08) : Color.clear)
                     )
-                    .overlay(RoundedRectangle(cornerRadius: 12)
-                        .strokeBorder(isSelected ? Color.blue.opacity(0.4) : Color.clear, lineWidth: 1))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 16, style: .continuous)
+                            .strokeBorder(isSelected ? Color.blue.opacity(0.4) : Color(.separator).opacity(0.4), lineWidth: 1)
+                    )
+                    .animation(.snappy, value: isSelected)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(PressableStyle())
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding()
-        .background(RoundedRectangle(cornerRadius: 16).fill(Color(.systemBackground)))
-        .shadow(color: .black.opacity(0.05), radius: 4, x: 0, y: 2)
+        .card(accent: .blue)
         .padding(.horizontal)
     }
 
-    // MARK: - Skills
+    // MARK: - Skille
     private var skillsSection: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("Odblokowane skille").font(.headline).bold()
-            if vm.profile.skills.isEmpty {
-                Text("Kup skille w Sklepie! ⚡")
-                    .foregroundStyle(.secondary).font(.subheadline)
-            } else {
-                ForEach(Array(vm.profile.skills).sorted(), id: \.self) { skill in
-                    HStack {
-                        Image(systemName: "bolt.circle.fill").foregroundColor(.yellow)
-                        Text(skill).font(.subheadline)
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Label("Skille", systemImage: "bolt.circle.fill")
+                    .font(.headline)
+                Spacer()
+                Text("\(skillInfo.filter { vm.profile.skills.contains($0.name) }.count)/\(skillInfo.count)")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(.secondary)
+            }
+            ForEach(skillInfo, id: \.name) { skill in
+                let owned = vm.profile.skills.contains(skill.name)
+                HStack(spacing: 12) {
+                    Image(systemName: owned ? skill.icon : "lock.fill")
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(owned ? Color.white : Color.secondary)
+                        .frame(width: 38, height: 38)
+                        .background(Circle().fill(owned ? AnyShapeStyle(skill.color.gradient) : AnyShapeStyle(Color(.systemFill))))
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(skill.name).font(.subheadline.weight(.bold))
+                        Text(skill.text).font(.caption).foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    if owned {
+                        Image(systemName: "checkmark.seal.fill").foregroundColor(.green)
+                    } else {
+                        Text("W sklepie")
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(.secondary)
                     }
                 }
+                .opacity(owned ? 1 : 0.6)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding()
-        .background(RoundedRectangle(cornerRadius: 16).fill(Color(.systemBackground)))
-        .shadow(color: .black.opacity(0.05), radius: 4, x: 0, y: 2)
+        .card(accent: .yellow)
         .padding(.horizontal)
     }
 
-    // MARK: - Weekly History
-    private var weeklyHistorySection: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("Historia tygodni").font(.headline).bold()
-            if vm.weekHistory.isEmpty {
-                Text("Brak historii — graj dalej! 🚀")
-                    .foregroundStyle(.secondary).font(.subheadline)
+    // MARK: - Historia tygodni
+    private var historyCard: some View {
+        let weeks = Array(vm.weekHistory.prefix(8).reversed())
+        return VStack(alignment: .leading, spacing: 12) {
+            Label("Historia tygodni", systemImage: "chart.bar.fill")
+                .font(.headline)
+            if weeks.isEmpty {
+                Text("Brak historii, graj dalej! 🚀")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
             } else {
-                ForEach(vm.weekHistory.prefix(5)) { week in
+                Chart(weeks) { week in
+                    BarMark(
+                        x: .value("Tydzień", "T\(week.weekNumber)"),
+                        y: .value("Zadania", week.tasksCompleted)
+                    )
+                    .foregroundStyle(Color.purple.gradient)
+                    .cornerRadius(6)
+                }
+                .frame(height: 150)
+
+                ForEach(vm.weekHistory.prefix(3)) { week in
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Tydzień \(week.weekNumber)")
-                                .font(.subheadline).bold()
+                                .font(.subheadline.weight(.semibold))
                             Text(week.startDate.formatted(date: .abbreviated, time: .omitted))
-                                .font(.caption2).foregroundStyle(.secondary)
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
                         }
                         Spacer()
                         VStack(alignment: .trailing, spacing: 2) {
                             Text("\(week.tasksCompleted) zadań")
-                                .font(.subheadline).bold()
+                                .font(.subheadline.weight(.semibold))
                             Text("+\(week.expEarned) XP")
-                                .font(.caption2).foregroundStyle(.secondary)
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
                         }
                     }
-                    .padding(.vertical, 4)
                     Divider()
                 }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding()
-        .background(RoundedRectangle(cornerRadius: 16).fill(Color(.systemBackground)))
-        .shadow(color: .black.opacity(0.05), radius: 4, x: 0, y: 2)
+        .card(accent: .purple)
         .padding(.horizontal)
     }
 
-    // MARK: - Focus Sessions
-    private var focusSessionsSection: some View {
-        VStack(alignment: .leading, spacing: 10) {
+    // MARK: - Focus Timer
+    private var focusCard: some View {
+        let active = vm.focusTimerActive
+        let elapsed = vm.focusTimeElapsed
+        let target: Double = 25 * 60
+        let longest = vm.profile.focusSessions.map { $0.duration }.max() ?? 0
+
+        return VStack(spacing: 16) {
             HStack {
-                Text("Focus Timer").font(.headline).bold()
+                Label("Focus Timer", systemImage: "timer")
+                    .font(.headline)
                 Spacer()
-                Button {
-                    vm.focusTimerActive ? vm.stopFocusTimer() : vm.startFocusTimer()
-                } label: {
-                    Label(
-                        vm.focusTimerActive ? "Stop" : "Start",
-                        systemImage: vm.focusTimerActive ? "stop.fill" : "play.fill"
+                if !vm.profile.focusSessions.isEmpty {
+                    Text("\(vm.profile.focusSessions.count) sesji")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(.secondary)
+                }
+            }
+
+            ZStack {
+                Circle()
+                    .stroke(Color.teal.opacity(0.15), lineWidth: 12)
+                Circle()
+                    .trim(from: 0, to: active ? min(1, elapsed / target) : 0)
+                    .stroke(
+                        LinearGradient(colors: [.teal, .mint],
+                                       startPoint: .topLeading, endPoint: .bottomTrailing),
+                        style: StrokeStyle(lineWidth: 12, lineCap: .round)
                     )
-                    .font(.subheadline).bold()
-                    .padding(.horizontal, 14).padding(.vertical, 7)
-                    .background(Capsule().fill(vm.focusTimerActive
-                                               ? Color.red.opacity(0.12)
-                                               : Color.teal.opacity(0.12)))
-                    .foregroundColor(vm.focusTimerActive ? .red : .teal)
-                }
-                .buttonStyle(.plain)
-            }
-
-            if vm.focusTimerActive {
-                HStack {
-                    Image(systemName: "timer").foregroundColor(.teal)
-                    Text(formatDuration(vm.focusTimeElapsed))
-                        .font(.title2).bold().monospacedDigit()
-                        .foregroundColor(.teal)
-                    Spacer()
-                    Text("Fokusuj się! 🧠").font(.caption).foregroundStyle(.secondary)
+                    .rotationEffect(.degrees(-90))
+                    .animation(.linear(duration: 1), value: elapsed)
+                VStack(spacing: 4) {
+                    Text(formatDuration(active ? elapsed : 0))
+                        .font(.system(size: 38, weight: .heavy, design: .rounded))
+                        .monospacedDigit()
+                    Text(active ? "Fokusuj się! 🧠" : "Min. 10 min daje bonus XP")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                 }
             }
+            .frame(width: 190, height: 190)
 
-            if !vm.profile.focusSessions.isEmpty {
-                Text("\(vm.profile.focusSessions.count) sesji łącznie")
-                    .font(.caption).foregroundStyle(.secondary)
-                Text("Najdłuższa: \(formatDuration(vm.profile.focusSessions.map { $0.duration }.max() ?? 0))")
-                    .font(.caption).foregroundStyle(.secondary)
-            } else {
-                Text("Brak sesji — zacznij timer!").font(.subheadline).foregroundStyle(.secondary)
+            Button {
+                if active { vm.stopFocusTimer() } else { vm.startFocusTimer() }
+            } label: {
+                Label(active ? "Zakończ sesję" : "Start",
+                      systemImage: active ? "stop.fill" : "play.fill")
+                    .font(.headline)
+                    .foregroundStyle(Color.white)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 13)
+                    .background(
+                        Capsule().fill(LinearGradient(
+                            colors: active ? [.red, .orange] : [.teal, .mint],
+                            startPoint: .leading, endPoint: .trailing))
+                    )
+                    .shadow(color: (active ? Color.red : Color.teal).opacity(0.35), radius: 8, x: 0, y: 4)
+            }
+            .buttonStyle(PressableStyle())
+
+            if longest > 0 {
+                Text("Najdłuższa sesja: \(formatDuration(longest))")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding()
-        .background(RoundedRectangle(cornerRadius: 16).fill(Color(.systemBackground)))
-        .shadow(color: .black.opacity(0.05), radius: 4, x: 0, y: 2)
+        .frame(maxWidth: .infinity)
+        .card(accent: .teal)
         .padding(.horizontal)
     }
 

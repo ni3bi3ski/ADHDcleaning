@@ -112,24 +112,7 @@ struct TasksTabView: View {
                 .transition(AnyTransition.move(edge: .top).combined(with: .opacity))
                 .animation(.easeInOut, value: vm.showWeeklyResetBanner)
         }
-        if vm.showLevelUpBanner {
-            LevelUpBannerView(level: vm.levelUpValue)
-                .padding(.top, 8)
-                .transition(AnyTransition.scale.combined(with: .opacity))
-                .animation(.spring(response: 0.4, dampingFraction: 0.7), value: vm.showLevelUpBanner)
-        }
-        if vm.showAchievementBanner, let ach = vm.newlyUnlockedAchievement {
-            AchievementBannerView(achievement: ach)
-                .padding(.top, 8)
-                .transition(AnyTransition.move(edge: .top).combined(with: .opacity))
-                .animation(.easeInOut, value: vm.showAchievementBanner)
-        }
-        if vm.showChallengeCompletedBanner {
-            ChallengeCompletedBannerView()
-                .padding(.top, 8)
-                .transition(AnyTransition.move(edge: .top).combined(with: .opacity))
-                .animation(.easeInOut, value: vm.showChallengeCompletedBanner)
-        }
+        // Level-up, osiągnięcia i wyzwania pokazuje ContentView
     }
 
     // MARK: - Daily Wheel

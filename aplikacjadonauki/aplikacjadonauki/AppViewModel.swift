@@ -236,7 +236,7 @@ final class AppViewModel: ObservableObject {
                 levelUpValue = newLevel
                 grantLevelUpPoints()
                 withAnimation { showLevelUpBanner = true }
-                DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 8) {
                     withAnimation { self.showLevelUpBanner = false }
                 }
                 scheduleLevelUpNotification(newLevel: newLevel)

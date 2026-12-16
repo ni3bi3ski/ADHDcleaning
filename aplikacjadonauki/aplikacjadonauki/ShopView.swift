@@ -4,13 +4,13 @@ struct ShopView: View {
     @ObservedObject var vm: AppViewModel
     @Environment(\.dismiss) var dismiss
     @Environment(\.isPresented) private var isPresented
-    @State private var showAddItem       = false
+    @State private var showAddItem = false
     @State private var selectedCategory: ShopCategory? = nil
+    @State private var pending: ShopItem? = nil
+    @State private var toast: String? = nil
+    @State private var purchaseTick = 0
 
-    private var filteredItems: [ShopItem] {
-        guard let cat = selectedCategory else { return vm.shopItems }
-        return vm.shopItems.filter { $0.category == cat }
-    }
+    private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
 
     private var groupedItems: [(ShopCategory, [ShopItem])] {
         if let cat = selectedCategory {
@@ -26,7 +26,7 @@ struct ShopView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 20) {
+                VStack(spacing: 22) {
                     goldCard
                     categoryFilter
                     ForEach(groupedItems, id: \.0.rawValue) { group in
@@ -36,7 +36,12 @@ struct ShopView: View {
                 .padding(.vertical, 16)
                 .padding(.bottom, 40)
             }
-            .background(Color(.systemGroupedBackground).ignoresSafeArea())
+            .background(AppBackground(accent: .orange))
+            .overlay(alignment: .top) {
+                ConfettiBurst(trigger: purchaseTick)
+                    .padding(.top, 160)
+            }
+            .overlay(alignment: .top) { toastView }
             .navigationTitle("Sklep 🛍️")
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
@@ -48,73 +53,116 @@ struct ShopView: View {
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { showAddItem = true } label: {
-                        Image(systemName: "plus")
+                        Image(systemName: "plus.circle.fill")
+                            .font(.title3)
                     }
                 }
             }
             .sheet(isPresented: $showAddItem) {
                 AddShopItemView(vm: vm)
             }
+            .sensoryFeedback(.success, trigger: purchaseTick)
+            .confirmationDialog(
+                pending?.title ?? "",
+                isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } }),
+                titleVisibility: .visible,
+                presenting: pending
+            ) { item in
+                Button("Kup za \(item.cost) 🪙") { purchase(item) }
+                Button("Anuluj", role: .cancel) {}
+            } message: { item in
+                Text(item.description)
+            }
+        }
+    }
+
+    // MARK: - Akcje
+    private func tap(_ item: ShopItem) {
+        if item.isPurchased {
+            if item.isReusable {
+                withAnimation(.snappy) { vm.resetShopItem(item) }
+            }
+            return
+        }
+        if item.cost >= 150 {
+            pending = item
+        } else {
+            purchase(item)
+        }
+    }
+
+    private func purchase(_ item: ShopItem) {
+        withAnimation(.snappy) { vm.buyItem(item) }
+        purchaseTick += 1
+        withAnimation(.spring(response: 0.4, dampingFraction: 0.75)) { toast = item.title }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2.2) {
+            if toast == item.title {
+                withAnimation(.easeInOut) { toast = nil }
+            }
+        }
+    }
+
+    // MARK: - Toast
+    @ViewBuilder
+    private var toastView: some View {
+        if let toast {
+            Label("Kupiono: \(toast)", systemImage: "checkmark.circle.fill")
+                .font(.subheadline.weight(.bold))
+                .foregroundStyle(Color.white)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 10)
+                .background(Capsule().fill(Color.green.gradient))
+                .shadow(color: Color.green.opacity(0.4), radius: 10, x: 0, y: 4)
+                .padding(.top, 8)
+                .transition(.move(edge: .top).combined(with: .opacity))
         }
     }
 
     // MARK: - Gold Card
     private var goldCard: some View {
-        HStack(spacing: 14) {
-            ZStack {
-                Circle()
-                    .fill(LinearGradient(
-                        colors: [.yellow, .orange],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    ))
-                    .frame(width: 52, height: 52)
-                Image(systemName: "dollarsign.circle.fill")
-                    .font(.title2)
-                    .foregroundColor(.white)
+        let goal = vm.shopItems
+            .filter { !$0.isPurchased && $0.cost > vm.gold }
+            .min(by: { $0.cost < $1.cost })
+
+        return VStack(spacing: 14) {
+            HStack(spacing: 14) {
+                ZStack {
+                    Circle()
+                        .fill(LinearGradient(colors: [.yellow, .orange],
+                                             startPoint: .topLeading, endPoint: .bottomTrailing))
+                        .frame(width: 60, height: 60)
+                        .shadow(color: Color.orange.opacity(0.45), radius: 10, x: 0, y: 4)
+                    Text("🪙").font(.system(size: 30))
+                }
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("Twoje złoto")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                    Text("\(vm.gold)")
+                        .font(.system(size: 38, weight: .heavy, design: .rounded))
+                        .contentTransition(.numericText())
+                        .animation(.snappy, value: vm.gold)
+                }
+                Spacer()
             }
 
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Twoje złoto")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                Text("\(vm.gold) 🪙")
-                    .font(.title2).bold()
-            }
-
-            Spacer()
-
-            if let next = vm.shopItems.filter({ !$0.isPurchased && vm.gold < $0.cost })
-                .sorted(by: { $0.cost < $1.cost }).first {
-                VStack(alignment: .trailing, spacing: 4) {
-                    Text("Brakuje")
-                        .font(.caption2).foregroundStyle(.secondary)
-                    Text("\(next.cost - vm.gold) 🪙")
-                        .font(.caption).bold()
-                        .foregroundColor(.orange)
-                    Text("do: \(next.title)")
-                        .font(.caption2).foregroundStyle(.tertiary)
-                        .lineLimit(1)
+            if let goal {
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack {
+                        Text("Najbliższy cel: \(goal.title)")
+                            .font(.caption.weight(.semibold))
+                            .lineLimit(1)
+                        Spacer()
+                        Text("brakuje \(goal.cost - vm.gold) 🪙")
+                            .font(.caption.weight(.bold))
+                            .foregroundStyle(Color.orange)
+                    }
+                    ProgressView(value: Double(vm.gold), total: Double(max(goal.cost, 1)))
+                        .tint(.orange)
                 }
             }
         }
-        .padding(16)
-        .background(
-            RoundedRectangle(cornerRadius: 16)
-                .fill(Color(.systemBackground))
-                .shadow(color: .yellow.opacity(0.2), radius: 8, x: 0, y: 3)
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 16)
-                .strokeBorder(
-                    LinearGradient(
-                        colors: [.yellow.opacity(0.4), .orange.opacity(0.2)],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    ),
-                    lineWidth: 1
-                )
-        )
+        .card(accent: .orange)
         .padding(.horizontal)
     }
 
@@ -122,46 +170,17 @@ struct ShopView: View {
     private var categoryFilter: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                Button {
-                    withAnimation(.easeInOut(duration: 0.2)) {
-                        selectedCategory = nil
-                    }
-                } label: {
-                    HStack(spacing: 4) {
-                        Image(systemName: "square.grid.2x2.fill")
-                            .font(.caption)
-                        Text("Wszystkie")
-                            .font(.caption).bold()
-                    }
-                    .padding(.horizontal, 12).padding(.vertical, 7)
-                    .background(
-                        Capsule().fill(selectedCategory == nil
-                            ? Color.blue : Color(.systemFill))
-                    )
-                    .foregroundColor(selectedCategory == nil ? .white : .primary)
+                FilterChip(label: "Wszystkie", icon: "square.grid.2x2.fill", color: .gray,
+                           isSelected: selectedCategory == nil) {
+                    withAnimation(.snappy) { selectedCategory = nil }
                 }
-                .buttonStyle(.plain)
-
                 ForEach(ShopCategory.allCases, id: \.self) { cat in
-                    Button {
-                        withAnimation(.easeInOut(duration: 0.2)) {
+                    FilterChip(label: cat.rawValue, icon: cat.icon, color: cat.swiftUIColor,
+                               isSelected: selectedCategory == cat) {
+                        withAnimation(.snappy) {
                             selectedCategory = (selectedCategory == cat) ? nil : cat
                         }
-                    } label: {
-                        HStack(spacing: 4) {
-                            Image(systemName: cat.icon)
-                                .font(.caption)
-                            Text(cat.rawValue)
-                                .font(.caption).bold()
-                        }
-                        .padding(.horizontal, 12).padding(.vertical, 7)
-                        .background(
-                            Capsule().fill(selectedCategory == cat
-                                ? cat.swiftUIColor : Color(.systemFill))
-                        )
-                        .foregroundColor(selectedCategory == cat ? .white : .primary)
                     }
-                    .buttonStyle(.plain)
                 }
             }
             .padding(.horizontal, 16)
@@ -170,132 +189,156 @@ struct ShopView: View {
 
     // MARK: - Shop Section
     private func shopSection(category: ShopCategory, items: [ShopItem]) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 8) {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 10) {
                 Image(systemName: category.icon)
-                    .font(.caption).bold()
-                    .foregroundColor(.white)
-                    .frame(width: 26, height: 26)
-                    .background(Circle().fill(category.swiftUIColor))
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(Color.white)
+                    .frame(width: 28, height: 28)
+                    .background(Circle().fill(category.swiftUIColor.gradient))
                 Text(category.rawValue)
-                    .font(.subheadline).bold()
+                    .font(.headline)
                 Spacer()
                 Text("\(items.filter { $0.isPurchased }.count)/\(items.count)")
-                    .font(.caption).bold()
+                    .font(.caption.weight(.bold))
                     .foregroundStyle(.secondary)
-                    .padding(.horizontal, 8).padding(.vertical, 3)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 4)
                     .background(Capsule().fill(Color(.systemFill)))
             }
             .padding(.horizontal, 16)
 
-            VStack(spacing: 8) {
+            LazyVGrid(columns: columns, spacing: 12) {
                 ForEach(items) { item in
-                    ShopItemRow(item: item, gold: vm.gold) {
-                        withAnimation(.spring(response: 0.3)) {
-                            if item.isPurchased {
-                                if item.category == .reward || item.isConsumable || item.isCustom {
-                                    vm.resetShopItem(item)
-                                }
-                            } else {
-                                vm.buyItem(item)
-                            }
-                        }
-                    }
+                    ShopCard(item: item, gold: vm.gold) { tap(item) }
                 }
             }
+            .padding(.horizontal, 16)
         }
     }
 }
 
-// MARK: - Shop Item Row
-private struct ShopItemRow: View {
+// MARK: - Shop Card
+private struct ShopCard: View {
     let item: ShopItem
     let gold: Int
     let onTap: () -> Void
 
-    var canAfford: Bool { gold >= item.cost }
+    private var tint: Color { item.category.swiftUIColor }
+    private var canAfford: Bool { gold >= item.cost }
+    private var locked: Bool { !item.isPurchased && !canAfford }
 
     var body: some View {
-        HStack(spacing: 14) {
-            ZStack {
-                RoundedRectangle(cornerRadius: 12)
-                    .fill(item.isPurchased
-                          ? Color.green.opacity(0.15)
-                          : item.category.swiftUIColor.opacity(0.12))
-                    .frame(width: 48, height: 48)
-                Image(systemName: item.icon)
-                    .font(.title3)
-                    .foregroundColor(item.isPurchased ? .green : item.category.swiftUIColor)
-            }
-
-            VStack(alignment: .leading, spacing: 3) {
-                Text(item.title)
-                    .font(.body).bold()
-                    .strikethrough(item.isPurchased && (item.category == .reward || item.isConsumable || item.isCustom), color: .secondary)
-                    .foregroundColor(item.isPurchased ? .secondary : .primary)
-
-                if !item.description.isEmpty {
-                    Text(item.description)
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(2)
-                        .fixedSize(horizontal: false, vertical: true)
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .top) {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .fill(LinearGradient(colors: [tint, tint.opacity(0.6)],
+                                             startPoint: .topLeading, endPoint: .bottomTrailing))
+                        .frame(width: 52, height: 52)
+                        .shadow(color: tint.opacity(0.35), radius: 6, x: 0, y: 3)
+                    Image(systemName: item.icon)
+                        .font(.title3.weight(.semibold))
+                        .foregroundStyle(Color.white)
+                        .symbolEffect(.bounce, value: item.isPurchased)
                 }
-
-                HStack(spacing: 4) {
-                    Image(systemName: "dollarsign.circle.fill")
-                        .font(.caption)
-                        .foregroundColor(.yellow)
-                    Text("\(item.cost) złota")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                    if item.isConsumable {
-                        Text("· jednorazowy")
-                            .font(.caption2)
-                            .foregroundStyle(.tertiary)
-                    }
-                }
-            }
-
-            Spacer()
-
-            Button(action: onTap) {
+                Spacer()
                 if item.isPurchased {
-                    HStack(spacing: 4) {
-                        Image(systemName: "checkmark.circle.fill")
-                        Text((item.category == .reward || item.isConsumable || item.isCustom) ? "Użyte" : "Masz")
-                    }
-                    .font(.caption).bold()
-                    .foregroundColor(.green)
-                    .padding(.horizontal, 12).padding(.vertical, 6)
-                    .background(Capsule().fill(Color.green.opacity(0.15)))
-                } else {
-                    Text(canAfford ? "Kup" : "Za mało")
-                        .font(.caption).bold()
-                        .foregroundColor(canAfford ? .white : .secondary)
-                        .padding(.horizontal, 14).padding(.vertical, 6)
-                        .background(
-                            Capsule().fill(canAfford
-                                ? AnyShapeStyle(LinearGradient(
-                                    colors: [.yellow, .orange],
-                                    startPoint: .leading,
-                                    endPoint: .trailing))
-                                : AnyShapeStyle(Color(.systemFill)))
-                        )
+                    Image(systemName: "checkmark.seal.fill")
+                        .font(.title3)
+                        .foregroundStyle(Color.green)
+                } else if item.isConsumable {
+                    Text("jednorazowy")
+                        .font(.system(size: 10, weight: .bold))
+                        .foregroundStyle(.secondary)
+                        .padding(.horizontal, 7)
+                        .padding(.vertical, 3)
+                        .background(Capsule().fill(Color(.systemFill)))
                 }
             }
-            .buttonStyle(.plain)
-            .disabled(!canAfford && !item.isPurchased)
+
+            Text(item.title)
+                .font(.subheadline.weight(.bold))
+                .lineLimit(2)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+
+            if !item.description.isEmpty {
+                Text(item.description)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(3)
+                    .multilineTextAlignment(.leading)
+            }
+
+            Spacer(minLength: 0)
+
+            actionButton
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 12)
+        .padding(14)
+        .frame(maxWidth: .infinity, minHeight: 215, alignment: .topLeading)
         .background(
-            RoundedRectangle(cornerRadius: 14)
-                .fill(Color(.systemBackground))
-                .shadow(color: .black.opacity(0.04), radius: 4, x: 0, y: 2)
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .fill(item.isPurchased ? Color.green.opacity(0.08) : Color(.secondarySystemGroupedBackground))
+                .shadow(color: tint.opacity(locked ? 0 : 0.14), radius: 10, x: 0, y: 4)
         )
-        .padding(.horizontal)
-        .opacity((!canAfford && !item.isPurchased) ? 0.6 : 1.0)
+        .overlay(
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .strokeBorder(item.isPurchased ? Color.green.opacity(0.3) : tint.opacity(0.18), lineWidth: 1)
+        )
+        .opacity(locked ? 0.65 : 1)
+        .saturation(locked ? 0.7 : 1)
+        .animation(.snappy, value: item.isPurchased)
+    }
+
+    @ViewBuilder
+    private var actionButton: some View {
+        if item.isPurchased && !item.isReusable {
+            Label("Masz", systemImage: "checkmark")
+                .font(.subheadline.weight(.bold))
+                .foregroundStyle(Color.green)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 9)
+                .background(Capsule().fill(Color.green.opacity(0.14)))
+        } else if item.isPurchased {
+            Button(action: onTap) {
+                Label("Użyte", systemImage: "arrow.counterclockwise")
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(Color.green)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 9)
+                    .background(Capsule().fill(Color.green.opacity(0.14)))
+            }
+            .buttonStyle(PressableStyle())
+        } else if locked {
+            Text("Brakuje \(item.cost - gold) 🪙")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 9)
+                .background(Capsule().fill(Color(.systemFill)))
+        } else {
+            Button(action: onTap) {
+                Text("🪙 \(item.cost)")
+                    .font(.subheadline.weight(.heavy))
+                    .foregroundStyle(Color.white)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 9)
+                    .background(
+                        Capsule().fill(LinearGradient(colors: [.yellow, .orange],
+                                                      startPoint: .leading, endPoint: .trailing))
+                    )
+                    .shadow(color: Color.orange.opacity(0.4), radius: 6, x: 0, y: 3)
+            }
+            .buttonStyle(PressableStyle())
+        }
+    }
+}
+
+// MARK: - ShopItem helpers
+extension ShopItem {
+    var isReusable: Bool {
+        category == .reward || isConsumable || isCustom
     }
 }
 
