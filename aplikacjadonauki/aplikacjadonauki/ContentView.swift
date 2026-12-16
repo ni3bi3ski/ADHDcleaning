@@ -30,6 +30,8 @@ struct ContentView: View {
         }
         .tint(settings.colorFor(settings.accentColorName))
         .fontDesign(.rounded)
+        .onAppear { vm.ensureAvatarExtras() }
+        .onChange(of: vm.shopItems.count) { _, _ in vm.ensureAvatarExtras() }
         .safeAreaInset(edge: .top, spacing: 0) {
             GameHUD(vm: vm, accent: settings.colorFor(settings.accentColorName))
         }

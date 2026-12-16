@@ -92,7 +92,7 @@ struct ProfileTabView: View {
                     Circle()
                         .stroke(ringStyle, lineWidth: 5)
                         .frame(width: 120, height: 120)
-                    AvatarView(equipped: vm.profile.equippedAvatar, size: 96)
+                    HeroAvatarView(vm: vm, size: 96)
                 }
                 Text(vm.isMasterLevel ? "MAX" : "LVL \(vm.level)")
                     .font(.caption.weight(.heavy))
@@ -449,7 +449,7 @@ struct ProfileTabView: View {
                     HStack(spacing: 12) {
                         ForEach(vm.profile.pets) { pet in
                             VStack(spacing: 4) {
-                                Text(pet.icon).font(.system(size: 34))
+                                PixelPetView(name: pet.name, size: 48)
                                 Text(pet.name)
                                     .font(.caption2.weight(.semibold))
                                     .lineLimit(1)

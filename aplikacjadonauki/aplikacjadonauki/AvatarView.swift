@@ -1,6 +1,6 @@
 import SwiftUI
 
-// MARK: - Sprity pixel art (siatka 16x16)
+// MARK: - Sprity pixel art (siatka 16x16 dla postaci, 12x10 dla petów)
 enum PixelSprites {
     static let body: [String] = [
         "................",
@@ -19,6 +19,60 @@ enum PixelSprites {
         ".....ssssss.....",
         ".....ss..ss.....",
         "....sss..sss....",
+    ]
+    static let bodyHappy: [String] = [
+        "................",
+        "................",
+        "....ssssssss....",
+        "....ssssssss....",
+        "....ssssssss....",
+        "....ssessess....",
+        "....spssssps....",
+        "....smmmmmms....",
+        ".....ssssss.....",
+        "....ssssssss....",
+        "...ssssssssss...",
+        "...ssssssssss...",
+        "....ssssssss....",
+        ".....ssssss.....",
+        ".....ss..ss.....",
+        "....sss..sss....",
+    ]
+    static let bodySad: [String] = [
+        "................",
+        "................",
+        "....ssssssss....",
+        "....ssssssss....",
+        "....ssssssss....",
+        "....ssessess....",
+        "....sstsstss....",
+        "....sssmmsss....",
+        ".....smssms.....",
+        "....ssssssss....",
+        "...ssssssssss...",
+        "...ssssssssss...",
+        "...s.ssssss.s...",
+        ".....ssssss.....",
+        ".....ss..ss.....",
+        "....sss..sss....",
+    ]
+    static let armsUp: [String] = [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "...a........a...",
+        "...a........a...",
+        "...aa......aa...",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
     ]
     static let shirt: [String] = [
         "................",
@@ -74,9 +128,135 @@ enum PixelSprites {
         "................",
         "....ooo..ooo....",
     ]
-    static let hair: [String] = [
+    static let robe: [String] = [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "....rrr..rrr....",
+        "...rrrrrrrrrr...",
+        "...rrrryrrrrr...",
+        "...rrrrrrrrrr...",
+        "....rrrrrryr....",
+        "....RRRRRRRR....",
+        "................",
+    ]
+    static let armor: [String] = [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "...gggg..gggg...",
+        "...gggggggggg...",
+        "...gggyyyyggg...",
+        "....GGGGGGGG....",
+        "................",
+        "................",
+        "................",
+    ]
+    static let hairShort: [String] = [
         "................",
         ".....HHHHHH.....",
+        "....hhhhhhhh....",
+        "....hhhhhhhh....",
+        "....hh....hh....",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+    ]
+    static let hairSpiky: [String] = [
+        "....h..hh..h....",
+        "....hhHHhhhh....",
+        "....hhhhhhhh....",
+        "....hhhhhhhh....",
+        "....hh....hh....",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+    ]
+    static let hairLong: [String] = [
+        "................",
+        ".....HHHHHH.....",
+        "....hhhhhhhh....",
+        "....hhhhhhhh....",
+        "....hh....hh....",
+        "....h......h....",
+        "....h......h....",
+        "....h......h....",
+        "....h......h....",
+        "...hh......hh...",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+    ]
+    static let hairPony: [String] = [
+        "................",
+        ".....HHHHHH.....",
+        "....hhhhhhhh....",
+        "....hhhhhhhhh...",
+        "....hh....hhhh..",
+        ".............hh.",
+        ".............hh.",
+        "..............h.",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+    ]
+    static let hairMohawk: [String] = [
+        ".......hh.......",
+        ".......HH.......",
+        "......hhhh......",
+        "......hhhh......",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+    ]
+    static let hairBun: [String] = [
+        "......hhhh......",
+        ".....hhHHhh.....",
         "....hhhhhhhh....",
         "....hhhhhhhh....",
         "....hh....hh....",
@@ -128,6 +308,42 @@ enum PixelSprites {
         "................",
         "................",
     ]
+    static let mageHat: [String] = [
+        ".......pp.......",
+        "......pppp......",
+        ".....ppyppp.....",
+        "...PPPPPPPPPP...",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+    ]
+    static let helmet: [String] = [
+        ".......rr.......",
+        ".....GGGGGG.....",
+        "....gggggggg....",
+        "....gggggggg....",
+        "....gg....gg....",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+    ]
     static let glasses: [String] = [
         "................",
         "................",
@@ -164,14 +380,130 @@ enum PixelSprites {
         "................",
         "................",
     ]
+    static let wand: [String] = [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        ".............y..",
+        "............yyy.",
+        ".............y..",
+        ".............b..",
+        ".............b..",
+        ".............b..",
+        "................",
+        "................",
+        "................",
+    ]
+    static let sword: [String] = [
+        "................",
+        "................",
+        "................",
+        "................",
+        ".............w..",
+        ".............w..",
+        ".............w..",
+        ".............w..",
+        ".............w..",
+        ".............w..",
+        ".............w..",
+        "............yyy.",
+        ".............b..",
+        ".............y..",
+        "................",
+        "................",
+    ]
+    static let petCat: [String] = [
+        "........o..o",
+        "........oooo",
+        "o.......ooen",
+        "o.oooooooooo",
+        "o.ooooooooo.",
+        "oooooooooo..",
+        ".ooowwwwoo..",
+        ".o.o....o.o.",
+        ".d.d....d.d.",
+        "............",
+    ]
+    static let petDog: [String] = [
+        "............",
+        "........oooo",
+        "o.......doen",
+        ".ooooooodooo",
+        "..oooooooo..",
+        "..oooooooo..",
+        "..wwwwwwoo..",
+        "..o.o..o.o..",
+        "..d.d..d.d..",
+        "............",
+    ]
+    static let petOwl: [String] = [
+        "..oo....oo..",
+        "..oooooooo..",
+        "..oweooewo..",
+        "..ooonnooo..",
+        ".oowwwwwwoo.",
+        ".oowwwwwwoo.",
+        "..oowwwwoo..",
+        "...oooooo...",
+        "....y..y....",
+        "............",
+    ]
+    static let petDragon: [String] = [
+        "........y..y",
+        "...ww...gggg",
+        "..wwww..ggeg",
+        "g.ggggggggg.",
+        "gggggggggg..",
+        ".ggyyyyygg..",
+        "..gggggggg..",
+        "..g.g..g.g..",
+        "..d.d..d.d..",
+        "............",
+    ]
+    static let petPhoenix: [String] = [
+        "..........yy",
+        "rr......rrrr",
+        "orr.....rreb",
+        "oorrrrrrrrrr",
+        ".oorwwwwrrr.",
+        "..orrwwwrr..",
+        "...orrrrr...",
+        ".....y.y....",
+        "............",
+        "............",
+    ]
+    static let petBlob: [String] = [
+        "............",
+        "............",
+        "............",
+        "...oooooo...",
+        "..oooooooo..",
+        ".ooeooooeoo.",
+        ".oooooooooo.",
+        ".oooooooooo.",
+        "..oooooooo..",
+        "............",
+    ]
 }
+
+enum AvatarMood { case normal, happy, sad }
+
+private func pc(_ r: Double, _ g: Double, _ b: Double) -> Color { Color(red: r, green: g, blue: b) }
 
 private func pixelColor(_ name: String) -> Color {
     switch name {
-    case "white": return Color(red: 0.96, green: 0.96, blue: 0.97)
-    case "black": return Color(red: 0.17, green: 0.17, blue: 0.21)
-    case "brown": return Color(red: 0.60, green: 0.40, blue: 0.20)
-    default:      return Color.appColor(named: name)
+    case "white":  return pc(0.96, 0.96, 0.97)
+    case "black":  return pc(0.17, 0.17, 0.21)
+    case "brown":  return pc(0.40, 0.26, 0.14)
+    case "blond":  return pc(0.95, 0.80, 0.40)
+    case "ginger": return pc(0.82, 0.38, 0.14)
+    case "silver": return pc(0.78, 0.80, 0.86)
+    case "tan":    return pc(0.93, 0.74, 0.52)
+    default:       return Color.appColor(named: name)
     }
 }
 
@@ -203,32 +535,51 @@ struct PixelAvatarSprite: View {
     let equipped: [AvatarLayer: AvatarItem]
     var size: CGFloat = 96
     var animated: Bool = true
+    var mood: AvatarMood = .normal
+    var time: Double? = nil
 
     var body: some View {
-        if animated {
+        if let time {
+            sprite(t: time, animate: true)
+        } else if animated {
             TimelineView(.animation(minimumInterval: 0.2)) { timeline in
-                sprite(time: timeline.date.timeIntervalSinceReferenceDate)
+                sprite(t: timeline.date.timeIntervalSinceReferenceDate, animate: true)
             }
         } else {
-            sprite(time: 0)
+            sprite(t: 0, animate: false)
         }
     }
 
     private var skin: Color {
-        guard let body = equipped[.body] else { return Color(red: 0.90, green: 0.70, blue: 0.52) }
+        guard let body = equipped[.body] else { return pc(0.90, 0.70, 0.52) }
         switch body.colorName {
-        case "white", "": return Color(red: 0.99, green: 0.83, blue: 0.70)
-        case "brown":     return Color(red: 0.58, green: 0.38, blue: 0.24)
-        case "black":     return Color(red: 0.36, green: 0.23, blue: 0.15)
-        default:          return Color(red: 0.99, green: 0.83, blue: 0.70)
+        case "tan":   return pc(0.93, 0.74, 0.52)
+        case "brown": return pc(0.58, 0.38, 0.24)
+        case "black": return pc(0.36, 0.23, 0.15)
+        case "green": return pc(0.55, 0.78, 0.45)
+        case "blue":  return pc(0.62, 0.78, 0.95)
+        default:      return pc(0.99, 0.83, 0.70)
         }
     }
 
-    private func sprite(time: Double) -> some View {
-        let bob = animated ? (Int(time * 1.8) % 2 == 0 ? 0 : 1) : 0
-        let blink = animated && time.truncatingRemainder(dividingBy: 3.4) < 0.18
+    private func hairRows(_ item: AvatarItem?) -> [String] {
+        guard let name = item?.name else { return PixelSprites.hairShort }
+        if name.contains("Łysy")      { return [] }
+        if name.contains("Kolczaste") { return PixelSprites.hairSpiky }
+        if name.contains("Długie")    { return PixelSprites.hairLong }
+        if name.contains("Kucyk")     { return PixelSprites.hairPony }
+        if name.contains("Irokez")    { return PixelSprites.hairMohawk }
+        if name.contains("Kok")       { return PixelSprites.hairBun }
+        return PixelSprites.hairShort
+    }
+
+    private func sprite(t: Double, animate: Bool) -> some View {
+        let bob: Int = mood == .sad ? 1 : (mood == .happy ? 0 : ((animate && Int(t * 1.8) % 2 == 1) ? 1 : 0))
+        let blink = animate && mood == .normal && t.truncatingRemainder(dividingBy: 3.4) < 0.18
+        let closedEyes = blink || mood == .happy
         let skinColor = skin
-        let hairColor: Color = equipped[.hair].map { pixelColor($0.colorName) } ?? Color(red: 0.40, green: 0.26, blue: 0.14)
+        let hairColor: Color = equipped[.hair].map { pixelColor($0.colorName) } ?? pc(0.40, 0.26, 0.14)
+        let moodBody: [String] = mood == .happy ? PixelSprites.bodyHappy : (mood == .sad ? PixelSprites.bodySad : PixelSprites.body)
 
         return Canvas { ctx, canvasSize in
             let unit = max(1, floor(min(canvasSize.width, canvasSize.height) / 16))
@@ -237,11 +588,12 @@ struct PixelAvatarSprite: View {
 
             let bodyPalette: [Character: Color] = [
                 "s": skinColor,
-                "e": blink ? pixelShade(skinColor, 0.8) : Color(red: 0.12, green: 0.10, blue: 0.15),
-                "m": Color(red: 0.65, green: 0.25, blue: 0.25),
-                "p": Color(red: 0.98, green: 0.62, blue: 0.62),
+                "e": closedEyes ? pixelShade(skinColor, 0.78) : pc(0.12, 0.10, 0.15),
+                "m": pc(0.65, 0.25, 0.25),
+                "p": pc(0.98, 0.62, 0.62),
+                "t": pc(0.45, 0.70, 0.98),
             ]
-            drawPixels(&ctx, rows: PixelSprites.body, palette: bodyPalette, origin: origin, unit: unit, bob: bob)
+            drawPixels(&ctx, rows: moodBody, palette: bodyPalette, origin: origin, unit: unit, bob: bob)
 
             if let pants = equipped[.pants] {
                 drawPixels(&ctx, rows: PixelSprites.pants, palette: ["p": pixelColor(pants.colorName)],
@@ -253,48 +605,156 @@ struct PixelAvatarSprite: View {
             }
             if let shirt = equipped[.shirt] {
                 let c = pixelColor(shirt.colorName)
-                drawPixels(&ctx, rows: PixelSprites.shirt, palette: ["h": c, "H": pixelShade(c, 0.78)],
-                           origin: origin, unit: unit, bob: bob)
+                if shirt.name.contains("Płaszcz") {
+                    drawPixels(&ctx, rows: PixelSprites.robe,
+                               palette: ["r": c, "R": pixelShade(c, 0.7), "y": pc(0.99, 0.80, 0.20)],
+                               origin: origin, unit: unit, bob: bob)
+                } else if shirt.name.contains("Zbroja") {
+                    drawPixels(&ctx, rows: PixelSprites.armor,
+                               palette: ["g": c, "G": pixelShade(c, 0.7), "y": pc(0.99, 0.80, 0.20)],
+                               origin: origin, unit: unit, bob: bob)
+                } else {
+                    drawPixels(&ctx, rows: PixelSprites.shirt,
+                               palette: ["h": c, "H": pixelShade(c, 0.78)],
+                               origin: origin, unit: unit, bob: bob)
+                }
             }
 
-            drawPixels(&ctx, rows: PixelSprites.hair,
+            drawPixels(&ctx, rows: hairRows(equipped[.hair]),
                        palette: ["h": hairColor, "H": pixelShade(hairColor, 1.35)],
                        origin: origin, unit: unit, bob: bob)
 
             if let acc = equipped[.accessory] {
-                if acc.symbol == "trophy.fill" {
-                    drawPixels(&ctx, rows: PixelSprites.trophy,
-                               palette: ["y": Color(red: 0.99, green: 0.80, blue: 0.20)],
+                let gold = pc(0.99, 0.80, 0.20)
+                if acc.symbol == "trophy.fill" || acc.name.contains("Trofeum") {
+                    drawPixels(&ctx, rows: PixelSprites.trophy, palette: ["y": gold],
+                               origin: origin, unit: unit, bob: bob)
+                } else if acc.name.contains("Różdżka") {
+                    drawPixels(&ctx, rows: PixelSprites.wand, palette: ["y": gold, "b": pc(0.45, 0.30, 0.18)],
+                               origin: origin, unit: unit, bob: bob)
+                } else if acc.name.contains("Miecz") {
+                    drawPixels(&ctx, rows: PixelSprites.sword,
+                               palette: ["w": pc(0.85, 0.88, 0.94), "y": gold, "b": pc(0.45, 0.30, 0.18)],
                                origin: origin, unit: unit, bob: bob)
                 } else {
-                    drawPixels(&ctx, rows: PixelSprites.glasses,
-                               palette: ["k": pixelColor(acc.colorName)],
+                    drawPixels(&ctx, rows: PixelSprites.glasses, palette: ["k": pixelColor(acc.colorName)],
                                origin: origin, unit: unit, bob: bob)
                 }
             }
 
             if let hat = equipped[.hat] {
+                let c = pixelColor(hat.colorName)
                 if hat.symbol == "crown.fill" || hat.name.contains("Korona") {
                     drawPixels(&ctx, rows: PixelSprites.crown,
-                               palette: ["y": Color(red: 0.99, green: 0.80, blue: 0.20),
-                                         "R": Color(red: 0.86, green: 0.20, blue: 0.20)],
+                               palette: ["y": pc(0.99, 0.80, 0.20), "R": pc(0.86, 0.20, 0.20)],
+                               origin: origin, unit: unit, bob: bob)
+                } else if hat.name.contains("Kapelusz") {
+                    drawPixels(&ctx, rows: PixelSprites.mageHat,
+                               palette: ["p": c, "P": pixelShade(c, 0.7), "y": pc(0.99, 0.85, 0.30)],
+                               origin: origin, unit: unit, bob: bob)
+                } else if hat.name.contains("Hełm") {
+                    drawPixels(&ctx, rows: PixelSprites.helmet,
+                               palette: ["g": c, "G": pixelShade(c, 0.75), "r": pc(0.86, 0.20, 0.20)],
                                origin: origin, unit: unit, bob: bob)
                 } else {
-                    let c = pixelColor(hat.colorName)
                     drawPixels(&ctx, rows: PixelSprites.cap,
                                palette: ["c": c, "B": pixelShade(c, 0.7)],
                                origin: origin, unit: unit, bob: bob)
                 }
+            }
+
+            if mood == .happy {
+                drawPixels(&ctx, rows: PixelSprites.armsUp, palette: ["a": skinColor],
+                           origin: origin, unit: unit, bob: 0)
             }
         }
         .frame(width: size, height: size)
     }
 }
 
-// MARK: - Awatar w kółku (używany w profilu i szatni)
+// MARK: - Pety pixel art
+enum PetKind {
+    case cat, dog, owl, dragon, phoenix, blob
+
+    init(name: String) {
+        if name.contains("Kot")         { self = .cat }
+        else if name.contains("Pies")   { self = .dog }
+        else if name.contains("Sowa")   { self = .owl }
+        else if name.contains("Smok")   { self = .dragon }
+        else if name.contains("Feniks") { self = .phoenix }
+        else                            { self = .blob }
+    }
+
+    var rows: [String] {
+        switch self {
+        case .cat:     return PixelSprites.petCat
+        case .dog:     return PixelSprites.petDog
+        case .owl:     return PixelSprites.petOwl
+        case .dragon:  return PixelSprites.petDragon
+        case .phoenix: return PixelSprites.petPhoenix
+        case .blob:    return PixelSprites.petBlob
+        }
+    }
+
+    var palette: [Character: Color] {
+        let dark = pc(0.12, 0.10, 0.15)
+        switch self {
+        case .cat:
+            return ["o": pc(0.96, 0.62, 0.25), "d": pc(0.55, 0.32, 0.15), "w": pc(1, 0.95, 0.85),
+                    "e": dark, "n": pc(0.95, 0.50, 0.60)]
+        case .dog:
+            return ["o": pc(0.72, 0.50, 0.30), "d": pc(0.42, 0.27, 0.15), "w": pc(0.98, 0.92, 0.80),
+                    "e": dark, "n": dark]
+        case .owl:
+            return ["o": pc(0.58, 0.45, 0.32), "w": pc(0.93, 0.88, 0.78), "e": dark,
+                    "n": pc(0.98, 0.70, 0.20), "y": pc(0.98, 0.70, 0.20)]
+        case .dragon:
+            return ["g": pc(0.30, 0.72, 0.40), "w": pc(0.60, 0.87, 0.60), "y": pc(0.99, 0.85, 0.35),
+                    "d": pc(0.15, 0.45, 0.25), "e": dark]
+        case .phoenix:
+            return ["r": pc(0.93, 0.30, 0.15), "o": pc(0.98, 0.55, 0.15), "y": pc(0.99, 0.85, 0.30),
+                    "w": pc(1.0, 0.78, 0.30), "e": dark, "b": pc(0.98, 0.70, 0.20)]
+        case .blob:
+            return ["o": pc(0.55, 0.75, 0.95), "e": dark, "w": pc(1, 1, 1)]
+        }
+    }
+}
+
+struct PixelPetView: View {
+    let name: String
+    var size: CGFloat = 40
+    var time: Double = 0
+
+    var body: some View {
+        let kind = PetKind(name: name)
+        let bob = Int(abs(time)) % 2 == 1 ? 1 : 0
+        return Canvas { ctx, sz in
+            let unit = max(1, floor(min(sz.width / 12, sz.height / 10)))
+            let ox = (sz.width - unit * 12) / 2
+            let oy = (sz.height - unit * 10) / 2
+            let palette = kind.palette
+            for (r, row) in kind.rows.enumerated() {
+                for (c, ch) in row.enumerated() {
+                    guard ch != ".", let color = palette[ch] else { continue }
+                    let rect = CGRect(x: ox + CGFloat(c) * unit,
+                                      y: oy + CGFloat(r + bob) * unit,
+                                      width: unit, height: unit)
+                    ctx.fill(Path(rect), with: .color(color))
+                }
+            }
+        }
+        .frame(width: size, height: size * 10 / 12)
+    }
+}
+
+// MARK: - Awatar w kółku (z petami, nastrojem i skokiem)
 struct AvatarView: View {
     let equipped: [AvatarLayer: AvatarItem]
     var size: CGFloat = 120
+    var mood: AvatarMood = .normal
+    var pets: [Pet] = []
+    var jump: CGFloat = 0
+    var time: Double? = nil
 
     var body: some View {
         ZStack {
@@ -307,13 +767,73 @@ struct AvatarView: View {
                 .fill(Color.black.opacity(0.18))
                 .frame(width: size * 0.5, height: size * 0.07)
                 .offset(y: size * 0.40)
-            PixelAvatarSprite(equipped: equipped, size: size * 0.9)
+            PixelAvatarSprite(equipped: equipped, size: size * 0.9, animated: true, mood: mood, time: time)
+                .offset(y: jump)
+            petLayer
         }
         .frame(width: size, height: size)
         .clipShape(Circle())
         .overlay(Circle().strokeBorder(Color.white.opacity(0.5), lineWidth: 2))
         .shadow(color: .black.opacity(0.15), radius: 8, x: 0, y: 4)
     }
+
+    @ViewBuilder
+    private var petLayer: some View {
+        let list = Array(pets.filter { !$0.isOnExpedition }.prefix(3))
+        ForEach(Array(list.enumerated()), id: \.offset) { index, pet in
+            let t = time ?? 0
+            let phase = t * 0.45 + Double(index) * 2.2
+            let x: CGFloat = time == nil ? CGFloat(index - 1) * size * 0.3 : CGFloat(sin(phase)) * size * 0.30
+            let facingRight = time == nil ? true : cos(phase) > 0
+            PixelPetView(name: pet.name, size: size * 0.30, time: t * 4 + Double(index))
+                .scaleEffect(x: facingRight ? 1 : -1, y: 1)
+                .offset(x: x, y: size * 0.36)
+        }
+    }
+}
+
+// MARK: - Żywy awatar: reaguje na questy i niskie HP
+struct HeroAvatarView: View {
+    @ObservedObject var vm: AppViewModel
+    var size: CGFloat = 120
+    @State private var happyStart: Double? = nil
+
+    private func jumpFraction(_ since: Double?) -> CGFloat {
+        guard let since, since >= 0 else { return 0 }
+        let seq: [CGFloat] = [-0.03, -0.07, -0.10, -0.11, -0.10, -0.07, -0.03, 0, -0.05, -0.08, -0.05, 0]
+        let idx = Int(since / 0.12)
+        return idx < seq.count ? seq[idx] : 0
+    }
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 0.1)) { timeline in
+            let t = timeline.date.timeIntervalSinceReferenceDate
+            let since: Double? = happyStart.map { t - $0 }
+            let happy = (since ?? 99) < 1.6
+            let mood: AvatarMood = happy ? .happy : (vm.playerHP < 30 ? .sad : .normal)
+            AvatarView(equipped: vm.profile.equippedAvatar,
+                       size: size,
+                       mood: mood,
+                       pets: vm.profile.pets,
+                       jump: happy ? jumpFraction(since) * size : 0,
+                       time: t)
+        }
+        .onChange(of: vm.profile.totalTasksCompleted) { old, new in
+            if new > old { happyStart = Date().timeIntervalSinceReferenceDate }
+        }
+    }
+}
+
+// MARK: - Nagrody za osiągnięcia
+enum AvatarRewards {
+    static let requirement: [String: String] = [
+        "Kapelusz czarodzieja": "level_5",
+        "Hełm rycerza":         "tasks_100",
+        "Płaszcz maga":         "skill_master",
+        "Zbroja rycerza":       "streak_12",
+        "Różdżka maga":         "stats_max",
+        "Miecz rycerza":        "combo_10",
+    ]
 }
 
 // MARK: - Avatar Dressing Room
@@ -340,7 +860,24 @@ struct AvatarDressingRoomView: View {
     }
 
     private func isOwned(_ item: AvatarItem) -> Bool {
-        item.shopItemId == nil || shopItem(for: item)?.isPurchased == true
+        if let req = AvatarRewards.requirement[item.name] {
+            return vm.achievements.first(where: { $0.id == req })?.isUnlocked == true
+        }
+        return item.shopItemId == nil || shopItem(for: item)?.isPurchased == true
+    }
+
+    private func lockLabel(_ item: AvatarItem) -> String? {
+        if let req = AvatarRewards.requirement[item.name] {
+            let title = vm.achievements.first(where: { $0.id == req })?.title ?? "osiągnięcie"
+            return "🏆 \(title)"
+        }
+        if let cost = shopItem(for: item)?.cost { return "🪙 \(cost)" }
+        return nil
+    }
+
+    private func isSelected(_ item: AvatarItem) -> Bool {
+        if vm.profile.equippedAvatar[item.layer]?.name == item.name { return true }
+        return item.layer == .hair && vm.profile.equippedAvatar[.hair] == nil && item.name == "Krótkie włosy"
     }
 
     private var itemsForLayer: [AvatarItem] {
@@ -357,6 +894,7 @@ struct AvatarDressingRoomView: View {
            let shirt = AvatarItem.allItems.first(where: { $0.layer == .shirt && $0.shopItemId == nil }) {
             d[.shirt] = shirt
         }
+        if item.layer != .hair, let hair = vm.profile.equippedAvatar[.hair] { d[.hair] = hair }
         d[item.layer] = item
         return d
     }
@@ -364,18 +902,16 @@ struct AvatarDressingRoomView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                // Podgląd
                 ZStack {
                     LinearGradient(
                         colors: [Color.blue.opacity(0.18), Color.purple.opacity(0.14)],
                         startPoint: .topLeading, endPoint: .bottomTrailing
                     )
-                    AvatarView(equipped: vm.profile.equippedAvatar, size: 170)
+                    HeroAvatarView(vm: vm, size: 170)
                 }
                 .frame(maxWidth: .infinity)
                 .frame(height: 230)
 
-                // Warstwy
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
                         ForEach(AvatarLayer.allCases, id: \.self) { layer in
@@ -391,50 +927,35 @@ struct AvatarDressingRoomView: View {
 
                 Divider()
 
-                if itemsForLayer.isEmpty {
-                    VStack(spacing: 12) {
-                        Image(systemName: "sparkles")
-                            .font(.system(size: 40))
-                            .foregroundStyle(.secondary)
-                        Text("Wkrótce więcej!")
-                            .font(.headline)
-                        Text("Dla tej części nie ma jeszcze przedmiotów")
-                            .font(.subheadline).foregroundStyle(.secondary)
-                            .multilineTextAlignment(.center)
-                    }
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .padding(40)
-                } else {
-                    ScrollView {
-                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 92), spacing: 12)], spacing: 14) {
-                            if selectedLayer != .body {
-                                Button {
-                                    vm.unequipAvatar(layer: selectedLayer)
-                                    equipTick += 1
-                                } label: {
-                                    VStack(spacing: 6) {
-                                        ZStack {
-                                            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                                .fill(Color(.systemFill))
-                                                .frame(width: 76, height: 76)
-                                            Image(systemName: "xmark")
-                                                .font(.title2.weight(.bold))
-                                                .foregroundStyle(.secondary)
-                                        }
-                                        Text("Zdejmij")
-                                            .font(.caption2)
+                ScrollView {
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 92), spacing: 12)], spacing: 14) {
+                        if selectedLayer != .body && selectedLayer != .hair {
+                            Button {
+                                vm.unequipAvatar(layer: selectedLayer)
+                                equipTick += 1
+                            } label: {
+                                VStack(spacing: 6) {
+                                    ZStack {
+                                        RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                            .fill(Color(.systemFill))
+                                            .frame(width: 76, height: 76)
+                                        Image(systemName: "xmark")
+                                            .font(.title2.weight(.bold))
                                             .foregroundStyle(.secondary)
                                     }
+                                    Text("Zdejmij")
+                                        .font(.caption2)
+                                        .foregroundStyle(.secondary)
                                 }
-                                .buttonStyle(PressableStyle())
                             }
-
-                            ForEach(itemsForLayer) { item in
-                                itemTile(item)
-                            }
+                            .buttonStyle(PressableStyle())
                         }
-                        .padding(16)
+
+                        ForEach(itemsForLayer) { item in
+                            itemTile(item)
+                        }
                     }
+                    .padding(16)
                 }
             }
             .background(Color(.systemGroupedBackground))
@@ -451,8 +972,7 @@ struct AvatarDressingRoomView: View {
 
     private func itemTile(_ item: AvatarItem) -> some View {
         let owned = isOwned(item)
-        let selected = vm.profile.equippedAvatar[item.layer]?.id == item.id
-        let cost = shopItem(for: item)?.cost
+        let selected = isSelected(item)
 
         return Button {
             guard owned else { return }
@@ -484,10 +1004,11 @@ struct AvatarDressingRoomView: View {
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
                     .foregroundColor(owned ? .primary : .secondary)
-                if !owned, let cost {
-                    Text("🪙 \(cost)")
+                if !owned, let label = lockLabel(item) {
+                    Text(label)
                         .font(.system(size: 10, weight: .bold))
                         .foregroundStyle(.secondary)
+                        .lineLimit(1)
                 }
             }
         }
@@ -496,26 +1017,95 @@ struct AvatarDressingRoomView: View {
     }
 }
 
+// MARK: - Dodatkowe przedmioty (fryzury, skóra, nagrody)
+extension AvatarShopIDs {
+    static func extra(_ n: Int) -> UUID {
+        UUID(uuidString: String(format: "A0000001-0000-0000-0000-%012ld", n))!
+    }
+    static func itemID(_ n: Int) -> UUID {
+        UUID(uuidString: String(format: "B0000001-0000-0000-0000-%012ld", n))!
+    }
+}
+
+extension AvatarItem {
+    static let extraShopTable: [(n: Int, name: String, layer: AvatarLayer, color: String, cost: Int)] = [
+        (12, "Krótkie blond",     .hair, "blond",  40),
+        (13, "Krótkie czarne",    .hair, "black",  40),
+        (14, "Krótkie rude",      .hair, "ginger", 40),
+        (15, "Kolczaste srebrne", .hair, "silver", 70),
+        (16, "Długie czarne",     .hair, "black",  70),
+        (17, "Długie blond",      .hair, "blond",  70),
+        (18, "Kucyk różowy",      .hair, "pink",   90),
+        (19, "Kok fioletowy",     .hair, "purple", 90),
+        (20, "Irokez niebieski",  .hair, "blue",   110),
+        (21, "Łysy",              .hair, "brown",  20),
+        (22, "Opalone ciało",     .body, "tan",    50),
+        (23, "Brązowe ciało",     .body, "brown",  50),
+        (24, "Ciemne ciało",      .body, "black",  50),
+        (25, "Zielona skóra",     .body, "green",  150),
+        (26, "Lodowa skóra",      .body, "blue",   150),
+    ]
+
+    static let extras: [AvatarItem] = extraShopTable.map { row in
+        AvatarItem(id: AvatarShopIDs.itemID(100 + row.n),
+                   name: row.name,
+                   layer: row.layer,
+                   symbol: row.layer == .hair ? "scissors" : "person.fill",
+                   colorName: row.color,
+                   shopItemId: AvatarShopIDs.extra(row.n))
+    }
+
+    static let rewards: [AvatarItem] = [
+        AvatarItem(id: AvatarShopIDs.itemID(201), name: "Kapelusz czarodzieja", layer: .hat,       symbol: "graduationcap.fill",     colorName: "purple", shopItemId: nil),
+        AvatarItem(id: AvatarShopIDs.itemID(202), name: "Hełm rycerza",         layer: .hat,       symbol: "shield.fill",            colorName: "silver", shopItemId: nil),
+        AvatarItem(id: AvatarShopIDs.itemID(203), name: "Płaszcz maga",         layer: .shirt,     symbol: "tshirt.fill",            colorName: "blue",   shopItemId: nil),
+        AvatarItem(id: AvatarShopIDs.itemID(204), name: "Zbroja rycerza",       layer: .shirt,     symbol: "shield.lefthalf.filled", colorName: "silver", shopItemId: nil),
+        AvatarItem(id: AvatarShopIDs.itemID(205), name: "Różdżka maga",         layer: .accessory, symbol: "wand.and.stars",         colorName: "yellow", shopItemId: nil),
+        AvatarItem(id: AvatarShopIDs.itemID(206), name: "Miecz rycerza",        layer: .accessory, symbol: "shield.fill",            colorName: "silver", shopItemId: nil),
+    ]
+}
+
+extension ShopItem {
+    static let avatarExtras: [ShopItem] = AvatarItem.extraShopTable.map { row in
+        ShopItem(id: AvatarShopIDs.extra(row.n),
+                 title: row.name,
+                 icon: row.layer == .hair ? "scissors" : "person.fill",
+                 cost: row.cost,
+                 category: .avatar,
+                 description: row.layer == .hair ? "Nowa fryzura dla awatara ✂️" : "Nowy kolor skóry awatara 🎨")
+    }
+}
+
+extension AppViewModel {
+    func ensureAvatarExtras() {
+        let existing = Set(shopItems.map { $0.id })
+        let missing = ShopItem.avatarExtras.filter { !existing.contains($0.id) }
+        guard !missing.isEmpty else { return }
+        shopItems.append(contentsOf: missing)
+    }
+}
+
 // MARK: - Wszystkie przedmioty awatara
 extension AvatarItem {
     static let allItems: [AvatarItem] = [
         // Domyślne (zawsze dostępne)
-        AvatarItem(name: "Białe ciało",       layer: .body,      symbol: "person.fill",     colorName: "white",  shopItemId: nil),
-        AvatarItem(name: "Biała koszulka",    layer: .shirt,     symbol: "tshirt.fill",     colorName: "white",  shopItemId: nil),
+        AvatarItem(id: AvatarShopIDs.itemID(1), name: "Białe ciało",     layer: .body,  symbol: "person.fill", colorName: "white", shopItemId: nil),
+        AvatarItem(id: AvatarShopIDs.itemID(2), name: "Biała koszulka",  layer: .shirt, symbol: "tshirt.fill", colorName: "white", shopItemId: nil),
+        AvatarItem(id: AvatarShopIDs.itemID(3), name: "Krótkie włosy",   layer: .hair,  symbol: "scissors",    colorName: "brown", shopItemId: nil),
 
         // Do kupienia w sklepie
-        AvatarItem(name: "Niebieska bluza",   layer: .shirt,     symbol: "tshirt.fill",     colorName: "blue",   shopItemId: AvatarShopIDs.blueShirt),
-        AvatarItem(name: "Czerwona koszulka", layer: .shirt,     symbol: "tshirt.fill",     colorName: "red",    shopItemId: AvatarShopIDs.redShirt),
-        AvatarItem(name: "Fioletowa bluza",   layer: .shirt,     symbol: "tshirt.fill",     colorName: "purple", shopItemId: AvatarShopIDs.purpleShirt),
-        AvatarItem(name: "Czarne spodnie",    layer: .pants,     symbol: "figure.walk",     colorName: "black",  shopItemId: AvatarShopIDs.blackPants),
-        AvatarItem(name: "Niebieskie jeansy", layer: .pants,     symbol: "figure.walk",     colorName: "blue",   shopItemId: AvatarShopIDs.blueJeans),
-        AvatarItem(name: "Białe buty",        layer: .shoes,     symbol: "shoeprints.fill", colorName: "white",  shopItemId: AvatarShopIDs.whiteShoes),
-        AvatarItem(name: "Czerwone buty",     layer: .shoes,     symbol: "shoeprints.fill", colorName: "red",    shopItemId: AvatarShopIDs.redShoes),
-        AvatarItem(name: "Czapka z daszkiem", layer: .hat,       symbol: "baseball.fill",   colorName: "black",  shopItemId: AvatarShopIDs.cap),
-        AvatarItem(name: "Korona 👑",          layer: .hat,       symbol: "crown.fill",      colorName: "yellow", shopItemId: AvatarShopIDs.crown),
-        AvatarItem(name: "Okulary",           layer: .accessory, symbol: "eyeglasses",      colorName: "black",  shopItemId: AvatarShopIDs.glasses),
-        AvatarItem(name: "Trofeum",           layer: .accessory, symbol: "trophy.fill",     colorName: "orange", shopItemId: AvatarShopIDs.sword),
-    ]
+        AvatarItem(id: AvatarShopIDs.itemID(4),  name: "Niebieska bluza",   layer: .shirt,     symbol: "tshirt.fill",     colorName: "blue",   shopItemId: AvatarShopIDs.blueShirt),
+        AvatarItem(id: AvatarShopIDs.itemID(5),  name: "Czerwona koszulka", layer: .shirt,     symbol: "tshirt.fill",     colorName: "red",    shopItemId: AvatarShopIDs.redShirt),
+        AvatarItem(id: AvatarShopIDs.itemID(6),  name: "Fioletowa bluza",   layer: .shirt,     symbol: "tshirt.fill",     colorName: "purple", shopItemId: AvatarShopIDs.purpleShirt),
+        AvatarItem(id: AvatarShopIDs.itemID(7),  name: "Czarne spodnie",    layer: .pants,     symbol: "figure.walk",     colorName: "black",  shopItemId: AvatarShopIDs.blackPants),
+        AvatarItem(id: AvatarShopIDs.itemID(8),  name: "Niebieskie jeansy", layer: .pants,     symbol: "figure.walk",     colorName: "blue",   shopItemId: AvatarShopIDs.blueJeans),
+        AvatarItem(id: AvatarShopIDs.itemID(9),  name: "Białe buty",        layer: .shoes,     symbol: "shoeprints.fill", colorName: "white",  shopItemId: AvatarShopIDs.whiteShoes),
+        AvatarItem(id: AvatarShopIDs.itemID(10), name: "Czerwone buty",     layer: .shoes,     symbol: "shoeprints.fill", colorName: "red",    shopItemId: AvatarShopIDs.redShoes),
+        AvatarItem(id: AvatarShopIDs.itemID(11), name: "Czapka z daszkiem", layer: .hat,       symbol: "baseball.fill",   colorName: "black",  shopItemId: AvatarShopIDs.cap),
+        AvatarItem(id: AvatarShopIDs.itemID(12), name: "Korona 👑",          layer: .hat,       symbol: "crown.fill",      colorName: "yellow", shopItemId: AvatarShopIDs.crown),
+        AvatarItem(id: AvatarShopIDs.itemID(13), name: "Okulary",           layer: .accessory, symbol: "eyeglasses",      colorName: "black",  shopItemId: AvatarShopIDs.glasses),
+        AvatarItem(id: AvatarShopIDs.itemID(14), name: "Trofeum",           layer: .accessory, symbol: "trophy.fill",     colorName: "orange", shopItemId: AvatarShopIDs.sword),
+    ] + extras + rewards
 }
 
 // MARK: - ID przedmiotów sklepowych awatara (alias dla zgodności wstecznej)
