@@ -59,6 +59,181 @@ extension Achievement {
 
 // MARK: - Design system
 
+struct GameHUD: View {
+    @ObservedObject var vm: AppViewModel
+    var accent: Color
+
+    var body: some View {
+        HStack(spacing: 10) {
+            ZStack {
+                Circle().stroke(accent.opacity(0.2), lineWidth: 4)
+                Circle()
+                    .trim(from: 0, to: vm.isMasterLevel ? 1 : vm.levelProgress)
+                    .stroke(
+                        LinearGradient(colors: [accent, accent.opacity(0.6)],
+                                       startPoint: .topLeading, endPoint: .bottomTrailing),
+                        style: StrokeStyle(lineWidth: 4, lineCap: .round)
+                    )
+                    .rotationEffect(.degrees(-90))
+                    .animation(.spring(response: 0.6, dampingFraction: 0.8), value: vm.levelProgress)
+                Text("\(vm.level)")
+                    .font(.system(size: 15, weight: .black, design: .rounded))
+                    .contentTransition(.numericText())
+            }
+            .frame(width: 40, height: 40)
+
+            VStack(alignment: .leading, spacing: 4) {
+                hudBar(value: Double(vm.playerHP) / 100,
+                       color: vm.playerHP < 30 ? .red : .green,
+                       icon: "heart.fill",
+                       text: "\(vm.playerHP)")
+                hudBar(value: vm.isMasterLevel ? 1 : vm.levelProgress,
+                       color: .blue,
+                       icon: "bolt.fill",
+                       text: vm.isMasterLevel ? "MAX" : "\(Int(Double(vm.xpForNextLevel) * vm.levelProgress))/\(vm.xpForNextLevel)")
+            }
+
+            hudChip(icon: "🪙", text: "\(vm.gold)", color: .yellow)
+                .animation(.snappy, value: vm.gold)
+            hudChip(icon: "🔥", text: "\(vm.streak)", color: .orange)
+                .animation(.snappy, value: vm.streak)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 8)
+        .background(.ultraThinMaterial, ignoresSafeAreaEdges: .top)
+        .overlay(alignment: .bottom) { Divider() }
+    }
+
+    private func hudBar(value: Double, color: Color, icon: String, text: String) -> some View {
+        HStack(spacing: 6) {
+            Image(systemName: icon)
+                .font(.system(size: 10, weight: .bold))
+                .foregroundStyle(color)
+                .frame(width: 12)
+            GeometryReader { geo in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Color(.systemFill))
+                    Capsule()
+                        .fill(color.gradient)
+                        .frame(width: geo.size.width * CGFloat(max(0, min(1, value))))
+                        .animation(.spring(response: 0.5), value: value)
+                }
+            }
+            .frame(height: 8)
+            Text(text)
+                .font(.system(size: 10, weight: .bold))
+                .monospacedDigit()
+                .foregroundStyle(.secondary)
+                .frame(width: 46, alignment: .trailing)
+        }
+    }
+
+    private func hudChip(icon: String, text: String, color: Color) -> some View {
+        HStack(spacing: 4) {
+            Text(icon).font(.system(size: 13))
+            Text(text)
+                .font(.system(size: 13, weight: .heavy, design: .rounded))
+                .contentTransition(.numericText())
+        }
+        .padding(.horizontal, 9)
+        .padding(.vertical, 5)
+        .background(Capsule().fill(color.opacity(0.14)))
+    }
+}
+
+struct TitleScreenView: View {
+    let name: String
+    let level: Int
+    let streak: Int
+    let onStart: () -> Void
+
+    @State private var appear = false
+    @State private var float = false
+    @State private var blink = false
+
+    var body: some View {
+        ZStack {
+            LinearGradient(
+                colors: [Color(red: 0.07, green: 0.09, blue: 0.25),
+                         Color(red: 0.32, green: 0.12, blue: 0.50),
+                         Color(red: 0.90, green: 0.40, blue: 0.30)],
+                startPoint: .top, endPoint: .bottom
+            )
+            .ignoresSafeArea()
+
+            SparkleField(color: .white)
+                .ignoresSafeArea()
+
+            VStack(spacing: 18) {
+                Spacer()
+
+                Text("🧹")
+                    .font(.system(size: 96))
+                    .rotationEffect(.degrees(float ? 8 : -8))
+                    .offset(y: float ? -10 : 10)
+                    .shadow(color: Color.yellow.opacity(0.6), radius: 24)
+                    .animation(.easeInOut(duration: 2).repeatForever(autoreverses: true), value: float)
+
+                VStack(spacing: 4) {
+                    Text("MISTRZ")
+                        .font(.system(size: 22, weight: .heavy, design: .rounded))
+                        .tracking(8)
+                        .foregroundStyle(Color.white.opacity(0.85))
+                    Text("CZYSTOŚCI")
+                        .font(.system(size: 46, weight: .black, design: .rounded))
+                        .foregroundStyle(LinearGradient(colors: [.yellow, .orange],
+                                                        startPoint: .top, endPoint: .bottom))
+                        .shadow(color: Color.orange.opacity(0.6), radius: 12)
+                }
+
+                Text("Zamień sprzątanie w grę")
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(Color.white.opacity(0.75))
+
+                Spacer()
+
+                VStack(spacing: 10) {
+                    Text("Witaj, \(name)!")
+                        .font(.title3.weight(.bold))
+                        .foregroundStyle(Color.white)
+                    HStack(spacing: 10) {
+                        titleChip("⭐️ Poziom \(level)")
+                        titleChip("🔥 Seria \(streak) tyg.")
+                    }
+                }
+
+                Text("DOTKNIJ, ABY ZACZĄĆ")
+                    .font(.footnote.weight(.heavy))
+                    .tracking(3)
+                    .foregroundStyle(Color.white)
+                    .opacity(blink ? 1 : 0.35)
+                    .animation(.easeInOut(duration: 0.9).repeatForever(autoreverses: true), value: blink)
+                    .padding(.bottom, 50)
+            }
+            .opacity(appear ? 1 : 0)
+            .scaleEffect(appear ? 1 : 0.92)
+            .animation(.easeOut(duration: 0.8), value: appear)
+        }
+        .contentShape(Rectangle())
+        .onTapGesture { onStart() }
+        .onAppear {
+            appear = true
+            float = true
+            blink = true
+        }
+    }
+
+    private func titleChip(_ text: String) -> some View {
+        Text(text)
+            .font(.footnote.weight(.bold))
+            .foregroundStyle(Color.white)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 6)
+            .background(Capsule().fill(Color.white.opacity(0.15)))
+            .overlay(Capsule().strokeBorder(Color.white.opacity(0.2), lineWidth: 1))
+    }
+}
+
 struct PulseRing: View {
     var color: Color
     @State private var animate = false

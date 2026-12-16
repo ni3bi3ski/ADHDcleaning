@@ -29,7 +29,7 @@ struct TasksTabView: View {
                 ConfettiBurst(trigger: vm.todayTasksCompleted)
                     .padding(.top, 140)
             }
-            .navigationTitle("Zadania")
+            .navigationTitle("Questy")
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -81,7 +81,7 @@ struct TasksTabView: View {
             .frame(width: 78, height: 78)
 
             VStack(alignment: .leading, spacing: 4) {
-                Text("Dzisiaj")
+                Text("Misje dnia")
                     .font(.title3.weight(.bold))
                 Text("\(done) z \(daily.count) zadań dziennych")
                     .font(.subheadline)

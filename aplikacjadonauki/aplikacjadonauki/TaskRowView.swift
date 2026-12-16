@@ -10,8 +10,19 @@ struct TaskRowView: View {
 
     private var tint: Color { category.swiftUIColor }
 
+    private var rarity: (name: String, color: Color, icon: String) {
+        switch difficulty {
+        case .easy:   return ("Zwykłe", .green, "circle.fill")
+        case .medium: return ("Rzadkie", .blue, "diamond.fill")
+        case .hard:   return ("Epickie", .purple, "star.fill")
+        }
+    }
+
     var body: some View {
-        Button(action: onToggle) {
+        Button {
+            if !isDone { SoundManager.shared.playCoin() }
+            onToggle()
+        } label: {
             HStack(spacing: 14) {
                 checkbox
 
@@ -27,7 +38,8 @@ struct TaskRowView: View {
                         Image(systemName: category.icon)
                         Text(category.rawValue)
                         Text("·")
-                        Text("\(difficulty.icon) \(difficulty.rawValue)")
+                        Image(systemName: rarity.icon).foregroundStyle(rarity.color)
+                        Text(rarity.name).foregroundStyle(rarity.color)
                     }
                     .font(.caption2)
                     .foregroundStyle(.secondary)
@@ -47,7 +59,7 @@ struct TaskRowView: View {
                         .padding(.vertical, 5)
                         .background(
                             Capsule().fill(
-                                LinearGradient(colors: [tint, tint.opacity(0.7)],
+                                LinearGradient(colors: [rarity.color, rarity.color.opacity(0.7)],
                                                startPoint: .leading, endPoint: .trailing)
                             )
                         )
@@ -88,15 +100,15 @@ struct TaskRowView: View {
             .fill(isDone ? Color.green.opacity(0.07) : Color(.secondarySystemGroupedBackground))
             .overlay(alignment: .leading) {
                 Capsule()
-                    .fill(isDone ? Color.green.opacity(0.5) : tint)
+                    .fill(isDone ? Color.green.opacity(0.5) : rarity.color)
                     .frame(width: 4)
                     .padding(.vertical, 12)
                     .padding(.leading, 6)
             }
             .overlay(
                 RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .strokeBorder(tint.opacity(isDone ? 0 : 0.14), lineWidth: 1)
+                    .strokeBorder(rarity.color.opacity(isDone ? 0 : (difficulty == .hard ? 0.55 : 0.2)), lineWidth: difficulty == .hard ? 1.5 : 1)
             )
-            .shadow(color: Color.black.opacity(isDone ? 0 : 0.06), radius: 8, x: 0, y: 3)
+            .shadow(color: isDone ? Color.clear : (difficulty == .hard ? Color.purple.opacity(0.28) : Color.black.opacity(0.06)), radius: difficulty == .hard ? 12 : 8, x: 0, y: 3)
     }
 }

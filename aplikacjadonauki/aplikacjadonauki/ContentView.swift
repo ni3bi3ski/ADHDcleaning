@@ -4,6 +4,7 @@ struct ContentView: View {
     @StateObject private var vm       = AppViewModel()
     @StateObject private var settings = SettingsStore()
     @State private var selectedTab    = 0
+    @State private var showTitle      = true
 
     var body: some View {
         TabView(selection: $selectedTab) {
@@ -12,7 +13,7 @@ struct ContentView: View {
                 .tag(0)
 
             TasksTabView(vm: vm)
-                .tabItem { Label("Zadania", systemImage: "checklist") }
+                .tabItem { Label("Questy", systemImage: "flag.fill") }
                 .tag(1)
 
             StatsTabView(vm: vm)
@@ -29,6 +30,9 @@ struct ContentView: View {
         }
         .tint(settings.colorFor(settings.accentColorName))
         .fontDesign(.rounded)
+        .safeAreaInset(edge: .top, spacing: 0) {
+            GameHUD(vm: vm, accent: settings.colorFor(settings.accentColorName))
+        }
         .overlay(alignment: .top) {
             GainPopOverlay(experience: vm.experience, gold: vm.gold)
                 .padding(.top, 120)
@@ -63,6 +67,21 @@ struct ContentView: View {
             }
         }
         .animation(.easeInOut(duration: 0.3), value: vm.showLevelUpBanner)
+        .overlay {
+            if showTitle {
+                TitleScreenView(
+                    name: vm.profile.name,
+                    level: vm.level,
+                    streak: vm.streak,
+                    onStart: {
+                        SoundManager.shared.playMagic()
+                        withAnimation(.easeInOut(duration: 0.5)) { showTitle = false }
+                    }
+                )
+                .transition(.opacity)
+                .zIndex(20)
+            }
+        }
     }
 }
 
