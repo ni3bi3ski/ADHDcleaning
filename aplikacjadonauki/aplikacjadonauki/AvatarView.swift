@@ -638,25 +638,183 @@ enum RaceSprites {
     ]
 }
 
+// MARK: - Klatki animacji ras
+extension RaceSprites {
+    static let dwarfBeardTop: [String] = [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "....bbb..bbb....",
+        ".....bbbbbb.....",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+    ]
+    static let dwarfBeardTip: [String] = [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "......bbbb......",
+        ".......bb.......",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+    ]
+    static let orcBrows: [String] = [
+        "................",
+        "................",
+        "................",
+        "................",
+        ".....dd..dd.....",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+    ]
+    static let orcTusks: [String] = [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "......w..w......",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+    ]
+    static let tritonFinL: [String] = [
+        "................",
+        "................",
+        "................",
+        "..f.............",
+        "..ff............",
+        "..ff............",
+        "...f............",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+    ]
+    static let tritonFinR: [String] = [
+        "................",
+        "................",
+        "................",
+        ".............f..",
+        "............ff..",
+        "............ff..",
+        "............f...",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+    ]
+    static let tritonGills: [String] = [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        ".....g....g.....",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+    ]
+}
+
 private func drawRaceFeatures(_ ctx: inout GraphicsContext, race: PlayerRace?, skin: Color, hair: Color,
-                              origin: CGPoint, unit: CGFloat, bob: Int) {
+                              origin: CGPoint, unit: CGFloat, bob: Int,
+                              t: Double, animate: Bool, mood: AvatarMood) {
     guard let race else { return }
     switch race {
     case .human:
         break
     case .elf:
+        // Uszy: drgają co kilka sekund, unoszą się ze szczęścia i opadają ze smutku
+        var lift = 0
+        if mood == .happy {
+            lift = -1
+        } else if mood == .sad {
+            lift = 1
+        } else if animate && t.truncatingRemainder(dividingBy: 4.2) < 0.25 {
+            lift = -1
+        }
         drawPixels(&ctx, rows: RaceSprites.elfEars, palette: ["s": skin],
-                   origin: origin, unit: unit, bob: bob)
+                   origin: origin, unit: unit, bob: bob + lift)
     case .dwarf:
-        drawPixels(&ctx, rows: RaceSprites.dwarfBeard, palette: ["b": hair],
+        // Broda: czubek kołysze się na boki
+        let swayFrames = [0, 1, 0, -1]
+        let sway = (animate && mood == .normal) ? swayFrames[Int(t * 1.2) % 4] : 0
+        drawPixels(&ctx, rows: RaceSprites.dwarfBeardTop, palette: ["b": hair],
                    origin: origin, unit: unit, bob: bob)
+        let tipOrigin = CGPoint(x: origin.x + CGFloat(sway) * unit, y: origin.y)
+        drawPixels(&ctx, rows: RaceSprites.dwarfBeardTip, palette: ["b": hair],
+                   origin: tipOrigin, unit: unit, bob: bob)
     case .orc:
-        drawPixels(&ctx, rows: RaceSprites.orcFace,
-                   palette: ["d": pixelShade(skin, 0.6), "w": pc(0.97, 0.96, 0.90)],
-                   origin: origin, unit: unit, bob: bob)
+        // Warczenie co 5 sekund: brwi opadają, kły wysuwają się w górę
+        let growl = animate && t.truncatingRemainder(dividingBy: 5.0) < 0.5
+        let browDrop: CGFloat = (growl || mood == .sad) ? unit : 0
+        let tuskLift: CGFloat = growl ? unit : 0
+        drawPixels(&ctx, rows: RaceSprites.orcBrows, palette: ["d": pixelShade(skin, 0.6)],
+                   origin: CGPoint(x: origin.x, y: origin.y + browDrop), unit: unit, bob: bob)
+        drawPixels(&ctx, rows: RaceSprites.orcTusks, palette: ["w": pc(0.97, 0.96, 0.90)],
+                   origin: CGPoint(x: origin.x, y: origin.y - tuskLift), unit: unit, bob: bob)
     case .triton:
-        drawPixels(&ctx, rows: RaceSprites.tritonFins,
-                   palette: ["f": pixelShade(skin, 0.8), "g": pixelShade(skin, 0.65)],
+        // Płetwy trzepoczą, skrzela pulsują
+        var spread: CGFloat = animate ? CGFloat(Int(t * 2) % 2) * unit : 0
+        if mood == .happy { spread = unit }
+        let gillShade: CGFloat = (animate && Int(t) % 2 == 1) ? 0.8 : 0.62
+        drawPixels(&ctx, rows: RaceSprites.tritonFinL, palette: ["f": pixelShade(skin, 0.8)],
+                   origin: CGPoint(x: origin.x - spread, y: origin.y), unit: unit, bob: bob)
+        drawPixels(&ctx, rows: RaceSprites.tritonFinR, palette: ["f": pixelShade(skin, 0.8)],
+                   origin: CGPoint(x: origin.x + spread, y: origin.y), unit: unit, bob: bob)
+        drawPixels(&ctx, rows: RaceSprites.tritonGills, palette: ["g": pixelShade(skin, gillShade)],
                    origin: origin, unit: unit, bob: bob)
     }
 }
@@ -753,7 +911,8 @@ struct PixelAvatarSprite: View {
             }
 
             drawRaceFeatures(&ctx, race: race, skin: skinColor, hair: hairColor,
-                             origin: origin, unit: unit, bob: bob)
+                             origin: origin, unit: unit, bob: bob,
+                             t: t, animate: animate, mood: mood)
 
             drawPixels(&ctx, rows: hairRows(equipped[.hair]),
                        palette: ["h": hairColor, "H": pixelShade(hairColor, 1.35)],
