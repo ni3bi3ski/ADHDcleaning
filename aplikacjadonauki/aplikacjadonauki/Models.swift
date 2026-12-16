@@ -898,4 +898,5 @@ struct SyncPayload: Codable, Sendable {
     var shopItems: [ShopItem]
     var profile: PlayerProfile
     var weeklyChallenge: WeeklyChallenge?
+    var game: GameSnapshot? = nil
 }

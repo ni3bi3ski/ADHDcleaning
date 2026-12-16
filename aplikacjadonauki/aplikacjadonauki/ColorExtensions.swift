@@ -1371,6 +1371,8 @@ struct GameLayer: ViewModifier {
             .onChange(of: missionTrigger) { _, _ in game.refreshMissions(vm: vm) }
             .onChange(of: widgetTrigger) { _, _ in WidgetBridge.update(vm: vm, game: game) }
             .onChange(of: vm.focusTimerActive) { _, isOn in game.focusChanged(isOn, vm: vm) }
+            .onChange(of: game.chests) { _, _ in vm.saveToCloud() }
+            .onChange(of: game.lastClaim) { _, _ in vm.saveToCloud() }
             .onChange(of: vm.showLevelUpBanner) { _, isOn in
                 if isOn { GameAudio.shared.play(.levelUp) }
             }

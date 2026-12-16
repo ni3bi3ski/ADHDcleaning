@@ -888,7 +888,8 @@ final class AppViewModel: ObservableObject {
             gold: gold, playerHP: playerHP, lastResetDate: lastResetDate,
             lastDailyReset: lastDailyReset, dailyStats: dailyStats,
             weekHistory: weekHistory, achievements: achievements,
-            shopItems: shopItems, profile: profile, weeklyChallenge: weeklyChallenge
+            shopItems: shopItems, profile: profile, weeklyChallenge: weeklyChallenge,
+            game: GameStore.shared.snapshot()
         )
     }
 
@@ -906,6 +907,7 @@ final class AppViewModel: ObservableObject {
         shopItems      = p.shopItems
         profile        = p.profile
         weeklyChallenge = p.weeklyChallenge
+        if let g = p.game { GameStore.shared.apply(g) }
     }
 
     // MARK: - Powiadomienia

@@ -1,10 +1,149 @@
 import Foundation
+import SwiftUI
+import Combine
+import FirebaseAuth
+import FirebaseFirestore
 
-/// Lokalny zapis kopii zapasowej. Brak sieci, brak kont, brak serwera.
-/// Źródłem prawdy pozostaje UserDefaults (AppViewModel); ten plik to dodatkowy backup JSON
-/// w Application Support oraz logika merge do importu.
-class CloudSyncManager {
+// MARK: - Migawka stanu gry (skrzynie, nagroda dzienna, samouczek)
+struct GameSnapshot: Codable, Sendable {
+    var chests: [String: Int]
+    var claimedCount: Int
+    var lastClaim: String
+    var tutorialDone: Bool
+    var welcomeChestGiven: Bool
+    var santaHat: Bool
+}
+
+extension GameStore {
+    func snapshot() -> GameSnapshot {
+        GameSnapshot(chests: chests,
+                     claimedCount: claimedCount,
+                     lastClaim: lastClaim,
+                     tutorialDone: tutorialDone,
+                     welcomeChestGiven: welcomeChestGiven,
+                     santaHat: UserDefaults.standard.bool(forKey: "game.santaHat"))
+    }
+
+    func apply(_ s: GameSnapshot) {
+        chests = s.chests
+        claimedCount = s.claimedCount
+        lastClaim = s.lastClaim
+        tutorialDone = s.tutorialDone
+        welcomeChestGiven = s.welcomeChestGiven
+        UserDefaults.standard.set(s.santaHat, forKey: "game.santaHat")
+    }
+}
+
+// MARK: - Konto synchronizacji (Firebase Auth)
+@MainActor
+final class AuthManager: ObservableObject {
+    static let shared = AuthManager()
+
+    @Published var email: String? = nil
+    @Published var busy = false
+    @Published var message: String? = nil
+    @Published var lastSync: Date? = nil
+
+    private var handle: AuthStateDidChangeListenerHandle?
+
+    private init() {
+        email = Auth.auth().currentUser?.email
+        handle = Auth.auth().addStateDidChangeListener { [weak self] _, user in
+            Task { @MainActor in self?.email = user?.email }
+        }
+    }
+
+    func signIn(email: String, password: String, vm: AppViewModel) {
+        perform(vm: vm, success: "Zalogowano. Pobieram postęp…") {
+            _ = try await Auth.auth().signIn(withEmail: email, password: password)
+        }
+    }
+
+    func register(email: String, password: String, vm: AppViewModel) {
+        perform(vm: vm, success: "Konto założone. Wysyłam postęp do chmury…") {
+            _ = try await Auth.auth().createUser(withEmail: email, password: password)
+        }
+    }
+
+    func resetPassword(email: String) {
+        let address = email.trimmingCharacters(in: .whitespaces)
+        guard !address.isEmpty else { message = "Wpisz najpierw adres e-mail."; return }
+        Task {
+            do {
+                try await Auth.auth().sendPasswordReset(withEmail: address)
+                message = "Wysłałem link do zmiany hasła na \(address)."
+            } catch {
+                message = Self.describe(error)
+            }
+        }
+    }
+
+    func signOut(vm: AppViewModel) {
+        do {
+            try Auth.auth().signOut()
+            message = "Wylogowano. Postęp zostaje na tym urządzeniu."
+            vm.loadFromCloud()
+        } catch {
+            message = Self.describe(error)
+        }
+    }
+
+    private func perform(vm: AppViewModel, success: String, _ action: @escaping @MainActor () async throws -> Void) {
+        busy = true
+        message = nil
+        Task {
+            do {
+                try await action()
+                CloudSyncManager.resetStamp()
+                vm.loadFromCloud()
+                message = success
+            } catch {
+                message = Self.describe(error)
+            }
+            busy = false
+        }
+    }
+
+    private static func describe(_ error: Error) -> String {
+        let ns = error as NSError
+        if let code = AuthErrorCode.Code(rawValue: ns.code) {
+            switch code {
+            case .invalidEmail:       return "Niepoprawny adres e-mail."
+            case .emailAlreadyInUse:  return "Ten e-mail ma już konto. Użyj „Zaloguj”."
+            case .weakPassword:       return "Hasło jest za słabe (min. 6 znaków)."
+            case .wrongPassword, .invalidCredential, .userNotFound:
+                return "Zły e-mail lub hasło."
+            case .networkError:       return "Brak połączenia z internetem."
+            case .tooManyRequests:    return "Za dużo prób. Spróbuj za chwilę."
+            default:                  break
+            }
+        }
+        return ns.localizedDescription
+    }
+}
+
+// MARK: - Synchronizacja (Firestore + lokalna kopia). Zasada: ostatnia zmiana wygrywa.
+final class CloudSyncManager: @unchecked Sendable {
     private let queue = DispatchQueue(label: "local.backup", qos: .utility)
+    private var listener: ListenerRegistration?
+    private var uploadWork: DispatchWorkItem?
+    private var pending: SyncPayload?
+    private var adoptionUntil = Date.distantPast
+    private var remoteStamp: Double = 0
+    private var lastSeen: Double = 0
+    private var ready = false
+    private var loadDone = false
+
+    private static let stampKey = "sync.localStamp"
+
+    private var localStamp: Double {
+        get { UserDefaults.standard.double(forKey: Self.stampKey) }
+        set { UserDefaults.standard.set(newValue, forKey: Self.stampKey) }
+    }
+
+    static func resetStamp() {
+        UserDefaults.standard.set(0.0, forKey: stampKey)
+    }
 
     private var fileURL: URL? {
         guard let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else { return nil }
@@ -12,7 +151,25 @@ class CloudSyncManager {
         return dir.appendingPathComponent("backup.json")
     }
 
+    private var docRef: DocumentReference? {
+        guard let uid = Auth.auth().currentUser?.uid else { return nil }
+        return Firestore.firestore().collection("users").document(uid).collection("data").document("state")
+    }
+
+    // MARK: Zapis
     func save(_ payload: SyncPayload) {
+        writeBackup(payload)
+        guard Auth.auth().currentUser != nil, loadDone else { return }
+        if Date() < adoptionUntil { return }
+        localStamp = Date().timeIntervalSince1970
+        if ready {
+            scheduleUpload(payload)
+        } else {
+            pending = payload
+        }
+    }
+
+    private func writeBackup(_ payload: SyncPayload) {
         guard let url = fileURL,
               let data = try? JSONEncoder().encode(payload) else { return }
         queue.async {
@@ -24,66 +181,176 @@ class CloudSyncManager {
         }
     }
 
-    func load() async -> SyncPayload? {
+    private func readBackup() -> SyncPayload? {
         guard let url = fileURL,
               let data = try? Data(contentsOf: url) else { return nil }
         return try? JSONDecoder().decode(SyncPayload.self, from: data)
     }
 
-    func startListening(onChange: @escaping (SyncPayload) -> Void) {}
-    func stopListening() {}
+    private func scheduleUpload(_ payload: SyncPayload) {
+        uploadWork?.cancel()
+        let stamp = localStamp
+        let work = DispatchWorkItem { [weak self] in self?.upload(payload, stamp: stamp) }
+        uploadWork = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2, execute: work)
+    }
 
+    private func upload(_ payload: SyncPayload, stamp: Double) {
+        guard let ref = docRef,
+              let data = try? JSONEncoder().encode(payload),
+              let json = String(data: data, encoding: .utf8) else { return }
+        lastSeen = max(lastSeen, stamp)
+        ref.setData(["json": json, "stamp": stamp, "platform": "ios"]) { error in
+            if error == nil {
+                Task { @MainActor in AuthManager.shared.lastSync = Date() }
+            }
+        }
+    }
+
+    private func becameReady() {
+        ready = true
+        if let p = pending {
+            pending = nil
+            if localStamp > remoteStamp { scheduleUpload(p) }
+        }
+    }
+
+    // MARK: Odczyt
+    private func decode(_ dict: [String: Any]?) -> (payload: SyncPayload, stamp: Double)? {
+        guard let dict,
+              let json = dict["json"] as? String,
+              let data = json.data(using: .utf8),
+              let payload = try? JSONDecoder().decode(SyncPayload.self, from: data) else { return nil }
+        return (payload, (dict["stamp"] as? Double) ?? 0)
+    }
+
+    func load() async -> SyncPayload? {
+        loadDone = false
+        ready = false
+        defer { loadDone = true }
+        if let ref = docRef {
+            do {
+                let snap = try await ref.getDocument()
+                let fromServer = !snap.metadata.isFromCache
+                if snap.exists, let result = decode(snap.data()) {
+                    remoteStamp = result.stamp
+                    lastSeen = result.stamp
+                    if fromServer { ready = true }
+                    return result.payload
+                }
+                if fromServer {
+                    remoteStamp = 0
+                    lastSeen = 0
+                    ready = true
+                    return nil
+                }
+            } catch {
+                // brak sieci: korzystamy z lokalnej kopii
+            }
+        }
+        remoteStamp = 0
+        return readBackup()
+    }
+
+    // MARK: Nasłuchiwanie zmian z innych urządzeń
+    func startListening(onChange: @escaping (SyncPayload) -> Void) {
+        listener?.remove()
+        listener = nil
+        guard let ref = docRef else { return }
+        listener = ref.addSnapshotListener { [weak self] snap, _ in
+            guard let self, let snap, snap.exists, !snap.metadata.hasPendingWrites else { return }
+            if !snap.metadata.isFromCache && !self.ready { self.becameReady() }
+            guard let result = self.decode(snap.data()), result.stamp > self.lastSeen else { return }
+            self.lastSeen = result.stamp
+            self.remoteStamp = result.stamp
+            onChange(result.payload)
+        }
+    }
+
+    func stopListening() {
+        listener?.remove()
+        listener = nil
+    }
+
+    // MARK: Łączenie: wygrywa nowsza zmiana
     func merge(local: SyncPayload, remote: SyncPayload) -> SyncPayload {
-        SyncPayload(
-            tasks: remote.lastResetDate > local.lastResetDate ? remote.tasks : local.tasks,
-            experience: max(local.experience, remote.experience),
-            streak: max(local.streak, remote.streak),
-            gold: max(local.gold, remote.gold),
-            playerHP: max(local.playerHP, remote.playerHP),
-            lastResetDate: max(local.lastResetDate, remote.lastResetDate),
-            lastDailyReset: max(local.lastDailyReset, remote.lastDailyReset),
-            dailyStats: local.dailyStats,
-            weekHistory: local.weekHistory,
-            achievements: mergeAchievements(local: local.achievements, remote: remote.achievements),
-            shopItems: local.shopItems,
-            profile: mergeProfile(local: local.profile, remote: remote.profile),
-            weeklyChallenge: local.weeklyChallenge
-        )
+        guard Auth.auth().currentUser != nil, remoteStamp > localStamp else { return local }
+        adoptionUntil = Date().addingTimeInterval(4)
+        localStamp = remoteStamp
+        return remote
     }
+}
 
-    private func mergeAchievements(local: [Achievement], remote: [Achievement]) -> [Achievement] {
-        local.map { localAch in
-            if let remoteAch = remote.first(where: { $0.id == localAch.id }),
-               remoteAch.isUnlocked { return remoteAch }
-            return localAch
+// MARK: - Ustawienia: sekcja synchronizacji
+struct AccountSyncSection: View {
+    @ObservedObject var vm: AppViewModel
+    @ObservedObject private var auth = AuthManager.shared
+    @State private var email = ""
+    @State private var password = ""
+
+    var body: some View {
+        Section {
+            if let mail = auth.email {
+                HStack {
+                    Label("Zalogowano", systemImage: "icloud.fill")
+                    Spacer()
+                    Text(mail).foregroundStyle(.secondary).lineLimit(1)
+                }
+                if let last = auth.lastSync {
+                    HStack {
+                        Label("Ostatnia synchronizacja", systemImage: "clock.arrow.circlepath")
+                        Spacer()
+                        Text(last, style: .time).foregroundStyle(.secondary)
+                    }
+                }
+                Button {
+                    vm.loadFromCloud()
+                    vm.saveToCloud()
+                } label: {
+                    Label("Synchronizuj teraz", systemImage: "arrow.triangle.2.circlepath")
+                }
+                Button(role: .destructive) {
+                    auth.signOut(vm: vm)
+                } label: {
+                    Label("Wyloguj", systemImage: "rectangle.portrait.and.arrow.right")
+                }
+            } else {
+                TextField("E-mail", text: $email)
+                    .textContentType(.emailAddress)
+                    .keyboardType(.emailAddress)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                SecureField("Hasło (min. 6 znaków)", text: $password)
+                    .textContentType(.password)
+                Button {
+                    auth.signIn(email: email.trimmingCharacters(in: .whitespaces), password: password, vm: vm)
+                } label: {
+                    Label("Zaloguj", systemImage: "person.fill.checkmark")
+                }
+                .disabled(email.isEmpty || password.isEmpty || auth.busy)
+                Button {
+                    auth.register(email: email.trimmingCharacters(in: .whitespaces), password: password, vm: vm)
+                } label: {
+                    Label("Załóż konto", systemImage: "person.badge.plus")
+                }
+                .disabled(email.isEmpty || password.count < 6 || auth.busy)
+                Button("Nie pamiętam hasła") {
+                    auth.resetPassword(email: email)
+                }
+                .font(.footnote)
+            }
+            if auth.busy {
+                ProgressView()
+            }
+            if let message = auth.message {
+                Text(message)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+        } header: {
+            Text("Synchronizacja")
+        } footer: {
+            Text("Zaloguj się tym samym kontem na iPhonie, iPadzie i Macu. Wygrywa najnowsza zmiana. Przy pierwszym logowaniu dane z chmury zastępują dane na tym urządzeniu.")
         }
-    }
-
-    private func mergeProfile(local: PlayerProfile, remote: PlayerProfile) -> PlayerProfile {
-        PlayerProfile(
-            name: local.name,
-            avatarEmoji: local.avatarEmoji,
-            totalTasksCompleted: max(local.totalTasksCompleted, remote.totalTasksCompleted),
-            totalGoldEarned: max(local.totalGoldEarned, remote.totalGoldEarned),
-            challengesCompleted: max(local.challengesCompleted, remote.challengesCompleted),
-            kitchenTasksCompleted: max(local.kitchenTasksCompleted, remote.kitchenTasksCompleted),
-            bathroomTasksCompleted: max(local.bathroomTasksCompleted, remote.bathroomTasksCompleted),
-            stats: mergeStats(local: local.stats, remote: remote.stats),
-            pointsToAllocate: max(local.pointsToAllocate, remote.pointsToAllocate),
-            inventory: local.inventory,
-            pets: local.pets,
-            playerClass: local.playerClass,
-            skills: mergeSkills(local: local.skills, remote: remote.skills)
-        )
-    }
-
-    private func mergeStats(local: [PlayerStat: Int], remote: [PlayerStat: Int]) -> [PlayerStat: Int] {
-        PlayerStat.allCases.reduce(into: local) { merged, stat in
-            merged[stat] = max(local[stat, default: 1], remote[stat, default: 1])
-        }
-    }
-
-    private func mergeSkills(local: Set<String>, remote: Set<String>) -> Set<String> {
-        local.union(remote)
     }
 }
