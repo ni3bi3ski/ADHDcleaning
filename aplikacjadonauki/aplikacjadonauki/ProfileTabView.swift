@@ -30,6 +30,7 @@ struct ProfileTabView: View {
                     moodSection
                     shopButton
                     settingsButton
+                    editProfileButton
                     dangerZone
                 }
                 .padding(.vertical, 12)
@@ -552,6 +553,28 @@ struct ProfileTabView: View {
                 Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
             }
             .card(accent: .gray)
+        }
+        .buttonStyle(PressableStyle())
+        .padding(.horizontal)
+    }
+
+    // MARK: - Edycja profilu
+    private var editProfileButton: some View {
+        Button { showEditProfile = true } label: {
+            HStack(spacing: 14) {
+                Image(systemName: "pencil")
+                    .font(.title3)
+                    .foregroundColor(.white)
+                    .frame(width: 46, height: 46)
+                    .background(Circle().fill(accent.gradient))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Edytuj profil").font(.headline).foregroundColor(.primary)
+                    Text("Imię, opis, kolor").font(.caption).foregroundStyle(.secondary)
+                }
+                Spacer()
+                Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
+            }
+            .card(accent: accent)
         }
         .buttonStyle(PressableStyle())
         .padding(.horizontal)
