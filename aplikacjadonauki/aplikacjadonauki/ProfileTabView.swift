@@ -29,6 +29,7 @@ struct ProfileTabView: View {
                     petsCard
                     moodSection
                     shopButton
+                    settingsButton
                     dangerZone
                 }
                 .padding(.vertical, 12)
@@ -529,6 +530,28 @@ struct ProfileTabView: View {
                 Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
             }
             .card(accent: .purple)
+        }
+        .buttonStyle(PressableStyle())
+        .padding(.horizontal)
+    }
+
+    // MARK: - Ustawienia
+    private var settingsButton: some View {
+        Button { showSettings = true } label: {
+            HStack(spacing: 14) {
+                Image(systemName: "gearshape.fill")
+                    .font(.title3)
+                    .foregroundColor(.white)
+                    .frame(width: 46, height: 46)
+                    .background(Circle().fill(Color.gray.gradient))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Ustawienia").font(.headline).foregroundColor(.primary)
+                    Text("Synchronizacja, dźwięk, motyw").font(.caption).foregroundStyle(.secondary)
+                }
+                Spacer()
+                Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
+            }
+            .card(accent: .gray)
         }
         .buttonStyle(PressableStyle())
         .padding(.horizontal)
