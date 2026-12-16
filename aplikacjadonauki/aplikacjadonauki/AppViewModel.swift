@@ -903,6 +903,7 @@ final class AppViewModel: ObservableObject {
             let local  = makePayload()
             let merged = cloudSync.merge(local: local, remote: remote)
             applyPayload(merged)
+            ReminderStore.shared.syncAfterCloud(vm: self)
             saveToCloud()
             startCloudListener()
         }
@@ -915,6 +916,7 @@ final class AppViewModel: ObservableObject {
                 let local  = self.makePayload()
                 let merged = self.cloudSync.merge(local: local, remote: remote)
                 self.applyPayload(merged)
+                ReminderStore.shared.syncAfterCloud(vm: self)
             }
         }
     }

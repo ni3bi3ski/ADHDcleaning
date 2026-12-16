@@ -7,9 +7,22 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		5FB89E1630D2F766007717CB /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5F90F35E30D2D747004F513B /* WidgetKit.framework */; };
+		5FB89E1730D2F766007717CB /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C886488D2F4E2F5200DFB910 /* SwiftUI.framework */; };
+		5FB89E2430D2F768007717CB /* PomodoroLiveActivityExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 5FB89E1530D2F766007717CB /* PomodoroLiveActivityExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		C886487F2F4E202F00DFB910 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = C886487E2F4E202F00DFB910 /* FirebaseAuth */; };
 		C88648812F4E202F00DFB910 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = C88648802F4E202F00DFB910 /* FirebaseFirestore */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5FB89E2230D2F768007717CB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C88648192F4DD2D100DFB910 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5FB89E1430D2F766007717CB;
+			remoteInfo = PomodoroLiveActivityExtension;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
 		5F90F37230D2D748004F513B /* Embed Foundation Extensions */ = {
@@ -18,6 +31,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
+				5FB89E2430D2F768007717CB /* PomodoroLiveActivityExtension.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -26,19 +40,57 @@
 
 /* Begin PBXFileReference section */
 		5F90F35E30D2D747004F513B /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		5FB89E1530D2F766007717CB /* PomodoroLiveActivityExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PomodoroLiveActivityExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		C88648212F4DD2D100DFB910 /* aplikacjadonauki.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = aplikacjadonauki.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C886488D2F4E2F5200DFB910 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		5FB89E2730D2F768007717CB /* Exceptions for "PomodoroLiveActivity" folder in "PomodoroLiveActivityExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 5FB89E1430D2F766007717CB /* PomodoroLiveActivityExtension */;
+		};
+		5FB89E2A30D2F7B7007717CB /* Exceptions for "aplikacjadonauki" folder in "aplikacjadonauki" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = C88648202F4DD2D100DFB910 /* aplikacjadonauki */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		5FB89E1830D2F766007717CB /* PomodoroLiveActivity */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				5FB89E2730D2F768007717CB /* Exceptions for "PomodoroLiveActivity" folder in "PomodoroLiveActivityExtension" target */,
+			);
+			path = PomodoroLiveActivity;
+			sourceTree = "<group>";
+		};
 		C88648232F4DD2D100DFB910 /* aplikacjadonauki */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				5FB89E2A30D2F7B7007717CB /* Exceptions for "aplikacjadonauki" folder in "aplikacjadonauki" target */,
+			);
 			path = aplikacjadonauki;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		5FB89E1230D2F766007717CB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5FB89E1730D2F766007717CB /* SwiftUI.framework in Frameworks */,
+				5FB89E1630D2F766007717CB /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C886481E2F4DD2D100DFB910 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -55,6 +107,7 @@
 			isa = PBXGroup;
 			children = (
 				C88648232F4DD2D100DFB910 /* aplikacjadonauki */,
+				5FB89E1830D2F766007717CB /* PomodoroLiveActivity */,
 				C886488A2F4E2F5200DFB910 /* Frameworks */,
 				C88648222F4DD2D100DFB910 /* Products */,
 			);
@@ -64,6 +117,7 @@
 			isa = PBXGroup;
 			children = (
 				C88648212F4DD2D100DFB910 /* aplikacjadonauki.app */,
+				5FB89E1530D2F766007717CB /* PomodoroLiveActivityExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -80,6 +134,28 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		5FB89E1430D2F766007717CB /* PomodoroLiveActivityExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5FB89E2830D2F768007717CB /* Build configuration list for PBXNativeTarget "PomodoroLiveActivityExtension" */;
+			buildPhases = (
+				5FB89E1130D2F766007717CB /* Sources */,
+				5FB89E1230D2F766007717CB /* Frameworks */,
+				5FB89E1330D2F766007717CB /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				5FB89E1830D2F766007717CB /* PomodoroLiveActivity */,
+			);
+			name = PomodoroLiveActivityExtension;
+			packageProductDependencies = (
+			);
+			productName = PomodoroLiveActivityExtension;
+			productReference = 5FB89E1530D2F766007717CB /* PomodoroLiveActivityExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		C88648202F4DD2D100DFB910 /* aplikacjadonauki */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = C886482C2F4DD2D200DFB910 /* Build configuration list for PBXNativeTarget "aplikacjadonauki" */;
@@ -92,6 +168,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				5FB89E2330D2F768007717CB /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				C88648232F4DD2D100DFB910 /* aplikacjadonauki */,
@@ -115,6 +192,9 @@
 				LastSwiftUpdateCheck = 2730;
 				LastUpgradeCheck = 2630;
 				TargetAttributes = {
+					5FB89E1430D2F766007717CB = {
+						CreatedOnToolsVersion = 27.3;
+					};
 					C88648202F4DD2D100DFB910 = {
 						CreatedOnToolsVersion = 26.2;
 					};
@@ -138,11 +218,19 @@
 			projectRoot = "";
 			targets = (
 				C88648202F4DD2D100DFB910 /* aplikacjadonauki */,
+				5FB89E1430D2F766007717CB /* PomodoroLiveActivityExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		5FB89E1330D2F766007717CB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C886481F2F4DD2D100DFB910 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -153,6 +241,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		5FB89E1130D2F766007717CB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C886481D2F4DD2D100DFB910 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -162,7 +257,77 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		5FB89E2330D2F768007717CB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5FB89E1430D2F766007717CB /* PomodoroLiveActivityExtension */;
+			targetProxy = 5FB89E2230D2F768007717CB /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		5FB89E2530D2F768007717CB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 57NRQ8ZN36;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PomodoroLiveActivity/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PomodoroLiveActivity;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.3;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = kafejka.aplikacjadonauki.PomodoroLiveActivity;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5FB89E2630D2F768007717CB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 57NRQ8ZN36;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PomodoroLiveActivity/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PomodoroLiveActivity;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.3;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = kafejka.aplikacjadonauki.PomodoroLiveActivity;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		C886482A2F4DD2D200DFB910 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -299,8 +464,10 @@
 				DEVELOPMENT_TEAM = 57NRQ8ZN36;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = aplikacjadonauki/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = ADHDcleaning;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -343,8 +510,10 @@
 				DEVELOPMENT_TEAM = 57NRQ8ZN36;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = aplikacjadonauki/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = ADHDcleaning;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -377,6 +546,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		5FB89E2830D2F768007717CB /* Build configuration list for PBXNativeTarget "PomodoroLiveActivityExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5FB89E2530D2F768007717CB /* Debug */,
+				5FB89E2630D2F768007717CB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		C886481C2F4DD2D100DFB910 /* Build configuration list for PBXProject "aplikacjadonauki" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

@@ -13,6 +13,7 @@ struct GameSnapshot: Codable, Sendable {
     var welcomeChestGiven: Bool
     var santaHat: Bool
     var equipment: String? = nil
+    var extras: [String: String]? = nil
 }
 
 extension GameStore {
@@ -23,7 +24,8 @@ extension GameStore {
                      tutorialDone: tutorialDone,
                      welcomeChestGiven: welcomeChestGiven,
                      santaHat: UserDefaults.standard.bool(forKey: "game.santaHat"),
-                     equipment: EquipmentStore.shared.exportJSON())
+                     equipment: EquipmentStore.shared.exportJSON(),
+                     extras: exportExtras())
     }
 
     func apply(_ s: GameSnapshot) {
@@ -34,6 +36,90 @@ extension GameStore {
         welcomeChestGiven = s.welcomeChestGiven
         UserDefaults.standard.set(s.santaHat, forKey: "game.santaHat")
         if let e = s.equipment { EquipmentStore.shared.importJSON(e) }
+        if let x = s.extras { importExtras(x) }
+    }
+}
+
+// MARK: - Dodatkowe dane w migawce: misje, boss, przypomnienia, Pomodoro
+extension GameStore {
+    static let syncedDataKeys   = ["game.missions", "game.boss", "hero.missions", "reminders.specs"]
+    static let syncedIntKeys    = ["pomo.count", "pomo.total", "pomo.preset"]
+    static let syncedStringKeys = ["pomo.day"]
+    static let syncedReminderIDs = ["daily-tasks-adhd", "game.reward", "game.boss", "game.streak"]
+
+    func exportExtras() -> [String: String] {
+        let d = UserDefaults.standard
+        var out: [String: String] = [:]
+        for k in Self.syncedDataKeys {
+            if let data = d.data(forKey: k) { out[k] = data.base64EncodedString() }
+        }
+        for k in Self.syncedIntKeys where d.object(forKey: k) != nil {
+            out[k] = String(d.integer(forKey: k))
+        }
+        for k in Self.syncedStringKeys {
+            if let s = d.string(forKey: k) { out[k] = s }
+        }
+        for id in Self.syncedReminderIDs {
+            if let on = d.object(forKey: "reminders.on.\(id)") as? Bool {
+                out["reminders.on.\(id)"] = on ? "1" : "0"
+            }
+            if let m = d.object(forKey: "reminders.time.\(id)") as? Int {
+                out["reminders.time.\(id)"] = String(m)
+            }
+        }
+        return out
+    }
+
+    func importExtras(_ extras: [String: String]) {
+        let d = UserDefaults.standard
+        var remindersChanged = false
+        let onPrefix = "reminders.on."
+        let timePrefix = "reminders.time."
+
+        for (k, v) in extras {
+            if Self.syncedDataKeys.contains(k) {
+                guard let data = Data(base64Encoded: v) else { continue }
+                if k == "reminders.specs" && d.data(forKey: k) != data { remindersChanged = true }
+                d.set(data, forKey: k)
+            } else if Self.syncedIntKeys.contains(k) {
+                if let n = Int(v) { d.set(n, forKey: k) }
+            } else if Self.syncedStringKeys.contains(k) {
+                d.set(v, forKey: k)
+            } else if k.hasPrefix(onPrefix), Self.syncedReminderIDs.contains(String(k.dropFirst(onPrefix.count))) {
+                let on = (v == "1")
+                if (d.object(forKey: k) as? Bool) != on { remindersChanged = true }
+                d.set(on, forKey: k)
+            } else if k.hasPrefix(timePrefix), Self.syncedReminderIDs.contains(String(k.dropFirst(timePrefix.count))) {
+                if let n = Int(v) {
+                    if (d.object(forKey: k) as? Int) != n { remindersChanged = true }
+                    d.set(n, forKey: k)
+                }
+            }
+        }
+
+        if let data = d.data(forKey: "game.missions"),
+           let s = try? JSONDecoder().decode(MissionState.self, from: data) { missionState = s }
+        if let data = d.data(forKey: "game.boss"),
+           let b = try? JSONDecoder().decode(BossState.self, from: data) { boss = b }
+        if let data = d.data(forKey: "hero.missions"),
+           let s = try? JSONDecoder().decode(HeroMissionState.self, from: data) { HeroMissions.shared.state = s }
+        if let data = d.data(forKey: "reminders.specs"),
+           let s = try? JSONDecoder().decode([String: ReminderSpec].self, from: data),
+           ReminderStore.shared.specs != s {
+            ReminderStore.shared.specs = s
+            remindersChanged = true
+        }
+        if remindersChanged { d.set(true, forKey: "sync.remindersDirty") }
+    }
+}
+
+extension ReminderStore {
+    func syncAfterCloud(vm: AppViewModel) {
+        let d = UserDefaults.standard
+        guard d.bool(forKey: "sync.remindersDirty") else { return }
+        d.set(false, forKey: "sync.remindersDirty")
+        rescheduleAll(vm: vm)
+        applyGeneral(vm: vm)
     }
 }
 
