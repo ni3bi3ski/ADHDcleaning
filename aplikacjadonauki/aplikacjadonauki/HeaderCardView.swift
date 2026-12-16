@@ -206,7 +206,7 @@ struct HeaderCardView: View {
                 animatedProgress = isMasterLevel ? 1.0 : levelProgress
             }
         }
-        .onChange(of: levelProgress) { val in
+        .onChange(of: levelProgress) { _, val in
             withAnimation(.spring(response: 0.6, dampingFraction: 0.75)) {
                 animatedProgress = isMasterLevel ? 1.0 : val
             }

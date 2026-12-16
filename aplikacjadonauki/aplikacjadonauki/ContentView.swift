@@ -70,7 +70,7 @@ private struct HomeTab: View {
                     .padding(.bottom, 32)
                 }
             }
-            .navigationBarHidden(true)
+            .toolbar(.hidden, for: .navigationBar)
             .sheet(isPresented: $showStatsSheet) {
                 StatsTabView(vm: vm)
             }
@@ -277,7 +277,7 @@ private struct HomeTab: View {
             ("🔥", "Wola \(vm.profile.stats[.willpower] ?? 1)", .orange)
         ]
         return HStack(spacing: 8) {
-            ForEach(stats, id: \.1) { stat in
+            ForEach(stats, id: \.0) { stat in
                 VStack(spacing: 4) {
                     Text(stat.0).font(.title3)
                     Text(stat.1)
@@ -299,7 +299,7 @@ private struct HomeTab: View {
     // MARK: - Quick Task Card
     private var quickTaskCard: some View {
         Group {
-            if let task = vm.randomTask {
+            if let task = vm.pendingTasks.first {
                 VStack(alignment: .leading, spacing: 10) {
                     HStack {
                         Image(systemName: "bolt.fill").foregroundColor(accentColor)

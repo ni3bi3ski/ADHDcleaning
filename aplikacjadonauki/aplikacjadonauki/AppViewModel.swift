@@ -25,7 +25,7 @@ final class AppViewModel: ObservableObject {
         didSet {
             UserDefaults.standard.set(playerHP, forKey: "playerHP")
             if playerHP <= 0 {
-                playerHP = 100
+                playerHP = profile.pets.contains(where: { $0.name.contains("Feniks") }) ? 50 : 100
                 streak = 0
                 gold = max(0, gold - 50)
             }
@@ -198,6 +198,7 @@ final class AppViewModel: ObservableObject {
 
             if hasTurboClean  { finalExp  = Int(Double(finalExp)  * 1.5) }
             if hasGoldRush    { finalGold = Int(Double(finalGold) * 1.5) }
+            if equippedItems.contains(where: { $0.name == "Złoty Mop" }) { finalExp = Int(Double(finalExp) * 1.25) }
 
             if hasLuckyStrike && Double.random(in: 0...1) < 0.10 {
                 finalExp *= 3
@@ -209,6 +210,8 @@ final class AppViewModel: ObservableObject {
                 }
             }
 
+            let expBefore  = experience
+            let goldBefore = gold
             experience += finalExp
             gold       += finalGold
 
@@ -220,13 +223,16 @@ final class AppViewModel: ObservableObject {
             if dex  > 5 { experience += finalExp / 4 }
             if int_ > 5 { experience += finalExp / 4 }
 
+            tasks[idx].awardedExp  = experience - expBefore
+            tasks[idx].awardedGold = gold - goldBefore
             recordDailyStat(exp: finalExp)
             updateProfile(for: tasks[idx])
             updateChallenge(for: tasks[idx])
             updateComboState()
 
             let newLevel = level
-            if newLevel > oldLevel {
+            if newLevel > oldLevel && newLevel > (profile.highestLevel ?? 1) {
+                profile.highestLevel = newLevel
                 levelUpValue = newLevel
                 grantLevelUpPoints()
                 withAnimation { showLevelUpBanner = true }
@@ -239,8 +245,19 @@ final class AppViewModel: ObservableObject {
             checkAchievements()
         } else {
             tasks[idx].lastCompleted = nil
-            experience = max(0, experience - tasks[idx].exp / 2)
-            gold       = max(0, gold       - tasks[idx].gold / 2)
+            experience = max(0, experience - (tasks[idx].awardedExp  ?? tasks[idx].exp))
+            gold       = max(0, gold       - (tasks[idx].awardedGold ?? tasks[idx].gold))
+            tasks[idx].awardedExp  = nil
+            tasks[idx].awardedGold = nil
+            profile.decrement(category: tasks[idx].category)
+            profile.totalGoldEarned = max(0, profile.totalGoldEarned - tasks[idx].gold)
+            for stat in tasks[idx].category.statType {
+                profile.stats[stat, default: 1] = max(1, profile.stats[stat, default: 1] - 1)
+            }
+            if var ch = weeklyChallenge, !ch.isCompleted, ch.category == tasks[idx].category {
+                ch.currentCount = max(0, ch.currentCount - 1)
+                weeklyChallenge = ch
+            }
             if !profile.hasSkipPenalty { playerHP -= 2 }
             updateComboState()
         }
@@ -288,7 +305,8 @@ final class AppViewModel: ObservableObject {
         case .cleric:  base = 2
         default:       base = 5
         }
-        return hasIronWill ? max(1, base / 2) : base
+        let reduced = max(1, base - profile.stats[.willpower, default: 1] / 5)
+        return hasIronWill ? max(1, reduced / 2) : reduced
     }
 
     // MARK: - Combo State
@@ -349,7 +367,8 @@ final class AppViewModel: ObservableObject {
         focusTimerActive = false
 
         if duration >= 600 {
-            let timerXP = hasFocusMaster ? 30 : 20
+            let clockBonus = profile.inventory.contains(where: { $0.name == "Zegar Fokusa" }) ? 10 : 0
+            let timerXP = (hasFocusMaster ? 30 : 20) + clockBonus
             experience += timerXP
             checkAchievements()
         }
@@ -395,8 +414,11 @@ final class AppViewModel: ObservableObject {
         let available = recipe.ingredients.allSatisfy { id in
             shopItems.contains { $0.id.uuidString == id && $0.isPurchased }
         }
-        guard available else { return false }
+        guard available, gold >= recipe.resultCost else { return false }
         gold -= recipe.resultCost
+        if recipe.name.contains("HP") { playerHP = 100 }
+        else if recipe.name.contains("XP") { profile.activeBoosts["doubleXP"] = Date().addingTimeInterval(86400) }
+        else { profile.inventory.append(InventoryItem(name: recipe.name, icon: recipe.resultIcon, description: "Wytworzone w kuźni")) }
         checkAchievements()
         saveToCloud()
         return true
@@ -518,6 +540,7 @@ final class AppViewModel: ObservableObject {
         default: break
         }
 
+        profile.expeditionsCompleted = (profile.expeditionsCompleted ?? 0) + 1
         profile.pets[idx].isOnExpedition    = false
         profile.pets[idx].expeditionEndTime = nil
         lastClaimedExpeditionReward          = rewardDescription
@@ -561,7 +584,6 @@ final class AppViewModel: ObservableObject {
 
     // MARK: - Profil
     private func updateProfile(for task: CleaningTask) {
-        profile.totalTasksCompleted += 1
         profile.totalGoldEarned     += task.gold
         profile.increment(category: task.category)
         for stat in task.category.statType {
@@ -605,6 +627,12 @@ final class AppViewModel: ObservableObject {
               let idx = shopItems.firstIndex(where: { $0.id == item.id }) else { return }
         gold -= item.cost
         shopItems[idx].isPurchased = true
+
+        if item.isCustom {
+            checkAchievements()
+            saveToCloud()
+            return
+        }
 
         // Pety
         if item.title.contains("Kot")    { buyPet("Kot Sprzątacz",    icon: "🐱") }
@@ -688,6 +716,7 @@ final class AppViewModel: ObservableObject {
             updated[idx].unlockedDate = Date()
             let unlocked = updated[idx]
             DispatchQueue.main.async {
+                self.experience += unlocked.xpReward
                 self.newlyUnlockedAchievement = unlocked
                 withAnimation { self.showAchievementBanner = true }
                 DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
@@ -711,6 +740,10 @@ final class AppViewModel: ObservableObject {
         if profile.healthTasksCompleted   >= 20 { unlock("health_hero") }
         if profile.fitnessTasksCompleted  >= 7  { unlock("fitness_freak") }
         if profile.focusTasksCompleted    >= 25 { unlock("focus_god") }
+        if profile.financeTasksCompleted  >= 1  { unlock("finance_first") }
+        if profile.selfcareTasksCompleted >= 10 { unlock("selfcare_10") }
+        if profile.socialTasksCompleted   >= 10 { unlock("social_10") }
+        if profile.workTasksCompleted     >= 20 { unlock("work_20") }
         if profile.totalGoldEarned >= 500  { unlock("gold_500") }
         if profile.totalGoldEarned >= 2000 { unlock("gold_2000") }
         if profile.challengesCompleted >= 5 { unlock("challenge_5") }
@@ -725,7 +758,7 @@ final class AppViewModel: ObservableObject {
         if profile.focusSessions.count >= 25 { unlock("focus_god") }
         if comboCount >= 5  { unlock("combo_5") }
         if comboCount >= 10 { unlock("combo_10") }
-        if profile.pets.contains(where: { !$0.isOnExpedition && $0.level >= 1 }) { unlock("explorer") }
+        if (profile.expeditionsCompleted ?? 0) >= 1 { unlock("explorer") }
 
         let weeklyTasks  = tasks.filter { $0.frequency == .weekly }
         let monthlyTasks = tasks.filter { $0.frequency == .monthly }

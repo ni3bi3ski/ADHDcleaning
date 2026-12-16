@@ -13,10 +13,10 @@ class CloudSyncManager {
     }
 
     func save(_ payload: SyncPayload) {
-        guard let url = fileURL else { return }
+        guard let url = fileURL,
+              let data = try? JSONEncoder().encode(payload) else { return }
         queue.async {
             do {
-                let data = try JSONEncoder().encode(payload)
                 try data.write(to: url, options: .atomic)
             } catch {
                 print("Local backup failed: \(error)")

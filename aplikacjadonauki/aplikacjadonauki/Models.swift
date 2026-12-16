@@ -58,7 +58,15 @@ struct Pet: Codable, Identifiable, Sendable {
     var hp: Int = 50
     var icon: String
 
-    var bonusXP: Int   { level * 2 }
+    var bonusXP: Int {
+        let base: Int
+        if name.contains("Kot")       { base = 2 }
+        else if name.contains("Pies")  { base = 3 }
+        else if name.contains("Sowa")  { base = 4 }
+        else if name.contains("Smok")  { base = 7 }
+        else                           { base = 2 }
+        return base + (level - 1)
+    }
     var bonusGold: Int { level }
 
     var isOnExpedition: Bool  = false
@@ -294,6 +302,8 @@ struct CleaningTask: Identifiable, Codable, Equatable, Sendable {
     var lastCompleted: Date? = nil
     var note: String? = nil
     var reminderHour: Int? = nil
+    var awardedExp: Int? = nil
+    var awardedGold: Int? = nil
 
     var exp: Int {
         switch (frequency, difficulty) {
@@ -306,7 +316,6 @@ struct CleaningTask: Identifiable, Codable, Equatable, Sendable {
         case (.monthly, .easy):   return 60
         case (.monthly, .medium): return 100
         case (.monthly, .hard):   return 150
-        default:                  return 15
         }
     }
 
@@ -604,6 +613,8 @@ struct PlayerProfile: Codable, Sendable {
     var longestStreak: Int          = 0
     var consecutiveDailyDays: Int   = 0
     var totalHPLost: Int            = 0
+    var highestLevel: Int?          = nil
+    var expeditionsCompleted: Int?  = nil
 
     var last7DaysActivity: [Bool] = Array(repeating: false, count: 7)
     var showcaseItems: [String]   = []
@@ -722,6 +733,22 @@ struct PlayerProfile: Codable, Sendable {
         default: break
         }
         totalTasksCompleted += 1
+    }
+
+    mutating func decrement(category: TaskCategory) {
+        switch category {
+        case .kitchen:  kitchenTasksCompleted  = max(0, kitchenTasksCompleted  - 1)
+        case .bathroom: bathroomTasksCompleted = max(0, bathroomTasksCompleted - 1)
+        case .health:   healthTasksCompleted   = max(0, healthTasksCompleted   - 1)
+        case .fitness:  fitnessTasksCompleted  = max(0, fitnessTasksCompleted  - 1)
+        case .focus:    focusTasksCompleted    = max(0, focusTasksCompleted    - 1)
+        case .finance:  financeTasksCompleted  = max(0, financeTasksCompleted  - 1)
+        case .social:   socialTasksCompleted   = max(0, socialTasksCompleted   - 1)
+        case .selfcare: selfcareTasksCompleted = max(0, selfcareTasksCompleted - 1)
+        case .work:     workTasksCompleted     = max(0, workTasksCompleted     - 1)
+        default: break
+        }
+        totalTasksCompleted = max(0, totalTasksCompleted - 1)
     }
 }
 

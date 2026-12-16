@@ -180,7 +180,7 @@ struct WeeklyChallengeCardView: View {
                 animatedProgress = progress
             }
         }
-        .onChange(of: progress) { v in
+        .onChange(of: progress) { _, v in
             withAnimation(.spring(response: 0.5, dampingFraction: 0.75)) { animatedProgress = v }
         }
     }
