@@ -1,6 +1,7 @@
 import SwiftUI
 import Combine
 import UserNotifications
+import Charts
 
 extension Color {
     /// Appkowe kolory po nazwie (Achievement.color, TaskCategory.colorName)
@@ -615,7 +616,7 @@ final class GameStore: ObservableObject {
         return Self.roll(tier, vm: vm)
     }
 
-    private static func addXP(_ vm: AppViewModel, _ amount: Int) {
+    static func addXP(_ vm: AppViewModel, _ amount: Int) {
         let oldLevel = vm.level
         vm.experience += amount
         let newLevel = vm.level
@@ -630,6 +631,12 @@ final class GameStore: ObservableObject {
     }
 
     private static func roll(_ tier: ChestTier, vm: AppViewModel) -> Loot {
+        let dropSource: DropSource = tier == .wooden ? .chestWooden : (tier == .silver ? .chestSilver : .chestGolden)
+        let dropChance: Double = tier == .wooden ? 0.10 : (tier == .silver ? 0.22 : 0.40)
+        if let item = EquipmentStore.shared.rollItem(source: dropSource, vm: vm, chance: dropChance) {
+            return Loot(emoji: item.icon, title: item.name,
+                        detail: "\(item.rarity.title) · \(item.bonusText(for: vm.profile.playerClass)). Załóż w Ekwipunku!")
+        }
         let r = Int.random(in: 1...100)
         let goldCut: Int, xpCut: Int, hpCut: Int
         let goldRange: ClosedRange<Int>, xpRange: ClosedRange<Int>
@@ -1753,12 +1760,12 @@ enum GameNotifications {
                 return
             }
             center.removePendingNotificationRequests(withIdentifiers: ids)
-            schedule(center, id: "game.reward", hour: 10, minute: 0,
+            schedule(center, id: "game.reward", hour: GeneralReminders.hour("game.reward"), minute: GeneralReminders.minute("game.reward"),
                      title: "🎁 Nagroda dnia", body: "Odbierz dzienną nagrodę i skrzynię!")
-            schedule(center, id: "game.boss", hour: 17, minute: 30,
+            schedule(center, id: "game.boss", hour: GeneralReminders.hour("game.boss"), minute: GeneralReminders.minute("game.boss"),
                      title: "Boss tygodnia", body: bossBody)
             if streak > 0 {
-                schedule(center, id: "game.streak", hour: 20, minute: 0,
+                schedule(center, id: "game.streak", hour: GeneralReminders.hour("game.streak"), minute: GeneralReminders.minute("game.streak"),
                          title: "🔥 Seria \(streak) tyg.", body: "Zrób jeden mały quest i nie psuj serii!")
             }
         }
@@ -1766,6 +1773,7 @@ enum GameNotifications {
 
     private static func schedule(_ center: UNUserNotificationCenter, id: String, hour: Int, minute: Int,
                                  title: String, body: String) {
+        guard GeneralReminders.enabled(id) else { return }
         let content = UNMutableNotificationContent()
         content.title = title
         content.body = body
@@ -1911,10 +1919,11 @@ extension GameStore {
         if b.defeated {
             addChest(.golden)
             if b.kind == 7 { UserDefaults.standard.set(true, forKey: "game.santaHat") }
+            let bossDrop = EquipmentStore.shared.rollItem(source: .boss, vm: vm, chance: 1.0)
             vm.gold += 100
             Self.addXP(vm, 100)
             GameAudio.shared.play(.levelUp)
-            showToast("🏆 \(name) pokonany! Złota skrzynia i 100 🪙")
+            showToast("🏆 \(name) pokonany! Złota skrzynia i 100 🪙" + (bossDrop.map { " · \($0.icon) \($0.name)" } ?? ""))
         } else {
             GameAudio.shared.play(.tap)
             showToast("⚔️ \(name): -\(total)\(crit ? " KRYTYK!" : "")")
@@ -2723,6 +2732,1502 @@ struct CharacterSheetView: View {
         }
         .padding(14)
         .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color(.secondarySystemGroupedBackground)))
+    }
+}
+
+// MARK: - Zestaw funkcji: przypomnienia, kroki, Pomodoro, misje bohatera, ekwipunek, wykresy
+
+// MARK: Ogólne powiadomienia (godziny i włączenie)
+enum GeneralReminders {
+    struct Item: Identifiable {
+        let id: String
+        let title: String
+        let icon: String
+        let defaultMinutes: Int
+    }
+
+    static let items: [Item] = [
+        Item(id: "daily-tasks-adhd", title: "Codzienne zadania", icon: "☀️", defaultMinutes: 8 * 60),
+        Item(id: "game.reward", title: "Nagroda dnia", icon: "🎁", defaultMinutes: 10 * 60),
+        Item(id: "game.boss", title: "Boss tygodnia", icon: "⚔️", defaultMinutes: 17 * 60 + 30),
+        Item(id: "game.streak", title: "Ochrona serii", icon: "🔥", defaultMinutes: 20 * 60),
+    ]
+
+    static func enabled(_ id: String) -> Bool {
+        UserDefaults.standard.object(forKey: "reminders.on.\(id)") as? Bool ?? true
+    }
+
+    static func setEnabled(_ id: String, _ on: Bool) {
+        UserDefaults.standard.set(on, forKey: "reminders.on.\(id)")
+    }
+
+    static func minutes(_ id: String) -> Int {
+        if let stored = UserDefaults.standard.object(forKey: "reminders.time.\(id)") as? Int { return stored }
+        return items.first(where: { $0.id == id })?.defaultMinutes ?? 8 * 60
+    }
+
+    static func setMinutes(_ id: String, _ value: Int) {
+        UserDefaults.standard.set(value, forKey: "reminders.time.\(id)")
+    }
+
+    static func hour(_ id: String) -> Int { minutes(id) / 60 }
+    static func minute(_ id: String) -> Int { minutes(id) % 60 }
+}
+
+// MARK: Przypomnienia o konkretnych questach
+struct ReminderSpec: Codable, Equatable {
+    var minutes: Int
+    var weekday: Int = 2
+    var day: Int = 1
+}
+
+final class ReminderStore: ObservableObject {
+    static let shared = ReminderStore()
+
+    @Published var specs: [String: ReminderSpec] = [:] {
+        didSet {
+            if let data = try? JSONEncoder().encode(specs) {
+                UserDefaults.standard.set(data, forKey: "reminders.specs")
+            }
+        }
+    }
+    @Published var revision = 0
+
+    private init() {
+        if let data = UserDefaults.standard.data(forKey: "reminders.specs"),
+           let decoded = try? JSONDecoder().decode([String: ReminderSpec].self, from: data) {
+            specs = decoded
+        }
+    }
+
+    func set(_ spec: ReminderSpec?, for task: CleaningTask) {
+        specs[task.id.uuidString] = spec
+        schedule(task: task)
+    }
+
+    func schedule(task: CleaningTask) {
+        let center = UNUserNotificationCenter.current()
+        let identifier = "quest-\(task.id.uuidString)"
+        center.removePendingNotificationRequests(withIdentifiers: [identifier])
+        guard let spec = specs[task.id.uuidString] else { return }
+        let title = task.title
+        let frequency = task.frequency
+        center.requestAuthorization(options: [.alert, .sound]) { granted, _ in
+            guard granted else { return }
+            let content = UNMutableNotificationContent()
+            content.title = "Quest: \(title)"
+            content.body = ReminderStore.nudge()
+            content.sound = .default
+            var comps = DateComponents()
+            comps.hour = spec.minutes / 60
+            comps.minute = spec.minutes % 60
+            switch frequency {
+            case .daily:   break
+            case .weekly:  comps.weekday = spec.weekday
+            case .monthly: comps.day = spec.day
+            }
+            let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: true)
+            center.add(UNNotificationRequest(identifier: identifier, content: content, trigger: trigger))
+        }
+    }
+
+    static func nudge() -> String {
+        ["Jeden mały krok wystarczy. Zacznij od 2 minut.",
+         "Bohater nie czeka na idealny moment. Zrób to teraz!",
+         "Szybki quest i masz to z głowy.",
+         "Nagroda czeka. Zacznij od najmniejszego kroku."].randomElement() ?? "Czas na quest!"
+    }
+
+    func rescheduleAll(vm: AppViewModel) {
+        let validIDs = Set(vm.tasks.map { "quest-\($0.id.uuidString)" })
+        let center = UNUserNotificationCenter.current()
+        center.getPendingNotificationRequests { requests in
+            let stale = requests.map { $0.identifier }.filter { $0.hasPrefix("quest-") && !validIDs.contains($0) }
+            if !stale.isEmpty { center.removePendingNotificationRequests(withIdentifiers: stale) }
+        }
+        for task in vm.tasks where specs[task.id.uuidString] != nil {
+            schedule(task: task)
+        }
+        scheduleDailyGeneral()
+    }
+
+    func applyGeneral(vm: AppViewModel) {
+        scheduleDailyGeneral()
+        GameNotifications.reschedule(vm: vm, game: GameStore.shared)
+        revision += 1
+    }
+
+    private func scheduleDailyGeneral() {
+        let center = UNUserNotificationCenter.current()
+        let id = "daily-tasks-adhd"
+        center.removePendingNotificationRequests(withIdentifiers: [id])
+        guard GeneralReminders.enabled(id) else { return }
+        let content = UNMutableNotificationContent()
+        content.title = "Daily Tasks! 🧹"
+        content.body = "Sprawdź zadania zanim stracisz HP!"
+        content.sound = .default
+        var comps = DateComponents()
+        comps.hour = GeneralReminders.hour(id)
+        comps.minute = GeneralReminders.minute(id)
+        center.add(UNNotificationRequest(identifier: id, content: content,
+                                         trigger: UNCalendarNotificationTrigger(dateMatching: comps, repeats: true)))
+    }
+}
+
+struct ReminderSettingsView: View {
+    @ObservedObject var vm: AppViewModel
+    @ObservedObject private var store = ReminderStore.shared
+    @Environment(\.dismiss) private var dismiss
+
+    private let weekdayNames = ["", "Niedziela", "Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek", "Sobota"]
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    ForEach(GeneralReminders.items) { item in
+                        generalRow(item)
+                    }
+                } header: {
+                    Text("Ogólne powiadomienia")
+                } footer: {
+                    Text("Włącz lub wyłącz każde z nich i ustaw godzinę.")
+                }
+
+                Section {
+                    if vm.tasks.isEmpty {
+                        Text("Brak questów.").foregroundStyle(.secondary)
+                    }
+                    ForEach(vm.tasks) { task in
+                        taskRow(task)
+                    }
+                } header: {
+                    Text("Przypomnienia o questach")
+                } footer: {
+                    Text("Dzienne questy przypominają codziennie, tygodniowe w wybrany dzień tygodnia, a miesięczne w wybrany dzień miesiąca.")
+                }
+            }
+            .navigationTitle("Przypomnienia")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Gotowe") { dismiss() }.bold()
+                }
+            }
+        }
+    }
+
+    private func timeBinding(minutes: Int, onSet: @escaping (Int) -> Void) -> Binding<Date> {
+        Binding(
+            get: { Calendar.current.date(bySettingHour: minutes / 60, minute: minutes % 60, second: 0, of: Date()) ?? Date() },
+            set: { date in
+                let c = Calendar.current.dateComponents([.hour, .minute], from: date)
+                onSet((c.hour ?? 0) * 60 + (c.minute ?? 0))
+            }
+        )
+    }
+
+    private func generalRow(_ item: GeneralReminders.Item) -> some View {
+        let isOn = GeneralReminders.enabled(item.id)
+        return HStack {
+            Toggle(isOn: Binding(
+                get: { GeneralReminders.enabled(item.id) },
+                set: { on in
+                    GeneralReminders.setEnabled(item.id, on)
+                    store.applyGeneral(vm: vm)
+                }
+            )) {
+                Text("\(item.icon) \(item.title)")
+            }
+            if isOn {
+                DatePicker("", selection: timeBinding(minutes: GeneralReminders.minutes(item.id)) { value in
+                    GeneralReminders.setMinutes(item.id, value)
+                    store.applyGeneral(vm: vm)
+                }, displayedComponents: .hourAndMinute)
+                .labelsHidden()
+                .fixedSize()
+            }
+        }
+    }
+
+    private func taskRow(_ task: CleaningTask) -> some View {
+        let spec = store.specs[task.id.uuidString]
+        return VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text(task.title)
+                    .font(.subheadline.weight(.semibold))
+                    .lineLimit(2)
+                Spacer()
+                Toggle("", isOn: Binding(
+                    get: { store.specs[task.id.uuidString] != nil },
+                    set: { on in
+                        store.set(on ? ReminderSpec(minutes: 19 * 60) : nil, for: task)
+                    }
+                ))
+                .labelsHidden()
+            }
+            if let spec {
+                HStack {
+                    DatePicker("Godzina", selection: timeBinding(minutes: spec.minutes) { value in
+                        var s = spec
+                        s.minutes = value
+                        store.set(s, for: task)
+                    }, displayedComponents: .hourAndMinute)
+                    if task.frequency == .weekly {
+                        Picker("Dzień", selection: Binding(
+                            get: { spec.weekday },
+                            set: { value in
+                                var s = spec
+                                s.weekday = value
+                                store.set(s, for: task)
+                            }
+                        )) {
+                            ForEach(1...7, id: \.self) { d in
+                                Text(weekdayNames[d]).tag(d)
+                            }
+                        }
+                    }
+                    if task.frequency == .monthly {
+                        Stepper("Dzień \(spec.day)", value: Binding(
+                            get: { spec.day },
+                            set: { value in
+                                var s = spec
+                                s.day = value
+                                store.set(s, for: task)
+                            }
+                        ), in: 1...28)
+                    }
+                }
+            }
+        }
+    }
+}
+
+// MARK: Podział dużego questa na kroki
+enum OneShotTasks {
+    private static let key = "oneshot.ids"
+
+    static func register(_ ids: [UUID]) {
+        var all = Set(UserDefaults.standard.stringArray(forKey: key) ?? [])
+        for id in ids { all.insert(id.uuidString) }
+        UserDefaults.standard.set(Array(all), forKey: key)
+    }
+
+    static func scheduleCleanup(vm: AppViewModel) {
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 1_500_000_000)
+            cleanup(vm: vm)
+        }
+    }
+
+    @MainActor
+    static func cleanup(vm: AppViewModel) {
+        var ids = Set(UserDefaults.standard.stringArray(forKey: key) ?? [])
+        guard !ids.isEmpty else { return }
+        let existing = Set(vm.tasks.map { $0.id.uuidString })
+        ids = ids.intersection(existing)
+        let finished = vm.tasks.filter { ids.contains($0.id.uuidString) && $0.isDone }.map { $0.id.uuidString }
+        if !finished.isEmpty {
+            vm.tasks.removeAll { finished.contains($0.id.uuidString) }
+            ids.subtract(finished)
+            vm.saveToCloud()
+        }
+        UserDefaults.standard.set(Array(ids), forKey: key)
+    }
+}
+
+enum QuestBreakdown {
+    static func detectCategory(_ title: String) -> TaskCategory {
+        let t = title.lowercased()
+        func has(_ words: [String]) -> Bool { words.contains { t.contains($0) } }
+        if has(["kuchn", "naczy", "zmywar", "lodówk", "gotow", "obiad"]) { return .kitchen }
+        if has(["łazien", "toalet", "prysznic", "wann", "umywal"]) { return .bathroom }
+        if has(["sypial", "łóżk", "pościel"]) { return .bedroom }
+        if has(["salon", "pokój", "pokoj", "kanap"]) { return .living }
+        if has(["ćwicz", "trening", "bieg", "spacer", "siłown"]) { return .fitness }
+        if has(["rachun", "budżet", "faktur", "podatk", "przelew"]) { return .finance }
+        if has(["mail", "projekt", "praca", "nauk", "raport", "prezentac", "egzamin"]) { return .work }
+        if has(["lekarz", "leki", "dentyst", "zdrow"]) { return .health }
+        return .general
+    }
+
+    static func steps(title: String, category: TaskCategory) -> [String] {
+        let t = title.lowercased()
+        if t.contains("pran") || t.contains("ubran") {
+            return ["Zbierz brudne ubrania", "Posortuj jasne i ciemne", "Nastaw pranie", "Rozwieś lub wrzuć do suszarki",
+                    "Poskładaj czyste ubrania", "Odłóż ubrania na miejsce"]
+        }
+        if t.contains("zakup") || t.contains("sklep") {
+            return ["Sprawdź, czego brakuje", "Napisz listę zakupów", "Weź torbę i portfel", "Zrób zakupy", "Rozpakuj zakupy"]
+        }
+        switch category {
+        case .kitchen:
+            return ["Zbierz brudne naczynia w jedno miejsce", "Załaduj zmywarkę lub nalej wodę do zlewu", "Umyj lub odstaw naczynia",
+                    "Wytrzyj blaty i stół", "Przetrzyj kuchenkę i zlew", "Wynieś śmieci", "Zamieć lub przetrzyj podłogę"]
+        case .bathroom:
+            return ["Spryskaj toaletę i umywalkę środkiem", "Wyszoruj toaletę", "Przetrzyj umywalkę i baterię", "Wyczyść lustro",
+                    "Wyszoruj prysznic lub wannę", "Wymień ręczniki", "Umyj podłogę"]
+        case .bedroom:
+            return ["Zbierz brudne ubrania z podłogi", "Wyrównaj lub wymień pościel", "Zetrzyj kurz z szafek",
+                    "Odłóż rzeczy na swoje miejsca", "Odkurz podłogę"]
+        case .living:
+            return ["Zbierz kubki, talerze i śmieci", "Odłóż rzeczy na swoje miejsca", "Zetrzyj kurz z mebli",
+                    "Poukładaj poduszki i koce", "Odkurz podłogę"]
+        case .fitness:
+            return ["Przygotuj ubranie i wodę", "Rozgrzewka przez 3 minuty", "Główna część: 10 minut", "Rozciąganie", "Wypij wodę i odhacz"]
+        case .finance:
+            return ["Zbierz dokumenty lub dane do logowania", "Sprawdź kwotę i termin", "Zrób przelew lub zapisz wydatek",
+                    "Zapisz potwierdzenie", "Odłóż dokumenty na miejsce"]
+        case .work, .focus:
+            return ["Otwórz materiały i zapisz cel", "Wypisz 3 małe kroki", "Pracuj 10 minut bez rozpraszaczy", "Zrób przerwę 5 minut",
+                    "Dokończ najważniejszą część", "Zapisz, co zostało na później"]
+        case .health:
+            return ["Przygotuj to, czego potrzebujesz (leki, dokumenty, telefon)", "Zrób pierwszy krok", "Zapisz wynik lub termin",
+                    "Odhacz i nagródź się czymś małym"]
+        case .selfcare:
+            return ["Przygotuj rzeczy do relaksu", "Wyłącz powiadomienia na 20 minut", "Zrób coś, co sprawia Ci przyjemność",
+                    "Zapisz, jak się czujesz"]
+        case .social:
+            return ["Zdecyduj, do kogo napisać lub zadzwonić", "Napisz pierwszą wiadomość", "Ustal termin lub odpowiedź", "Zapisz w kalendarzu"]
+        case .general, .custom:
+            return ["Przygotuj wszystko, czego potrzebujesz", "Zrób pierwszy najmniejszy krok (2 minuty)", "Pracuj nad tym 10 minut",
+                    "Zrób krótką przerwę", "Dokończ główną część", "Odłóż rzeczy i odhacz zadanie"]
+        }
+    }
+
+    static func label(_ c: TaskCategory) -> String {
+        switch c {
+        case .kitchen:  return "🍴 Kuchnia"
+        case .bathroom: return "🚿 Łazienka"
+        case .living:   return "🛋 Salon"
+        case .bedroom:  return "🛏 Sypialnia"
+        case .general:  return "🏠 Ogólne"
+        case .health:   return "❤️ Zdrowie"
+        case .fitness:  return "🏃 Fitness"
+        case .focus:    return "🧠 Fokus"
+        case .finance:  return "💰 Finanse"
+        case .social:   return "💬 Społeczne"
+        case .selfcare: return "🧖 Dbanie o siebie"
+        case .work:     return "📚 Praca/Nauka"
+        case .custom:   return "➕ Własne"
+        }
+    }
+}
+
+struct QuestBreakdownView: View {
+    @ObservedObject var vm: AppViewModel
+    @Environment(\.dismiss) private var dismiss
+
+    struct StepItem: Identifiable {
+        let id = UUID()
+        var text: String
+    }
+
+    @State private var title = ""
+    @State private var category: TaskCategory = .general
+    @State private var difficulty: TaskDifficulty = .easy
+    @State private var frequency: TaskFrequency = .weekly
+    @State private var items: [StepItem] = []
+
+    private let categories: [TaskCategory] = [.kitchen, .bathroom, .living, .bedroom, .general, .health,
+                                              .fitness, .focus, .finance, .social, .selfcare, .work]
+
+    private var cleanTitle: String { title.trimmingCharacters(in: .whitespacesAndNewlines) }
+    private var validSteps: [String] {
+        items.map { $0.text.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("Duży quest") {
+                    TextField("np. Posprzątaj kuchnię", text: $title)
+                    Button {
+                        category = QuestBreakdown.detectCategory(cleanTitle)
+                        items = QuestBreakdown.steps(title: cleanTitle, category: category).map { StepItem(text: $0) }
+                    } label: {
+                        Label("Podziel na kroki", systemImage: "wand.and.stars")
+                    }
+                    .disabled(cleanTitle.isEmpty)
+                }
+
+                if !items.isEmpty {
+                    Section {
+                        ForEach($items) { $item in
+                            TextField("Krok", text: $item.text)
+                        }
+                        .onDelete { items.remove(atOffsets: $0) }
+                        .onMove { items.move(fromOffsets: $0, toOffset: $1) }
+                        Button {
+                            items.append(StepItem(text: ""))
+                        } label: {
+                            Label("Dodaj krok", systemImage: "plus.circle")
+                        }
+                    } header: {
+                        Text("Kroki (możesz je zmienić)")
+                    } footer: {
+                        Text("Każdy krok to osobny mały quest. Po wykonaniu znika z listy.")
+                    }
+
+                    Section("Ustawienia kroków") {
+                        Picker("Kategoria", selection: $category) {
+                            ForEach(categories, id: \.self) { c in
+                                Text(QuestBreakdown.label(c)).tag(c)
+                            }
+                        }
+                        Picker("Trudność", selection: $difficulty) {
+                            Text("😊 Łatwe").tag(TaskDifficulty.easy)
+                            Text("😤 Średnie").tag(TaskDifficulty.medium)
+                            Text("💀 Trudne").tag(TaskDifficulty.hard)
+                        }
+                        .pickerStyle(.segmented)
+                        Picker("Częstotliwość", selection: $frequency) {
+                            Text("Dzienne").tag(TaskFrequency.daily)
+                            Text("Tygodniowe").tag(TaskFrequency.weekly)
+                            Text("Miesięczne").tag(TaskFrequency.monthly)
+                        }
+                        .pickerStyle(.segmented)
+                    }
+
+                    Section {
+                        let xp = CleaningTask(title: "x", category: category, difficulty: difficulty, frequency: frequency).exp
+                        HStack {
+                            Text("\(validSteps.count) questów")
+                            Spacer()
+                            Label("\(xp * validSteps.count) XP razem", systemImage: "bolt.fill").foregroundColor(.blue)
+                        }
+                    } header: {
+                        Text("Nagroda za wszystkie kroki")
+                    }
+                }
+            }
+            .navigationTitle("Podziel quest")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("Anuluj") { dismiss() }
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Dodaj") { create() }
+                        .bold()
+                        .disabled(cleanTitle.isEmpty || validSteps.isEmpty)
+                }
+            }
+        }
+    }
+
+    private func create() {
+        let steps = validSteps
+        guard !cleanTitle.isEmpty, !steps.isEmpty else { return }
+        var created: [CleaningTask] = []
+        for (i, step) in steps.enumerated() {
+            created.append(CleaningTask(title: "\(cleanTitle) \(i + 1)/\(steps.count): \(step)",
+                                        category: category, difficulty: difficulty,
+                                        frequency: frequency, isCustom: true))
+        }
+        vm.tasks.append(contentsOf: created)
+        OneShotTasks.register(created.map { $0.id })
+        vm.saveToCloud()
+        GameStore.shared.showToast("🪄 Dodano \(created.count) małych questów")
+        dismiss()
+    }
+}
+
+// MARK: Pomodoro
+enum PomodoroStats {
+    private static func dayString() -> String {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.dateFormat = "yyyy-MM-dd"
+        return f.string(from: Date())
+    }
+
+    static var todayCount: Int {
+        UserDefaults.standard.string(forKey: "pomo.day") == dayString() ? UserDefaults.standard.integer(forKey: "pomo.count") : 0
+    }
+
+    static var total: Int { UserDefaults.standard.integer(forKey: "pomo.total") }
+
+    @discardableResult
+    static func increment() -> Int {
+        let d = UserDefaults.standard
+        let count = todayCount + 1
+        d.set(dayString(), forKey: "pomo.day")
+        d.set(count, forKey: "pomo.count")
+        d.set(total + 1, forKey: "pomo.total")
+        return count
+    }
+}
+
+final class PomodoroEngine: ObservableObject {
+    static let shared = PomodoroEngine()
+
+    enum Phase {
+        case work, shortBreak, longBreak
+
+        var title: String {
+            switch self {
+            case .work:       return "Skupienie"
+            case .shortBreak: return "Krótka przerwa"
+            case .longBreak:  return "Długa przerwa"
+            }
+        }
+
+        var color: Color {
+            switch self {
+            case .work:       return .red
+            case .shortBreak: return .green
+            case .longBreak:  return .teal
+            }
+        }
+    }
+
+    static let presets: [(work: Int, short: Int, long: Int)] = [(25, 5, 15), (50, 10, 25), (15, 3, 10)]
+
+    @Published var phase: Phase = .work
+    @Published var running = false
+    @Published var remaining: TimeInterval = 25 * 60
+    @Published var series = 0
+    @Published var todayCount = PomodoroStats.todayCount
+    @Published var preset = 0 {
+        didSet {
+            UserDefaults.standard.set(preset, forKey: "pomo.preset")
+            if !running { remaining = duration(for: phase) }
+        }
+    }
+
+    weak var vm: AppViewModel?
+    private var endDate: Date?
+    private var ticker: Timer?
+
+    private init() {
+        let stored = UserDefaults.standard.integer(forKey: "pomo.preset")
+        let p = min(max(stored, 0), Self.presets.count - 1)
+        preset = p
+        remaining = TimeInterval(Self.presets[p].work * 60)
+    }
+
+    func duration(for phase: Phase) -> TimeInterval {
+        let p = Self.presets[preset]
+        switch phase {
+        case .work:       return TimeInterval(p.work * 60)
+        case .shortBreak: return TimeInterval(p.short * 60)
+        case .longBreak:  return TimeInterval(p.long * 60)
+        }
+    }
+
+    var progress: Double {
+        let total = duration(for: phase)
+        return total > 0 ? min(1, max(0, 1 - remaining / total)) : 0
+    }
+
+    func start() {
+        guard !running else { return }
+        endDate = Date().addingTimeInterval(remaining)
+        running = true
+        ticker?.invalidate()
+        ticker = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in
+            Task { @MainActor in self?.tick() }
+        }
+        scheduleEndNotification(after: remaining)
+    }
+
+    func pause() {
+        guard running else { return }
+        remaining = max(0, endDate?.timeIntervalSinceNow ?? remaining)
+        stopTicker()
+        running = false
+        endDate = nil
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ["pomodoro.end"])
+    }
+
+    func reset() {
+        pause()
+        phase = .work
+        series = 0
+        remaining = duration(for: .work)
+    }
+
+    func skipBreak() {
+        guard phase != .work else { return }
+        pause()
+        phase = .work
+        remaining = duration(for: .work)
+    }
+
+    private func stopTicker() {
+        ticker?.invalidate()
+        ticker = nil
+    }
+
+    private func tick() {
+        guard running, let end = endDate else { return }
+        remaining = max(0, end.timeIntervalSinceNow)
+        if remaining <= 0 { complete() }
+    }
+
+    private func complete() {
+        stopTicker()
+        running = false
+        endDate = nil
+        switch phase {
+        case .work:
+            series += 1
+            todayCount = PomodoroStats.increment()
+            rewardSession()
+            if series >= 4 {
+                series = 0
+                rewardSeries()
+                phase = .longBreak
+            } else {
+                phase = .shortBreak
+            }
+            remaining = duration(for: phase)
+            start()
+        case .shortBreak, .longBreak:
+            phase = .work
+            remaining = duration(for: .work)
+        }
+        HapticManager.notification(true)
+        SoundManager.shared.playMagic()
+    }
+
+    private func rewardSession() {
+        guard let vm else { return }
+        let minutes = Self.presets[preset].work
+        GameStore.addXP(vm, minutes)
+        vm.gold += max(3, minutes / 5)
+        GameStore.shared.hitBoss(quests: 1, vm: vm)
+        vm.saveToCloud()
+        HeroMissions.shared.evaluate(vm: vm)
+    }
+
+    private func rewardSeries() {
+        guard let vm else { return }
+        GameStore.addXP(vm, 40)
+        vm.gold += 25
+        vm.playerHP = min(100, vm.playerHP + 10)
+        GameStore.shared.addChest(.silver)
+        let item = EquipmentStore.shared.rollItem(source: .pomodoro, vm: vm, chance: 0.4)
+        GameStore.shared.showToast("🍅 Seria 4 sesji! Srebrna skrzynia" + (item.map { " · \($0.icon) \($0.name)" } ?? ""))
+        vm.saveToCloud()
+    }
+
+    private func scheduleEndNotification(after seconds: TimeInterval) {
+        let center = UNUserNotificationCenter.current()
+        center.requestAuthorization(options: [.alert, .sound]) { _, _ in }
+        let content = UNMutableNotificationContent()
+        content.title = phase == .work ? "🍅 Koniec sesji skupienia!" : "⏰ Koniec przerwy"
+        content.body = phase == .work ? "Świetna robota! Czas na przerwę." : "Wracamy do działania?"
+        content.sound = .default
+        center.removePendingNotificationRequests(withIdentifiers: ["pomodoro.end"])
+        center.add(UNNotificationRequest(
+            identifier: "pomodoro.end", content: content,
+            trigger: UNTimeIntervalNotificationTrigger(timeInterval: max(1, seconds), repeats: false)))
+    }
+}
+
+struct PomodoroView: View {
+    @ObservedObject var vm: AppViewModel
+    @ObservedObject private var engine = PomodoroEngine.shared
+    @Environment(\.dismiss) private var dismiss
+
+    private func format(_ t: TimeInterval) -> String {
+        let s = Int(t.rounded(.up))
+        return String(format: "%02d:%02d", s / 60, s % 60)
+    }
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 22) {
+                Picker("Tryb", selection: $engine.preset) {
+                    ForEach(0..<PomodoroEngine.presets.count, id: \.self) { i in
+                        let p = PomodoroEngine.presets[i]
+                        Text("\(p.work)/\(p.short)").tag(i)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .disabled(engine.running)
+
+                ZStack {
+                    Circle().stroke(engine.phase.color.opacity(0.18), lineWidth: 14)
+                    Circle()
+                        .trim(from: 0, to: engine.progress)
+                        .stroke(engine.phase.color.gradient,
+                                style: StrokeStyle(lineWidth: 14, lineCap: .round))
+                        .rotationEffect(.degrees(-90))
+                        .animation(.linear(duration: 0.5), value: engine.progress)
+                    VStack(spacing: 6) {
+                        Text(format(engine.remaining))
+                            .font(.system(size: 54, weight: .heavy, design: .rounded))
+                            .monospacedDigit()
+                        Text(engine.phase.title)
+                            .font(.headline)
+                            .foregroundStyle(engine.phase.color)
+                    }
+                }
+                .frame(width: 250, height: 250)
+
+                HStack(spacing: 10) {
+                    ForEach(0..<4, id: \.self) { i in
+                        Circle()
+                            .fill(i < engine.series ? Color.red : Color.gray.opacity(0.3))
+                            .frame(width: 14, height: 14)
+                    }
+                }
+                Text("Dziś: \(engine.todayCount) sesji · 4 sesje pod rząd = srebrna skrzynia")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+
+                HStack(spacing: 12) {
+                    Button {
+                        if engine.running { engine.pause() } else { engine.start() }
+                    } label: {
+                        Label(engine.running ? "Pauza" : "Start",
+                              systemImage: engine.running ? "pause.fill" : "play.fill")
+                            .font(.headline)
+                            .foregroundStyle(Color.white)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 14)
+                            .background(Capsule().fill(engine.phase.color.gradient))
+                    }
+                    .buttonStyle(PressableStyle())
+
+                    if engine.phase != .work {
+                        Button("Pomiń przerwę") { engine.skipBreak() }
+                            .buttonStyle(.bordered)
+                    } else if engine.running || engine.series > 0 {
+                        Button("Reset") { engine.reset() }
+                            .buttonStyle(.bordered)
+                    }
+                }
+
+                Text("Za każdą sesję: XP, złoto i cios w bossa. Timer działa także po zamknięciu tego okna.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                Spacer()
+            }
+            .padding()
+            .navigationTitle("Pomodoro")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Zamknij") { dismiss() }
+                }
+            }
+            .onAppear { engine.vm = vm }
+        }
+    }
+}
+
+// MARK: Ekwipunek
+enum EquipSlot: String, Codable, CaseIterable, Identifiable, Sendable {
+    case weapon, armor, trinket
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .weapon:  return "Broń"
+        case .armor:   return "Pancerz"
+        case .trinket: return "Amulet"
+        }
+    }
+
+    var icon: String {
+        switch self {
+        case .weapon:  return "🗡️"
+        case .armor:   return "🛡️"
+        case .trinket: return "📿"
+        }
+    }
+}
+
+enum EquipRarity: Int, Codable, CaseIterable, Sendable {
+    case common = 0, rare, epic, legendary
+
+    var title: String {
+        switch self {
+        case .common:    return "Zwykły"
+        case .rare:      return "Rzadki"
+        case .epic:      return "Epicki"
+        case .legendary: return "Legendarny"
+        }
+    }
+
+    var color: Color {
+        switch self {
+        case .common:    return .gray
+        case .rare:      return .blue
+        case .epic:      return .purple
+        case .legendary: return .orange
+        }
+    }
+
+    var bonusPercent: Int { [3, 6, 10, 15][rawValue] }
+    var sellValue: Int { [10, 25, 60, 150][rawValue] }
+}
+
+enum EquipBonus: String, Codable, Sendable {
+    case xp, gold
+    var title: String { self == .xp ? "XP" : "Gold" }
+}
+
+struct EquipmentItem: Codable, Identifiable, Equatable, Sendable {
+    var id: String = UUID().uuidString
+    var name: String
+    var icon: String
+    var slot: EquipSlot
+    var rarity: EquipRarity
+    var bonus: EquipBonus
+    var classAffinity: PlayerClass?
+
+    func percent(for cls: PlayerClass) -> Int {
+        classAffinity == cls ? Int((Double(rarity.bonusPercent) * 1.5).rounded()) : rarity.bonusPercent
+    }
+
+    func bonusText(for cls: PlayerClass) -> String {
+        "+\(percent(for: cls))% \(bonus.title)"
+    }
+}
+
+enum DropSource {
+    case chestWooden, chestSilver, chestGolden, boss, hardQuest, pomodoro, heroMission
+}
+
+enum EquipmentCatalog {
+    struct Template {
+        let name: String
+        let icon: String
+        let slot: EquipSlot
+        let bonus: EquipBonus
+        let cls: PlayerClass?
+    }
+
+    static let all: [Template] = [
+        Template(name: "Miotła Bojowa", icon: "🧹", slot: .weapon, bonus: .xp, cls: .warrior),
+        Template(name: "Kostur z Mopem", icon: "🪄", slot: .weapon, bonus: .xp, cls: .mage),
+        Template(name: "Sztylet do Skrobania", icon: "🗡️", slot: .weapon, bonus: .gold, cls: .rogue),
+        Template(name: "Buława z Płynem do Szyb", icon: "🔨", slot: .weapon, bonus: .xp, cls: .cleric),
+        Template(name: "Łuk z Gąbki", icon: "🏹", slot: .weapon, bonus: .gold, cls: .ranger),
+        Template(name: "Pogromca Kurzu", icon: "🪶", slot: .weapon, bonus: .xp, cls: nil),
+        Template(name: "Zbroja z Gąbek", icon: "🛡️", slot: .armor, bonus: .xp, cls: .warrior),
+        Template(name: "Szata Pralni Magów", icon: "🥼", slot: .armor, bonus: .xp, cls: .mage),
+        Template(name: "Płaszcz Cichego Zmywaka", icon: "🧥", slot: .armor, bonus: .gold, cls: .rogue),
+        Template(name: "Habit Czystego Sumienia", icon: "👘", slot: .armor, bonus: .xp, cls: .cleric),
+        Template(name: "Kurtka Leśnego Sprzątacza", icon: "🧥", slot: .armor, bonus: .gold, cls: .ranger),
+        Template(name: "Fartuch Domowego Bohatera", icon: "👕", slot: .armor, bonus: .gold, cls: nil),
+        Template(name: "Amulet Świeżości", icon: "🧿", slot: .trinket, bonus: .xp, cls: nil),
+        Template(name: "Pierścień Lśniących Okien", icon: "💍", slot: .trinket, bonus: .gold, cls: nil),
+        Template(name: "Zegar Pomodoro", icon: "⏳", slot: .trinket, bonus: .xp, cls: nil),
+        Template(name: "Talizman Pustego Kosza", icon: "🍀", slot: .trinket, bonus: .gold, cls: nil),
+        Template(name: "Medalion Wytrwałości", icon: "🏅", slot: .trinket, bonus: .xp, cls: nil),
+    ]
+}
+
+final class EquipmentStore: ObservableObject {
+    static let shared = EquipmentStore()
+
+    struct Saved: Codable {
+        var owned: [EquipmentItem]
+        var equipped: [String: String]
+    }
+
+    @Published var owned: [EquipmentItem] = [] { didSet { save() } }
+    @Published var equipped: [String: String] = [:] { didSet { save() } }
+
+    private let key = "equipment.v1"
+
+    private init() {
+        if let data = UserDefaults.standard.data(forKey: key),
+           let saved = try? JSONDecoder().decode(Saved.self, from: data) {
+            owned = saved.owned
+            equipped = saved.equipped
+        }
+    }
+
+    private func save() {
+        if let data = try? JSONEncoder().encode(Saved(owned: owned, equipped: equipped)) {
+            UserDefaults.standard.set(data, forKey: key)
+        }
+    }
+
+    func exportJSON() -> String? {
+        guard let data = try? JSONEncoder().encode(Saved(owned: owned, equipped: equipped)) else { return nil }
+        return String(data: data, encoding: .utf8)
+    }
+
+    func importJSON(_ json: String) {
+        guard let data = json.data(using: .utf8),
+              let saved = try? JSONDecoder().decode(Saved.self, from: data) else { return }
+        owned = saved.owned
+        equipped = saved.equipped
+    }
+
+    func equippedItem(_ slot: EquipSlot) -> EquipmentItem? {
+        guard let id = equipped[slot.rawValue] else { return nil }
+        return owned.first(where: { $0.id == id })
+    }
+
+    func bonuses(for cls: PlayerClass) -> (xp: Double, gold: Double) {
+        var xp = 0.0
+        var gold = 0.0
+        for slot in EquipSlot.allCases {
+            guard let item = equippedItem(slot) else { continue }
+            let value = Double(item.percent(for: cls)) / 100
+            if item.bonus == .xp { xp += value } else { gold += value }
+        }
+        return (xp, gold)
+    }
+
+    func equip(_ item: EquipmentItem, vm: AppViewModel) {
+        equipped[item.slot.rawValue] = item.id
+        vm.saveToCloud()
+    }
+
+    func unequip(_ slot: EquipSlot, vm: AppViewModel) {
+        equipped[slot.rawValue] = nil
+        vm.saveToCloud()
+    }
+
+    func sell(_ item: EquipmentItem, vm: AppViewModel) {
+        if equipped[item.slot.rawValue] == item.id { equipped[item.slot.rawValue] = nil }
+        owned.removeAll { $0.id == item.id }
+        vm.gold += item.rarity.sellValue
+        vm.saveToCloud()
+    }
+
+    private static func rollRarity(_ source: DropSource) -> EquipRarity {
+        let r = Int.random(in: 1...100)
+        switch source {
+        case .chestWooden:  return r <= 85 ? .common : .rare
+        case .chestSilver:  return r <= 50 ? .common : (r <= 90 ? .rare : .epic)
+        case .chestGolden:  return r <= 45 ? .rare : (r <= 90 ? .epic : .legendary)
+        case .boss:         return r <= 55 ? .epic : .legendary
+        case .hardQuest:    return r <= 75 ? .common : .rare
+        case .pomodoro:     return r <= 70 ? .rare : .epic
+        case .heroMission:  return r <= 65 ? .common : (r <= 95 ? .rare : .epic)
+        }
+    }
+
+    @discardableResult
+    func rollItem(source: DropSource, vm: AppViewModel, chance: Double) -> EquipmentItem? {
+        guard Double.random(in: 0...1) <= chance else { return nil }
+        let cls = vm.profile.playerClass
+        let preferred = EquipmentCatalog.all.filter { $0.cls == cls }
+        let pool = (Bool.random() && !preferred.isEmpty) ? preferred : EquipmentCatalog.all
+        guard let t = pool.randomElement() else { return nil }
+        let item = EquipmentItem(name: t.name, icon: t.icon, slot: t.slot, rarity: Self.rollRarity(source),
+                                 bonus: t.bonus, classAffinity: t.cls)
+        owned.append(item)
+        vm.saveToCloud()
+        return item
+    }
+
+    func questDrop(task: CleaningTask, vm: AppViewModel) {
+        let chance: Double
+        switch task.difficulty {
+        case .easy:   chance = 0.01
+        case .medium: chance = 0.04
+        case .hard:   chance = 0.10
+        }
+        if let item = rollItem(source: .hardQuest, vm: vm, chance: chance) {
+            GameStore.shared.showToast("🎒 Znalezisko: \(item.icon) \(item.name) (\(item.rarity.title))")
+        }
+    }
+}
+
+struct EquipmentView: View {
+    @ObservedObject var vm: AppViewModel
+    @ObservedObject private var store = EquipmentStore.shared
+    @Environment(\.dismiss) private var dismiss
+
+    private var cls: PlayerClass { vm.profile.playerClass }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 16) {
+                    summaryCard
+                    VStack(spacing: 10) {
+                        ForEach(EquipSlot.allCases) { slot in slotRow(slot) }
+                    }
+                    backpack
+                }
+                .padding()
+            }
+            .navigationTitle("Ekwipunek")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Zamknij") { dismiss() }
+                }
+            }
+        }
+    }
+
+    private var summaryCard: some View {
+        let b = store.bonuses(for: cls)
+        return HStack(spacing: 16) {
+            Text("🎒").font(.largeTitle)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Bonusy z ekwipunku").font(.headline)
+                Text("+\(Int((b.xp * 100).rounded()))% XP · +\(Int((b.gold * 100).rounded()))% Gold")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                Text("Przedmioty pasujące do klasy \(cls.rawValue) mają o 50% większy bonus.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer()
+        }
+        .padding(14)
+        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color(.secondarySystemGroupedBackground)))
+    }
+
+    private func slotRow(_ slot: EquipSlot) -> some View {
+        let item = store.equippedItem(slot)
+        return HStack(spacing: 12) {
+            Text(item?.icon ?? slot.icon)
+                .font(.title2)
+                .frame(width: 46, height: 46)
+                .background(Circle().fill((item?.rarity.color ?? Color.gray).opacity(0.18)))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(slot.title).font(.caption).foregroundStyle(.secondary)
+                if let item {
+                    Text(item.name).font(.subheadline.weight(.bold))
+                    Text("\(item.rarity.title) · \(item.bonusText(for: cls))")
+                        .font(.caption)
+                        .foregroundStyle(item.rarity.color)
+                } else {
+                    Text("Puste").font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+                }
+            }
+            Spacer()
+            if item != nil {
+                Button("Zdejmij") { store.unequip(slot, vm: vm) }
+                    .buttonStyle(.bordered)
+                    .controlSize(.small)
+            }
+        }
+        .padding(10)
+        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color(.secondarySystemGroupedBackground)))
+    }
+
+    private var backpack: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Plecak (\(store.owned.count))").font(.headline)
+            if store.owned.isEmpty {
+                Text("Pusto. Przedmioty wypadają ze skrzyń, bossów, trudnych questów i serii Pomodoro.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+            ForEach(store.owned.sorted { $0.rarity.rawValue > $1.rarity.rawValue }) { item in
+                HStack(spacing: 12) {
+                    Text(item.icon)
+                        .font(.title3)
+                        .frame(width: 40, height: 40)
+                        .background(Circle().fill(item.rarity.color.opacity(0.18)))
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(item.name).font(.subheadline.weight(.semibold))
+                        Text("\(item.slot.title) · \(item.rarity.title) · \(item.bonusText(for: cls))" + (item.classAffinity == cls ? " ⭐" : ""))
+                            .font(.caption)
+                            .foregroundStyle(item.rarity.color)
+                    }
+                    Spacer()
+                    let isOn = store.equipped[item.slot.rawValue] == item.id
+                    VStack(spacing: 6) {
+                        Button(isOn ? "Założone" : "Załóż") { store.equip(item, vm: vm) }
+                            .buttonStyle(.borderedProminent)
+                            .controlSize(.small)
+                            .disabled(isOn)
+                        Button("\(item.rarity.sellValue) 🪙") { store.sell(item, vm: vm) }
+                            .buttonStyle(.bordered)
+                            .controlSize(.small)
+                    }
+                }
+                .padding(10)
+                .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color(.secondarySystemGroupedBackground)))
+            }
+        }
+    }
+}
+
+// MARK: Misje bohatera (zależne od klasy i rasy)
+enum HeroCounter: String, Codable {
+    case tasks, gold, kitchen, bathroom, health, fitness, focus, finance, social, selfcare, work, pomodoro
+
+    func value(_ vm: AppViewModel) -> Int {
+        let p = vm.profile
+        switch self {
+        case .tasks:    return p.totalTasksCompleted
+        case .gold:     return p.totalGoldEarned
+        case .kitchen:  return p.kitchenTasksCompleted
+        case .bathroom: return p.bathroomTasksCompleted
+        case .health:   return p.healthTasksCompleted
+        case .fitness:  return p.fitnessTasksCompleted
+        case .focus:    return p.focusTasksCompleted
+        case .finance:  return p.financeTasksCompleted
+        case .social:   return p.socialTasksCompleted
+        case .selfcare: return p.selfcareTasksCompleted
+        case .work:     return p.workTasksCompleted
+        case .pomodoro: return PomodoroStats.total
+        }
+    }
+}
+
+struct HeroMission: Codable, Identifiable {
+    var id: String
+    var title: String
+    var emoji: String
+    var counters: [HeroCounter]
+    var target: Int
+    var baseline: Int
+    var done: Bool = false
+    var rewardGold: Int
+    var rewardXP: Int
+}
+
+struct HeroMissionState: Codable {
+    var day: String
+    var missions: [HeroMission]
+    var bonusGiven: Bool
+}
+
+final class HeroMissions: ObservableObject {
+    static let shared = HeroMissions()
+
+    @Published var state: HeroMissionState? = nil
+    private var loaded = false
+    private let key = "hero.missions"
+
+    private init() {}
+
+    private static func today() -> String {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.dateFormat = "yyyy-MM-dd"
+        return f.string(from: Date())
+    }
+
+    private func save() {
+        if let s = state, let data = try? JSONEncoder().encode(s) {
+            UserDefaults.standard.set(data, forKey: key)
+        }
+    }
+
+    func progress(_ m: HeroMission, vm: AppViewModel) -> Int {
+        max(0, m.counters.reduce(0) { $0 + $1.value(vm) } - m.baseline)
+    }
+
+    private func make(_ id: String, _ emoji: String, _ title: String, _ counters: [HeroCounter],
+                      _ target: Int, vm: AppViewModel, gold: Int = 20, xp: Int = 20) -> HeroMission {
+        HeroMission(id: id, title: title, emoji: emoji, counters: counters, target: target,
+                    baseline: counters.reduce(0) { $0 + $1.value(vm) }, rewardGold: gold, rewardXP: xp)
+    }
+
+    private func generate(vm: AppViewModel) -> HeroMissionState {
+        var list: [HeroMission] = []
+        switch vm.profile.playerClass {
+        case .warrior: list.append(make("class", "⚔️", "Wojownik: 2 questy z kuchni lub fitnessu", [.kitchen, .fitness], 2, vm: vm))
+        case .mage:    list.append(make("class", "🧙", "Mag: 2 questy fokusowe lub z pracy i nauki", [.focus, .work], 2, vm: vm))
+        case .rogue:   list.append(make("class", "🗡️", "Łotrzyk: zarób 60 złota", [.gold], 60, vm: vm))
+        case .cleric:  list.append(make("class", "✝️", "Kapłan: 2 questy zdrowotne lub z dbania o siebie", [.health, .selfcare], 2, vm: vm))
+        case .ranger:  list.append(make("class", "🏹", "Leśniczy: ukończ 3 questy", [.tasks], 3, vm: vm))
+        }
+        switch vm.profile.race {
+        case .human?:  list.append(make("race", "🧑", "Człowiek: ukończ 5 questów", [.tasks], 5, vm: vm, gold: 25, xp: 25))
+        case .elf?:    list.append(make("race", "🧝", "Elf: zrób 1 sesję Pomodoro", [.pomodoro], 1, vm: vm, gold: 25, xp: 25))
+        case .dwarf?:  list.append(make("race", "⛏️", "Krasnolud: 2 questy w kuchni", [.kitchen], 2, vm: vm, gold: 25, xp: 25))
+        case .orc?:    list.append(make("race", "🪓", "Ork: 2 questy fitness", [.fitness], 2, vm: vm, gold: 25, xp: 25))
+        case .triton?: list.append(make("race", "🧜", "Tryton: 2 questy w łazience", [.bathroom], 2, vm: vm, gold: 25, xp: 25))
+        case nil:      list.append(make("race", "🎯", "Ukończ 3 questy", [.tasks], 3, vm: vm))
+        }
+        return HeroMissionState(day: Self.today(), missions: list, bonusGiven: false)
+    }
+
+    func refresh(vm: AppViewModel) {
+        if !loaded {
+            loaded = true
+            if let data = UserDefaults.standard.data(forKey: key),
+               let decoded = try? JSONDecoder().decode(HeroMissionState.self, from: data) {
+                state = decoded
+            }
+        }
+        if state == nil || state?.day != Self.today() {
+            state = generate(vm: vm)
+            save()
+        }
+    }
+
+    func evaluate(vm: AppViewModel) {
+        guard vm.profile.characterCreated == true else { return }
+        refresh(vm: vm)
+        guard var s = state else { return }
+        var changed = false
+        for i in s.missions.indices where !s.missions[i].done {
+            if progress(s.missions[i], vm: vm) >= s.missions[i].target {
+                s.missions[i].done = true
+                changed = true
+                vm.gold += s.missions[i].rewardGold
+                GameStore.addXP(vm, s.missions[i].rewardXP)
+                GameStore.shared.showToast("🛡️ Misja bohatera: \(s.missions[i].title)")
+                if let item = EquipmentStore.shared.rollItem(source: .heroMission, vm: vm, chance: 0.2) {
+                    GameStore.shared.showToast("🛡️ Misja ukończona! Znalezisko: \(item.icon) \(item.name)")
+                }
+            }
+        }
+        if s.missions.allSatisfy({ $0.done }) && !s.bonusGiven {
+            s.bonusGiven = true
+            changed = true
+            GameStore.shared.addChest(.wooden)
+            GameStore.shared.showToast("🎁 Misje bohatera ukończone! Drewniana skrzynia")
+        }
+        if changed {
+            state = s
+            save()
+            vm.saveToCloud()
+        }
+    }
+}
+
+struct HeroMissionsCard: View {
+    @ObservedObject var vm: AppViewModel
+    var accent: Color
+    @ObservedObject private var hero = HeroMissions.shared
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Label("Misje bohatera", systemImage: "shield.lefthalf.filled")
+                    .font(.headline)
+                Spacer()
+                if let s = hero.state {
+                    Text("\(s.missions.filter { $0.done }.count)/\(s.missions.count)")
+                        .font(.caption.weight(.heavy))
+                        .foregroundStyle(accent)
+                }
+            }
+            if let s = hero.state {
+                ForEach(s.missions) { m in row(m) }
+                Text("Obie misje = drewniana skrzynia")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .card(accent: accent)
+        .onAppear { hero.evaluate(vm: vm) }
+    }
+
+    private func row(_ m: HeroMission) -> some View {
+        let p = min(hero.progress(m, vm: vm), m.target)
+        return VStack(alignment: .leading, spacing: 4) {
+            HStack {
+                Text(m.emoji)
+                Text(m.title).font(.subheadline.weight(.semibold))
+                Spacer()
+                Text(m.done ? "✓" : "\(p)/\(m.target)")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(m.done ? Color.green : Color.secondary)
+            }
+            ProgressView(value: Double(p), total: Double(max(1, m.target)))
+                .tint(m.done ? Color.green : accent)
+            Text("Nagroda: \(m.rewardGold) 🪙 · \(m.rewardXP) XP")
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+        }
+    }
+}
+
+// MARK: Narzędzia na ekranie głównym
+struct FeaturesCard: View {
+    @ObservedObject var vm: AppViewModel
+    var accent: Color
+    @ObservedObject private var pomodoro = PomodoroEngine.shared
+    @ObservedObject private var equipment = EquipmentStore.shared
+    @State private var showPomodoro = false
+    @State private var showBreakdown = false
+    @State private var showReminders = false
+    @State private var showEquipment = false
+
+    private func mmss(_ t: TimeInterval) -> String {
+        let s = Int(t.rounded(.up))
+        return String(format: "%02d:%02d", s / 60, s % 60)
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Label("Narzędzia", systemImage: "wrench.and.screwdriver.fill")
+                .font(.headline)
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
+                tile("🍅", pomodoro.running ? "Pomodoro \(mmss(pomodoro.remaining))" : "Pomodoro",
+                     "Skupienie z przerwami") { showPomodoro = true }
+                tile("🪄", "Podziel quest", "Duże zadanie na kroki") { showBreakdown = true }
+                tile("⏰", "Przypomnienia", "Godziny dla questów") { showReminders = true }
+                tile("🎒", "Ekwipunek", "\(equipment.owned.count) przedmiotów") { showEquipment = true }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .card(accent: accent)
+        .onAppear { pomodoro.vm = vm }
+        .sheet(isPresented: $showPomodoro) { PomodoroView(vm: vm) }
+        .sheet(isPresented: $showBreakdown) { QuestBreakdownView(vm: vm) }
+        .sheet(isPresented: $showReminders) { ReminderSettingsView(vm: vm) }
+        .sheet(isPresented: $showEquipment) { EquipmentView(vm: vm) }
+    }
+
+    private func tile(_ emoji: String, _ title: String, _ subtitle: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 10) {
+                Text(emoji).font(.title2)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title)
+                        .font(.subheadline.weight(.bold))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                    Text(subtitle)
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(10)
+            .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(accent.opacity(0.10)))
+            .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(accent.opacity(0.25), lineWidth: 1))
+        }
+        .buttonStyle(PressableStyle())
+    }
+}
+
+// MARK: Statystyki w czasie
+struct ProgressTimelineCard: View {
+    @ObservedObject var vm: AppViewModel
+    @State private var range = 14
+
+    struct DayPoint: Identifiable {
+        let date: Date
+        let xp: Int
+        let quests: Int
+        var id: Date { date }
+    }
+
+    private var points: [DayPoint] {
+        let cal = Calendar.current
+        let today = cal.startOfDay(for: Date())
+        return (0..<range).reversed().compactMap { offset -> DayPoint? in
+            guard let day = cal.date(byAdding: .day, value: -offset, to: today) else { return nil }
+            let items = vm.dailyStats.filter { cal.isDate($0.date, inSameDayAs: day) }
+            return DayPoint(date: day,
+                            xp: items.reduce(0) { $0 + $1.expEarned },
+                            quests: items.reduce(0) { $0 + $1.tasksCompleted })
+        }
+    }
+
+    private func dayStreaks() -> (current: Int, best: Int) {
+        let cal = Calendar.current
+        let days = Set(vm.dailyStats.filter { $0.tasksCompleted > 0 }.map { cal.startOfDay(for: $0.date) })
+        guard !days.isEmpty else { return (0, 0) }
+        let sorted = days.sorted()
+        var best = 1
+        var run = 1
+        for i in 1..<sorted.count {
+            if let next = cal.date(byAdding: .day, value: 1, to: sorted[i - 1]), next == sorted[i] {
+                run += 1
+            } else {
+                run = 1
+            }
+            best = max(best, run)
+        }
+        var current = 0
+        var cursor = cal.startOfDay(for: Date())
+        if !days.contains(cursor), let yesterday = cal.date(byAdding: .day, value: -1, to: cursor) {
+            cursor = yesterday
+        }
+        while days.contains(cursor) {
+            current += 1
+            guard let previous = cal.date(byAdding: .day, value: -1, to: cursor) else { break }
+            cursor = previous
+        }
+        return (current, best)
+    }
+
+    var body: some View {
+        let pts = points
+        let totalXP = pts.reduce(0) { $0 + $1.xp }
+        let totalQuests = pts.reduce(0) { $0 + $1.quests }
+        let best = pts.map { $0.quests }.max() ?? 0
+        let streaks = dayStreaks()
+        let strideDays = range > 14 ? 7 : (range > 7 ? 2 : 1)
+
+        return VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                Label("Postęp w czasie", systemImage: "chart.xyaxis.line")
+                    .font(.headline)
+                Spacer()
+            }
+            Picker("Zakres", selection: $range) {
+                Text("7 dni").tag(7)
+                Text("14 dni").tag(14)
+                Text("30 dni").tag(30)
+            }
+            .pickerStyle(.segmented)
+
+            Text("XP dziennie").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+            Chart(pts) { p in
+                BarMark(x: .value("Dzień", p.date, unit: .day), y: .value("XP", p.xp))
+                    .foregroundStyle(Color.blue.gradient)
+                    .cornerRadius(4)
+            }
+            .chartXAxis {
+                AxisMarks(values: .stride(by: .day, count: strideDays)) { _ in
+                    AxisGridLine()
+                    AxisValueLabel(format: .dateTime.day().month(.defaultDigits))
+                }
+            }
+            .frame(height: 140)
+
+            Text("Ukończone questy dziennie").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+            Chart(pts) { p in
+                BarMark(x: .value("Dzień", p.date, unit: .day), y: .value("Questy", p.quests))
+                    .foregroundStyle(Color.green.gradient)
+                    .cornerRadius(4)
+            }
+            .chartXAxis {
+                AxisMarks(values: .stride(by: .day, count: strideDays)) { _ in
+                    AxisGridLine()
+                    AxisValueLabel(format: .dateTime.day().month(.defaultDigits))
+                }
+            }
+            .frame(height: 110)
+
+            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
+                stat("Razem XP", "\(totalXP)")
+                stat("Razem questów", "\(totalQuests)")
+                stat("Średnio dziennie", String(format: "%.1f", Double(totalQuests) / Double(max(1, range))))
+                stat("Najlepszy dzień", "\(best)")
+                stat("Seria dni", "\(streaks.current)")
+                stat("Rekord serii dni", "\(streaks.best)")
+            }
+            Text("Seria tygodni: \(vm.streak)")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .card(accent: .purple)
+        .padding(.horizontal)
+    }
+
+    private func stat(_ title: String, _ value: String) -> some View {
+        VStack(spacing: 2) {
+            Text(value).font(.title3.weight(.heavy))
+            Text(title).font(.caption2).foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 8)
+        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color(.systemFill)))
     }
 }
 

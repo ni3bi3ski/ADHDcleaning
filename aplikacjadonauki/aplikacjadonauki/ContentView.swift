@@ -94,6 +94,15 @@ struct ContentView: View {
         }
         .animation(.easeInOut(duration: 0.4), value: vm.profile.characterCreated)
         .environment(\.avatarRace, vm.profile.race)
+        .onAppear {
+            ReminderStore.shared.rescheduleAll(vm: vm)
+            HeroMissions.shared.evaluate(vm: vm)
+            OneShotTasks.cleanup(vm: vm)
+        }
+        .onChange(of: vm.profile.totalTasksCompleted) { _, _ in
+            HeroMissions.shared.evaluate(vm: vm)
+            OneShotTasks.scheduleCleanup(vm: vm)
+        }
     }
 }
 
@@ -122,6 +131,8 @@ private struct HomeTab: View {
                         RewardsCard(vm: vm, accent: accentColor)
                         MissionsCard(vm: vm, accent: accentColor)
                         BossCard(vm: vm, accent: accentColor)
+                        HeroMissionsCard(vm: vm, accent: accentColor)
+                        FeaturesCard(vm: vm, accent: accentColor)
                         if vm.profile.pointsToAllocate > 0 { allocateCard }
                         statsRow
                         quickTaskCard

@@ -12,6 +12,7 @@ struct GameSnapshot: Codable, Sendable {
     var tutorialDone: Bool
     var welcomeChestGiven: Bool
     var santaHat: Bool
+    var equipment: String? = nil
 }
 
 extension GameStore {
@@ -21,7 +22,8 @@ extension GameStore {
                      lastClaim: lastClaim,
                      tutorialDone: tutorialDone,
                      welcomeChestGiven: welcomeChestGiven,
-                     santaHat: UserDefaults.standard.bool(forKey: "game.santaHat"))
+                     santaHat: UserDefaults.standard.bool(forKey: "game.santaHat"),
+                     equipment: EquipmentStore.shared.exportJSON())
     }
 
     func apply(_ s: GameSnapshot) {
@@ -31,6 +33,7 @@ extension GameStore {
         tutorialDone = s.tutorialDone
         welcomeChestGiven = s.welcomeChestGiven
         UserDefaults.standard.set(s.santaHat, forKey: "game.santaHat")
+        if let e = s.equipment { EquipmentStore.shared.importJSON(e) }
     }
 }
 

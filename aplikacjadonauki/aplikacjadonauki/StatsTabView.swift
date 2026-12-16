@@ -34,6 +34,7 @@ struct StatsTabView: View {
                     classSection
                     skillsSection
                     historyCard
+                    ProgressTimelineCard(vm: vm)
                     focusCard
                 }
                 .padding(.vertical, 12)
@@ -159,7 +160,7 @@ struct StatsTabView: View {
                 .font(.headline)
             ForEach(PlayerClass.allCases, id: \.self) { cls in
                 let isSelected = vm.profile.playerClass == cls
-                Button { vm.profile.playerClass = cls } label: {
+                Button { if vm.profile.characterCreated != true { vm.profile.playerClass = cls } } label: {
                     HStack(spacing: 12) {
                         Text(cls.icon)
                             .font(.title2)

@@ -242,6 +242,7 @@ final class AppViewModel: ObservableObject {
                 scheduleLevelUpNotification(newLevel: newLevel)
             }
 
+            EquipmentStore.shared.questDrop(task: tasks[idx], vm: self)
             checkAchievements()
         } else {
             tasks[idx].lastCompleted = nil
@@ -309,6 +310,10 @@ final class AppViewModel: ObservableObject {
         case nil:
             break
         }
+
+        let gear = EquipmentStore.shared.bonuses(for: profile.playerClass)
+        if gear.xp > 0 { exp = Int(Double(exp) * (1 + gear.xp)) }
+        if gear.gold > 0 { gold = Int(Double(gold) * (1 + gear.gold)) }
 
         return (exp, gold)
     }
@@ -961,7 +966,12 @@ final class AppViewModel: ObservableObject {
             : "Twój pet czeka! Sprawdź zadania"
         content.sound = .default
         var dc = DateComponents()
-        dc.hour = 8; dc.minute = 0
+        dc.hour = GeneralReminders.hour("daily-tasks-adhd")
+        dc.minute = GeneralReminders.minute("daily-tasks-adhd")
+        guard GeneralReminders.enabled("daily-tasks-adhd") else {
+            UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ["daily-tasks-adhd"])
+            return
+        }
         let trigger = UNCalendarNotificationTrigger(dateMatching: dc, repeats: true)
         UNUserNotificationCenter.current().add(
             UNNotificationRequest(identifier: "daily-tasks-adhd", content: content, trigger: trigger)
