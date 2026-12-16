@@ -15,6 +15,7 @@ struct TasksTabView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 16) {
+                    questsHeader
                     progressHeader
                     bannersSection
                     wheelSection
@@ -22,26 +23,15 @@ struct TasksTabView: View {
                     filterSection
                     taskListSection
                 }
-                .padding(.vertical, 12)
+                .padding(.top, UIDevice.current.userInterfaceIdiom == .pad ? 8 : 64)
+                .padding(.bottom, 12)
             }
             .background(AppBackground(accent: .orange))
             .overlay(alignment: .top) {
                 ConfettiBurst(trigger: vm.todayTasksCompleted)
                     .padding(.top, 140)
             }
-            .navigationTitle("Questy")
-            .navigationBarTitleDisplayMode(.large)
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        showAddTask = true
-                    } label: {
-                        Image(systemName: "plus.circle.fill")
-                            .font(.title3)
-                            .foregroundColor(.blue)
-                    }
-                }
-            }
+            .toolbar(.hidden, for: .navigationBar)
             .sheet(isPresented: $showAddTask) {
                 AddTaskView(vm: vm)
             }
@@ -49,6 +39,25 @@ struct TasksTabView: View {
                 vm.checkDailyReset()
             }
         }
+    }
+
+    // MARK: - Nagłówek (własny, bo HUD zasłania pasek nawigacji)
+    private var questsHeader: some View {
+        HStack {
+            Text("Questy")
+                .font(.largeTitle.weight(.bold))
+            Spacer()
+            Button {
+                showAddTask = true
+            } label: {
+                Image(systemName: "plus.circle.fill")
+                    .font(.system(size: 34))
+                    .foregroundColor(.blue)
+            }
+            .buttonStyle(PressableStyle())
+            .accessibilityLabel("Dodaj zadanie")
+        }
+        .padding(.horizontal, 20)
     }
 
     // MARK: - Postęp dnia
