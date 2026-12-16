@@ -1,5 +1,6 @@
 import Foundation
 import SwiftUI
+import CryptoKit
 
 // MARK: - Player Stats
 enum PlayerStat: String, CaseIterable, Codable, Sendable {
@@ -492,7 +493,19 @@ enum ShopCategory: String, Codable, Sendable, CaseIterable {
 }
 
 extension ShopItem {
-    static let defaults: [ShopItem] = [
+    /// Stabilne ID (z tytułu), żeby ten sam przedmiot miał to samo ID po resecie i na każdym urządzeniu.
+    static let defaults: [ShopItem] = rawDefaults.map { item in
+        guard item.category != .avatar else { return item }
+        let digest = Insecure.MD5.hash(data: Data(item.title.utf8))
+        let chars = Array(digest.map { String(format: "%02x", $0) }.joined())
+        let text = String(chars[0..<8]) + "-" + String(chars[8..<12]) + "-" + String(chars[12..<16])
+            + "-" + String(chars[16..<20]) + "-" + String(chars[20..<32])
+        var copy = item
+        if let id = UUID(uuidString: text) { copy.id = id }
+        return copy
+    }
+
+    static let rawDefaults: [ShopItem] = [
 
         // MARK: Nagrody
         ShopItem(title: "Odcinek serialu",           icon: "tv.fill",               cost: 50,  category: .reward,  description: "Zasłużony odpoczynek — jeden odcinek ulubionego serialu 📺"),

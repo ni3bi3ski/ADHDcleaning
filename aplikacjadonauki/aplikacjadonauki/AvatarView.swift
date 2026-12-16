@@ -490,6 +490,27 @@ enum PixelSprites {
     ]
 }
 
+extension PixelSprites {
+    static let santaHat: [String] = [
+        "...........ww...",
+        "....rrrrrrrrww..",
+        "...rrrrrrrrrr...",
+        "...rrrrrrrrrr...",
+        "...wwwwwwwwww...",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+    ]
+}
+
 enum AvatarMood { case normal, happy, sad }
 
 private func pc(_ r: Double, _ g: Double, _ b: Double) -> Color { Color(red: r, green: g, blue: b) }
@@ -647,6 +668,10 @@ struct PixelAvatarSprite: View {
                 if hat.symbol == "crown.fill" || hat.name.contains("Korona") {
                     drawPixels(&ctx, rows: PixelSprites.crown,
                                palette: ["y": pc(0.99, 0.80, 0.20), "R": pc(0.86, 0.20, 0.20)],
+                               origin: origin, unit: unit, bob: bob)
+                } else if hat.name.contains("Mikołaja") {
+                    drawPixels(&ctx, rows: PixelSprites.santaHat,
+                               palette: ["r": pc(0.85, 0.15, 0.20), "w": pc(0.98, 0.98, 1.0)],
                                origin: origin, unit: unit, bob: bob)
                 } else if hat.name.contains("Kapelusz") {
                     drawPixels(&ctx, rows: PixelSprites.mageHat,
@@ -860,6 +885,7 @@ struct AvatarDressingRoomView: View {
     }
 
     private func isOwned(_ item: AvatarItem) -> Bool {
+        if item.name == "Czapka Mikołaja" { return GameStore.santaUnlocked }
         if let req = AvatarRewards.requirement[item.name] {
             return vm.achievements.first(where: { $0.id == req })?.isUnlocked == true
         }
@@ -867,6 +893,7 @@ struct AvatarDressingRoomView: View {
     }
 
     private func lockLabel(_ item: AvatarItem) -> String? {
+        if item.name == "Czapka Mikołaja" { return "❄️ Pokonaj Bałwana" }
         if let req = AvatarRewards.requirement[item.name] {
             let title = vm.achievements.first(where: { $0.id == req })?.title ?? "osiągnięcie"
             return "🏆 \(title)"
@@ -1044,13 +1071,61 @@ extension AvatarItem {
         (24, "Ciemne ciało",      .body, "black",  50),
         (25, "Zielona skóra",     .body, "green",  150),
         (26, "Lodowa skóra",      .body, "blue",   150),
+        (27, "Krótkie zielone", .hair, "green", 60),
+        (28, "Krótkie różowe", .hair, "pink", 60),
+        (29, "Długie fioletowe", .hair, "purple", 90),
+        (30, "Kolczaste czerwone", .hair, "red", 90),
+        (31, "Kucyk blond", .hair, "blond", 90),
+        (32, "Kok czarny", .hair, "black", 90),
+        (33, "Irokez zielony", .hair, "green", 110),
+        (34, "Irokez różowy", .hair, "pink", 110),
+        (35, "Zielona bluza", .shirt, "green", 90),
+        (36, "Żółta koszulka", .shirt, "yellow", 80),
+        (37, "Różowa bluza", .shirt, "pink", 100),
+        (38, "Pomarańczowa koszulka", .shirt, "orange", 80),
+        (39, "Czarna bluza", .shirt, "black", 110),
+        (40, "Zielone spodnie", .pants, "green", 80),
+        (41, "Szare spodnie", .pants, "gray", 70),
+        (42, "Fioletowe spodnie", .pants, "purple", 90),
+        (43, "Niebieskie buty", .shoes, "blue", 60),
+        (44, "Żółte buty", .shoes, "yellow", 60),
+        (45, "Czarne buty", .shoes, "black", 60),
+        (46, "Czapka czerwona", .hat, "red", 90),
+        (47, "Czapka niebieska", .hat, "blue", 90),
+        (48, "Czapka zielona", .hat, "green", 90),
+        (49, "Okulary czerwone", .accessory, "red", 70),
+        (50, "Okulary niebieskie", .accessory, "blue", 70),
     ]
+
+    static func symbol(for layer: AvatarLayer) -> String {
+        switch layer {
+        case .hair:      return "scissors"
+        case .body:      return "person.fill"
+        case .shirt:     return "tshirt.fill"
+        case .pants:     return "figure.walk"
+        case .shoes:     return "shoeprints.fill"
+        case .hat:       return "baseball.fill"
+        case .accessory: return "eyeglasses"
+        }
+    }
+
+    static func blurb(for layer: AvatarLayer) -> String {
+        switch layer {
+        case .hair:      return "Nowa fryzura dla awatara ✂️"
+        case .body:      return "Nowy kolor skóry awatara 🎨"
+        case .shirt:     return "Nowa góra dla awatara 👕"
+        case .pants:     return "Nowe spodnie dla awatara 👖"
+        case .shoes:     return "Nowe buty dla awatara 👟"
+        case .hat:       return "Nowe nakrycie głowy dla awatara 🧢"
+        case .accessory: return "Nowy dodatek dla awatara 🕶️"
+        }
+    }
 
     static let extras: [AvatarItem] = extraShopTable.map { row in
         AvatarItem(id: AvatarShopIDs.itemID(100 + row.n),
                    name: row.name,
                    layer: row.layer,
-                   symbol: row.layer == .hair ? "scissors" : "person.fill",
+                   symbol: AvatarItem.symbol(for: row.layer),
                    colorName: row.color,
                    shopItemId: AvatarShopIDs.extra(row.n))
     }
@@ -1062,6 +1137,7 @@ extension AvatarItem {
         AvatarItem(id: AvatarShopIDs.itemID(204), name: "Zbroja rycerza",       layer: .shirt,     symbol: "shield.lefthalf.filled", colorName: "silver", shopItemId: nil),
         AvatarItem(id: AvatarShopIDs.itemID(205), name: "Różdżka maga",         layer: .accessory, symbol: "wand.and.stars",         colorName: "yellow", shopItemId: nil),
         AvatarItem(id: AvatarShopIDs.itemID(206), name: "Miecz rycerza",        layer: .accessory, symbol: "shield.fill",            colorName: "silver", shopItemId: nil),
+        AvatarItem(id: AvatarShopIDs.itemID(207), name: "Czapka Mikołaja",     layer: .hat,       symbol: "snowflake",              colorName: "red",    shopItemId: nil),
     ]
 }
 
@@ -1069,10 +1145,10 @@ extension ShopItem {
     static let avatarExtras: [ShopItem] = AvatarItem.extraShopTable.map { row in
         ShopItem(id: AvatarShopIDs.extra(row.n),
                  title: row.name,
-                 icon: row.layer == .hair ? "scissors" : "person.fill",
+                 icon: AvatarItem.symbol(for: row.layer),
                  cost: row.cost,
                  category: .avatar,
-                 description: row.layer == .hair ? "Nowa fryzura dla awatara ✂️" : "Nowy kolor skóry awatara 🎨")
+                 description: AvatarItem.blurb(for: row.layer))
     }
 }
 

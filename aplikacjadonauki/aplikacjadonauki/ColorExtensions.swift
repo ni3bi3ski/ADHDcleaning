@@ -1,5 +1,6 @@
 import SwiftUI
 import Combine
+import UserNotifications
 
 extension Color {
     /// Appkowe kolory po nazwie (Achievement.color, TaskCategory.colorName)
@@ -407,7 +408,7 @@ struct CardModifier: ViewModifier {
             .padding(padding)
             .background(
                 RoundedRectangle(cornerRadius: 22, style: .continuous)
-                    .fill(Color(.secondarySystemGroupedBackground))
+                    .fill(game.theme == .fantasy ? Color(red: 0.14, green: 0.10, blue: 0.24).opacity(0.94) : Color(.secondarySystemGroupedBackground))
                     .shadow(color: accent.opacity(0.14), radius: 12, x: 0, y: 5)
             )
             .overlay(
@@ -529,6 +530,7 @@ final class GameStore: ObservableObject {
     @Published var bossHitTick = 0
     var missionsLoaded = false
     var bossLoaded = false
+    var focusStart: Date? = nil
     @Published var showRewards = false
     @Published var showTutorial = false
     @Published var toast: String? = nil
@@ -1356,14 +1358,16 @@ struct GameLayer: ViewModifier {
             .onChange(of: vm.showAchievementBanner) { _, isOn in
                 guard isOn else { return }
                 GameAudio.shared.play(.achievement)
-                game.addChest(.silver)
-                game.showToast("🏆 Srebrna skrzynia za osiągnięcie!")
+                let big = (vm.newlyUnlockedAchievement?.xpReward ?? 0) >= 100
+                game.addChest(big ? .golden : .silver)
+                game.showToast(big ? "🏆 Złota skrzynia za wielkie osiągnięcie!" : "🏆 Srebrna skrzynia za osiągnięcie!")
             }
             .onChange(of: vm.profile.totalTasksCompleted) { old, new in
                 if (1...3).contains(new - old) { game.hitBoss(quests: new - old, vm: vm) }
             }
             .onChange(of: missionTrigger) { _, _ in game.refreshMissions(vm: vm) }
             .onChange(of: widgetTrigger) { _, _ in WidgetBridge.update(vm: vm, game: game) }
+            .onChange(of: vm.focusTimerActive) { _, isOn in game.focusChanged(isOn, vm: vm) }
             .onChange(of: vm.showLevelUpBanner) { _, isOn in
                 if isOn { GameAudio.shared.play(.levelUp) }
             }
@@ -1383,6 +1387,7 @@ struct GameLayer: ViewModifier {
                     }
                 case .background:
                     GameAudio.shared.pause()
+                    GameNotifications.reschedule(vm: vm, game: game)
                     WidgetBridge.update(vm: vm, game: game)
                 default:
                     break
@@ -1503,30 +1508,44 @@ struct WidgetTrigger: Equatable {
 }
 
 enum BossCatalog {
-    static let names = ["Pyłowy Golem", "Skarpetowy Potwór", "Zlew Slime", "Pralniany Duch"]
+    static let names = ["Pyłowy Golem", "Skarpetowy Potwór", "Zlew Slime", "Pralniany Duch",
+                        "Kurzowy Królik", "Brudny Talerz", "Gąbkowy Rycerz", "Bałwan Zamieciuch"]
 
     static func name(_ kind: Int) -> String { names[((kind % names.count) + names.count) % names.count] }
 
     static func rows(_ kind: Int) -> [String] {
-        switch ((kind % 4) + 4) % 4 {
+        switch ((kind % 8) + 8) % 8 {
         case 0:  return golem
         case 1:  return monster
         case 2:  return slime
-        default: return ghost
+        case 3:  return ghost
+        case 4:  return dustBunny
+        case 5:  return plate
+        case 6:  return sponge
+        default: return snowman
         }
     }
 
     static func palette(_ kind: Int) -> [Character: Color] {
         let dark = gc(0.12, 0.10, 0.15)
-        switch ((kind % 4) + 4) % 4 {
+        switch ((kind % 8) + 8) % 8 {
         case 0:
             return ["d": gc(0.38, 0.36, 0.40), "g": gc(0.62, 0.60, 0.64), "e": gc(0.95, 0.25, 0.20), "m": dark]
         case 1:
             return ["p": gc(0.55, 0.30, 0.78), "e": gc(1.0, 0.85, 0.20), "w": gc(0.98, 0.98, 1.0)]
         case 2:
             return ["c": gc(0.30, 0.78, 0.85), "w": gc(0.96, 0.96, 0.98), "e": dark, "m": gc(0.12, 0.40, 0.48)]
-        default:
+        case 3:
             return ["w": gc(0.94, 0.95, 1.0), "e": dark, "m": gc(0.45, 0.30, 0.55)]
+        case 4:
+            return ["g": gc(0.74, 0.73, 0.78), "d": gc(0.50, 0.48, 0.55), "p": gc(0.95, 0.70, 0.75), "e": dark]
+        case 5:
+            return ["w": gc(0.97, 0.97, 0.99), "b": gc(0.35, 0.55, 0.90), "e": gc(0.90, 0.20, 0.20), "m": dark, "c": gc(0.60, 0.40, 0.20)]
+        case 6:
+            return ["y": gc(0.98, 0.85, 0.30), "o": gc(0.84, 0.62, 0.12), "g": gc(0.30, 0.70, 0.40), "e": dark, "m": gc(0.60, 0.20, 0.20)]
+        default:
+            return ["w": gc(0.97, 0.98, 1.0), "g": gc(0.74, 0.80, 0.90), "e": dark, "o": gc(1.0, 0.55, 0.15),
+                    "h": gc(0.15, 0.12, 0.22), "r": gc(0.85, 0.20, 0.25)]
         }
     }
 
@@ -1602,6 +1621,156 @@ enum BossCatalog {
         "................",
         "................",
     ]
+}
+
+extension BossCatalog {
+    static let dustBunny: [String] = [
+        "................",
+        "....gg....gg....",
+        "....gp....pg....",
+        "....gp....pg....",
+        "...gggg..gggg...",
+        "..gggggggggggg..",
+        ".gggggggggggggg.",
+        ".ggeeggggggeegg.",
+        ".ggeeggggggeegg.",
+        ".gggggggddggggg.",
+        ".ggggggddddgggg.",
+        "..gggggggggggg..",
+        "...gggggggggg...",
+        "....gg....gg....",
+        "...ddd....ddd...",
+        "................",
+    ]
+    static let plate: [String] = [
+        "................",
+        "......bbbb......",
+        "....bbwwwwbb....",
+        "...bwwwwwwwwb...",
+        "..bwwwwwwwwwwb..",
+        "..bwweewwweewb..",
+        "..bwweewwweewb..",
+        "..bwwwwwwwwwwb..",
+        "..bwwwmmmmwwwb..",
+        "..bwwmwwwwmwwb..",
+        "...bwwwwwwwwb...",
+        "....bbwwwwbb....",
+        "......bbbb......",
+        "..c...c....c..c.",
+        "................",
+        "................",
+    ]
+    static let sponge: [String] = [
+        "................",
+        "...gggggggggg...",
+        "..gggggggggggg..",
+        "..yyyyyyyyyyyy..",
+        "..yoyyyyyyyoyy..",
+        "..yyyeyyyyeyyy..",
+        "..yyyeyyyyeyyy..",
+        "..yyyyyyyyyyyy..",
+        "..yoyyymmyyyoy..",
+        "..yyyyyyyyyyyy..",
+        "..yyoyyyyyoyyy..",
+        "..yyyyyyyyyyyy..",
+        "...yyyyyyyyyy...",
+        "....yy....yy....",
+        "....oo....oo....",
+        "................",
+    ]
+    static let snowman: [String] = [
+        "......hhhh......",
+        "......hhhh......",
+        "....hhhhhhhh....",
+        "......wwww......",
+        ".....wwwwww.....",
+        ".....wewwew.....",
+        ".....wwooww.....",
+        "....rrrrrrrr....",
+        "...wwwwwwwwww...",
+        "..wwwwewwewwww..",
+        "..wwwwwwwwwwww..",
+        "..wwwwewwewwww..",
+        "...wwwwwwwwww...",
+        "....gwwwwwwg....",
+        "................",
+        "................",
+    ]
+}
+
+extension GameStore {
+    static var isWinterEvent: Bool {
+        let c = Calendar.current
+        let now = Date()
+        let month = c.component(.month, from: now)
+        let day = c.component(.day, from: now)
+        return (month == 12 && day >= 15) || (month == 1 && day <= 6)
+    }
+
+    static var santaUnlocked: Bool { UserDefaults.standard.bool(forKey: "game.santaHat") }
+
+    func focusChanged(_ active: Bool, vm: AppViewModel) {
+        if active {
+            focusStart = Date()
+            showToast("🎯 Tryb skupienia: każde 5 minut rani bossa!")
+            return
+        }
+        guard let start = focusStart else { return }
+        focusStart = nil
+        let minutes = Int(Date().timeIntervalSince(start) / 60)
+        let hits = min(8, minutes / 5)
+        if hits > 0 {
+            hitBoss(quests: hits, vm: vm)
+        } else {
+            showToast("Za krótko na cios. Wytrzymaj 5 minut!")
+        }
+    }
+}
+
+enum GameNotifications {
+    private static let ids = ["game.boss", "game.streak", "game.reward"]
+
+    static func reschedule(vm: AppViewModel, game: GameStore) {
+        let streak = vm.streak
+        var bossBody = "🎯 Misje dnia czekają. Jeden mały quest na rozgrzewkę!"
+        if let boss = game.boss, !boss.defeated {
+            bossBody = "⚔️ \(BossCatalog.name(boss.kind)) czeka! Zostało \(boss.hp) HP. Jeden quest to jeden cios!"
+        }
+        let center = UNUserNotificationCenter.current()
+        center.getNotificationSettings { settings in
+            switch settings.authorizationStatus {
+            case .notDetermined:
+                center.requestAuthorization(options: [.alert, .sound]) { _, _ in }
+                return
+            case .authorized, .provisional, .ephemeral:
+                break
+            default:
+                return
+            }
+            center.removePendingNotificationRequests(withIdentifiers: ids)
+            schedule(center, id: "game.reward", hour: 10, minute: 0,
+                     title: "🎁 Nagroda dnia", body: "Odbierz dzienną nagrodę i skrzynię!")
+            schedule(center, id: "game.boss", hour: 17, minute: 30,
+                     title: "Boss tygodnia", body: bossBody)
+            if streak > 0 {
+                schedule(center, id: "game.streak", hour: 20, minute: 0,
+                         title: "🔥 Seria \(streak) tyg.", body: "Zrób jeden mały quest i nie psuj serii!")
+            }
+        }
+    }
+
+    private static func schedule(_ center: UNUserNotificationCenter, id: String, hour: Int, minute: Int,
+                                 title: String, body: String) {
+        let content = UNMutableNotificationContent()
+        content.title = title
+        content.body = body
+        content.sound = .default
+        var comps = DateComponents()
+        comps.hour = hour
+        comps.minute = minute
+        let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: true)
+        center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
+    }
 }
 
 // MARK: Logika misji i bossa
@@ -1706,8 +1875,13 @@ extension GameStore {
         if boss == nil || boss?.weekKey != key {
             let week = Calendar.current.component(.weekOfYear, from: Date())
             let hp = 300 + vm.level * 40
-            boss = BossState(weekKey: key, kind: week % BossCatalog.names.count,
+            boss = BossState(weekKey: key, kind: Self.isWinterEvent ? 7 : week % 7,
                              maxHP: hp, hp: hp, defeated: false, lastHit: 0)
+            saveBoss()
+        }
+        if Self.isWinterEvent, var current = boss, current.kind != 7, !current.defeated, current.hp == current.maxHP {
+            current.kind = 7
+            boss = current
             saveBoss()
         }
     }
@@ -1731,6 +1905,7 @@ extension GameStore {
         let name = BossCatalog.name(b.kind)
         if b.defeated {
             addChest(.golden)
+            if b.kind == 7 { UserDefaults.standard.set(true, forKey: "game.santaHat") }
             vm.gold += 100
             Self.addXP(vm, 100)
             GameAudio.shared.play(.levelUp)
@@ -2153,6 +2328,20 @@ struct PixelSkyScene: View {
                     ctx.fill(Path(CGRect(x: xx, y: h - near - 8, width: px, height: near)),
                              with: .color(night ? Color(red: 0.08, green: 0.07, blue: 0.18) : Color(red: 0.38, green: 0.68, blue: 0.42)))
                     xx += px
+                }
+
+                if GameStore.isWinterEvent {
+                    for i in 0..<40 {
+                        let seed = Double(i) * 37.17
+                        let rx = abs(sin(seed) * 43758.5453).truncatingRemainder(dividingBy: 1)
+                        let ry = abs(sin(seed * 1.9) * 24634.6345).truncatingRemainder(dividingBy: 1)
+                        let speed = 18 + ry * 26
+                        let y = (t * speed + ry * h).truncatingRemainder(dividingBy: h + 10)
+                        let x = rx * w + sin(t * 0.6 + seed) * 12
+                        let s: Double = i % 4 == 0 ? 4 : 3
+                        let rect = CGRect(x: (x / 3).rounded() * 3, y: (y / 3).rounded() * 3 - 10, width: s, height: s)
+                        ctx.fill(Path(rect), with: .color(Color.white.opacity(0.85)))
+                    }
                 }
 
                 if game.theme == .fantasy {

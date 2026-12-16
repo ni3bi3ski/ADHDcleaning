@@ -123,7 +123,7 @@ private struct HomeTab: View {
                     }
                     .padding(.horizontal, 16)
                     .padding(.top, 64)
-                    .padding(.bottom, 32)
+                    .padding(.bottom, 56)
                 }
             }
             .overlay(alignment: .center) {
