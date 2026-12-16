@@ -64,6 +64,7 @@ extension Achievement {
 struct GameHUD: View {
     @ObservedObject var vm: AppViewModel
     var accent: Color
+    var atTop: Bool = true
 
     var body: some View {
         HStack(spacing: 10) {
@@ -100,10 +101,12 @@ struct GameHUD: View {
             hudChip(icon: "🔥", text: "\(vm.streak)", color: .orange)
                 .animation(.snappy, value: vm.streak)
         }
+        .frame(maxWidth: 720)
         .padding(.horizontal, 14)
         .padding(.vertical, 8)
-        .background(.ultraThinMaterial, ignoresSafeAreaEdges: .top)
-        .overlay(alignment: .bottom) { Divider() }
+        .frame(maxWidth: .infinity)
+        .background(.ultraThinMaterial, ignoresSafeAreaEdges: atTop ? Edge.Set.top : Edge.Set.bottom)
+        .overlay(alignment: atTop ? Alignment.bottom : Alignment.top) { Divider() }
     }
 
     private func hudBar(value: Double, color: Color, icon: String, text: String) -> some View {
@@ -2364,6 +2367,36 @@ struct PixelSkyScene: View {
         )
         .opacity(0.9)
         .allowsHitTesting(false)
+    }
+}
+
+struct HUDPlacement: ViewModifier {
+    @ObservedObject var vm: AppViewModel
+    var accent: Color
+
+    func body(content: Content) -> some View {
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            content.safeAreaInset(edge: .bottom, spacing: 0) {
+                GameHUD(vm: vm, accent: accent, atTop: false)
+            }
+        } else {
+            content.safeAreaInset(edge: .top, spacing: 0) {
+                GameHUD(vm: vm, accent: accent, atTop: true)
+            }
+        }
+    }
+}
+
+struct PadReadable: ViewModifier {
+    func body(content: Content) -> some View {
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            content
+                .frame(maxWidth: 760)
+                .frame(maxWidth: .infinity)
+                .background(Color(.systemGroupedBackground).ignoresSafeArea())
+        } else {
+            content
+        }
     }
 }
 

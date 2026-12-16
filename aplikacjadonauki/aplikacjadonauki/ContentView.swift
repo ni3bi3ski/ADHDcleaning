@@ -14,18 +14,22 @@ struct ContentView: View {
                 .tag(0)
 
             TasksTabView(vm: vm)
+                .modifier(PadReadable())
                 .tabItem { Label { Text("Questy") } icon: { PixelTabIcon.image(.quests) } }
                 .tag(1)
 
             StatsTabView(vm: vm)
+                .modifier(PadReadable())
                 .tabItem { Label { Text("Statystyki") } icon: { PixelTabIcon.image(.stats) } }
                 .tag(2)
 
             ShopView(vm: vm)
+                .modifier(PadReadable())
                 .tabItem { Label { Text("Sklep") } icon: { PixelTabIcon.image(.shop) } }
                 .tag(3)
 
             ProfileTabView(vm: vm, settings: settings)
+                .modifier(PadReadable())
                 .tabItem { Label { Text("Profil") } icon: { PixelTabIcon.image(.profile) } }
                 .tag(4)
         }
@@ -34,9 +38,7 @@ struct ContentView: View {
         .preferredColorScheme(game.theme == .fantasy ? ColorScheme.dark : nil)
         .onAppear { vm.ensureAvatarExtras() }
         .onChange(of: vm.shopItems.count) { _, _ in vm.ensureAvatarExtras() }
-        .safeAreaInset(edge: .top, spacing: 0) {
-            GameHUD(vm: vm, accent: settings.colorFor(settings.accentColorName))
-        }
+        .modifier(HUDPlacement(vm: vm, accent: settings.colorFor(settings.accentColorName)))
         .overlay(alignment: .top) {
             GainPopOverlay(experience: vm.experience, gold: vm.gold)
                 .padding(.top, 120)
@@ -122,7 +124,9 @@ private struct HomeTab: View {
                         activeBoostsSection
                     }
                     .padding(.horizontal, 16)
-                    .padding(.top, 64)
+                    .frame(maxWidth: UIDevice.current.userInterfaceIdiom == .pad ? CGFloat(720) : CGFloat.infinity)
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, UIDevice.current.userInterfaceIdiom == .pad ? 8 : 64)
                     .padding(.bottom, 56)
                 }
             }
