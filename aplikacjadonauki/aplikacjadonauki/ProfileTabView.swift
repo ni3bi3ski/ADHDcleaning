@@ -12,6 +12,7 @@ struct ProfileTabView: View {
     @State private var showDressingRoom = false
     @State private var showTitlePicker  = false
     @State private var showClassPicker  = false
+    @State private var showCharacterSheet = false
 
     private var accent: Color { settings.colorFor(settings.accentColorName) }
 
@@ -61,6 +62,7 @@ struct ProfileTabView: View {
             .sheet(isPresented: $showDressingRoom) { AvatarDressingRoomView(vm: vm) }
             .sheet(isPresented: $showTitlePicker)  { TitlePickerView(vm: vm) }
             .sheet(isPresented: $showClassPicker)  { ClassPickerView(vm: vm) }
+            .sheet(isPresented: $showCharacterSheet) { CharacterSheetView(vm: vm) }
             .alert("Reset wszystkiego?", isPresented: $showResetAlert) {
                 Button("Resetuj", role: .destructive) { vm.resetAll() }
                 Button("Anuluj", role: .cancel) {}
@@ -124,9 +126,11 @@ struct ProfileTabView: View {
                 }
                 .buttonStyle(PressableStyle())
 
-                Button { showClassPicker = true } label: {
-                    Text(vm.profile.playerClass.icon + " " + vm.profile.playerClass.rawValue)
+                Button { showCharacterSheet = true } label: {
+                    Text((vm.profile.race.map { $0.icon + " " + $0.rawValue + " · " } ?? "") + vm.profile.playerClass.icon + " " + vm.profile.playerClass.rawValue)
                         .font(.footnote.weight(.semibold))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
                         .foregroundColor(.primary)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 6)
@@ -248,8 +252,8 @@ struct ProfileTabView: View {
             }
             Divider().padding(.leading, 62)
             characterRow(icon: "shield.lefthalf.filled", color: .orange, title: "Klasa",
-                         subtitle: vm.profile.playerClass.icon + " " + vm.profile.playerClass.rawValue) {
-                showClassPicker = true
+                         subtitle: (vm.profile.race.map { $0.rawValue + " · " } ?? "") + vm.profile.playerClass.icon + " " + vm.profile.playerClass.rawValue) {
+                showCharacterSheet = true
             }
         }
         .padding(.vertical, 4)

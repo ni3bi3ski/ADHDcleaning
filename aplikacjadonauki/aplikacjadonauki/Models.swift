@@ -603,6 +603,57 @@ enum PlayerClass: String, Codable, Sendable, CaseIterable {
     }
 }
 
+// MARK: - Rasa gracza
+enum PlayerRace: String, Codable, CaseIterable, Sendable, Identifiable {
+    case human  = "Człowiek"
+    case elf    = "Elf"
+    case dwarf  = "Krasnolud"
+    case orc    = "Ork"
+    case triton = "Tryton"
+
+    var id: String { rawValue }
+
+    var icon: String {
+        switch self {
+        case .human:  return "🧑"
+        case .elf:    return "🧝"
+        case .dwarf:  return "⛏️"
+        case .orc:    return "🪓"
+        case .triton: return "🧜"
+        }
+    }
+
+    var perk: String {
+        switch self {
+        case .human:  return "+5% XP i Gold za każdy quest"
+        case .elf:    return "+15% XP za zadania fokusowe"
+        case .dwarf:  return "+15% Gold za kuchnię"
+        case .orc:    return "+15% XP za fitness"
+        case .triton: return "+10% Gold za każdy quest"
+        }
+    }
+
+    var bonusStat: PlayerStat {
+        switch self {
+        case .human:  return .charisma
+        case .elf:    return .perception
+        case .dwarf:  return .willpower
+        case .orc:    return .strength
+        case .triton: return .intelligence
+        }
+    }
+
+    var skinOptions: [String] {
+        switch self {
+        case .human:  return ["pale", "tan", "brown", "black"]
+        case .elf:    return ["pale"]
+        case .dwarf:  return ["tan"]
+        case .orc:    return ["green"]
+        case .triton: return ["blue"]
+        }
+    }
+}
+
 // MARK: - Profil gracza
 struct PlayerProfile: Codable, Sendable {
     var name: String = "Sprzątacz"
@@ -643,6 +694,10 @@ struct PlayerProfile: Codable, Sendable {
     var pets: [Pet]                 = []
     var playerClass: PlayerClass    = .warrior
     var skills: Set<String>         = []
+
+    // Kreator postaci (opcjonalne, żeby stare zapisy nadal się wczytywały)
+    var race: PlayerRace?           = nil
+    var characterCreated: Bool?     = nil
 
     var xpBoostActive: Bool    = false
     var xpBoostExpiry: Date?   = nil

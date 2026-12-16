@@ -12,8 +12,18 @@ struct EditProfileView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("Nazwa gracza") {
-                    TextField("Twoja nazwa", text: $name)
+                Section {
+                    if vm.profile.characterCreated == true {
+                        LabeledContent("Imię bohatera", value: vm.profile.name)
+                    } else {
+                        TextField("Twoja nazwa", text: $name)
+                    }
+                } header: {
+                    Text("Nazwa gracza")
+                } footer: {
+                    if vm.profile.characterCreated == true {
+                        Text("Imienia, rasy i klasy nie można zmienić.")
+                    }
                 }
                 Section("Avatar") {
                     LazyVGrid(

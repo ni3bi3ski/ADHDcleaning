@@ -85,6 +85,14 @@ struct ContentView: View {
                 .zIndex(20)
             }
         }
+        .overlay {
+            if vm.profile.characterCreated != true && !showTitle {
+                CharacterCreationView(vm: vm)
+                    .transition(.opacity)
+                    .zIndex(30)
+            }
+        }
+        .animation(.easeInOut(duration: 0.4), value: vm.profile.characterCreated)
     }
 }
 

@@ -294,6 +294,22 @@ final class AppViewModel: ObservableObject {
             }
         }
 
+        switch profile.race {
+        case .human?:
+            exp  = Int(Double(exp)  * 1.05)
+            gold = Int(Double(gold) * 1.05)
+        case .elf?:
+            if task.category == .focus { exp = Int(Double(exp) * 1.15) }
+        case .dwarf?:
+            if task.category == .kitchen { gold = Int(Double(gold) * 1.15) }
+        case .orc?:
+            if task.category == .fitness { exp = Int(Double(exp) * 1.15) }
+        case .triton?:
+            gold = Int(Double(gold) * 1.10)
+        case nil:
+            break
+        }
+
         return (exp, gold)
     }
 
@@ -591,7 +607,28 @@ final class AppViewModel: ObservableObject {
         }
     }
 
-    func updatePlayerName(_ name: String)   { profile.name        = name;  saveToCloud() }
+    /// Tworzy bohatera. Imię, rasa i klasa są potem zablokowane.
+    func createCharacter(name: String, race: PlayerRace, playerClass: PlayerClass,
+                         skin: String, hair: String, hairColor: String) {
+        guard profile.characterCreated != true else { return }
+        let clean = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        profile.name = clean.isEmpty ? "Sprzątacz" : String(clean.prefix(16))
+        profile.race = race
+        profile.playerClass = playerClass
+        profile.characterCreated = true
+        profile.equippedAvatar[.body] = AvatarItem(name: "Ciało", layer: .body, symbol: "person.fill", colorName: skin)
+        profile.equippedAvatar[.hair] = AvatarItem(name: hair, layer: .hair, symbol: "comb.fill", colorName: hairColor)
+        profile.stats[playerClass.bonusStat, default: 1] += 1
+        profile.stats[race.bonusStat, default: 1] += 1
+        saveProfile()
+        saveToCloud()
+    }
+
+    func updatePlayerName(_ name: String) {
+        guard profile.characterCreated != true else { return }
+        profile.name = name
+        saveToCloud()
+    }
     func updatePlayerAvatar(_ emoji: String){ profile.avatarEmoji  = emoji; saveToCloud() }
 
     // MARK: - Wyzwanie tygodniowe
