@@ -122,7 +122,7 @@ private struct HomeTab: View {
                         activeBoostsSection
                     }
                     .padding(.horizontal, 16)
-                    .padding(.top, 8)
+                    .padding(.top, 64)
                     .padding(.bottom, 32)
                 }
             }
