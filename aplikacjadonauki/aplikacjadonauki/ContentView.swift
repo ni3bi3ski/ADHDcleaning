@@ -14,22 +14,18 @@ struct ContentView: View {
                 .tag(0)
 
             TasksTabView(vm: vm)
-                .modifier(PadReadable())
                 .tabItem { Label { Text("Questy") } icon: { PixelTabIcon.image(.quests) } }
                 .tag(1)
 
             StatsTabView(vm: vm)
-                .modifier(PadReadable())
                 .tabItem { Label { Text("Statystyki") } icon: { PixelTabIcon.image(.stats) } }
                 .tag(2)
 
             ShopView(vm: vm)
-                .modifier(PadReadable())
                 .tabItem { Label { Text("Sklep") } icon: { PixelTabIcon.image(.shop) } }
                 .tag(3)
 
             ProfileTabView(vm: vm, settings: settings)
-                .modifier(PadReadable())
                 .tabItem { Label { Text("Profil") } icon: { PixelTabIcon.image(.profile) } }
                 .tag(4)
         }

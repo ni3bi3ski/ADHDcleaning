@@ -26,7 +26,6 @@
 
 /* Begin PBXFileReference section */
 		5F90F35E30D2D747004F513B /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
-		5F90F37530D2D871004F513B /* ADHDWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ADHDWidgetExtension.entitlements; sourceTree = "<group>"; };
 		C88648212F4DD2D100DFB910 /* aplikacjadonauki.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = aplikacjadonauki.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C886488D2F4E2F5200DFB910 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
@@ -55,7 +54,6 @@
 		C88648182F4DD2D100DFB910 = {
 			isa = PBXGroup;
 			children = (
-				5F90F37530D2D871004F513B /* ADHDWidgetExtension.entitlements */,
 				C88648232F4DD2D100DFB910 /* aplikacjadonauki */,
 				C886488A2F4E2F5200DFB910 /* Frameworks */,
 				C88648222F4DD2D100DFB910 /* Products */,
