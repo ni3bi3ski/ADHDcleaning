@@ -36,15 +36,14 @@ extension TabTitleHeader where Trailing == EmptyView {
 struct ProfileTabView: View {
     @ObservedObject var vm: AppViewModel
     @ObservedObject var settings: SettingsStore
+    @ObservedObject private var equipment = EquipmentStore.shared
 
-    @State private var showShop         = false
     @State private var showAchievements = false
+    @State private var showEquipment    = false
     @State private var showEditProfile  = false
-    @State private var showResetAlert   = false
     @State private var showSettings     = false
     @State private var showDressingRoom = false
     @State private var showTitlePicker  = false
-    @State private var showClassPicker  = false
     @State private var showCharacterSheet = false
 
     private var accent: Color { settings.colorFor(settings.accentColorName) }
@@ -54,38 +53,23 @@ struct ProfileTabView: View {
             ScrollView {
                 VStack(spacing: 18) {
                     heroCard
-                    statTiles
                     characterSection
-                    attributesCard
-                    challengeSection
-                    weekCard
                     achievementsPreview
                     petsCard
-                    moodSection
-                    shopButton
-                    settingsButton
-                    editProfileButton
-                    dangerZone
+                    accountSection
                 }
                 .padding(.top, hudTopInset)
                 .padding(.bottom, 12)
             }
             .background(AppBackground(accent: accent))
             .toolbar(.hidden, for: .navigationBar)
-            .sheet(isPresented: $showShop)         { ShopView(vm: vm) }
             .sheet(isPresented: $showAchievements) { AchievementsView(vm: vm) }
+            .sheet(isPresented: $showEquipment) { EquipmentView(vm: vm) }
             .sheet(isPresented: $showEditProfile)  { EditProfileView(vm: vm) }
             .sheet(isPresented: $showSettings)     { SettingsView(settings: settings, vm: vm) }
             .sheet(isPresented: $showDressingRoom) { AvatarDressingRoomView(vm: vm) }
             .sheet(isPresented: $showTitlePicker)  { TitlePickerView(vm: vm) }
-            .sheet(isPresented: $showClassPicker)  { ClassPickerView(vm: vm) }
             .sheet(isPresented: $showCharacterSheet) { CharacterSheetView(vm: vm) }
-            .alert("Reset wszystkiego?", isPresented: $showResetAlert) {
-                Button("Resetuj", role: .destructive) { vm.resetAll() }
-                Button("Anuluj", role: .cancel) {}
-            } message: {
-                Text("Stracisz cały postęp, XP, gold i osiągnięcia. Nie można cofnąć!")
-            }
             .sensoryFeedback(.selection, trigger: vm.currentMood)
         }
     }
@@ -210,51 +194,6 @@ struct ProfileTabView: View {
         .padding(.horizontal)
     }
 
-    // MARK: - Kafelki statystyk
-    private var statTiles: some View {
-        HStack(spacing: 10) {
-            statTile(icon: "checkmark.circle.fill", color: .green,
-                     value: "\(vm.profile.totalTasksCompleted)", label: "Zadań")
-            statTile(icon: "flame.fill", color: .orange,
-                     value: "\(vm.streak)", label: "Seria tyg.")
-            statTile(icon: "dollarsign.circle.fill", color: .yellow,
-                     value: "\(vm.gold)", label: "Gold")
-            statTile(icon: "star.fill", color: .purple,
-                     value: "\(vm.level)", label: "Poziom")
-        }
-        .padding(.horizontal)
-    }
-
-    private func statTile(icon: String, color: Color, value: String, label: String) -> some View {
-        VStack(spacing: 6) {
-            Image(systemName: icon)
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Color.white)
-                .frame(width: 32, height: 32)
-                .background(Circle().fill(color.gradient))
-            Text(value)
-                .font(.title3.weight(.heavy))
-                .contentTransition(.numericText())
-                .animation(.snappy, value: value)
-            Text(label)
-                .font(.system(size: 11, weight: .medium))
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 12)
-        .background(
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .fill(Color(.secondarySystemGroupedBackground))
-                .shadow(color: color.opacity(0.14), radius: 8, x: 0, y: 3)
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .strokeBorder(color.opacity(0.18), lineWidth: 1)
-        )
-    }
-
     // MARK: - Postać
     private var characterSection: some View {
         VStack(spacing: 0) {
@@ -271,6 +210,11 @@ struct ProfileTabView: View {
             characterRow(icon: "shield.lefthalf.filled", color: .orange, title: "Klasa",
                          subtitle: (vm.profile.race.map { $0.rawValue + " · " } ?? "") + vm.profile.playerClass.icon + " " + vm.profile.playerClass.rawValue) {
                 showCharacterSheet = true
+            }
+            Divider().padding(.leading, 62)
+            characterRow(icon: "backpack.fill", color: .brown, title: "Ekwipunek",
+                         subtitle: "\(equipment.owned.count) przedmiotów") {
+                showEquipment = true
             }
         }
         .padding(.vertical, 4)
@@ -303,114 +247,6 @@ struct ProfileTabView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(PressableStyle())
-    }
-
-    // MARK: - Atrybuty
-    private var attributesCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Label("Atrybuty", systemImage: "chart.bar.xaxis")
-                    .font(.headline)
-                Spacer()
-                if vm.profile.pointsToAllocate > 0 {
-                    Text("+\(vm.profile.pointsToAllocate) pkt do rozdania")
-                        .font(.caption.weight(.bold))
-                        .foregroundColor(.orange)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 4)
-                        .background(Capsule().fill(Color.orange.opacity(0.14)))
-                }
-            }
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 10) {
-                ForEach(PlayerStat.allCases, id: \.self) { stat in
-                    let value = vm.profile.stats[stat] ?? 1
-                    VStack(spacing: 4) {
-                        Text(stat.icon).font(.title3)
-                        Text("\(value)").font(.headline.weight(.heavy))
-                        Text(stat.rawValue)
-                            .font(.system(size: 10, weight: .semibold))
-                            .foregroundStyle(.secondary)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.7)
-                        ProgressView(value: Double(min(value, 10)), total: 10)
-                            .tint(accent)
-                    }
-                    .padding(10)
-                    .frame(maxWidth: .infinity)
-                    .background(
-                        RoundedRectangle(cornerRadius: 14, style: .continuous)
-                            .fill(accent.opacity(0.08))
-                    )
-                }
-            }
-        }
-        .card(accent: accent)
-        .padding(.horizontal)
-    }
-
-    // MARK: - Wyzwanie
-    @ViewBuilder
-    private var challengeSection: some View {
-        if let challenge = vm.weeklyChallenge {
-            WeeklyChallengeCardView(challenge: challenge)
-                .padding(.horizontal)
-        }
-    }
-
-    // MARK: - Ostatnie 7 dni
-    private var weekCard: some View {
-        let activity = vm.profile.last7DaysActivity
-        return VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Label("Ostatnie 7 dni", systemImage: "calendar.badge.checkmark")
-                    .font(.headline)
-                Spacer()
-                Text("\(activity.filter { $0 }.count)/7")
-                    .font(.subheadline.weight(.bold))
-                    .foregroundColor(accent)
-            }
-            HStack(spacing: 6) {
-                ForEach(0..<7, id: \.self) { i in
-                    let active = i < activity.count ? activity[i] : false
-                    VStack(spacing: 5) {
-                        ZStack {
-                            Circle()
-                                .fill(active ? AnyShapeStyle(accent.gradient) : AnyShapeStyle(Color(.systemFill)))
-                                .frame(width: 34, height: 34)
-                            if active {
-                                Image(systemName: "checkmark")
-                                    .font(.system(size: 13, weight: .heavy))
-                                    .foregroundStyle(Color.white)
-                            }
-                        }
-                        Text(dayLabel(for: i))
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
-                    }
-                    .frame(maxWidth: .infinity)
-                }
-            }
-            if vm.profile.consecutiveDailyDays > 0 {
-                HStack(spacing: 4) {
-                    Image(systemName: "bolt.fill").foregroundColor(.orange).font(.caption)
-                    Text("Seria dzienna: \(vm.profile.consecutiveDailyDays) dni")
-                        .font(.caption).foregroundStyle(.secondary)
-                    Spacer()
-                    Text("Rekord: \(vm.profile.longestStreak)")
-                        .font(.caption).foregroundStyle(.secondary)
-                }
-            }
-        }
-        .card(accent: accent)
-        .padding(.horizontal)
-    }
-
-    private func dayLabel(for index: Int) -> String {
-        let days = ["Pn", "Wt", "Śr", "Cz", "Pt", "Sb", "Nd"]
-        let today = Calendar.current.component(.weekday, from: Date())
-        let todayIdx = (today + 5) % 7
-        let dayIdx = (todayIdx - 6 + index + 7) % 7
-        return days[dayIdx]
     }
 
     // MARK: - Osiągnięcia
@@ -461,163 +297,87 @@ struct ProfileTabView: View {
         .padding(.horizontal)
     }
 
-    // MARK: - Pety
+    // MARK: - Pety (karmienie i wyprawy)
     @ViewBuilder
     private var petsCard: some View {
         if !vm.profile.pets.isEmpty {
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 14) {
                 Label("Twoje pety", systemImage: "pawprint.fill")
                     .font(.headline)
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 12) {
-                        ForEach(vm.profile.pets) { pet in
-                            VStack(spacing: 4) {
-                                PixelPetView(name: pet.name, size: 48)
-                                Text(pet.name)
-                                    .font(.caption2.weight(.semibold))
-                                    .lineLimit(1)
-                                Text("Lvl \(pet.level)")
-                                    .font(.caption2.weight(.bold))
-                                    .foregroundColor(accent)
-                            }
-                            .frame(width: 92)
-                            .padding(.vertical, 10)
-                            .background(
-                                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                                    .fill(accent.opacity(0.09))
-                            )
-                        }
+                ForEach(vm.profile.pets) { pet in
+                    TimelineView(.periodic(from: .now, by: 20)) { _ in
+                        petRow(pet)
                     }
                 }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .card(accent: .pink)
             .padding(.horizontal)
         }
     }
 
-    // MARK: - Nastrój
-    private var moodSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Label("Jak się czujesz?", systemImage: "face.smiling")
-                .font(.headline)
-            HStack(spacing: 8) {
-                ForEach(MoodLevel.allCases) { mood in
-                    let selected = vm.currentMood == mood
-                    Button { vm.logMood(mood) } label: {
-                        VStack(spacing: 4) {
-                            Text(mood.rawEmoji)
-                                .font(.title2)
-                                .scaleEffect(selected ? 1.2 : 1)
-                            Text(mood.rawValue)
-                                .font(.system(size: 10, weight: .medium))
-                                .foregroundStyle(selected ? Color.primary : Color.secondary)
-                                .lineLimit(1)
-                                .minimumScaleFactor(0.7)
+    private func petRow(_ pet: Pet) -> some View {
+        HStack(spacing: 12) {
+            PixelPetView(name: pet.name, size: 44)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(pet.name)
+                    .font(.subheadline.weight(.bold))
+                    .lineLimit(1)
+                Text("Lvl \(pet.level) · \(pet.hp)/100 HP")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                ProgressView(value: Double(min(max(pet.hp, 0), 100)), total: 100)
+                    .tint(.pink)
+            }
+            Spacer(minLength: 0)
+            VStack(spacing: 6) {
+                if pet.isOnExpedition {
+                    if pet.expeditionReady {
+                        Button("Odbierz") {
+                            vm.claimExpeditionReward(pet)
+                            if let reward = vm.lastClaimedExpeditionReward {
+                                GameStore.shared.showToast("🐾 \(pet.name): \(reward)")
+                            }
                         }
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 10)
-                        .background(
-                            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                .fill(selected ? accent.opacity(0.16) : Color(.systemFill))
-                        )
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                .strokeBorder(selected ? accent.opacity(0.5) : Color.clear, lineWidth: 1.5)
-                        )
-                        .animation(.snappy, value: selected)
+                        .buttonStyle(.borderedProminent)
+                        .tint(.green)
+                    } else if let end = pet.expeditionEndTime {
+                        Text("🗺️ \(end, style: .timer)")
+                            .font(.caption.weight(.semibold))
+                            .monospacedDigit()
+                            .foregroundStyle(.secondary)
                     }
-                    .buttonStyle(PressableStyle())
+                } else {
+                    Button("Nakarm · 5 🪙") { vm.feedPet(pet) }
+                        .buttonStyle(.bordered)
+                        .disabled(vm.gold < 5)
+                    Button("Wyprawa 8h") { vm.sendPetOnExpedition(pet) }
+                        .buttonStyle(.bordered)
                 }
             }
+            .controlSize(.small)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .card(accent: accent)
-        .padding(.horizontal)
     }
 
-    // MARK: - Sklep
-    private var shopButton: some View {
-        Button { showShop = true } label: {
-            HStack(spacing: 14) {
-                Text("🛍️")
-                    .font(.title2)
-                    .frame(width: 46, height: 46)
-                    .background(Circle().fill(Color.purple.opacity(0.14)))
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Sklep").font(.headline).foregroundColor(.primary)
-                    Text("Wydaj \(vm.gold) 🪙 na nagrody")
-                        .font(.caption).foregroundStyle(.secondary)
-                }
-                Spacer()
-                Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
+    // MARK: - Konto (edycja profilu i ustawienia)
+    private var accountSection: some View {
+        VStack(spacing: 0) {
+            characterRow(icon: "pencil", color: accent, title: "Edytuj profil",
+                         subtitle: "Imię, opis, kolor") {
+                showEditProfile = true
             }
-            .card(accent: .purple)
-        }
-        .buttonStyle(PressableStyle())
-        .padding(.horizontal)
-    }
-
-    // MARK: - Ustawienia
-    private var settingsButton: some View {
-        Button { showSettings = true } label: {
-            HStack(spacing: 14) {
-                Image(systemName: "gearshape.fill")
-                    .font(.title3)
-                    .foregroundColor(.white)
-                    .frame(width: 46, height: 46)
-                    .background(Circle().fill(Color.gray.gradient))
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Ustawienia").font(.headline).foregroundColor(.primary)
-                    Text("Synchronizacja, dźwięk, motyw").font(.caption).foregroundStyle(.secondary)
-                }
-                Spacer()
-                Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
+            Divider().padding(.leading, 62)
+            characterRow(icon: "gearshape.fill", color: .gray, title: "Ustawienia",
+                         subtitle: "Synchronizacja, dźwięk, motyw") {
+                showSettings = true
             }
-            .card(accent: .gray)
         }
-        .buttonStyle(PressableStyle())
+        .padding(.vertical, 4)
+        .background(
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .fill(Color(.secondarySystemGroupedBackground))
+                .shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 3)
+        )
         .padding(.horizontal)
-    }
-
-    // MARK: - Edycja profilu
-    private var editProfileButton: some View {
-        Button { showEditProfile = true } label: {
-            HStack(spacing: 14) {
-                Image(systemName: "pencil")
-                    .font(.title3)
-                    .foregroundColor(.white)
-                    .frame(width: 46, height: 46)
-                    .background(Circle().fill(accent.gradient))
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Edytuj profil").font(.headline).foregroundColor(.primary)
-                    Text("Imię, opis, kolor").font(.caption).foregroundStyle(.secondary)
-                }
-                Spacer()
-                Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
-            }
-            .card(accent: accent)
-        }
-        .buttonStyle(PressableStyle())
-        .padding(.horizontal)
-    }
-
-    // MARK: - Reset
-    private var dangerZone: some View {
-        Button { showResetAlert = true } label: {
-            HStack {
-                Image(systemName: "exclamationmark.triangle.fill").foregroundColor(.red)
-                Text("Resetuj wszystko")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundColor(.red)
-                Spacer()
-            }
-            .padding()
-            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color.red.opacity(0.07)))
-            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .strokeBorder(Color.red.opacity(0.2), lineWidth: 1))
-        }
-        .buttonStyle(PressableStyle())
-        .padding(.horizontal)
-        .padding(.bottom, 32)
     }
 }

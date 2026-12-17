@@ -4,12 +4,13 @@ import Charts
 struct StatsTabView: View {
     @ObservedObject var vm: AppViewModel
     @State private var allocTick = 0
+    @State private var showWeeklyReport = false
     @Environment(\.isPresented) private var isPresented // HUD-bez-naglowkow
 
     private let skillInfo: [(name: String, icon: String, text: String, color: Color)] = [
         ("TurboClean",  "bolt.circle.fill",         "+50% XP za każde zadanie",     .yellow),
         ("GoldRush",    "dollarsign.circle.fill",   "+50% złota za zadanie",        .orange),
-        ("FocusMaster", "brain.head.profile",       "Focus Timer daje 30 XP",       .teal),
+        ("FocusMaster", "brain.head.profile",       "+10 XP za każdą sesję Pomodoro",       .teal),
         ("IronWill",    "shield.lefthalf.filled",   "Kary HP zmniejszone o 50%",    .blue),
         ("LuckyStrike", "sparkles",                 "10% szansy na potrójne XP",    .green),
     ]
@@ -31,12 +32,16 @@ struct StatsTabView: View {
                         allocateSection
                     }
 
+                    weekCard
+                    weeklyReportButton
                     statsGrid
-                    classSection
-                    skillsSection
                     historyCard
                     ProgressTimelineCard(vm: vm)
-                    focusCard
+                    lifetimeCard
+                    categoryCard
+                    skillsSection
+                    if vm.profile.characterCreated != true { classSection }
+                    focusSummaryCard
                 }
                 .padding(.top, isPresented ? 12 : hudTopInset)
                 .padding(.bottom, 24)
@@ -46,6 +51,7 @@ struct StatsTabView: View {
             .navigationBarTitleDisplayMode(.large)
             .toolbar(isPresented ? Visibility.automatic : Visibility.hidden, for: .navigationBar)
             .sensoryFeedback(.impact(weight: .medium), trigger: allocTick)
+            .sheet(isPresented: $showWeeklyReport) { WeeklyReportView(vm: vm) }
         }
     }
 
@@ -107,52 +113,99 @@ struct StatsTabView: View {
         .padding(.horizontal)
     }
 
-    // MARK: - Atrybuty
+    // MARK: - Ostatnie 7 dni (przeniesione z Profilu)
+    private var weekCard: some View {
+        let activity = vm.profile.last7DaysActivity
+        return VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Label("Ostatnie 7 dni", systemImage: "calendar.badge.checkmark")
+                    .font(.headline)
+                Spacer()
+                Text("\(activity.filter { $0 }.count)/7")
+                    .font(.subheadline.weight(.bold))
+                    .foregroundColor(.purple)
+            }
+            HStack(spacing: 6) {
+                ForEach(0..<7, id: \.self) { i in
+                    let active = i < activity.count ? activity[i] : false
+                    VStack(spacing: 5) {
+                        ZStack {
+                            Circle()
+                                .fill(active ? AnyShapeStyle(Color.purple.gradient) : AnyShapeStyle(Color(.systemFill)))
+                                .frame(width: 34, height: 34)
+                            if active {
+                                Image(systemName: "checkmark")
+                                    .font(.system(size: 13, weight: .heavy))
+                                    .foregroundStyle(Color.white)
+                            }
+                        }
+                        Text(dayLabel(for: i))
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+            }
+            if vm.profile.consecutiveDailyDays > 0 {
+                HStack(spacing: 4) {
+                    Image(systemName: "bolt.fill").foregroundColor(.orange).font(.caption)
+                    Text("Seria dzienna: \(vm.profile.consecutiveDailyDays) dni")
+                        .font(.caption).foregroundStyle(.secondary)
+                    Spacer()
+                    Text("Rekord: \(vm.profile.longestStreak)")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .card(accent: .purple)
+        .padding(.horizontal)
+    }
+
+    private func dayLabel(for index: Int) -> String {
+        let days = ["Pn", "Wt", "Śr", "Cz", "Pt", "Sb", "Nd"]
+        let today = Calendar.current.component(.weekday, from: Date())
+        let todayIdx = (today + 5) % 7
+        let dayIdx = (todayIdx - 6 + index + 7) % 7
+        return days[dayIdx]
+    }
+
+    // MARK: - Atrybuty (kompaktowa lista)
     private var statsGrid: some View {
         VStack(alignment: .leading, spacing: 12) {
             Label("Atrybuty", systemImage: "chart.bar.xaxis")
                 .font(.headline)
-                .padding(.horizontal)
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 2), spacing: 12) {
-                ForEach(PlayerStat.allCases, id: \.self) { stat in
-                    let value = vm.profile.stats[stat] ?? 1
-                    let c = color(for: stat)
-                    VStack(spacing: 8) {
-                        Text(stat.icon)
-                            .font(.system(size: 30))
-                            .frame(width: 56, height: 56)
-                            .background(Circle().fill(c.opacity(0.14)))
-                        Text(stat.rawValue)
-                            .font(.subheadline.weight(.bold))
+            ForEach(PlayerStat.allCases, id: \.self) { stat in
+                let value = vm.profile.stats[stat] ?? 1
+                let c = color(for: stat)
+                HStack(spacing: 12) {
+                    Text(stat.icon)
+                        .font(.title3)
+                        .frame(width: 40, height: 40)
+                        .background(Circle().fill(c.opacity(0.14)))
+                    VStack(alignment: .leading, spacing: 3) {
+                        HStack {
+                            Text(stat.rawValue).font(.subheadline.weight(.bold))
+                            Spacer()
+                            Text(value >= 10 ? "MAX" : "\(value)")
+                                .font(.headline.weight(.heavy))
+                                .foregroundColor(c)
+                                .contentTransition(.numericText())
+                        }
                         Text(stat.description)
                             .font(.caption2)
                             .foregroundStyle(.secondary)
-                            .multilineTextAlignment(.center)
-                            .lineLimit(2)
-                            .frame(minHeight: 28)
-                        Text(value >= 10 ? "MAX" : "\(value)")
-                            .font(.title2.weight(.heavy))
-                            .foregroundColor(c)
-                            .contentTransition(.numericText())
+                            .fixedSize(horizontal: false, vertical: true)
                         ProgressView(value: Double(min(value, 10)), total: 10)
                             .tint(c)
                     }
-                    .frame(maxWidth: .infinity)
-                    .padding(14)
-                    .background(
-                        RoundedRectangle(cornerRadius: 20, style: .continuous)
-                            .fill(Color(.secondarySystemGroupedBackground))
-                            .shadow(color: c.opacity(0.14), radius: 8, x: 0, y: 3)
-                    )
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 20, style: .continuous)
-                            .strokeBorder(c.opacity(0.18), lineWidth: 1)
-                    )
-                    .animation(.snappy, value: value)
                 }
+                .animation(.snappy, value: value)
             }
-            .padding(.horizontal)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .card(accent: .purple)
+        .padding(.horizontal)
     }
 
     // MARK: - Klasa
@@ -285,80 +338,140 @@ struct StatsTabView: View {
         .padding(.horizontal)
     }
 
-    // MARK: - Focus Timer
-    private var focusCard: some View {
-        let active = vm.focusTimerActive
-        let elapsed = vm.focusTimeElapsed
-        let target: Double = 25 * 60
-        let longest = vm.profile.focusSessions.map { $0.duration }.max() ?? 0
-
-        return VStack(spacing: 16) {
-            HStack {
-                Label("Focus Timer", systemImage: "timer")
-                    .font(.headline)
-                Spacer()
-                if !vm.profile.focusSessions.isEmpty {
-                    Text("\(vm.profile.focusSessions.count) sesji")
-                        .font(.caption.weight(.bold))
-                        .foregroundStyle(.secondary)
-                }
-            }
-
-            ZStack {
-                Circle()
-                    .stroke(Color.teal.opacity(0.15), lineWidth: 12)
-                Circle()
-                    .trim(from: 0, to: active ? min(1, elapsed / target) : 0)
-                    .stroke(
-                        LinearGradient(colors: [.teal, .mint],
-                                       startPoint: .topLeading, endPoint: .bottomTrailing),
-                        style: StrokeStyle(lineWidth: 12, lineCap: .round)
-                    )
-                    .rotationEffect(.degrees(-90))
-                    .animation(.linear(duration: 1), value: elapsed)
-                VStack(spacing: 4) {
-                    Text(formatDuration(active ? elapsed : 0))
-                        .font(.system(size: 38, weight: .heavy, design: .rounded))
-                        .monospacedDigit()
-                    Text(active ? "Fokusuj się! 🧠" : "Min. 10 min daje bonus XP")
+    // MARK: - Raport tygodnia (przeniesiony z Questów)
+    private var weeklyReportButton: some View {
+        Button { showWeeklyReport = true } label: {
+            HStack(spacing: 12) {
+                Text("📊").font(.title2)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Raport tygodnia")
+                        .font(.subheadline.weight(.bold))
+                        .foregroundColor(.primary)
+                    Text("Podsumowanie ostatnich dni")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
+                Spacer()
+                Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
             }
-            .frame(width: 190, height: 190)
+            .card(accent: .purple, padding: 12)
+        }
+        .buttonStyle(PressableStyle())
+        .padding(.horizontal)
+    }
 
-            Button {
-                if active { vm.stopFocusTimer() } else { vm.startFocusTimer() }
-            } label: {
-                Label(active ? "Zakończ sesję" : "Start",
-                      systemImage: active ? "stop.fill" : "play.fill")
-                    .font(.headline)
-                    .foregroundStyle(Color.white)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 13)
-                    .background(
-                        Capsule().fill(LinearGradient(
-                            colors: active ? [.red, .orange] : [.teal, .mint],
-                            startPoint: .leading, endPoint: .trailing))
-                    )
-                    .shadow(color: (active ? Color.red : Color.teal).opacity(0.35), radius: 8, x: 0, y: 4)
-            }
-            .buttonStyle(PressableStyle())
-
-            if longest > 0 {
-                Text("Najdłuższa sesja: \(formatDuration(longest))")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+    // MARK: - Całe życie bohatera (z dawnego ProfileView)
+    private var lifetimeCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Label("Całe życie bohatera", systemImage: "chart.bar.fill")
+                .font(.headline)
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 2), spacing: 12) {
+                LifetimeStatCard(icon: "checkmark.circle.fill", color: .green,
+                                 label: "Zadania", value: "\(vm.profile.totalTasksCompleted)")
+                LifetimeStatCard(icon: "bolt.fill", color: .blue,
+                                 label: "XP total", value: "\(vm.experience)")
+                LifetimeStatCard(icon: "dollarsign.circle.fill", color: .yellow,
+                                 label: "Gold zdobyty", value: "\(vm.profile.totalGoldEarned)")
+                LifetimeStatCard(icon: "star.fill", color: .purple,
+                                 label: "Wyzwania", value: "\(vm.profile.challengesCompleted)")
+                if let fav = vm.profile.favoriteCategory {
+                    LifetimeStatCard(icon: fav.icon, color: fav.swiftUIColor,
+                                     label: "Ulubiona kat.", value: fav.rawValue)
+                }
             }
         }
-        .frame(maxWidth: .infinity)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .card(accent: .purple)
+        .padding(.horizontal)
+    }
+
+    // MARK: - Zadania wg kategorii (z dawnego ProfileView)
+    private var categoryCard: some View {
+        let items: [(TaskCategory, Int)] = [
+            (.kitchen,  vm.profile.kitchenTasksCompleted),
+            (.bathroom, vm.profile.bathroomTasksCompleted),
+            (.health,   vm.profile.healthTasksCompleted),
+            (.fitness,  vm.profile.fitnessTasksCompleted),
+            (.focus,    vm.profile.focusTasksCompleted),
+            (.finance,  vm.profile.financeTasksCompleted),
+            (.social,   vm.profile.socialTasksCompleted),
+            (.selfcare, vm.profile.selfcareTasksCompleted),
+            (.work,     vm.profile.workTasksCompleted),
+        ]
+        let maxVal = items.map { $0.1 }.max() ?? 1
+        return VStack(alignment: .leading, spacing: 12) {
+            Label("Zadania wg kategorii", systemImage: "square.grid.3x3.fill")
+                .font(.headline)
+            VStack(spacing: 8) {
+                ForEach(items.filter { $0.1 > 0 }, id: \.0) { cat, count in
+                    HStack(spacing: 10) {
+                        Image(systemName: cat.icon)
+                            .font(.caption).foregroundColor(cat.swiftUIColor)
+                            .frame(width: 20)
+                        Text(cat.rawValue)
+                            .font(.caption.bold())
+                            .frame(width: 80, alignment: .leading)
+                        GeometryReader { geo in
+                            RoundedRectangle(cornerRadius: 4)
+                                .fill(cat.swiftUIColor.opacity(0.2))
+                                .frame(height: 14)
+                                .overlay(alignment: .leading) {
+                                    RoundedRectangle(cornerRadius: 4)
+                                        .fill(cat.swiftUIColor)
+                                        .frame(width: geo.size.width * (Double(count) / Double(max(maxVal, 1))),
+                                               height: 14)
+                                }
+                        }
+                        .frame(height: 14)
+                        Text("\(count)")
+                            .font(.caption.bold())
+                            .foregroundStyle(.secondary)
+                            .frame(width: 28, alignment: .trailing)
+                    }
+                }
+                if items.allSatisfy({ $0.1 == 0 }) {
+                    Text("Ukończ zadania, żeby zobaczyć statystyki!")
+                        .font(.subheadline).foregroundStyle(.tertiary)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 8)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .card(accent: .purple)
+        .padding(.horizontal)
+    }
+
+    // MARK: - Skupienie (podsumowanie sesji Pomodoro)
+    private var focusSummaryCard: some View {
+        let sessions = vm.profile.focusSessions
+        let longest = sessions.map { $0.duration }.max() ?? 0
+        let total = sessions.reduce(0) { $0 + $1.duration }
+
+        return VStack(alignment: .leading, spacing: 12) {
+            Label("Skupienie", systemImage: "timer")
+                .font(.headline)
+            HStack(spacing: 10) {
+                focusStat("Sesji", "\(sessions.count)")
+                focusStat("Łącznie", "\(Int(total / 60)) min")
+                focusStat("Najdłuższa", "\(Int(longest / 60)) min")
+            }
+            Text("Sesje liczą się z Pomodoro (Główna → Narzędzia).")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .card(accent: .teal)
         .padding(.horizontal)
     }
 
-    private func formatDuration(_ t: TimeInterval) -> String {
-        let m = Int(t) / 60
-        let s = Int(t) % 60
-        return String(format: "%02d:%02d", m, s)
+    private func focusStat(_ title: String, _ value: String) -> some View {
+        VStack(spacing: 2) {
+            Text(value).font(.title3.weight(.heavy))
+            Text(title).font(.caption2).foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 8)
+        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color(.systemFill)))
     }
 }

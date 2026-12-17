@@ -5,7 +5,7 @@ struct TasksTabView: View {
     @ObservedObject var vm: AppViewModel
     @State private var showAddTask     = false
     @State private var showRandomQuest = false
-    @State private var showWeeklyReport = false
+    @State private var showBreakdown = false
     @State private var selectedFilter: TaskFrequency? = nil
     @State private var badDayActive = BadDay.isActiveToday
 
@@ -13,7 +13,7 @@ struct TasksTabView: View {
         let base = selectedFilter == nil
             ? vm.tasks
             : vm.tasks.filter { $0.frequency == selectedFilter }
-        guard badDayActive else { return base }
+        guard badDayActive else { return base.filter { !$0.isDone } + base.filter { $0.isDone } }
         func rank(_ d: TaskDifficulty) -> Int { d == .easy ? 0 : (d == .medium ? 1 : 2) }
         let daily = base.filter { $0.frequency == .daily }
         return Array(daily.sorted { rank($0.difficulty) < rank($1.difficulty) }.prefix(3))
@@ -25,11 +25,11 @@ struct TasksTabView: View {
                 VStack(spacing: 16) {
                     questsHeader
                     progressHeader
-                    badDaySection
-                    seasonSection
                     bannersSection
-                    wheelSection
-                    chaosModeSection
+                    badDayBanner
+                    seasonSection
+                    quickToolsRow
+                    activeBoostsRow
                     filterSection
                     taskListSection
                 }
@@ -48,8 +48,8 @@ struct TasksTabView: View {
             .sheet(isPresented: $showRandomQuest) {
                 RandomQuestView(vm: vm)
             }
-            .sheet(isPresented: $showWeeklyReport) {
-                WeeklyReportView(vm: vm)
+            .sheet(isPresented: $showBreakdown) {
+                QuestBreakdownView(vm: vm)
             }
             .onAppear {
                 vm.checkDailyReset()
@@ -73,13 +73,13 @@ struct TasksTabView: View {
             .buttonStyle(PressableStyle())
             .accessibilityLabel("Losuj quest")
             Button {
-                showWeeklyReport = true
+                showBreakdown = true
             } label: {
-                Text("📊")
+                Text("🪄")
                     .font(.system(size: 30))
             }
             .buttonStyle(PressableStyle())
-            .accessibilityLabel("Podsumowanie tygodnia")
+            .accessibilityLabel("Podziel quest")
             Spacer()
             Button {
                 showAddTask = true
@@ -114,9 +114,9 @@ struct TasksTabView: View {
         }
     }
 
-    // MARK: - Zły dzień
+    // MARK: - Zły dzień (baner, gdy aktywny)
     @ViewBuilder
-    private var badDaySection: some View {
+    private var badDayBanner: some View {
         if badDayActive {
             HStack(spacing: 10) {
                 Text("🛌").font(.title2)
@@ -138,29 +138,6 @@ struct TasksTabView: View {
             }
             .padding(.horizontal, 16).padding(.vertical, 12)
             .background(RoundedRectangle(cornerRadius: 14).fill(Color.indigo.opacity(0.12)))
-            .padding(.horizontal)
-        } else if BadDay.isAvailable {
-            Button {
-                if BadDay.activate() {
-                    withAnimation { badDayActive = true }
-                    HapticManager.impact(.soft)
-                }
-            } label: {
-                HStack(spacing: 10) {
-                    Text("🛌").font(.title3)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Zły dzień?").font(.subheadline).bold()
-                        Text("Raz w tygodniu: 3 zadania, bez kar, seria zamrożona")
-                            .font(.caption2).foregroundStyle(.secondary)
-                    }
-                    Spacer()
-                    Image(systemName: "chevron.right")
-                        .font(.caption).foregroundStyle(.tertiary)
-                }
-                .padding(.horizontal, 16).padding(.vertical, 10)
-                .background(RoundedRectangle(cornerRadius: 14).fill(Color.indigo.opacity(0.08)))
-            }
-            .buttonStyle(PressableStyle())
             .padding(.horizontal)
         }
     }
@@ -229,47 +206,54 @@ struct TasksTabView: View {
         // Level-up, osiągnięcia i wyzwania pokazuje ContentView
     }
 
-    // MARK: - Daily Wheel
-    private var wheelSection: some View {
-        VStack(spacing: 8) {
-            Button { vm.spinWheel() } label: {
-                HStack(spacing: 10) {
-                    Text("🎡").font(.title2)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(vm.hasSpunWheelToday ? "Koło obrócone dziś ✓" : "Obróć Dzienne Koło!")
-                            .font(.subheadline).bold()
-                        Text(vm.hasSpunWheelToday ? "Wróć jutro po nagrodę" : "Losowa nagroda co 24h")
-                            .font(.caption2).foregroundStyle(.secondary)
-                    }
-                    Spacer()
-                    if !vm.hasSpunWheelToday {
-                        Image(systemName: "chevron.right")
-                            .font(.caption).foregroundStyle(.tertiary)
+    // MARK: - Szybkie akcje (koło, chaos, zły dzień)
+    private var quickToolsRow: some View {
+        HStack(spacing: 10) {
+            toolChip(emoji: vm.chaosModeActive ? "🔥" : "⚡",
+                     title: vm.chaosModeActive ? "Chaos: wyłącz" : "Chaos",
+                     tint: vm.chaosModeActive ? .red : .orange, disabled: false) {
+                vm.toggleChaosMode()
+            }
+            if !badDayActive && BadDay.isAvailable {
+                toolChip(emoji: "🛌", title: "Zły dzień", tint: .indigo, disabled: false) {
+                    if BadDay.activate() {
+                        withAnimation { badDayActive = true }
+                        HapticManager.impact(.soft)
                     }
                 }
-                .padding(.horizontal, 16).padding(.vertical, 12)
-                .background(
-                    RoundedRectangle(cornerRadius: 14)
-                        .fill(vm.hasSpunWheelToday ? Color.gray.opacity(0.08) : Color.purple.opacity(0.10))
-                        .shadow(color: .purple.opacity(vm.hasSpunWheelToday ? 0 : 0.15), radius: 6, x: 0, y: 2)
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: 14)
-                        .strokeBorder(vm.hasSpunWheelToday ? Color.gray.opacity(0.15) : Color.purple.opacity(0.25), lineWidth: 1)
-                )
             }
-            .buttonStyle(PressableStyle())
-            .disabled(vm.hasSpunWheelToday)
-            .padding(.horizontal)
+        }
+        .padding(.horizontal)
+    }
 
-            if vm.showWheel, let reward = vm.wheelReward {
-                WheelRewardBannerView(reward: reward)
-                    .padding(.horizontal, 16).padding(.top, 8)
-                    .transition(AnyTransition.scale.combined(with: .opacity))
-                    .animation(.spring(response: 0.4, dampingFraction: 0.7), value: vm.showWheel)
+    private func toolChip(emoji: String, title: String, tint: Color, disabled: Bool,
+                          action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 6) {
+                Text(emoji).font(.title3)
+                Text(title)
+                    .font(.footnote.weight(.semibold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
             }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 10)
+            .background(RoundedRectangle(cornerRadius: 14).fill(tint.opacity(disabled ? 0.05 : 0.12)))
+            .overlay(RoundedRectangle(cornerRadius: 14)
+                .strokeBorder(tint.opacity(disabled ? 0.1 : 0.25), lineWidth: 1))
+            .opacity(disabled ? 0.6 : 1)
+        }
+        .buttonStyle(PressableStyle())
+        .disabled(disabled)
+    }
 
-            activeBoostsRow
+    @ViewBuilder
+    private var wheelRewardBanner: some View {
+        if vm.showWheel, let reward = vm.wheelReward {
+            WheelRewardBannerView(reward: reward)
+                .padding(.horizontal, 16)
+                .transition(AnyTransition.scale.combined(with: .opacity))
+                .animation(.spring(response: 0.4, dampingFraction: 0.7), value: vm.showWheel)
         }
     }
 
@@ -287,35 +271,6 @@ struct TasksTabView: View {
                 .padding(.horizontal)
             }
         }
-    }
-
-    // MARK: - Chaos Mode
-    private var chaosModeSection: some View {
-        Button { vm.toggleChaosMode() } label: {
-            HStack(spacing: 10) {
-                Text(vm.chaosModeActive ? "🔥" : "⚡").font(.title2)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(vm.chaosModeActive ? "Chaos Mode aktywny!" : "Chaos Mode — szybkie zadania")
-                        .font(.subheadline).bold()
-                    Text(vm.chaosModeActive ? "4 mini-zadania dodane" : "Masz ADHD blokadę? Tap!")
-                        .font(.caption2).foregroundStyle(.secondary)
-                }
-                Spacer()
-                Image(systemName: vm.chaosModeActive ? "xmark.circle.fill" : "bolt.circle.fill")
-                    .foregroundColor(vm.chaosModeActive ? .red : .orange)
-            }
-            .padding(.horizontal, 16).padding(.vertical, 12)
-            .background(
-                RoundedRectangle(cornerRadius: 14)
-                    .fill(vm.chaosModeActive ? Color.red.opacity(0.08) : Color.orange.opacity(0.08))
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 14)
-                    .strokeBorder(vm.chaosModeActive ? Color.red.opacity(0.25) : Color.orange.opacity(0.2), lineWidth: 1)
-            )
-        }
-        .buttonStyle(PressableStyle())
-        .padding(.horizontal)
     }
 
     // MARK: - Filtry

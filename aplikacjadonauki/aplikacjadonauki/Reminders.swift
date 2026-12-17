@@ -171,9 +171,9 @@ struct ReminderSettingsView: View {
                     if vm.tasks.isEmpty {
                         Text("Brak questów.").foregroundStyle(.secondary)
                     }
-                    ForEach(vm.tasks) { task in
-                        taskRow(task)
-                    }
+                    reminderGroup("☀️ Dzienne", .daily)
+                    reminderGroup("📅 Tygodniowe", .weekly)
+                    reminderGroup("🗓️ Miesięczne", .monthly)
                 } header: {
                     Text("Przypomnienia o questach")
                 } footer: {
@@ -186,6 +186,19 @@ struct ReminderSettingsView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Gotowe") { dismiss() }.bold()
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func reminderGroup(_ title: String, _ freq: TaskFrequency) -> some View {
+        let list = vm.tasks.filter { $0.frequency == freq }
+        if !list.isEmpty {
+            let active = list.filter { store.specs[$0.id.uuidString] != nil }.count
+            DisclosureGroup("\(title) (\(active)/\(list.count))") {
+                ForEach(list) { task in
+                    taskRow(task)
                 }
             }
         }

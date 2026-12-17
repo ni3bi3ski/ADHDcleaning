@@ -10,9 +10,6 @@ struct FeaturesCard: View {
     @ObservedObject private var pomodoro = PomodoroEngine.shared
     @ObservedObject private var equipment = EquipmentStore.shared
     @State private var showPomodoro = false
-    @State private var showBreakdown = false
-    @State private var showReminders = false
-    @State private var showEquipment = false
 
     private func mmss(_ t: TimeInterval) -> String {
         let s = Int(t.rounded(.up))
@@ -21,23 +18,17 @@ struct FeaturesCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Label("Narzędzia", systemImage: "wrench.and.screwdriver.fill")
+            Label("Skupienie", systemImage: "timer")
                 .font(.headline)
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
+            LazyVGrid(columns: [GridItem(.flexible())], spacing: 10) {
                 tile("🍅", pomodoro.running ? "Pomodoro \(mmss(pomodoro.remaining))" : "Pomodoro",
                      "Skupienie z przerwami") { showPomodoro = true }
-                tile("🪄", "Podziel quest", "Duże zadanie na kroki") { showBreakdown = true }
-                tile("⏰", "Przypomnienia", "Godziny dla questów") { showReminders = true }
-                tile("🎒", "Ekwipunek", "\(equipment.owned.count) przedmiotów") { showEquipment = true }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .card(accent: accent)
         .onAppear { pomodoro.vm = vm }
         .sheet(isPresented: $showPomodoro) { PomodoroView(vm: vm) }
-        .sheet(isPresented: $showBreakdown) { QuestBreakdownView(vm: vm) }
-        .sheet(isPresented: $showReminders) { ReminderSettingsView(vm: vm) }
-        .sheet(isPresented: $showEquipment) { EquipmentView(vm: vm) }
     }
 
     private func tile(_ emoji: String, _ title: String, _ subtitle: String, action: @escaping () -> Void) -> some View {

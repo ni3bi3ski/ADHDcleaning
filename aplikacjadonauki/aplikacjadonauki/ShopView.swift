@@ -141,16 +141,16 @@ struct ShopView: View {
                     Circle()
                         .fill(LinearGradient(colors: [.yellow, .orange],
                                              startPoint: .topLeading, endPoint: .bottomTrailing))
-                        .frame(width: 60, height: 60)
+                        .frame(width: 46, height: 46)
                         .shadow(color: Color.orange.opacity(0.45), radius: 10, x: 0, y: 4)
-                    Text("🪙").font(.system(size: 30))
+                    Text("🪙").font(.system(size: 22))
                 }
                 VStack(alignment: .leading, spacing: 0) {
                     Text("Twoje złoto")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                     Text("\(vm.gold)")
-                        .font(.system(size: 38, weight: .heavy, design: .rounded))
+                        .font(.system(size: 30, weight: .heavy, design: .rounded))
                         .contentTransition(.numericText())
                         .animation(.snappy, value: vm.gold)
                 }
@@ -198,6 +198,19 @@ struct ShopView: View {
         }
     }
 
+    // MARK: - Kolejnosc: do kupienia, za drogie, kupione
+    private func sortedForDisplay(_ items: [ShopItem]) -> [ShopItem] {
+        func rank(_ i: ShopItem) -> Int {
+            if i.isPurchased && !i.isReusable { return 2 }
+            return (vm.gold >= i.cost || i.isPurchased) ? 0 : 1
+        }
+        return items.enumerated()
+            .sorted { a, b in
+                rank(a.element) != rank(b.element) ? rank(a.element) < rank(b.element) : a.offset < b.offset
+            }
+            .map { $0.element }
+    }
+
     // MARK: - Shop Section
     private func shopSection(category: ShopCategory, items: [ShopItem]) -> some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -220,7 +233,7 @@ struct ShopView: View {
             .padding(.horizontal, 16)
 
             LazyVGrid(columns: columns, spacing: 12) {
-                ForEach(items) { item in
+                ForEach(sortedForDisplay(items)) { item in
                     ShopCard(item: item, gold: vm.gold) { tap(item) }
                 }
             }
@@ -287,7 +300,7 @@ private struct ShopCard: View {
             actionButton
         }
         .padding(14)
-        .frame(maxWidth: .infinity, minHeight: 215, alignment: .topLeading)
+        .frame(maxWidth: .infinity, minHeight: 190, alignment: .topLeading)
         .background(
             RoundedRectangle(cornerRadius: 20, style: .continuous)
                 .fill(item.isPurchased ? Color.green.opacity(0.08) : Color(.secondarySystemGroupedBackground))

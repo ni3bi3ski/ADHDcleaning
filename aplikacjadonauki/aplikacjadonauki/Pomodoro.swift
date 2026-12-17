@@ -181,6 +181,12 @@ final class PomodoroEngine: ObservableObject {
         guard let vm else { return }
         let minutes = Self.presets[preset].work
         GameStore.addXP(vm, minutes)
+        let seconds = TimeInterval(minutes * 60)
+        vm.profile.focusSessions.append(
+            FocusSession(startTime: Date().addingTimeInterval(-seconds), duration: seconds, completedTasks: 0))
+        var focusBonus = vm.hasFocusMaster ? 10 : 0
+        if vm.profile.inventory.contains(where: { $0.name == "Zegar Fokusa" }) { focusBonus += 10 }
+        if focusBonus > 0 { GameStore.addXP(vm, focusBonus) }
         vm.gold += max(3, minutes / 5)
         GameStore.shared.hitBoss(quests: 1, vm: vm)
         vm.saveToCloud()
@@ -247,14 +253,14 @@ struct PomodoroView: View {
                         .animation(.linear(duration: 0.5), value: engine.progress)
                     VStack(spacing: 6) {
                         Text(format(engine.remaining))
-                            .font(.system(size: 54, weight: .heavy, design: .rounded))
+                            .font(.system(size: 48, weight: .heavy, design: .rounded))
                             .monospacedDigit()
                         Text(engine.phase.title)
                             .font(.headline)
                             .foregroundStyle(engine.phase.color)
                     }
                 }
-                .frame(width: 250, height: 250)
+                .frame(width: 220, height: 220)
 
                 HStack(spacing: 10) {
                     ForEach(0..<4, id: \.self) { i in

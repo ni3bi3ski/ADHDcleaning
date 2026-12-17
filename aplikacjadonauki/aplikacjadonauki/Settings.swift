@@ -5,6 +5,7 @@ struct SettingsView: View {
     @ObservedObject var vm: AppViewModel
     @Environment(\.dismiss) private var dismiss
     @State private var showResetConfirm = false
+    @State private var showReminders = false
 
     let availableColors: [(name: String, color: Color)] = [
         ("Niebieski",    .blue),
@@ -47,6 +48,21 @@ struct SettingsView: View {
                         }
                         .padding(.vertical, 8)
                     }
+                }
+
+                Section {
+                    Button { showReminders = true } label: {
+                        HStack {
+                            Label("Przypomnienia", systemImage: "bell.badge.fill")
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .font(.caption)
+                                .foregroundStyle(.tertiary)
+                        }
+                    }
+                    .foregroundStyle(.primary)
+                } footer: {
+                    Text("Godziny powiadomień i przypomnienia o questach.")
                 }
 
                 FantasyFontSection()
@@ -101,6 +117,7 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("Ustawienia")
+            .sheet(isPresented: $showReminders) { ReminderSettingsView(vm: vm) }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {

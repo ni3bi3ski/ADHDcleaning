@@ -113,6 +113,8 @@ private struct HomeTab: View {
     @ObservedObject var settings: SettingsStore
 
     @State private var showShop       = false
+    @AppStorage("home.today.open") private var todayOpen = true
+    @AppStorage("home.team.open") private var teamOpen = false
     @State private var showStatsSheet = false
 
     private var accentColor: Color {
@@ -128,17 +130,27 @@ private struct HomeTab: View {
                 ScrollView(showsIndicators: false) {
                     VStack(spacing: 18) {
                         heroCard
-                        mascotCard
-                        RewardsCard(vm: vm, accent: accentColor)
-                        MissionsCard(vm: vm, accent: accentColor)
-                        BossCard(vm: vm, accent: accentColor)
-                        HeroMissionsCard(vm: vm, accent: accentColor)
-                        FeaturesCard(vm: vm, accent: accentColor)
+                        nowCard
                         if vm.profile.pointsToAllocate > 0 { allocateCard }
-                        statsRow
-                        quickTaskCard
-                        actionsRow
                         activeBoostsSection
+                        actionsRow
+
+                        sectionHeader("Dziś", isOpen: $todayOpen)
+                        if todayOpen {
+                            RewardsCard(vm: vm, accent: accentColor)
+                            MissionsCard(vm: vm, accent: accentColor)
+                            moodCard
+                        }
+
+                        sectionHeader("Drużyna i wyzwania", isOpen: $teamOpen)
+                        if teamOpen {
+                            BossCard(vm: vm, accent: accentColor)
+                            HeroMissionsCard(vm: vm, accent: accentColor)
+                            if let challenge = vm.weeklyChallenge {
+                                WeeklyChallengeCardView(challenge: challenge)
+                            }
+                            FeaturesCard(vm: vm, accent: accentColor)
+                        }
                     }
                     .padding(.horizontal, 16)
                     .frame(maxWidth: UIDevice.current.userInterfaceIdiom == .pad ? CGFloat(720) : CGFloat.infinity)
@@ -161,16 +173,14 @@ private struct HomeTab: View {
     }
 
     // MARK: - Maskotka
-    private var mascotCard: some View {
-        let emoji = vm.profile.pets.first?.icon ?? "🧹"
-        let message: String = {
-            if vm.playerHP <= 25 { return "Uwaga, HP na wykończeniu! Zrób coś małego 💊" }
-            if vm.pendingTasks.isEmpty { return "Wszystko zrobione. Jesteś legendą! 🏆" }
-            if !vm.hasSpunWheelToday { return "Hej! Koło nagród czeka na Ciebie 🎡" }
-            if vm.streak >= 3 { return "Seria \(vm.streak)! Nie psuj jej 🔥" }
-            return "Jedno małe zadanie. Dasz radę! 💪"
-        }()
-        return MascotView(emoji: emoji, message: message, accent: accentColor)
+    private var mascotEmoji: String { vm.profile.pets.first?.icon ?? "🧹" }
+
+    private var mascotMessage: String {
+        if vm.playerHP <= 25 { return "Uwaga, HP na wykończeniu! Zrób coś małego 💊" }
+        if vm.pendingTasks.isEmpty { return "Wszystko zrobione. Jesteś legendą! 🏆" }
+        if !vm.hasSpunWheelToday { return "Hej! Koło nagród czeka na Ciebie 🎡" }
+        if vm.streak >= 3 { return "Seria \(vm.streak)! Nie psuj jej 🔥" }
+        return "Jedno małe zadanie. Dasz radę! 💪"
     }
 
     // MARK: - Hero Card
@@ -190,7 +200,7 @@ private struct HomeTab: View {
                 )
                 .shadow(color: accentColor.opacity(0.18), radius: 20, x: 0, y: 8)
 
-            VStack(spacing: 16) {
+            VStack(spacing: 12) {
                 HStack(alignment: .center, spacing: 14) {
                     // Badge poziomu
                     ZStack {
@@ -202,10 +212,10 @@ private struct HomeTab: View {
                                     endPoint: .bottomTrailing
                                 )
                             )
-                            .frame(width: 58, height: 58)
+                            .frame(width: 52, height: 52)
                             .shadow(color: accentColor.opacity(0.5), radius: 10, x: 0, y: 4)
                         PulseRing(color: accentColor)
-                            .frame(width: 58, height: 58)
+                            .frame(width: 52, height: 52)
                         VStack(spacing: 0) {
                             Text("LVL")
                                 .font(.system(size: 9, weight: .bold))
@@ -334,7 +344,7 @@ private struct HomeTab: View {
                     .frame(maxWidth: .infinity)
                 }
             }
-            .padding(20)
+            .padding(16)
         }
         .padding(.top, 4)
     }
@@ -368,82 +378,116 @@ private struct HomeTab: View {
         .buttonStyle(PressableStyle())
     }
 
-    // MARK: - Stats Row
-    private var statsRow: some View {
-        let stats: [(String, String, Color)] = [
-            ("⚔️", "Siła \(vm.profile.stats[.strength] ?? 1)", .red),
-            ("🧠", "Intel \(vm.profile.stats[.intelligence] ?? 1)", .blue),
-            ("🎯", "Zręcz \(vm.profile.stats[.dexterity] ?? 1)", .green),
-            ("🔥", "Wola \(vm.profile.stats[.willpower] ?? 1)", .orange)
-        ]
-        return HStack(spacing: 8) {
-            ForEach(stats, id: \.0) { stat in
-                VStack(spacing: 4) {
-                    Text(stat.0).font(.title3)
-                    Text(stat.1)
-                        .font(.system(size: 10, weight: .bold))
-                        .foregroundColor(stat.2)
+    // MARK: - Nastrój (przeniesiony z Profilu)
+    private var moodCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Label("Jak się czujesz?", systemImage: "face.smiling")
+                .font(.headline)
+            HStack(spacing: 8) {
+                ForEach(MoodLevel.allCases) { mood in
+                    let selected = vm.currentMood == mood
+                    Button { vm.logMood(mood) } label: {
+                        VStack(spacing: 4) {
+                            Text(mood.rawEmoji)
+                                .font(.title2)
+                                .scaleEffect(selected ? 1.2 : 1)
+                            Text(mood.rawValue)
+                                .font(.system(size: 10, weight: .medium))
+                                .foregroundStyle(selected ? Color.primary : Color.secondary)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.7)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 10)
+                        .background(
+                            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                .fill(selected ? accentColor.opacity(0.16) : Color(.systemFill))
+                        )
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                .strokeBorder(selected ? accentColor.opacity(0.5) : Color.clear, lineWidth: 1.5)
+                        )
+                        .animation(.snappy, value: selected)
+                    }
+                    .buttonStyle(PressableStyle())
                 }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 10)
-                .background(
-                    RoundedRectangle(cornerRadius: 14)
-                        .fill(stat.2.opacity(0.08))
-                        .overlay(RoundedRectangle(cornerRadius: 14)
-                            .strokeBorder(stat.2.opacity(0.2), lineWidth: 1))
-                )
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .card(accent: accentColor)
+        .sensoryFeedback(.selection, trigger: vm.currentMood)
     }
 
-    // MARK: - Quick Task Card
-    private var quickTaskCard: some View {
-        Group {
-            if let task = vm.pendingTasks.first {
-                VStack(alignment: .leading, spacing: 10) {
-                    HStack {
-                        Image(systemName: "bolt.fill").foregroundColor(accentColor)
-                        Text("Szybkie zadanie")
-                            .font(.caption).bold().foregroundStyle(.secondary)
-                        Spacer()
-                        Text("TERAZ")
-                            .font(.system(size: 9, weight: .black))
-                            .foregroundColor(accentColor)
-                            .padding(.horizontal, 8).padding(.vertical, 3)
-                            .background(Capsule().fill(accentColor.opacity(0.15)))
-                    }
-                    Text(task.title).font(.headline)
-                    HStack {
-                        Label("\(task.exp) XP", systemImage: "bolt.fill")
-                            .font(.caption).foregroundColor(.blue)
-                        Label("\(task.exp / 3) Gold", systemImage: "dollarsign.circle.fill")
-                            .font(.caption).foregroundColor(.yellow)
-                        Spacer()
-                        Button {
-                            HapticManager.notification(true)
-                            SoundManager.shared.playTick()
-                            vm.toggle(task: task)
-                        } label: {
-                            Text("Zrobione ✓")
-                                .font(.subheadline).bold()
-                                .foregroundColor(.white)
-                                .padding(.horizontal, 18).padding(.vertical, 8)
-                                .background(Capsule().fill(accentColor))
-                        }
-                        .buttonStyle(PressableStyle())
-                    }
-                }
-                .padding(16)
-                .background(
-                    RoundedRectangle(cornerRadius: 18)
-                        .fill(Color(.systemBackground))
-                        .shadow(color: accentColor.opacity(0.10), radius: 10, x: 0, y: 4)
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: 18)
-                        .strokeBorder(accentColor.opacity(0.2), lineWidth: 1)
-                )
+    // MARK: - Naglowek sekcji
+    private func sectionHeader(_ title: String, isOpen: Binding<Bool>) -> some View {
+        Button {
+            HapticManager.impact(.light)
+            withAnimation(.snappy) { isOpen.wrappedValue.toggle() }
+        } label: {
+            HStack {
+                Text(title).font(.title3).bold().foregroundColor(.primary)
+                Spacer()
+                Image(systemName: "chevron.down")
+                    .font(.footnote.weight(.bold))
+                    .foregroundStyle(.secondary)
+                    .rotationEffect(.degrees(isOpen.wrappedValue ? 0 : -90))
             }
+            .padding(.horizontal, 4)
+            .padding(.top, 6)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+
+    // MARK: - Teraz (szybkie zadanie + maskotka)
+    @ViewBuilder
+    private var nowCard: some View {
+        if let task = vm.pendingTasks.first {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack {
+                    Image(systemName: "bolt.fill").foregroundColor(accentColor)
+                    Text("Teraz")
+                        .font(.caption).bold().foregroundStyle(.secondary)
+                    Spacer()
+                }
+                HStack(alignment: .top, spacing: 8) {
+                    Text(mascotEmoji).font(.title3)
+                    Text(mascotMessage)
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
+                Text(task.title).font(.headline)
+                HStack {
+                    Label("\(task.exp) XP", systemImage: "bolt.fill")
+                        .font(.caption).foregroundColor(.blue)
+                    Label("\(task.exp / 3) Gold", systemImage: "dollarsign.circle.fill")
+                        .font(.caption).foregroundColor(.yellow)
+                    Spacer()
+                    Button {
+                        HapticManager.notification(true)
+                        SoundManager.shared.playTick()
+                        vm.toggle(task: task)
+                    } label: {
+                        Text("Zrobione ✓")
+                            .font(.subheadline).bold()
+                            .foregroundColor(.white)
+                            .padding(.horizontal, 18).padding(.vertical, 8)
+                            .background(Capsule().fill(accentColor))
+                    }
+                    .buttonStyle(PressableStyle())
+                }
+            }
+            .padding(16)
+            .background(
+                RoundedRectangle(cornerRadius: 18)
+                    .fill(Color(.systemBackground))
+                    .shadow(color: accentColor.opacity(0.10), radius: 10, x: 0, y: 4)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 18)
+                    .strokeBorder(accentColor.opacity(0.2), lineWidth: 1)
+            )
+        } else {
+            MascotView(emoji: mascotEmoji, message: mascotMessage, accent: accentColor)
         }
     }
 
@@ -493,27 +537,6 @@ private struct HomeTab: View {
                         .fill(vm.chaosModeActive ? Color.red.opacity(0.10) : Color.orange.opacity(0.08))
                         .overlay(RoundedRectangle(cornerRadius: 18)
                             .strokeBorder(vm.chaosModeActive ? Color.red.opacity(0.3) : Color.orange.opacity(0.2), lineWidth: 1))
-                )
-            }
-            .buttonStyle(PressableStyle())
-
-            // Sklep
-            Button {
-                HapticManager.impact(.light)
-                showShop = true
-            } label: {
-                VStack(spacing: 8) {
-                    Text("🛍️").font(.largeTitle)
-                    Text("Sklep").font(.caption).bold()
-                    Text("\(vm.gold) 🪙").font(.caption2).foregroundStyle(.secondary)
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 16)
-                .background(
-                    RoundedRectangle(cornerRadius: 18)
-                        .fill(Color.yellow.opacity(0.08))
-                        .overlay(RoundedRectangle(cornerRadius: 18)
-                            .strokeBorder(Color.yellow.opacity(0.25), lineWidth: 1))
                 )
             }
             .buttonStyle(PressableStyle())

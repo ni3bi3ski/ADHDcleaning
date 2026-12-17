@@ -325,21 +325,30 @@ struct EquipmentView: View {
                     }
                     Spacer()
                     let isOn = store.equipped[item.slot.rawValue] == item.id
-                    VStack(spacing: 6) {
+                    HStack(spacing: 8) {
                         Button(isOn ? "Założone" : "Załóż") { store.equip(item, vm: vm) }
                             .buttonStyle(.borderedProminent)
                             .controlSize(.small)
                             .disabled(isOn)
-                        if let cost = store.upgradeCost(item) {
-                            Button("⬆︎ \(cost) 🪙") { store.upgrade(item, vm: vm) }
-                                .buttonStyle(.bordered)
-                                .controlSize(.small)
-                                .tint(.green)
+                        Menu {
+                            if let cost = store.upgradeCost(item) {
+                                Button {
+                                    store.upgrade(item, vm: vm)
+                                } label: {
+                                    Label("Ulepsz za \(cost) 🪙", systemImage: "arrow.up.circle")
+                                }
                                 .disabled(vm.gold < cost)
+                            }
+                            Button(role: .destructive) {
+                                store.sell(item, vm: vm)
+                            } label: {
+                                Label("Sprzedaj za \(item.rarity.sellValue) 🪙", systemImage: "banknote")
+                            }
+                        } label: {
+                            Image(systemName: "ellipsis.circle")
+                                .font(.title3)
+                                .frame(width: 32, height: 32)
                         }
-                        Button("\(item.rarity.sellValue) 🪙") { store.sell(item, vm: vm) }
-                            .buttonStyle(.bordered)
-                            .controlSize(.small)
                     }
                 }
                 .padding(10)
