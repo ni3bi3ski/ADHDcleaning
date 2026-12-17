@@ -63,9 +63,13 @@ struct EquipmentItem: Codable, Identifiable, Equatable, Sendable {
     var rarity: EquipRarity
     var bonus: EquipBonus
     var classAffinity: PlayerClass?
+    var upgradeLevel: Int? = nil
+
+    var level: Int { upgradeLevel ?? 0 }
 
     func percent(for cls: PlayerClass) -> Int {
-        classAffinity == cls ? Int((Double(rarity.bonusPercent) * 1.5).rounded()) : rarity.bonusPercent
+        let base = Double(rarity.bonusPercent) * (classAffinity == cls ? 1.5 : 1.0)
+        return Int((base * (1.0 + 0.2 * Double(level))).rounded())
     }
 
     func bonusText(for cls: PlayerClass) -> String {
@@ -200,7 +204,7 @@ final class EquipmentStore: ObservableObject {
         let preferred = EquipmentCatalog.all.filter { $0.cls == cls }
         let pool = (Bool.random() && !preferred.isEmpty) ? preferred : EquipmentCatalog.all
         guard let t = pool.randomElement() else { return nil }
-        let item = EquipmentItem(name: t.name, icon: t.icon, slot: t.slot, rarity: Self.rollRarity(source),
+        let item = EquipmentItem(name: t.name, icon: t.icon, slot: t.slot, rarity: rollRarityWithPity(source),
                                  bonus: t.bonus, classAffinity: t.cls)
         owned.append(item)
         vm.saveToCloud()
@@ -312,8 +316,9 @@ struct EquipmentView: View {
                         .font(.title3)
                         .frame(width: 40, height: 40)
                         .background(Circle().fill(item.rarity.color.opacity(0.18)))
+                        .overlay(LegendaryGlow(active: item.rarity == .legendary))
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(item.name).font(.subheadline.weight(.semibold))
+                        Text(item.name + (item.level > 0 ? " +\(item.level)" : "")).font(.subheadline.weight(.semibold))
                         Text("\(item.slot.title) · \(item.rarity.title) · \(item.bonusText(for: cls))" + (item.classAffinity == cls ? " ⭐" : ""))
                             .font(.caption)
                             .foregroundStyle(item.rarity.color)
@@ -325,6 +330,13 @@ struct EquipmentView: View {
                             .buttonStyle(.borderedProminent)
                             .controlSize(.small)
                             .disabled(isOn)
+                        if let cost = store.upgradeCost(item) {
+                            Button("⬆︎ \(cost) 🪙") { store.upgrade(item, vm: vm) }
+                                .buttonStyle(.bordered)
+                                .controlSize(.small)
+                                .tint(.green)
+                                .disabled(vm.gold < cost)
+                        }
                         Button("\(item.rarity.sellValue) 🪙") { store.sell(item, vm: vm) }
                             .buttonStyle(.bordered)
                             .controlSize(.small)
@@ -397,6 +409,7 @@ extension EquipmentStore {
                 var upgraded = used[0]
                 upgraded.id = UUID().uuidString
                 upgraded.rarity = next
+                upgraded.upgradeLevel = nil
                 let usedIDs = Set(used.map { $0.id })
                 let wasEquipped = used.contains { equippedIDs.contains($0.id) }
                 owned.removeAll { usedIDs.contains($0.id) }
@@ -457,6 +470,58 @@ struct EquipmentCleanupCard: View {
                     .foregroundStyle(.secondary)
             }
             .card(accent: .orange, padding: 14)
+        }
+    }
+}
+
+
+// MARK: - Ulepszanie przedmiotow, pity, poswiata legendarnych
+extension EquipmentStore {
+    static let maxUpgrade = 5
+    static let legendaryPityLimit = 20
+
+    func upgradeCost(_ item: EquipmentItem) -> Int? {
+        guard item.level < Self.maxUpgrade else { return nil }
+        let base = [100, 250, 500, 900, 1500][item.level]
+        let mult = [0.5, 1.0, 1.5, 2.0][item.rarity.rawValue]
+        return Int((Double(base) * mult).rounded())
+    }
+
+    func upgrade(_ item: EquipmentItem, vm: AppViewModel) {
+        guard let cost = upgradeCost(item), vm.gold >= cost,
+              let idx = owned.firstIndex(where: { $0.id == item.id }) else { return }
+        vm.gold -= cost
+        owned[idx].upgradeLevel = item.level + 1
+        vm.saveToCloud()
+        vm.refreshAchievements()
+        GameStore.shared.showToast("⬆️ \(item.icon) \(item.name) +\(item.level + 1)")
+    }
+
+    func rollRarityWithPity(_ source: DropSource) -> EquipRarity {
+        var rarity = Self.rollRarity(source)
+        guard source == .chestGolden else { return rarity }
+        let d = UserDefaults.standard
+        let k = "equipment.pity.legendary"
+        let streak = d.integer(forKey: k) + 1
+        if streak >= Self.legendaryPityLimit { rarity = .legendary }
+        d.set(rarity == .legendary ? 0 : streak, forKey: k)
+        return rarity
+    }
+}
+
+struct LegendaryGlow: View {
+    let active: Bool
+    @State private var pulse = false
+
+    var body: some View {
+        if active {
+            Circle()
+                .strokeBorder(Color.orange, lineWidth: 2)
+                .opacity(pulse ? 0.25 : 0.9)
+                .scaleEffect(pulse ? 1.12 : 1.0)
+                .onAppear {
+                    withAnimation(.easeInOut(duration: 1.2).repeatForever(autoreverses: true)) { pulse = true }
+                }
         }
     }
 }
