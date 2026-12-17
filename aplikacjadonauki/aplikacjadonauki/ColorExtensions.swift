@@ -1058,7 +1058,7 @@ struct ChestOpenOverlay: View {
     private func startOpening() {
         stage = 1
         GameAudio.shared.play(.chestShake)
-        HapticManager.impact(.heavy)
+        HapticManager.chestRumble(duration: 1.0)
         withAnimation(.easeInOut(duration: 0.08).repeatForever(autoreverses: true)) { shake = true }
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
             let result = game.openChest(tier, vm: vm)
@@ -1067,7 +1067,7 @@ struct ChestOpenOverlay: View {
             stage = 2
             tick += 1
             GameAudio.shared.play(.chestOpen)
-            HapticManager.notification(true)
+            HapticManager.chestOpen(tier: tier)
         }
     }
 }
@@ -1296,6 +1296,7 @@ struct GameSettingsSection: View {
             Section {
                 Toggle("Efekty dźwiękowe", isOn: $game.sfxOn)
                 Toggle("Muzyka w tle", isOn: $game.musicOn)
+                HapticToggleRow()
             } header: {
                 Text("Dźwięk")
             } footer: {
@@ -3403,6 +3404,7 @@ final class PomodoroEngine: ObservableObject {
     }
 
     private func complete() {
+        let finishedWork = (phase == .work)
         stopTicker()
         running = false
         endDate = nil
@@ -3425,7 +3427,7 @@ final class PomodoroEngine: ObservableObject {
             remaining = duration(for: .work)
             PomodoroLive.end()
         }
-        HapticManager.notification(true)
+        if finishedWork { HapticManager.pomodoroWorkDone() } else { HapticManager.pomodoroBreakDone() }
         SoundManager.shared.playMagic()
     }
 
@@ -4361,3 +4363,268 @@ struct ConfettiBurst: View {
     }
 }
 
+// MARK: - Otwieranie wszystkich skrzyń naraz
+struct BulkChestResult {
+    var opened = 0
+    var gold = 0
+    var xp = 0
+    var hp = 0
+    var extras: [String] = []
+}
+
+extension GameStore {
+    func openAllChests(vm: AppViewModel) -> BulkChestResult {
+        var result = BulkChestResult()
+        let gold0 = vm.gold
+        let xp0 = vm.experience
+        let hp0 = vm.playerHP
+        var counts: [String: Int] = [:]
+
+        for tier in ChestTier.allCases {
+            while chestCount(tier) > 0 {
+                guard let loot = openChest(tier, vm: vm) else { break }
+                result.opened += 1
+                if !loot.title.hasPrefix("+") {
+                    counts["\(loot.emoji) \(loot.title)", default: 0] += 1
+                }
+            }
+        }
+
+        result.gold = max(0, vm.gold - gold0)
+        result.xp = max(0, vm.experience - xp0)
+        result.hp = max(0, vm.playerHP - hp0)
+        result.extras = counts.sorted { $0.key < $1.key }.map { $0.value > 1 ? "\($0.key) ×\($0.value)" : $0.key }
+
+        if result.opened > 0 {
+            vm.saveToCloud()
+            vm.refreshAchievements()
+        }
+        return result
+    }
+}
+
+struct OpenAllChestsCard: View {
+    @ObservedObject var vm: AppViewModel
+    @ObservedObject private var game = GameStore.shared
+    var onDone: (BulkChestResult) -> Void
+
+    private var countsLine: String {
+        let names: [ChestTier: String] = [.wooden: "drewniane", .silver: "srebrne", .golden: "złote"]
+        return ChestTier.allCases.compactMap { tier -> String? in
+            let n = game.chestCount(tier)
+            return n > 0 ? "\(n)× \(names[tier] ?? "")" : nil
+        }.joined(separator: " · ")
+    }
+
+    var body: some View {
+        if game.totalChests >= 2 {
+            Button {
+                let result = game.openAllChests(vm: vm)
+                guard result.opened > 0 else { return }
+                GameAudio.shared.play(.chestOpen)
+                HapticManager.hail(count: result.opened)
+                onDone(result)
+            } label: {
+                HStack(spacing: 12) {
+                    Text("🎁").font(.title2)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Otwórz wszystkie skrzynie")
+                            .font(.subheadline.weight(.heavy))
+                            .foregroundColor(.primary)
+                        Text(countsLine)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    Text("\(game.totalChests)")
+                        .font(.subheadline.weight(.heavy))
+                        .foregroundStyle(Color.white)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 5)
+                        .background(Capsule().fill(Color.orange))
+                }
+                .card(accent: .orange, padding: 14)
+            }
+            .buttonStyle(PressableStyle())
+        }
+    }
+}
+
+struct BulkChestSummaryView: View {
+    let result: BulkChestResult
+    var onClose: () -> Void
+
+    @State private var tick = 0
+
+    private var title: String {
+        let n = result.opened
+        let word: String
+        if n == 1 { word = "skrzynię" }
+        else if (2...4).contains(n % 10) && !(12...14).contains(n % 100) { word = "skrzynie" }
+        else { word = "skrzyń" }
+        return "Otwarto \(n) \(word)!"
+    }
+
+    private func row(_ emoji: String, _ text: String) -> some View {
+        HStack(spacing: 12) {
+            Text(emoji).font(.title2)
+            Text(text)
+                .font(.headline)
+                .foregroundStyle(Color.white)
+            Spacer()
+        }
+    }
+
+    var body: some View {
+        ZStack {
+            Color.black.opacity(0.82).ignoresSafeArea()
+
+            VStack(spacing: 18) {
+                Spacer()
+                Text("🎁").font(.system(size: 64))
+                Text(title)
+                    .font(.title2.weight(.heavy))
+                    .foregroundStyle(Color.white)
+
+                VStack(spacing: 10) {
+                    if result.gold > 0 { row("🪙", "+\(result.gold) złota") }
+                    if result.xp > 0   { row("⚡️", "+\(result.xp) XP") }
+                    if result.hp > 0   { row("❤️", "+\(result.hp) HP") }
+                    if result.gold == 0 && result.xp == 0 && result.hp == 0 && result.extras.isEmpty {
+                        row("📦", "Skrzynie były puste")
+                    }
+                }
+                .padding(.horizontal, 36)
+
+                if !result.extras.isEmpty {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Przedmioty")
+                            .font(.caption.weight(.bold))
+                            .foregroundStyle(Color.white.opacity(0.7))
+                        ScrollView {
+                            VStack(alignment: .leading, spacing: 6) {
+                                ForEach(result.extras, id: \.self) { line in
+                                    Text(line)
+                                        .font(.subheadline.weight(.semibold))
+                                        .foregroundStyle(Color.white)
+                                }
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                        .frame(maxHeight: 170)
+                    }
+                    .padding(14)
+                    .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color.white.opacity(0.1)))
+                    .padding(.horizontal, 30)
+                }
+
+                Button { onClose() } label: {
+                    Text("Super!")
+                        .font(.headline)
+                        .foregroundStyle(Color.black)
+                        .padding(.horizontal, 44)
+                        .padding(.vertical, 12)
+                        .background(Capsule().fill(Color.white))
+                }
+                .buttonStyle(PressableStyle())
+                Spacer()
+            }
+
+            ConfettiBurst(trigger: tick)
+                .allowsHitTesting(false)
+        }
+        .onAppear { tick += 1 }
+    }
+}
+
+// MARK: - Wzory haptyki (skrzynie, Pomodoro) + przełącznik
+extension HapticManager {
+    private static func pulse(_ style: UIImpactFeedbackGenerator.FeedbackStyle, _ intensity: CGFloat = 1.0, after delay: TimeInterval = 0) {
+        let level = max(0, min(1, intensity))
+        let fire = {
+            guard HapticManager.enabled else { return }
+            UIImpactFeedbackGenerator(style: style).impactOccurred(intensity: level)
+        }
+        if delay <= 0 { fire() } else { DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: fire) }
+    }
+
+    private static func success(after delay: TimeInterval = 0) {
+        let fire = {
+            guard HapticManager.enabled else { return }
+            UINotificationFeedbackGenerator().notificationOccurred(.success)
+        }
+        if delay <= 0 { fire() } else { DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: fire) }
+    }
+
+    /// Narastające drżenie podczas trzęsienia skrzyni.
+    static func chestRumble(duration: TimeInterval = 1.0) {
+        guard enabled else { return }
+        let step = 0.08
+        let steps = max(1, Int(duration / step))
+        for i in 0..<steps {
+            let t = Double(i) / Double(steps)
+            let style: UIImpactFeedbackGenerator.FeedbackStyle = t < 0.4 ? .light : (t < 0.75 ? .medium : .rigid)
+            pulse(style, CGFloat(0.3 + 0.7 * t), after: Double(i) * step)
+        }
+    }
+
+    /// Uderzenie przy otwarciu: im lepsza skrzynia, tym dłuższy akcent.
+    static func chestOpen(tier: ChestTier) {
+        guard enabled else { return }
+        let rank = ChestTier.allCases.firstIndex(of: tier).map { ChestTier.allCases.distance(from: ChestTier.allCases.startIndex, to: $0) } ?? 0
+        switch rank {
+        case 0:
+            pulse(.heavy)
+            success(after: 0.10)
+        case 1:
+            pulse(.heavy)
+            pulse(.rigid, 0.9, after: 0.09)
+            success(after: 0.20)
+        default:
+            pulse(.heavy)
+            pulse(.rigid, 1.0, after: 0.08)
+            pulse(.heavy, 1.0, after: 0.16)
+            success(after: 0.26)
+            pulse(.soft, 0.6, after: 0.50)
+        }
+    }
+
+    /// Grad uderzeń przy otwieraniu wielu skrzyń naraz.
+    static func hail(count: Int) {
+        guard enabled else { return }
+        let n = min(max(count, 2), 14)
+        let gap = 0.06
+        for i in 0..<n {
+            pulse(i % 2 == 0 ? .medium : .rigid, CGFloat.random(in: 0.5...1.0), after: Double(i) * gap)
+        }
+        let end = Double(n) * gap + 0.08
+        pulse(.heavy, 1.0, after: end)
+        success(after: end + 0.10)
+    }
+
+    /// Koniec sesji pracy w Pomodoro.
+    static func pomodoroWorkDone() {
+        guard enabled else { return }
+        pulse(.heavy)
+        pulse(.heavy, 1.0, after: 0.12)
+        success(after: 0.25)
+    }
+
+    /// Koniec przerwy w Pomodoro (lżejszy sygnał).
+    static func pomodoroBreakDone() {
+        guard enabled else { return }
+        pulse(.soft, 0.8)
+        pulse(.light, 0.7, after: 0.15)
+    }
+}
+
+struct HapticToggleRow: View {
+    @AppStorage("settings.haptics") private var on = true
+
+    var body: some View {
+        Toggle("Wibracje (haptyka)", isOn: $on)
+            .onChange(of: on) { _, newValue in
+                if newValue { HapticManager.impact(.medium) }
+            }
+    }
+}

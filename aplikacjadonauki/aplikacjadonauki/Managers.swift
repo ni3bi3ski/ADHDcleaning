@@ -7,7 +7,13 @@ import WidgetKit
 class HapticManager {
     enum Style { case medium, light, rigid, soft, heavy }
 
+    static var enabled: Bool {
+        get { UserDefaults.standard.object(forKey: "settings.haptics") as? Bool ?? true }
+        set { UserDefaults.standard.set(newValue, forKey: "settings.haptics") }
+    }
+
     static func impact(_ style: Style) {
+        guard enabled else { return }
         let generator: UIImpactFeedbackGenerator
         switch style {
         case .medium: generator = UIImpactFeedbackGenerator(style: .medium)
@@ -20,10 +26,12 @@ class HapticManager {
     }
 
     static func selection() {
+        guard enabled else { return }
         UISelectionFeedbackGenerator().selectionChanged()
     }
 
     static func notification(_ success: Bool) {
+        guard enabled else { return }
         UINotificationFeedbackGenerator()
             .notificationOccurred(success ? .success : .error)
     }
