@@ -331,6 +331,10 @@ enum GameNotifications {
 
     static func schedule(_ center: UNUserNotificationCenter, id: String, hour: Int, minute: Int,
                                  title: String, body: String) {
+        if id == "game.boss" || id == "game.streak" {
+            SmartNotifications.scheduleSmart(center: center, id: id, hour: hour, minute: minute, title: title, body: body)
+            return
+        }
         guard GeneralReminders.enabled(id) else { return }
         let content = UNMutableNotificationContent()
         content.title = title
@@ -456,6 +460,7 @@ extension GameStore {
             saveBoss()
         }
         TeamBoss.shared.ensureStarted(vm: vm)
+        NudgePlanner.shared.refresh(vm: vm)
     }
 
     func hitBoss(quests: Int, vm: AppViewModel) {
@@ -573,6 +578,7 @@ struct BossCard: View {
     @State private var hit = false
     @State private var showTeam = false
     @ObservedObject private var team = TeamBoss.shared
+    @ObservedObject private var chatStore = TeamChatStore.shared
 
     var body: some View {
         Group {
@@ -601,6 +607,11 @@ struct BossCard: View {
                 Button { showTeam = true } label: {
                     Label(team.isActive ? "Drużyna" : "Drużyna +", systemImage: "person.2.fill")
                         .font(.caption.weight(.bold))
+                        .overlay(alignment: .topTrailing) {
+                            if chatStore.unread > 0 {
+                                Circle().fill(Color.red).frame(width: 9, height: 9).offset(x: 8, y: -6)
+                            }
+                        }
                 }
                 .buttonStyle(.bordered)
                 .controlSize(.mini)

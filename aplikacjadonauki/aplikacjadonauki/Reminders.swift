@@ -71,6 +71,7 @@ final class ReminderStore: ObservableObject {
     func set(_ spec: ReminderSpec?, for task: CleaningTask) {
         specs[task.id.uuidString] = spec
         schedule(task: task)
+        NudgePlanner.shared.refreshSoon()
     }
 
     func schedule(task: CleaningTask) {
@@ -84,7 +85,7 @@ final class ReminderStore: ObservableObject {
             guard granted else { return }
             let content = UNMutableNotificationContent()
             content.title = "Quest: \(title)"
-            content.body = ReminderStore.nudge()
+            content.body = "Czas na: \(title). " + ReminderStore.nudge()
             content.sound = .default
             var comps = DateComponents()
             comps.hour = spec.minutes / 60
@@ -117,6 +118,7 @@ final class ReminderStore: ObservableObject {
             schedule(task: task)
         }
         scheduleDailyGeneral()
+        NudgePlanner.shared.refreshSoon()
     }
 
     func applyGeneral(vm: AppViewModel) {
@@ -162,6 +164,8 @@ struct ReminderSettingsView: View {
                 } footer: {
                     Text("Włącz lub wyłącz każde z nich i ustaw godzinę.")
                 }
+
+                NotificationComfortSection()
 
                 Section {
                     if vm.tasks.isEmpty {

@@ -127,6 +127,14 @@ struct TasksTabView: View {
                         .font(.caption2).foregroundStyle(.secondary)
                 }
                 Spacer()
+                Button("Cofnij") {
+                    BadDay.cancel()
+                    withAnimation { badDayActive = false }
+                    HapticManager.impact(.soft)
+                }
+                .font(.caption.weight(.bold))
+                .buttonStyle(.bordered)
+                .controlSize(.small)
             }
             .padding(.horizontal, 16).padding(.vertical, 12)
             .background(RoundedRectangle(cornerRadius: 14).fill(Color.indigo.opacity(0.12)))

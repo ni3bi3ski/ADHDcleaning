@@ -102,6 +102,7 @@ final class PomodoroEngine: ObservableObject {
             Task { @MainActor [weak self] in self?.tick() }
         }
         scheduleEndNotification(after: remaining)
+        if phase == .work { FocusWatcher.shared.announce(minutes: Int(remaining / 60)) }
         pushLive()
     }
 
@@ -111,7 +112,7 @@ final class PomodoroEngine: ObservableObject {
         stopTicker()
         running = false
         endDate = nil
-        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ["pomodoro.end"])
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ["pomodoro.end", "pomodoro.pre"])
         pushLive()
     }
 
@@ -206,10 +207,11 @@ final class PomodoroEngine: ObservableObject {
         content.title = phase == .work ? "🍅 Koniec sesji skupienia!" : "⏰ Koniec przerwy"
         content.body = phase == .work ? "Świetna robota! Czas na przerwę." : "Wracamy do działania?"
         content.sound = .default
-        center.removePendingNotificationRequests(withIdentifiers: ["pomodoro.end"])
+        center.removePendingNotificationRequests(withIdentifiers: ["pomodoro.end", "pomodoro.pre"])
         center.add(UNNotificationRequest(
             identifier: "pomodoro.end", content: content,
             trigger: UNTimeIntervalNotificationTrigger(timeInterval: max(1, seconds), repeats: false)))
+        schedulePreNotification(after: seconds)
     }
 }
 

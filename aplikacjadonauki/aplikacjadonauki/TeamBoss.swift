@@ -3,6 +3,8 @@ import SwiftUI
 import Combine
 import FirebaseAuth
 import FirebaseFirestore
+import UserNotifications
+import UIKit
 
 // MARK: - Wspolny boss: druzyna (Firestore: teams/{KOD})
 struct TeamMember: Identifiable {
@@ -31,6 +33,8 @@ final class TeamBoss: ObservableObject, @unchecked Sendable {
     private var lastData: [String: Any]? = nil
     private var appliedWeek = ""
     private var discoveredUID: String? = nil
+    private var lastDamageSeen: [String: Int]? = nil
+    private var lastDamageWeek = ""
     private weak var vm: AppViewModel?
     private var db: Firestore { Firestore.firestore() }
 
@@ -68,9 +72,11 @@ final class TeamBoss: ObservableObject, @unchecked Sendable {
         listener?.remove()
         listener = nil
         UserDefaults.standard.removeObject(forKey: codeKey)
+        TeamChatStore.shared.stop()
         code = nil
         members = []
         lastData = nil
+        lastDamageSeen = nil
         appliedWeek = ""
         if resetDiscovery { discoveredUID = nil }
     }
@@ -78,6 +84,7 @@ final class TeamBoss: ObservableObject, @unchecked Sendable {
     private func startListening() {
         listener?.remove()
         guard let code else { return }
+        TeamChatStore.shared.start(code: code)
         listener = db.collection("teams").document(code).addSnapshotListener { [weak self] snap, error in
             guard let self else { return }
             if let error {
@@ -103,6 +110,7 @@ final class TeamBoss: ObservableObject, @unchecked Sendable {
         let list = ids.map { id in
             TeamMember(id: id, name: names[id] ?? "Bohater", damage: dmg[id] ?? 0, isMe: id == uid)
         }.sorted { $0.damage > $1.damage }
+        FocusWatcher.shared.process(data: data, myUID: uid, names: names)
         members = list
         appliedWeek = week
 
@@ -114,6 +122,14 @@ final class TeamBoss: ObservableObject, @unchecked Sendable {
         game.boss = BossState(weekKey: week, kind: kind, maxHP: maxHP, hp: hp,
                               defeated: hp == 0, lastHit: game.boss?.lastHit ?? 0)
         game.saveBoss()
+        if let prev = lastDamageSeen, lastDamageWeek == week {
+            for m in list where !m.isMe {
+                let gained = m.damage - (prev[m.id] ?? 0)
+                if gained > 0 { notifyTeammate(name: m.name, dealt: gained, hp: hp, kind: kind) }
+            }
+        }
+        lastDamageSeen = dmg
+        lastDamageWeek = week
         if hp == 0 { claimRewardIfNeeded(myDamage: dmg[uid] ?? 0, kind: kind, week: week) }
     }
 
@@ -128,12 +144,33 @@ final class TeamBoss: ObservableObject, @unchecked Sendable {
         let name = BossCatalog.name(kind)
         game.addChest(.golden)
         WeeklyReport.logBoss(name)
+        TeamChatStore.shared.sendSystem(id: "boss-\(week)", text: "🏆 Drużyna pokonała \(name)!")
         if kind == 7 { d.set(true, forKey: "game.santaHat") }
         let drop = EquipmentStore.shared.rollItem(source: .boss, vm: vm, chance: 1.0)
         vm.gold += 100
         GameStore.addXP(vm, 100)
         GameAudio.shared.play(.levelUp)
         game.showToast("🏆 Drużyna pokonała \(name)! Złota skrzynia i 100 🪙" + (drop.map { " · \($0.icon) \($0.name)" } ?? ""))
+    }
+
+    // MARK: Powiadomienie o ciosie kolegi z druzyny
+    private func notifyTeammate(name: String, dealt: Int, hp: Int, kind: Int) {
+        guard NotifPrefs.teamOn else { return }
+        let boss = BossCatalog.name(kind)
+        let body = hp == 0
+            ? "\(name) zadał ostatni cios! \(boss) pokonany 🏆"
+            : "\(name) zadał \(dealt) obrażeń. \(boss): zostało \(hp) HP"
+        Task { @MainActor in
+            GameStore.shared.showToast("⚔️ " + body)
+            guard UIApplication.shared.applicationState != .active else { return }
+            let content = UNMutableNotificationContent()
+            content.title = "Drużyna atakuje bossa!"
+            content.body = body
+            content.sound = .default
+            let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 1, repeats: false)
+            try? await UNUserNotificationCenter.current().add(
+                UNNotificationRequest(identifier: "team.hit.\(UUID().uuidString)", content: content, trigger: trigger))
+        }
     }
 
     // MARK: Obrazenia
@@ -230,6 +267,7 @@ struct TeamView: View {
     @ObservedObject var vm: AppViewModel
     @ObservedObject private var team = TeamBoss.shared
     @ObservedObject private var auth = AuthManager.shared
+    @ObservedObject private var chatStore = TeamChatStore.shared
     @Environment(\.dismiss) private var dismiss
     @State private var name = UserDefaults.standard.string(forKey: "team.name") ?? ""
     @State private var joinCode = ""
@@ -261,6 +299,24 @@ struct TeamView: View {
                                 Text(m.name + (m.isMe ? " (Ty)" : ""))
                                 Spacer()
                                 Text("\(m.damage) ⚔️").foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                    Section {
+                        NavigationLink {
+                            TeamChatView()
+                        } label: {
+                            HStack {
+                                Label("Czat drużyny", systemImage: "bubble.left.and.bubble.right.fill")
+                                Spacer()
+                                if chatStore.unread > 0 {
+                                    Text("\(chatStore.unread)")
+                                        .font(.caption.weight(.bold))
+                                        .foregroundStyle(Color.white)
+                                        .padding(.horizontal, 8)
+                                        .padding(.vertical, 2)
+                                        .background(Capsule().fill(Color.red))
+                                }
                             }
                         }
                     }

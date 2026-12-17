@@ -1,3 +1,4 @@
+#if !targetEnvironment(macCatalyst)
 import ActivityKit
 import Foundation
 
@@ -54,3 +55,14 @@ enum PomodoroLive {
         }
     }
 }
+
+#else
+import Foundation
+
+@MainActor
+enum PomodoroLive {
+    static func sync(phase: PomodoroEngine.Phase, running: Bool, remaining: TimeInterval,
+                     total: TimeInterval, series: Int, endDate: Date?) {}
+    static func end() {}
+}
+#endif

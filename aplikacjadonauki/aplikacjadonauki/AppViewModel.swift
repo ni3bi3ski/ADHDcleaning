@@ -263,6 +263,7 @@ final class AppViewModel: ObservableObject {
             updateComboState()
         }
 
+        NudgePlanner.shared.refresh(vm: self, force: true)
         saveToCloud()
     }
 
@@ -1169,6 +1170,16 @@ enum BadDay {
         if !weeks.contains(w) { weeks.append(w) }
         ud.set(Array(weeks.suffix(8)), forKey: protectedKey)
         return true
+    }
+
+    static func cancel() {
+        guard isActiveToday else { return }
+        let ud = UserDefaults.standard
+        let w = weekString(Date())
+        ud.removeObject(forKey: dayKey)
+        ud.removeObject(forKey: weekKey)
+        let weeks = (ud.stringArray(forKey: protectedKey) ?? []).filter { $0 != w }
+        ud.set(weeks, forKey: protectedKey)
     }
 
     static func wasActive(on date: Date) -> Bool {
