@@ -1,15 +1,21 @@
 import SwiftUI
+import Combine
 
 struct TasksTabView: View {
     @ObservedObject var vm: AppViewModel
     @State private var showAddTask     = false
     @State private var showRandomQuest = false
     @State private var selectedFilter: TaskFrequency? = nil
+    @State private var badDayActive = BadDay.isActiveToday
 
     var filteredTasks: [CleaningTask] {
-        selectedFilter == nil
+        let base = selectedFilter == nil
             ? vm.tasks
             : vm.tasks.filter { $0.frequency == selectedFilter }
+        guard badDayActive else { return base }
+        func rank(_ d: TaskDifficulty) -> Int { d == .easy ? 0 : (d == .medium ? 1 : 2) }
+        let daily = base.filter { $0.frequency == .daily }
+        return Array(daily.sorted { rank($0.difficulty) < rank($1.difficulty) }.prefix(3))
     }
 
     var body: some View {
@@ -18,6 +24,7 @@ struct TasksTabView: View {
                 VStack(spacing: 16) {
                     questsHeader
                     progressHeader
+                    badDaySection
                     bannersSection
                     wheelSection
                     chaosModeSection
@@ -41,6 +48,7 @@ struct TasksTabView: View {
             }
             .onAppear {
                 vm.checkDailyReset()
+                badDayActive = BadDay.isActiveToday
             }
         }
     }
@@ -68,6 +76,49 @@ struct TasksTabView: View {
             .accessibilityLabel("Dodaj zadanie")
         }
         .padding(.horizontal, 20)
+    }
+
+    // MARK: - Zły dzień
+    @ViewBuilder
+    private var badDaySection: some View {
+        if badDayActive {
+            HStack(spacing: 10) {
+                Text("🛌").font(.title2)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Zły dzień: tryb minimum")
+                        .font(.subheadline).bold()
+                    Text("Widzisz tylko 3 najłatwiejsze zadania. Dziś nie ma kar, a seria jest bezpieczna.")
+                        .font(.caption2).foregroundStyle(.secondary)
+                }
+                Spacer()
+            }
+            .padding(.horizontal, 16).padding(.vertical, 12)
+            .background(RoundedRectangle(cornerRadius: 14).fill(Color.indigo.opacity(0.12)))
+            .padding(.horizontal)
+        } else if BadDay.isAvailable {
+            Button {
+                if BadDay.activate() {
+                    withAnimation { badDayActive = true }
+                    HapticManager.impact(.soft)
+                }
+            } label: {
+                HStack(spacing: 10) {
+                    Text("🛌").font(.title3)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Zły dzień?").font(.subheadline).bold()
+                        Text("Raz w tygodniu: 3 zadania, bez kar, seria zamrożona")
+                            .font(.caption2).foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    Image(systemName: "chevron.right")
+                        .font(.caption).foregroundStyle(.tertiary)
+                }
+                .padding(.horizontal, 16).padding(.vertical, 10)
+                .background(RoundedRectangle(cornerRadius: 14).fill(Color.indigo.opacity(0.08)))
+            }
+            .buttonStyle(PressableStyle())
+            .padding(.horizontal)
+        }
     }
 
     // MARK: - Postęp dnia

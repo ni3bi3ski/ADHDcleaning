@@ -470,7 +470,7 @@ final class AppViewModel: ObservableObject {
         guard !Calendar.current.isDate(today, inSameDayAs: lastDailyReset) else { return }
 
         let notDoneYesterday = tasks.filter { $0.frequency == .daily && !$0.isDone }
-        if !notDoneYesterday.isEmpty && !profile.hasSkipPenalty {
+        if !notDoneYesterday.isEmpty && !profile.hasSkipPenalty && !BadDay.wasActive(on: lastDailyReset) {
             let hpPenalty   = notDoneYesterday.count * hpPenaltyForMissedTask()
             let goldPenalty = notDoneYesterday.count * 2
             playerHP         -= hpPenalty
@@ -879,7 +879,11 @@ final class AppViewModel: ObservableObject {
             Calendar.current.isDate($0.date, equalTo: lastResetDate, toGranularity: .weekOfYear)
             && $0.tasksCompleted > 0
         }
-        streak = completedThisWeek ? streak + 1 : 0
+        if completedThisWeek {
+            streak += 1
+        } else if !BadDay.wasProtected(week: lastResetDate) {
+            streak = 0
+        }
         profile.longestStreak = max(profile.longestStreak, streak)
     }
 
@@ -1126,5 +1130,52 @@ final class AppViewModel: ObservableObject {
            let v = try? JSONDecoder().decode(WeeklyChallenge?.self, from: d) {
             weeklyChallenge = v
         }
+    }
+}
+
+
+// MARK: - Tryb "zły dzień" (raz w tygodniu)
+enum BadDay {
+    private static let dayKey = "badday.day"
+    private static let weekKey = "badday.week"
+    private static let protectedKey = "badday.protectedWeeks"
+
+    static func dayString(_ date: Date) -> String {
+        let c = Calendar.current.dateComponents([.year, .month, .day], from: date)
+        return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
+    }
+
+    static func weekString(_ date: Date) -> String {
+        let c = Calendar.current.dateComponents([.yearForWeekOfYear, .weekOfYear], from: date)
+        return "\(c.yearForWeekOfYear ?? 0)-W\(c.weekOfYear ?? 0)"
+    }
+
+    static var isActiveToday: Bool {
+        UserDefaults.standard.string(forKey: dayKey) == dayString(Date())
+    }
+
+    static var isAvailable: Bool {
+        UserDefaults.standard.string(forKey: weekKey) != weekString(Date())
+    }
+
+    @discardableResult
+    static func activate() -> Bool {
+        guard !isActiveToday, isAvailable else { return false }
+        let ud = UserDefaults.standard
+        ud.set(dayString(Date()), forKey: dayKey)
+        ud.set(weekString(Date()), forKey: weekKey)
+        var weeks = ud.stringArray(forKey: protectedKey) ?? []
+        let w = weekString(Date())
+        if !weeks.contains(w) { weeks.append(w) }
+        ud.set(Array(weeks.suffix(8)), forKey: protectedKey)
+        return true
+    }
+
+    static func wasActive(on date: Date) -> Bool {
+        UserDefaults.standard.string(forKey: dayKey) == dayString(date)
+    }
+
+    static func wasProtected(week date: Date) -> Bool {
+        (UserDefaults.standard.stringArray(forKey: protectedKey) ?? []).contains(weekString(date))
     }
 }
