@@ -1,0 +1,274 @@
+import Charts
+import Combine
+import SwiftUI
+import UserNotifications
+
+// MARK: - Zestaw funkcji: przypomnienia, kroki, Pomodoro, misje bohatera, ekwipunek, wykresy
+
+// MARK: Ogólne powiadomienia (godziny i włączenie)
+enum GeneralReminders {
+    struct Item: Identifiable {
+        let id: String
+        let title: String
+        let icon: String
+        let defaultMinutes: Int
+    }
+
+    static let items: [Item] = [
+        Item(id: "daily-tasks-adhd", title: "Codzienne zadania", icon: "☀️", defaultMinutes: 8 * 60),
+        Item(id: "game.reward", title: "Nagroda dnia", icon: "🎁", defaultMinutes: 10 * 60),
+        Item(id: "game.boss", title: "Boss tygodnia", icon: "⚔️", defaultMinutes: 17 * 60 + 30),
+        Item(id: "game.streak", title: "Ochrona serii", icon: "🔥", defaultMinutes: 20 * 60),
+    ]
+
+    static func enabled(_ id: String) -> Bool {
+        UserDefaults.standard.object(forKey: "reminders.on.\(id)") as? Bool ?? true
+    }
+
+    static func setEnabled(_ id: String, _ on: Bool) {
+        UserDefaults.standard.set(on, forKey: "reminders.on.\(id)")
+    }
+
+    static func minutes(_ id: String) -> Int {
+        if let stored = UserDefaults.standard.object(forKey: "reminders.time.\(id)") as? Int { return stored }
+        return items.first(where: { $0.id == id })?.defaultMinutes ?? 8 * 60
+    }
+
+    static func setMinutes(_ id: String, _ value: Int) {
+        UserDefaults.standard.set(value, forKey: "reminders.time.\(id)")
+    }
+
+    static func hour(_ id: String) -> Int { minutes(id) / 60 }
+    static func minute(_ id: String) -> Int { minutes(id) % 60 }
+}
+
+// MARK: Przypomnienia o konkretnych questach
+struct ReminderSpec: Codable, Equatable {
+    var minutes: Int
+    var weekday: Int = 2
+    var day: Int = 1
+}
+
+final class ReminderStore: ObservableObject {
+    static let shared = ReminderStore()
+
+    @Published var specs: [String: ReminderSpec] = [:] {
+        didSet {
+            if let data = try? JSONEncoder().encode(specs) {
+                UserDefaults.standard.set(data, forKey: "reminders.specs")
+            }
+        }
+    }
+    @Published var revision = 0
+
+    init() {
+        if let data = UserDefaults.standard.data(forKey: "reminders.specs"),
+           let decoded = try? JSONDecoder().decode([String: ReminderSpec].self, from: data) {
+            specs = decoded
+        }
+    }
+
+    func set(_ spec: ReminderSpec?, for task: CleaningTask) {
+        specs[task.id.uuidString] = spec
+        schedule(task: task)
+    }
+
+    func schedule(task: CleaningTask) {
+        let center = UNUserNotificationCenter.current()
+        let identifier = "quest-\(task.id.uuidString)"
+        center.removePendingNotificationRequests(withIdentifiers: [identifier])
+        guard let spec = specs[task.id.uuidString] else { return }
+        let title = task.title
+        let frequency = task.frequency
+        center.requestAuthorization(options: [.alert, .sound]) { granted, _ in
+            guard granted else { return }
+            let content = UNMutableNotificationContent()
+            content.title = "Quest: \(title)"
+            content.body = ReminderStore.nudge()
+            content.sound = .default
+            var comps = DateComponents()
+            comps.hour = spec.minutes / 60
+            comps.minute = spec.minutes % 60
+            switch frequency {
+            case .daily:   break
+            case .weekly:  comps.weekday = spec.weekday
+            case .monthly: comps.day = spec.day
+            }
+            let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: true)
+            center.add(UNNotificationRequest(identifier: identifier, content: content, trigger: trigger))
+        }
+    }
+
+    static func nudge() -> String {
+        ["Jeden mały krok wystarczy. Zacznij od 2 minut.",
+         "Bohater nie czeka na idealny moment. Zrób to teraz!",
+         "Szybki quest i masz to z głowy.",
+         "Nagroda czeka. Zacznij od najmniejszego kroku."].randomElement() ?? "Czas na quest!"
+    }
+
+    func rescheduleAll(vm: AppViewModel) {
+        let validIDs = Set(vm.tasks.map { "quest-\($0.id.uuidString)" })
+        let center = UNUserNotificationCenter.current()
+        center.getPendingNotificationRequests { requests in
+            let stale = requests.map { $0.identifier }.filter { $0.hasPrefix("quest-") && !validIDs.contains($0) }
+            if !stale.isEmpty { center.removePendingNotificationRequests(withIdentifiers: stale) }
+        }
+        for task in vm.tasks where specs[task.id.uuidString] != nil {
+            schedule(task: task)
+        }
+        scheduleDailyGeneral()
+    }
+
+    func applyGeneral(vm: AppViewModel) {
+        scheduleDailyGeneral()
+        GameNotifications.reschedule(vm: vm, game: GameStore.shared)
+        revision += 1
+        vm.saveToCloud()
+    }
+
+    func scheduleDailyGeneral() {
+        let center = UNUserNotificationCenter.current()
+        let id = "daily-tasks-adhd"
+        center.removePendingNotificationRequests(withIdentifiers: [id])
+        guard GeneralReminders.enabled(id) else { return }
+        let content = UNMutableNotificationContent()
+        content.title = "Daily Tasks! 🧹"
+        content.body = "Sprawdź zadania zanim stracisz HP!"
+        content.sound = .default
+        var comps = DateComponents()
+        comps.hour = GeneralReminders.hour(id)
+        comps.minute = GeneralReminders.minute(id)
+        center.add(UNNotificationRequest(identifier: id, content: content,
+                                         trigger: UNCalendarNotificationTrigger(dateMatching: comps, repeats: true)))
+    }
+}
+
+struct ReminderSettingsView: View {
+    @ObservedObject var vm: AppViewModel
+    @ObservedObject private var store = ReminderStore.shared
+    @Environment(\.dismiss) private var dismiss
+
+    private let weekdayNames = ["", "Niedziela", "Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek", "Sobota"]
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    ForEach(GeneralReminders.items) { item in
+                        generalRow(item)
+                    }
+                } header: {
+                    Text("Ogólne powiadomienia")
+                } footer: {
+                    Text("Włącz lub wyłącz każde z nich i ustaw godzinę.")
+                }
+
+                Section {
+                    if vm.tasks.isEmpty {
+                        Text("Brak questów.").foregroundStyle(.secondary)
+                    }
+                    ForEach(vm.tasks) { task in
+                        taskRow(task)
+                    }
+                } header: {
+                    Text("Przypomnienia o questach")
+                } footer: {
+                    Text("Dzienne questy przypominają codziennie, tygodniowe w wybrany dzień tygodnia, a miesięczne w wybrany dzień miesiąca.")
+                }
+            }
+            .navigationTitle("Przypomnienia")
+            .navigationBarTitleDisplayMode(.inline)
+            .onChange(of: store.specs) { _, _ in vm.saveToCloud() }
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Gotowe") { dismiss() }.bold()
+                }
+            }
+        }
+    }
+
+    private func timeBinding(minutes: Int, onSet: @escaping (Int) -> Void) -> Binding<Date> {
+        Binding(
+            get: { Calendar.current.date(bySettingHour: minutes / 60, minute: minutes % 60, second: 0, of: Date()) ?? Date() },
+            set: { date in
+                let c = Calendar.current.dateComponents([.hour, .minute], from: date)
+                onSet((c.hour ?? 0) * 60 + (c.minute ?? 0))
+            }
+        )
+    }
+
+    private func generalRow(_ item: GeneralReminders.Item) -> some View {
+        let isOn = GeneralReminders.enabled(item.id)
+        return HStack {
+            Toggle(isOn: Binding(
+                get: { GeneralReminders.enabled(item.id) },
+                set: { on in
+                    GeneralReminders.setEnabled(item.id, on)
+                    store.applyGeneral(vm: vm)
+                }
+            )) {
+                Text("\(item.icon) \(item.title)")
+            }
+            if isOn {
+                DatePicker("", selection: timeBinding(minutes: GeneralReminders.minutes(item.id)) { value in
+                    GeneralReminders.setMinutes(item.id, value)
+                    store.applyGeneral(vm: vm)
+                }, displayedComponents: .hourAndMinute)
+                .labelsHidden()
+                .fixedSize()
+            }
+        }
+    }
+
+    private func taskRow(_ task: CleaningTask) -> some View {
+        let spec = store.specs[task.id.uuidString]
+        return VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text(task.title)
+                    .font(.subheadline.weight(.semibold))
+                    .lineLimit(2)
+                Spacer()
+                Toggle("", isOn: Binding(
+                    get: { store.specs[task.id.uuidString] != nil },
+                    set: { on in
+                        store.set(on ? ReminderSpec(minutes: 19 * 60) : nil, for: task)
+                    }
+                ))
+                .labelsHidden()
+            }
+            if let spec {
+                HStack {
+                    DatePicker("Godzina", selection: timeBinding(minutes: spec.minutes) { value in
+                        var s = spec
+                        s.minutes = value
+                        store.set(s, for: task)
+                    }, displayedComponents: .hourAndMinute)
+                    if task.frequency == .weekly {
+                        Picker("Dzień", selection: Binding(
+                            get: { spec.weekday },
+                            set: { value in
+                                var s = spec
+                                s.weekday = value
+                                store.set(s, for: task)
+                            }
+                        )) {
+                            ForEach(1...7, id: \.self) { d in
+                                Text(weekdayNames[d]).tag(d)
+                            }
+                        }
+                    }
+                    if task.frequency == .monthly {
+                        Stepper("Dzień \(spec.day)", value: Binding(
+                            get: { spec.day },
+                            set: { value in
+                                var s = spec
+                                s.day = value
+                                store.set(s, for: task)
+                            }
+                        ), in: 1...28)
+                    }
+                }
+            }
+        }
+    }
+}
