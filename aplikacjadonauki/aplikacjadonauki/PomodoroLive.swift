@@ -17,6 +17,11 @@ enum PomodoroLive {
         case .longBreak:  key = "long";  emoji = "🌴"
         }
 
+        let boss = GameStore.shared.boss
+        let bossName = boss.map { BossCatalog.name($0.kind) } ?? ""
+        let bossHP = boss?.hp ?? 0
+        let bossMax = boss?.maxHP ?? 0
+
         let safeTotal = max(total, 1)
         let end = running ? (endDate ?? Date().addingTimeInterval(remaining)) : Date()
         let start = running ? end.addingTimeInterval(-safeTotal) : Date()
@@ -24,7 +29,8 @@ enum PomodoroLive {
         let state = PomodoroActivityAttributes.ContentState(
             phaseKey: key, title: phase.title, emoji: emoji, running: running,
             startDate: start, endDate: end, remaining: remaining,
-            total: safeTotal, series: series)
+            total: safeTotal, series: series,
+            bossName: bossName, bossHP: bossHP, bossMax: bossMax)
         let content = ActivityContent(state: state,
                                       staleDate: running ? end.addingTimeInterval(120) : nil)
 

@@ -2867,6 +2867,7 @@ final class ReminderStore: ObservableObject {
         scheduleDailyGeneral()
         GameNotifications.reschedule(vm: vm, game: GameStore.shared)
         revision += 1
+        vm.saveToCloud()
     }
 
     private func scheduleDailyGeneral() {
@@ -2921,6 +2922,7 @@ struct ReminderSettingsView: View {
             }
             .navigationTitle("Przypomnienia")
             .navigationBarTitleDisplayMode(.inline)
+            .onChange(of: store.specs) { _, _ in vm.saveToCloud() }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Gotowe") { dismiss() }.bold()
@@ -3305,6 +3307,7 @@ final class PomodoroEngine: ObservableObject {
         didSet {
             UserDefaults.standard.set(preset, forKey: "pomo.preset")
             if !running { remaining = duration(for: phase) }
+            vm?.saveToCloud()
         }
     }
 
@@ -3423,6 +3426,7 @@ final class PomodoroEngine: ObservableObject {
         GameStore.shared.hitBoss(quests: 1, vm: vm)
         vm.saveToCloud()
         HeroMissions.shared.evaluate(vm: vm)
+        vm.refreshAchievements()
     }
 
     private func rewardSeries() {
@@ -3434,6 +3438,7 @@ final class PomodoroEngine: ObservableObject {
         let item = EquipmentStore.shared.rollItem(source: .pomodoro, vm: vm, chance: 0.4)
         GameStore.shared.showToast("🍅 Seria 4 sesji! Srebrna skrzynia" + (item.map { " · \($0.icon) \($0.name)" } ?? ""))
         vm.saveToCloud()
+        vm.refreshAchievements()
     }
 
     private func scheduleEndNotification(after seconds: TimeInterval) {
@@ -3707,6 +3712,7 @@ final class EquipmentStore: ObservableObject {
     func equip(_ item: EquipmentItem, vm: AppViewModel) {
         equipped[item.slot.rawValue] = item.id
         vm.saveToCloud()
+        vm.refreshAchievements()
     }
 
     func unequip(_ slot: EquipSlot, vm: AppViewModel) {

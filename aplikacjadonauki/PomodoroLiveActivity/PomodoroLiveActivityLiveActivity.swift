@@ -47,6 +47,27 @@ private struct PomodoroBar: View {
     }
 }
 
+private struct PomodoroBossRow: View {
+    let state: PomodoroActivityAttributes.ContentState
+
+    var body: some View {
+        if state.bossMax > 0 {
+            HStack(spacing: 8) {
+                Text("⚔️").font(.caption)
+                Text(state.bossName)
+                    .font(.caption.weight(.semibold))
+                    .lineLimit(1)
+                ProgressView(value: Double(max(0, state.bossHP)), total: Double(max(state.bossMax, 1)))
+                    .tint(.orange)
+                Text(state.bossHP > 0 ? "\(state.bossHP)/\(state.bossMax)" : "pokonany")
+                    .font(.caption2)
+                    .monospacedDigit()
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+}
+
 private struct PomodoroLockView: View {
     let state: PomodoroActivityAttributes.ContentState
 
@@ -68,6 +89,7 @@ private struct PomodoroLockView: View {
                     .frame(maxWidth: 120, alignment: .trailing)
             }
             PomodoroBar(state: state)
+            PomodoroBossRow(state: state)
         }
         .padding(16)
         .activityBackgroundTint(Color.black.opacity(0.35))
@@ -93,7 +115,10 @@ struct PomodoroLiveActivityLiveActivity: Widget {
                     Text(context.state.title).font(.headline)
                 }
                 DynamicIslandExpandedRegion(.bottom) {
-                    PomodoroBar(state: context.state)
+                    VStack(spacing: 6) {
+                        PomodoroBar(state: context.state)
+                        PomodoroBossRow(state: context.state)
+                    }
                 }
             } compactLeading: {
                 Text(context.state.emoji)

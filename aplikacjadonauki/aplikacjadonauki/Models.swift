@@ -401,6 +401,16 @@ struct Achievement: Identifiable, Codable, Equatable, Sendable {
         Achievement(id: "explorer",        title: "Odkrywca",           description: "Pet wrócił z wyprawy",                icon: "map.fill",                    color: "blue",   xpReward: 40),
         Achievement(id: "avatar_dressed",  title: "Modny Gracz",        description: "Załóż 3 elementy ubrania na awatara", icon: "tshirt.fill",                 color: "pink",   xpReward: 30),
         Achievement(id: "avatar_crown",    title: "Król/Królowa",       description: "Kup i załóż Koronę",                  icon: "crown.fill",                  color: "yellow", xpReward: 80),
+        Achievement(id: "pomo_first",   title: "Pierwszy pomidor",    description: "Ukończ pierwszą sesję Pomodoro",         icon: "timer",                  color: "red",    xpReward: 20),
+        Achievement(id: "pomo_10",      title: "Pomidorowy zapał",    description: "Ukończ 10 sesji Pomodoro",              icon: "timer.circle.fill",      color: "orange", xpReward: 50),
+        Achievement(id: "pomo_50",      title: "Mistrz Pomodoro",     description: "Ukończ 50 sesji Pomodoro",              icon: "hourglass",              color: "teal",   xpReward: 120),
+        Achievement(id: "pomo_series",  title: "Pomidorowa seria",    description: "Ukończ 4 sesje Pomodoro jednego dnia",  icon: "flame.fill",             color: "red",    xpReward: 60),
+        Achievement(id: "gear_first",   title: "Pierwszy łup",        description: "Zdobądź pierwszy przedmiot ekwipunku",  icon: "shield.fill",            color: "blue",   xpReward: 20),
+        Achievement(id: "gear_full",    title: "Pełna zbroja",        description: "Załóż broń, pancerz i amulet",          icon: "shield.lefthalf.filled", color: "teal",   xpReward: 60),
+        Achievement(id: "gear_rare",    title: "Rzadkie znalezisko",  description: "Zdobądź rzadki lub lepszy przedmiot",   icon: "diamond.fill",           color: "purple", xpReward: 50),
+        Achievement(id: "gear_legend",  title: "Legenda w plecaku",   description: "Zdobądź legendarny przedmiot",          icon: "star.circle.fill",       color: "yellow", xpReward: 150),
+        Achievement(id: "hero_day_1",   title: "Bohaterski dzień",    description: "Ukończ obie dzienne misje bohatera",    icon: "flag.fill",              color: "orange", xpReward: 40),
+        Achievement(id: "hero_day_7",   title: "Tydzień bohatera",    description: "Ukończ misje bohatera w 7 różnych dniach", icon: "flag.checkered",      color: "orange", xpReward: 100),
     ]
 }
 

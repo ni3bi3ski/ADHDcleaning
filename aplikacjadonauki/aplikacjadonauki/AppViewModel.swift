@@ -465,6 +465,7 @@ final class AppViewModel: ObservableObject {
     }
 
     func checkDailyReset() {
+        refreshAchievements()
         let today = Calendar.current.startOfDay(for: Date())
         guard !Calendar.current.isDate(today, inSameDayAs: lastDailyReset) else { return }
 
@@ -748,8 +749,11 @@ final class AppViewModel: ObservableObject {
     }
 
     // MARK: - Osiągnięcia
+    func refreshAchievements() { checkAchievements() }
+
     private func checkAchievements() {
         var updated = achievements
+        for a in Achievement.all where !updated.contains(where: { $0.id == a.id }) { updated.append(a) }
 
         func unlock(_ id: String) {
             guard let idx = updated.firstIndex(where: { $0.id == id }),
@@ -792,6 +796,24 @@ final class AppViewModel: ObservableObject {
         if tasks.contains(where: { $0.isCustom }) { unlock("custom_task") }
         if shopItems.contains(where: { $0.isPurchased }) { unlock("shop_first") }
         if !profile.pets.isEmpty { unlock("first_pet") }
+
+        // Pomodoro, ekwipunek, misje bohatera
+        if PomodoroStats.total >= 1      { unlock("pomo_first") }
+        if PomodoroStats.total >= 10     { unlock("pomo_10") }
+        if PomodoroStats.total >= 50     { unlock("pomo_50") }
+        if PomodoroStats.todayCount >= 4 { unlock("pomo_series") }
+        let gear = EquipmentStore.shared
+        if !gear.owned.isEmpty { unlock("gear_first") }
+        if EquipSlot.allCases.allSatisfy({ gear.equippedItem($0) != nil }) { unlock("gear_full") }
+        if gear.owned.contains(where: { $0.rarity.rawValue >= EquipRarity.rare.rawValue }) { unlock("gear_rare") }
+        if gear.owned.contains(where: { $0.rarity == .legendary }) { unlock("gear_legend") }
+        var heroDays = UserDefaults.standard.stringArray(forKey: "ach.heroDays") ?? []
+        if let s = HeroMissions.shared.state, s.bonusGiven, !heroDays.contains(s.day) {
+            heroDays.append(s.day)
+            UserDefaults.standard.set(heroDays, forKey: "ach.heroDays")
+        }
+        if heroDays.count >= 1 { unlock("hero_day_1") }
+        if heroDays.count >= 7 { unlock("hero_day_7") }
         if profile.pets.contains(where: { $0.level >= 5 })  { unlock("pet_master") }
         if profile.pets.count >= 3                           { unlock("pet_collector") }
         if profile.stats.values.contains(where: { $0 >= 10 }) { unlock("stats_max") }
@@ -1063,7 +1085,9 @@ final class AppViewModel: ObservableObject {
     private func loadAchievements() {
         if let d = UserDefaults.standard.data(forKey: "achievements"),
            let v = try? JSONDecoder().decode([Achievement].self, from: d) {
-            achievements = v
+            var merged = v
+            for a in Achievement.all where !merged.contains(where: { $0.id == a.id }) { merged.append(a) }
+            achievements = merged
         } else {
             achievements = Achievement.all
         }

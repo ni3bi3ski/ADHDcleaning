@@ -12,5 +12,8 @@ nonisolated struct PomodoroActivityAttributes: ActivityAttributes {
         var remaining: Double
         var total: Double
         var series: Int
+        var bossName: String = ""
+        var bossHP: Int = 0
+        var bossMax: Int = 0
     }
 }
