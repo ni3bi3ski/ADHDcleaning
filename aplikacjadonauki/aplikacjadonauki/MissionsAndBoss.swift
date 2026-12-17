@@ -455,6 +455,7 @@ extension GameStore {
             boss = current
             saveBoss()
         }
+        TeamBoss.shared.ensureStarted(vm: vm)
     }
 
     func hitBoss(quests: Int, vm: AppViewModel) {
@@ -468,8 +469,9 @@ extension GameStore {
             total += dmg
         }
         b.hp = max(0, b.hp - total)
+        if TeamBoss.shared.isActive { TeamBoss.shared.report(damage: total) }
         b.lastHit = total
-        if b.hp == 0 { b.defeated = true }
+        if b.hp == 0 && !TeamBoss.shared.isActive { b.defeated = true }
         boss = b
         saveBoss()
         bossHitTick += 1
@@ -569,6 +571,8 @@ struct BossCard: View {
     var accent: Color
     @ObservedObject private var game = GameStore.shared
     @State private var hit = false
+    @State private var showTeam = false
+    @ObservedObject private var team = TeamBoss.shared
 
     var body: some View {
         Group {
@@ -578,6 +582,7 @@ struct BossCard: View {
                 EmptyView()
             }
         }
+        .sheet(isPresented: $showTeam) { TeamView(vm: vm) }
         .onChange(of: game.bossHitTick) { _, _ in
             withAnimation(.spring(response: 0.15, dampingFraction: 0.4)) { hit = true }
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
@@ -593,6 +598,12 @@ struct BossCard: View {
                 Label("Boss tygodnia", systemImage: "flame.fill")
                     .font(.headline)
                 Spacer()
+                Button { showTeam = true } label: {
+                    Label(team.isActive ? "Drużyna" : "Drużyna +", systemImage: "person.2.fill")
+                        .font(.caption.weight(.bold))
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.mini)
                 if boss.defeated {
                     Text("POKONANY")
                         .font(.system(size: 10, weight: .black))
@@ -630,7 +641,7 @@ struct BossCard: View {
                         }
                     }
                     .frame(height: 12)
-                    Text("\(boss.hp) / \(boss.maxHP) HP")
+                    Text("\(boss.hp) / \(boss.maxHP) HP" + (team.isActive ? " · 👥 \(team.memberCount)" : ""))
                         .font(.caption.weight(.bold))
                         .foregroundStyle(.secondary)
                     Text(boss.defeated ? "Nagroda odebrana: złota skrzynia 🎁"

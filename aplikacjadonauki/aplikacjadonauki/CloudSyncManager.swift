@@ -44,7 +44,7 @@ extension GameStore {
 extension GameStore {
     static let syncedDataKeys   = ["game.missions", "game.boss", "hero.missions", "reminders.specs"]
     static let syncedIntKeys    = ["pomo.count", "pomo.total", "pomo.preset"]
-    static let syncedStringKeys = ["pomo.day"]
+    static let syncedStringKeys = ["pomo.day", "team.claimed"]
     static let syncedReminderIDs = ["daily-tasks-adhd", "game.reward", "game.boss", "game.streak"]
 
     func exportExtras() -> [String: String] {
