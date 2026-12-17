@@ -3795,6 +3795,7 @@ struct EquipmentView: View {
                     VStack(spacing: 10) {
                         ForEach(EquipSlot.allCases) { slot in slotRow(slot) }
                     }
+                    EquipmentCleanupCard(vm: vm, store: store)
                     backpack
                 }
                 .padding()
@@ -4626,5 +4627,130 @@ struct HapticToggleRow: View {
             .onChange(of: on) { _, newValue in
                 if newValue { HapticManager.impact(.medium) }
             }
+    }
+}
+
+
+// MARK: - Porządki w ekwipunku (złomowanie i łączenie duplikatów)
+extension EquipmentStore {
+    private struct DupKey: Hashable {
+        let name: String
+        let rarity: Int
+    }
+
+    private func scrapCandidates() -> Set<String> {
+        let equippedIDs = Set(equipped.values)
+        var result = Set<String>()
+        let groups = Dictionary(grouping: owned) { DupKey(name: $0.name, rarity: $0.rarity.rawValue) }
+        for (_, items) in groups where items.count > 1 {
+            let keep = items.first(where: { equippedIDs.contains($0.id) }) ?? items[0]
+            for it in items where it.id != keep.id && !equippedIDs.contains(it.id) {
+                result.insert(it.id)
+            }
+        }
+        return result
+    }
+
+    func scrapPreview() -> (count: Int, gold: Int) {
+        let ids = scrapCandidates()
+        let items = owned.filter { ids.contains($0.id) }
+        return (items.count, items.reduce(0) { $0 + $1.rarity.sellValue })
+    }
+
+    @discardableResult
+    func scrapDuplicates(vm: AppViewModel) -> (count: Int, gold: Int) {
+        let ids = scrapCandidates()
+        guard !ids.isEmpty else { return (0, 0) }
+        let items = owned.filter { ids.contains($0.id) }
+        let gold = items.reduce(0) { $0 + $1.rarity.sellValue }
+        owned.removeAll { ids.contains($0.id) }
+        vm.gold += gold
+        vm.saveToCloud()
+        return (items.count, gold)
+    }
+
+    private func mergeGroups() -> [[EquipmentItem]] {
+        let groups = Dictionary(grouping: owned) { DupKey(name: $0.name, rarity: $0.rarity.rawValue) }
+        return groups.values.filter { $0.count >= 3 && $0[0].rarity != .legendary }
+    }
+
+    func mergeCount() -> Int {
+        mergeGroups().reduce(0) { $0 + $1.count / 3 }
+    }
+
+    @discardableResult
+    func mergeDuplicates(vm: AppViewModel) -> [EquipmentItem] {
+        var created: [EquipmentItem] = []
+        let equippedIDs = Set(equipped.values)
+        for group in mergeGroups() {
+            var pool = group.sorted { !equippedIDs.contains($0.id) && equippedIDs.contains($1.id) }
+            while pool.count >= 3 {
+                let used = Array(pool.prefix(3))
+                pool.removeFirst(3)
+                guard let next = EquipRarity(rawValue: used[0].rarity.rawValue + 1) else { break }
+                var upgraded = used[0]
+                upgraded.id = UUID().uuidString
+                upgraded.rarity = next
+                let usedIDs = Set(used.map { $0.id })
+                let wasEquipped = used.contains { equippedIDs.contains($0.id) }
+                owned.removeAll { usedIDs.contains($0.id) }
+                owned.append(upgraded)
+                if wasEquipped { equipped[upgraded.slot.rawValue] = upgraded.id }
+                created.append(upgraded)
+            }
+        }
+        if !created.isEmpty {
+            vm.saveToCloud()
+            vm.refreshAchievements()
+        }
+        return created
+    }
+}
+
+struct EquipmentCleanupCard: View {
+    @ObservedObject var vm: AppViewModel
+    @ObservedObject var store: EquipmentStore
+
+    var body: some View {
+        let scrap = store.scrapPreview()
+        let merges = store.mergeCount()
+        if scrap.count > 0 || merges > 0 {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Porządki w plecaku")
+                    .font(.headline)
+
+                if merges > 0 {
+                    Button {
+                        let made = store.mergeDuplicates(vm: vm)
+                        guard !made.isEmpty else { return }
+                        HapticManager.notification(true)
+                        let names = made.map { "\($0.icon) \($0.name) (\($0.rarity.title))" }.joined(separator: ", ")
+                        GameStore.shared.showToast("⬆️ Połączono: \(names)")
+                    } label: {
+                        Label("Połącz 3 w 1 → wyższa rzadkość (×\(merges))", systemImage: "arrow.up.circle.fill")
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    .buttonStyle(.bordered)
+                }
+
+                if scrap.count > 0 {
+                    Button {
+                        let r = store.scrapDuplicates(vm: vm)
+                        guard r.count > 0 else { return }
+                        HapticManager.impact(.medium)
+                        GameStore.shared.showToast("♻️ Złomowano \(r.count) duplikatów: +\(r.gold) 🪙")
+                    } label: {
+                        Label("Złomuj duplikaty (\(scrap.count)) · +\(scrap.gold) 🪙", systemImage: "arrow.3.trianglepath")
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    .buttonStyle(.bordered)
+                }
+
+                Text("Zostaje po jednym egzemplarzu każdego przedmiotu, założone nie są ruszane. Najpierw łącz, potem złomuj.")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+            .card(accent: .orange, padding: 14)
+        }
     }
 }
