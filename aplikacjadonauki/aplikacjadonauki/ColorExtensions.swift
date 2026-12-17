@@ -826,6 +826,7 @@ struct RewardsCenterView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var opening: ChestTier? = nil
     @State private var claimTick = 0
+    @State private var bulk: BulkChestResult? = nil
 
     var body: some View {
         NavigationStack {
@@ -834,6 +835,10 @@ struct RewardsCenterView: View {
                     VStack(spacing: 18) {
                         dailyCard
                         chestsCard
+                        OpenAllChestsCard(vm: vm) { result in
+                            withAnimation { bulk = result }
+                            claimTick += 1
+                        }
                     }
                     .padding(16)
                 }
@@ -844,6 +849,12 @@ struct RewardsCenterView: View {
                     ChestOpenOverlay(tier: tier, vm: vm) { opening = nil }
                         .transition(.opacity)
                         .zIndex(5)
+                }
+
+                if let result = bulk {
+                    BulkChestSummaryView(result: result) { withAnimation { bulk = nil } }
+                        .transition(.opacity)
+                        .zIndex(6)
                 }
             }
             .background(Color(.systemGroupedBackground))
