@@ -3,6 +3,7 @@ import SwiftUI
 struct TasksTabView: View {
     @ObservedObject var vm: AppViewModel
     @State private var showAddTask     = false
+    @State private var showRandomQuest = false
     @State private var selectedFilter: TaskFrequency? = nil
 
     var filteredTasks: [CleaningTask] {
@@ -35,6 +36,9 @@ struct TasksTabView: View {
             .sheet(isPresented: $showAddTask) {
                 AddTaskView(vm: vm)
             }
+            .sheet(isPresented: $showRandomQuest) {
+                RandomQuestView(vm: vm)
+            }
             .onAppear {
                 vm.checkDailyReset()
             }
@@ -44,6 +48,14 @@ struct TasksTabView: View {
     // MARK: - Przycisk dodawania (HUD-bez-naglowkow)
     private var questsHeader: some View {
         HStack {
+            Button {
+                showRandomQuest = true
+            } label: {
+                Text("🎲")
+                    .font(.system(size: 30))
+            }
+            .buttonStyle(PressableStyle())
+            .accessibilityLabel("Losuj quest")
             Spacer()
             Button {
                 showAddTask = true
@@ -461,5 +473,150 @@ struct TasksTabView: View {
                 }
             }
         }
+    }
+}
+
+
+// MARK: - Losuj quest
+struct RandomQuestView: View {
+    @ObservedObject var vm: AppViewModel
+    @Environment(\.dismiss) private var dismiss
+
+    @State private var pickedID: UUID? = nil
+    @State private var onlyFive = false
+    @State private var rolling = false
+    @State private var timerLeft = 0
+    @State private var timerRunning = false
+    @State private var fiveDone = false
+
+    private let tick = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+
+    private var current: CleaningTask? { vm.tasks.first { $0.id == pickedID } }
+
+    private var pool: [CleaningTask] {
+        let open = vm.tasks.filter { !$0.isDone }
+        if onlyFive {
+            let easy = open.filter { $0.difficulty == .easy }
+            if !easy.isEmpty { return easy }
+        }
+        return open
+    }
+
+    private var timeText: String { String(format: "%d:%02d", timerLeft / 60, timerLeft % 60) }
+
+    private func resetTimer() {
+        timerRunning = false
+        timerLeft = 0
+        fiveDone = false
+    }
+
+    private func roll() {
+        guard !rolling, !pool.isEmpty else { return }
+        resetTimer()
+        rolling = true
+        let candidates = pool
+        Task { @MainActor in
+            for _ in 0..<8 {
+                pickedID = candidates.randomElement()?.id
+                HapticManager.selection()
+                try? await Task.sleep(nanoseconds: 80_000_000)
+            }
+            pickedID = candidates.randomElement()?.id
+            HapticManager.impact(.medium)
+            rolling = false
+        }
+    }
+
+    var body: some View {
+        VStack(spacing: 16) {
+            Text("🎲 Losuj quest")
+                .font(.title2.weight(.heavy))
+                .padding(.top, 20)
+
+            Toggle("Tylko 5 minut (łatwe zadania)", isOn: $onlyFive)
+                .padding(.horizontal, 24)
+
+            if let task = current {
+                VStack(spacing: 6) {
+                    Text(task.title)
+                        .font(.headline)
+                        .multilineTextAlignment(.center)
+                    Text("+\(task.exp) XP · +\(task.gold) 🪙")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(16)
+                .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color(.secondarySystemBackground)))
+                .padding(.horizontal, 24)
+
+                if timerRunning {
+                    Text(timeText)
+                        .font(.system(size: 44, weight: .heavy, design: .rounded))
+                        .monospacedDigit()
+                } else if fiveDone {
+                    Text("Pięć minut minęło! Kończysz czy jedziesz dalej?")
+                        .font(.subheadline.weight(.semibold))
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 24)
+                } else if onlyFive {
+                    Button {
+                        timerLeft = 300
+                        timerRunning = true
+                        HapticManager.impact(.light)
+                    } label: {
+                        Label("Start: 5 minut", systemImage: "timer")
+                            .font(.subheadline.weight(.bold))
+                            .padding(.horizontal, 22)
+                            .padding(.vertical, 10)
+                            .background(Capsule().fill(Color.orange.opacity(0.2)))
+                    }
+                }
+
+                Button {
+                    vm.toggle(task: task)
+                    HapticManager.notification(true)
+                    dismiss()
+                } label: {
+                    Text("Zrobione ✅")
+                        .font(.headline)
+                        .foregroundStyle(Color.white)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 13)
+                        .background(Capsule().fill(Color.green))
+                }
+                .padding(.horizontal, 24)
+
+                Button("Losuj jeszcze raz") { roll() }
+                    .font(.subheadline.weight(.semibold))
+                    .disabled(rolling)
+            } else if pool.isEmpty {
+                Text("Wszystko zrobione! 🎉")
+                    .font(.headline)
+                    .padding(.vertical, 30)
+            } else {
+                Button { roll() } label: {
+                    Text("Losuj!")
+                        .font(.headline)
+                        .foregroundStyle(Color.white)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 14)
+                        .background(Capsule().fill(Color.accentColor))
+                }
+                .padding(.horizontal, 24)
+                .padding(.top, 8)
+            }
+            Spacer()
+        }
+        .onReceive(tick) { _ in
+            guard timerRunning else { return }
+            if timerLeft > 0 { timerLeft -= 1 }
+            if timerLeft == 0 {
+                timerRunning = false
+                fiveDone = true
+                HapticManager.notification(true)
+            }
+        }
+        .presentationDetents([.medium, .large])
     }
 }
