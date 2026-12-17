@@ -1942,6 +1942,7 @@ extension GameStore {
         let name = BossCatalog.name(b.kind)
         if b.defeated {
             addChest(.golden)
+            WeeklyReport.logBoss(name)
             if b.kind == 7 { UserDefaults.standard.set(true, forKey: "game.santaHat") }
             let bossDrop = EquipmentStore.shared.rollItem(source: .boss, vm: vm, chance: 1.0)
             vm.gold += 100
@@ -3412,6 +3413,7 @@ final class PomodoroEngine: ObservableObject {
         case .work:
             series += 1
             todayCount = PomodoroStats.increment()
+            WeeklyReport.logPomodoro()
             rewardSession()
             if series >= 4 {
                 series = 0
