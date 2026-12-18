@@ -22,13 +22,12 @@ struct TasksTabView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 16) {
+                VStack(spacing: 12) {
                     questsHeader
                     progressHeader
                     bannersSection
                     badDayBanner
                     seasonSection
-                    quickToolsRow
                     activeBoostsRow
                     filterSection
                     taskListSection
@@ -61,26 +60,49 @@ struct TasksTabView: View {
         }
     }
 
-    // MARK: - Przycisk dodawania (HUD-bez-naglowkow)
+    // MARK: - Pasek akcji: menu ⋯ i dodawanie
     private var questsHeader: some View {
-        HStack {
-            Button {
-                showRandomQuest = true
-            } label: {
-                Text("🎲")
-                    .font(.system(size: 30))
+        HStack(spacing: 12) {
+            if vm.chaosModeActive {
+                Label("Chaos", systemImage: "flame.fill")
+                    .font(.caption.weight(.bold))
+                    .foregroundColor(.red)
+                    .padding(.horizontal, 10).padding(.vertical, 5)
+                    .background(Capsule().fill(Color.red.opacity(0.12)))
             }
-            .buttonStyle(PressableStyle())
-            .accessibilityLabel("Losuj quest")
-            Button {
-                showBreakdown = true
-            } label: {
-                Text("🪄")
-                    .font(.system(size: 30))
-            }
-            .buttonStyle(PressableStyle())
-            .accessibilityLabel("Podziel quest")
             Spacer()
+            Menu {
+                Button { showRandomQuest = true } label: {
+                    Label("Losuj quest", systemImage: "dice")
+                }
+                Button { showBreakdown = true } label: {
+                    Label("Podziel quest", systemImage: "wand.and.stars")
+                }
+                Divider()
+                Button {
+                    HapticManager.impact(vm.chaosModeActive ? .soft : .heavy)
+                    vm.toggleChaosMode()
+                } label: {
+                    Label(vm.chaosModeActive ? "Wyłącz Chaos Mode" : "Chaos Mode",
+                          systemImage: vm.chaosModeActive ? "xmark.circle" : "bolt.fill")
+                }
+                if !badDayActive && BadDay.isAvailable {
+                    Button {
+                        if BadDay.activate() {
+                            withAnimation { badDayActive = true }
+                            HapticManager.impact(.soft)
+                        }
+                    } label: {
+                        Label("Zły dzień (raz w tygodniu)", systemImage: "bed.double.fill")
+                    }
+                }
+            } label: {
+                Image(systemName: "ellipsis.circle.fill")
+                    .font(.system(size: 34))
+                    .foregroundColor(.secondary)
+                    .frame(width: 44, height: 44)
+            }
+            .accessibilityLabel("Więcej")
             Button {
                 showAddTask = true
             } label: {
@@ -156,20 +178,20 @@ struct TasksTabView: View {
         }()
         return HStack(spacing: 18) {
             ZStack {
-                Circle().stroke(Color.orange.opacity(0.18), lineWidth: 11)
+                Circle().stroke(Color.orange.opacity(0.18), lineWidth: 8)
                 Circle()
                     .trim(from: 0, to: p)
                     .stroke(
                         LinearGradient(colors: [.orange, .yellow],
                                        startPoint: .topLeading, endPoint: .bottomTrailing),
-                        style: StrokeStyle(lineWidth: 11, lineCap: .round)
+                        style: StrokeStyle(lineWidth: 8, lineCap: .round)
                     )
                     .rotationEffect(.degrees(-90))
                 Text("\(Int(p * 100))%")
                     .font(.headline.weight(.heavy))
                     .contentTransition(.numericText())
             }
-            .frame(width: 78, height: 78)
+            .frame(width: 56, height: 56)
 
             VStack(alignment: .leading, spacing: 4) {
                 Text("Misje dnia")
@@ -204,57 +226,6 @@ struct TasksTabView: View {
                 .animation(.easeInOut, value: vm.showWeeklyResetBanner)
         }
         // Level-up, osiągnięcia i wyzwania pokazuje ContentView
-    }
-
-    // MARK: - Szybkie akcje (koło, chaos, zły dzień)
-    private var quickToolsRow: some View {
-        HStack(spacing: 10) {
-            toolChip(emoji: vm.chaosModeActive ? "🔥" : "⚡",
-                     title: vm.chaosModeActive ? "Chaos: wyłącz" : "Chaos",
-                     tint: vm.chaosModeActive ? .red : .orange, disabled: false) {
-                vm.toggleChaosMode()
-            }
-            if !badDayActive && BadDay.isAvailable {
-                toolChip(emoji: "🛌", title: "Zły dzień", tint: .indigo, disabled: false) {
-                    if BadDay.activate() {
-                        withAnimation { badDayActive = true }
-                        HapticManager.impact(.soft)
-                    }
-                }
-            }
-        }
-        .padding(.horizontal)
-    }
-
-    private func toolChip(emoji: String, title: String, tint: Color, disabled: Bool,
-                          action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            HStack(spacing: 6) {
-                Text(emoji).font(.title3)
-                Text(title)
-                    .font(.footnote.weight(.semibold))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
-            }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 10)
-            .background(RoundedRectangle(cornerRadius: 14).fill(tint.opacity(disabled ? 0.05 : 0.12)))
-            .overlay(RoundedRectangle(cornerRadius: 14)
-                .strokeBorder(tint.opacity(disabled ? 0.1 : 0.25), lineWidth: 1))
-            .opacity(disabled ? 0.6 : 1)
-        }
-        .buttonStyle(PressableStyle())
-        .disabled(disabled)
-    }
-
-    @ViewBuilder
-    private var wheelRewardBanner: some View {
-        if vm.showWheel, let reward = vm.wheelReward {
-            WheelRewardBannerView(reward: reward)
-                .padding(.horizontal, 16)
-                .transition(AnyTransition.scale.combined(with: .opacity))
-                .animation(.spring(response: 0.4, dampingFraction: 0.7), value: vm.showWheel)
-        }
     }
 
     // MARK: - Aktywne Boosty
@@ -597,7 +568,7 @@ struct RandomQuestView: View {
                 }
                 .frame(maxWidth: .infinity)
                 .padding(16)
-                .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color(.secondarySystemBackground)))
+                .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color(.secondarySystemBackground)))
                 .padding(.horizontal, 24)
 
                 if timerRunning {

@@ -40,6 +40,7 @@ struct ProfileTabView: View {
 
     @State private var showAchievements = false
     @State private var showEquipment    = false
+    @State private var showPets         = false
     @State private var showEditProfile  = false
     @State private var showSettings     = false
     @State private var showDressingRoom = false
@@ -55,7 +56,6 @@ struct ProfileTabView: View {
                     heroCard
                     characterSection
                     achievementsPreview
-                    petsCard
                     accountSection
                 }
                 .padding(.top, hudTopInset)
@@ -65,6 +65,7 @@ struct ProfileTabView: View {
             .toolbar(.hidden, for: .navigationBar)
             .sheet(isPresented: $showAchievements) { AchievementsView(vm: vm) }
             .sheet(isPresented: $showEquipment) { EquipmentView(vm: vm) }
+            .sheet(isPresented: $showPets) { PetsView(vm: vm) }
             .sheet(isPresented: $showEditProfile)  { EditProfileView(vm: vm) }
             .sheet(isPresented: $showSettings)     { SettingsView(settings: settings, vm: vm) }
             .sheet(isPresented: $showDressingRoom) { AvatarDressingRoomView(vm: vm) }
@@ -118,7 +119,7 @@ struct ProfileTabView: View {
                     HStack(spacing: 5) {
                         Text(vm.profile.displayTitle)
                             .font(.footnote.weight(.semibold))
-                        Image(systemName: "chevron.down").font(.system(size: 9, weight: .bold))
+                        Image(systemName: "chevron.down").font(.caption2.weight(.bold))
                     }
                     .foregroundColor(accent)
                     .padding(.horizontal, 12)
@@ -147,50 +148,9 @@ struct ProfileTabView: View {
                     .multilineTextAlignment(.center)
             }
 
-            VStack(spacing: 6) {
-                GeometryReader { geo in
-                    ZStack(alignment: .leading) {
-                        Capsule().fill(Color(.systemFill))
-                        Capsule()
-                            .fill(LinearGradient(colors: [accent, accent.opacity(0.65)],
-                                                 startPoint: .leading, endPoint: .trailing))
-                            .frame(width: geo.size.width * (vm.isMasterLevel ? 1 : vm.levelProgress))
-                            .animation(.spring(response: 0.6, dampingFraction: 0.8), value: vm.levelProgress)
-                    }
-                }
-                .frame(height: 10)
-
-                HStack {
-                    Text("\(vm.experience) XP łącznie")
-                    Spacer()
-                    Text(vm.isMasterLevel ? "Poziom MAX 🏆" : "Jeszcze \(xpRemaining) XP do poziomu \(vm.level + 1)")
-                }
-                .font(.caption)
-                .foregroundStyle(.secondary)
-            }
-
-            HStack(spacing: 8) {
-                Image(systemName: "heart.fill")
-                    .foregroundColor(vm.playerHP < 30 ? .red : .green)
-                    .font(.subheadline)
-                GeometryReader { geo in
-                    ZStack(alignment: .leading) {
-                        Capsule().fill(Color(.systemFill))
-                        Capsule()
-                            .fill(vm.playerHP < 30 ? Color.red : Color.green)
-                            .frame(width: geo.size.width * CGFloat(max(0, min(vm.playerHP, 100))) / 100)
-                            .animation(.spring(response: 0.5), value: vm.playerHP)
-                    }
-                }
-                .frame(height: 8)
-                Text("\(vm.playerHP)/100")
-                    .font(.caption.weight(.bold))
-                    .monospacedDigit()
-                    .foregroundStyle(.secondary)
-            }
         }
         .frame(maxWidth: .infinity)
-        .card(accent: accent, padding: 20)
+        .card(accent: accent, padding: 16)
         .padding(.horizontal)
     }
 
@@ -216,10 +176,15 @@ struct ProfileTabView: View {
                          subtitle: "\(equipment.owned.count) przedmiotów") {
                 showEquipment = true
             }
+            Divider().padding(.leading, 62)
+            characterRow(icon: "pawprint.fill", color: .pink, title: "Pety",
+                         subtitle: petsSubtitle) {
+                showPets = true
+            }
         }
         .padding(.vertical, 4)
         .background(
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
                 .fill(Color(.secondarySystemGroupedBackground))
                 .shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 3)
         )
@@ -297,22 +262,71 @@ struct ProfileTabView: View {
         .padding(.horizontal)
     }
 
-    // MARK: - Pety (karmienie i wyprawy)
-    @ViewBuilder
-    private var petsCard: some View {
-        if !vm.profile.pets.isEmpty {
-            VStack(alignment: .leading, spacing: 14) {
-                Label("Twoje pety", systemImage: "pawprint.fill")
-                    .font(.headline)
-                ForEach(vm.profile.pets) { pet in
-                    TimelineView(.periodic(from: .now, by: 20)) { _ in
-                        petRow(pet)
+    // MARK: - Pety (wiersz w sekcji Postać, szczegóły w arkuszu)
+    private var petsSubtitle: String {
+        let pets = vm.profile.pets
+        if pets.isEmpty { return "Kup pierwszego peta w Sklepie" }
+        if pets.contains(where: { $0.isOnExpedition && $0.expeditionReady }) { return "🗺️ Wyprawa wróciła, odbierz nagrodę" }
+        return "\(pets.count) · karmienie i wyprawy"
+    }
+
+    // MARK: - Konto (edycja profilu i ustawienia)
+    private var accountSection: some View {
+        VStack(spacing: 0) {
+            characterRow(icon: "pencil", color: accent, title: "Edytuj profil",
+                         subtitle: "Imię, opis, kolor") {
+                showEditProfile = true
+            }
+            Divider().padding(.leading, 62)
+            characterRow(icon: "gearshape.fill", color: .gray, title: "Ustawienia",
+                         subtitle: "Synchronizacja, dźwięk, motyw") {
+                showSettings = true
+            }
+        }
+        .padding(.vertical, 4)
+        .background(
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .fill(Color(.secondarySystemGroupedBackground))
+                .shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 3)
+        )
+        .padding(.horizontal)
+    }
+}
+
+
+// MARK: - Pety (karmienie i wyprawy)
+struct PetsView: View {
+    @ObservedObject var vm: AppViewModel
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 12) {
+                    if vm.profile.pets.isEmpty {
+                        Text("Nie masz jeszcze peta. Kupisz go w Sklepie, w kategorii Pety.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                            .padding(24)
+                    }
+                    ForEach(vm.profile.pets) { pet in
+                        TimelineView(.periodic(from: .now, by: 20)) { _ in
+                            petRow(pet)
+                                .card(accent: .pink, padding: 12)
+                        }
                     }
                 }
+                .padding(16)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .card(accent: .pink)
-            .padding(.horizontal)
+            .background(Color(.systemGroupedBackground))
+            .navigationTitle("Pety")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Gotowe") { dismiss() }.bold()
+                }
+            }
         }
     }
 
@@ -357,27 +371,5 @@ struct ProfileTabView: View {
             }
             .controlSize(.small)
         }
-    }
-
-    // MARK: - Konto (edycja profilu i ustawienia)
-    private var accountSection: some View {
-        VStack(spacing: 0) {
-            characterRow(icon: "pencil", color: accent, title: "Edytuj profil",
-                         subtitle: "Imię, opis, kolor") {
-                showEditProfile = true
-            }
-            Divider().padding(.leading, 62)
-            characterRow(icon: "gearshape.fill", color: .gray, title: "Ustawienia",
-                         subtitle: "Synchronizacja, dźwięk, motyw") {
-                showSettings = true
-            }
-        }
-        .padding(.vertical, 4)
-        .background(
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .fill(Color(.secondarySystemGroupedBackground))
-                .shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 3)
-        )
-        .padding(.horizontal)
     }
 }

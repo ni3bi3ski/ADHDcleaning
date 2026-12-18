@@ -9,6 +9,7 @@ struct ShopView: View {
     @State private var pending: ShopItem? = nil
     @State private var toast: String? = nil
     @State private var purchaseTick = 0
+    @State private var didPickCategory = false
 
     private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
 
@@ -73,6 +74,7 @@ struct ShopView: View {
                 AddShopItemView(vm: vm)
             }
             .sensoryFeedback(.success, trigger: purchaseTick)
+            .onAppear { pickInitialCategory() }
             .confirmationDialog(
                 pending?.title ?? "",
                 isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } }),
@@ -85,6 +87,16 @@ struct ShopView: View {
                 Text(item.description)
             }
         }
+    }
+
+    // MARK: - Domyślna kategoria (pierwsza, w której coś kupisz)
+    private func pickInitialCategory() {
+        guard !didPickCategory else { return }
+        didPickCategory = true
+        let affordable = ShopCategory.allCases.first { cat in
+            vm.shopItems.contains { $0.category == cat && !$0.isPurchased && $0.cost <= vm.gold }
+        }
+        selectedCategory = affordable ?? .reward
     }
 
     // MARK: - Akcje
@@ -177,21 +189,19 @@ struct ShopView: View {
         .padding(.horizontal)
     }
 
-    // MARK: - Category Filter
+    // MARK: - Category Filter (kategorie, na końcu „Wszystkie")
     private var categoryFilter: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                FilterChip(label: "Wszystkie", icon: "square.grid.2x2.fill", color: .gray,
-                           isSelected: selectedCategory == nil) {
-                    withAnimation(.snappy) { selectedCategory = nil }
-                }
                 ForEach(ShopCategory.allCases, id: \.self) { cat in
                     FilterChip(label: cat.rawValue, icon: cat.icon, color: cat.swiftUIColor,
                                isSelected: selectedCategory == cat) {
-                        withAnimation(.snappy) {
-                            selectedCategory = (selectedCategory == cat) ? nil : cat
-                        }
+                        withAnimation(.snappy) { selectedCategory = cat }
                     }
+                }
+                FilterChip(label: "Wszystkie", icon: "square.grid.2x2.fill", color: .gray,
+                           isSelected: selectedCategory == nil) {
+                    withAnimation(.snappy) { selectedCategory = nil }
                 }
             }
             .padding(.horizontal, 16)
@@ -273,7 +283,7 @@ private struct ShopCard: View {
                         .foregroundStyle(Color.green)
                 } else if item.isConsumable {
                     Text("jednorazowy")
-                        .font(.system(size: 10, weight: .bold))
+                        .font(.caption2.weight(.bold))
                         .foregroundStyle(.secondary)
                         .padding(.horizontal, 7)
                         .padding(.vertical, 3)
@@ -302,12 +312,12 @@ private struct ShopCard: View {
         .padding(14)
         .frame(maxWidth: .infinity, minHeight: 190, alignment: .topLeading)
         .background(
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
                 .fill(item.isPurchased ? Color.green.opacity(0.08) : Color(.secondarySystemGroupedBackground))
                 .shadow(color: tint.opacity(locked ? 0 : 0.14), radius: 10, x: 0, y: 4)
         )
         .overlay(
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
                 .strokeBorder(item.isPurchased ? Color.green.opacity(0.3) : tint.opacity(0.18), lineWidth: 1)
         )
         .opacity(locked ? 0.65 : 1)

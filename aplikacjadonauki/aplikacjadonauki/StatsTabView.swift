@@ -4,6 +4,7 @@ import Charts
 struct StatsTabView: View {
     @ObservedObject var vm: AppViewModel
     @State private var allocTick = 0
+    @AppStorage("stats.page") private var page = 0
     @State private var showWeeklyReport = false
     @Environment(\.isPresented) private var isPresented // HUD-bez-naglowkow
 
@@ -19,29 +20,38 @@ struct StatsTabView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 18) {
-                    HeaderCardView(
-                        level: vm.level,
-                        streak: vm.streak,
-                        experience: vm.experience,
-                        levelProgress: vm.levelProgress,
-                        xpForNextLevel: vm.xpForNextLevel
-                    )
+                    Picker("Widok", selection: $page) {
+                        Text(vm.profile.pointsToAllocate > 0 ? "Postać •" : "Postać").tag(0)
+                        Text("Postęp").tag(1)
+                    }
+                    .pickerStyle(.segmented)
                     .padding(.horizontal)
 
-                    if vm.profile.pointsToAllocate > 0 {
-                        allocateSection
-                    }
+                    if page == 0 {
+                        HeaderCardView(
+                            level: vm.level,
+                            streak: vm.streak,
+                            experience: vm.experience,
+                            levelProgress: vm.levelProgress,
+                            xpForNextLevel: vm.xpForNextLevel
+                        )
+                        .padding(.horizontal)
 
-                    weekCard
-                    weeklyReportButton
-                    statsGrid
-                    historyCard
-                    ProgressTimelineCard(vm: vm)
-                    lifetimeCard
-                    categoryCard
-                    skillsSection
-                    if vm.profile.characterCreated != true { classSection }
-                    focusSummaryCard
+                        if vm.profile.pointsToAllocate > 0 {
+                            allocateSection
+                        }
+                        statsGrid
+                        skillsSection
+                        if vm.profile.characterCreated != true { classSection }
+                    } else {
+                        weekCard
+                        weeklyReportButton
+                        ProgressTimelineCard(vm: vm)
+                        historyCard
+                        lifetimeCard
+                        categoryCard
+                        focusSummaryCard
+                    }
                 }
                 .padding(.top, isPresented ? 12 : hudTopInset)
                 .padding(.bottom, 24)
@@ -233,11 +243,11 @@ struct StatsTabView: View {
                     }
                     .padding(10)
                     .background(
-                        RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        RoundedRectangle(cornerRadius: 14, style: .continuous)
                             .fill(isSelected ? Color.blue.opacity(0.08) : Color.clear)
                     )
                     .overlay(
-                        RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        RoundedRectangle(cornerRadius: 14, style: .continuous)
                             .strokeBorder(isSelected ? Color.blue.opacity(0.4) : Color(.separator).opacity(0.4), lineWidth: 1)
                     )
                     .animation(.snappy, value: isSelected)

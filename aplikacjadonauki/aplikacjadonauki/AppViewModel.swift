@@ -166,7 +166,6 @@ final class AppViewModel: ObservableObject {
         setupDailyResetCheck()
         loadFromCloud()
         requestNotificationPermission()
-        scheduleDailyNotifications()
     }
 
     // MARK: - Toggle zadania
@@ -987,25 +986,6 @@ final class AppViewModel: ObservableObject {
             .requestAuthorization(options: [.alert, .sound, .badge]) { _, _ in }
     }
 
-    private func scheduleDailyNotifications() {
-        let content = UNMutableNotificationContent()
-        content.title = "Daily Tasks! \(profile.avatarEmoji)"
-        content.body  = activePets.isEmpty
-            ? "Sprawdź zadania zanim stracisz HP!"
-            : "Twój pet czeka! Sprawdź zadania"
-        content.sound = .default
-        var dc = DateComponents()
-        dc.hour = GeneralReminders.hour("daily-tasks-adhd")
-        dc.minute = GeneralReminders.minute("daily-tasks-adhd")
-        guard GeneralReminders.enabled("daily-tasks-adhd") else {
-            UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ["daily-tasks-adhd"])
-            return
-        }
-        let trigger = UNCalendarNotificationTrigger(dateMatching: dc, repeats: true)
-        UNUserNotificationCenter.current().add(
-            UNNotificationRequest(identifier: "daily-tasks-adhd", content: content, trigger: trigger)
-        )
-    }
 
     private func scheduleLevelUpNotification(newLevel: Int) {
         let content = UNMutableNotificationContent()

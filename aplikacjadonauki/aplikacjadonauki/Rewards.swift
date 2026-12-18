@@ -27,7 +27,7 @@ struct RewardsCard: View {
                 Spacer()
                 if game.canClaimToday {
                     Text("ODBIERZ")
-                        .font(.system(size: 10, weight: .black))
+                        .font(.caption2.weight(.black))
                         .foregroundStyle(Color.white)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 5)
@@ -59,6 +59,7 @@ struct RewardsCenterView: View {
                 ScrollView {
                     VStack(spacing: 18) {
                         dailyCard
+                        wheelCard
                         chestsCard
                         OpenAllChestsCard(vm: vm) { result in
                             withAnimation { bulk = result }
@@ -144,7 +145,7 @@ struct RewardsCenterView: View {
         let isNext = game.canClaimToday && index == game.effectiveClaimed
         return VStack(spacing: 4) {
             Text("Dzień \(index + 1)")
-                .font(.system(size: 10, weight: .bold))
+                .font(.caption2.weight(.bold))
                 .foregroundStyle(.secondary)
             ZStack {
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
@@ -161,7 +162,7 @@ struct RewardsCenterView: View {
             }
             .frame(height: 52)
             Text(reward.label)
-                .font(.system(size: 10, weight: .semibold))
+                .font(.caption2.weight(.semibold))
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
         }
@@ -177,6 +178,38 @@ struct RewardsCenterView: View {
         case .chest(let tier):
             PixelChestView(tier: tier, open: false, size: 36)
         }
+    }
+
+    private var wheelCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Label("Koło nagród", systemImage: "sparkles")
+                    .font(.headline)
+                Spacer()
+                Text(vm.hasSpunWheelToday ? "Obrócone dziś" : "Raz na dzień")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(.secondary)
+            }
+            Button {
+                HapticManager.impact(.rigid)
+                SoundManager.shared.playMagic()
+                vm.spinWheel()
+                claimTick += 1
+            } label: {
+                Text(vm.hasSpunWheelToday ? "Wróć jutro po kolejną nagrodę" : "Obróć koło 🎡")
+                    .font(.subheadline.weight(.heavy))
+                    .foregroundStyle(Color.white)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 12)
+                    .background(Capsule().fill(vm.hasSpunWheelToday ? Color.gray.opacity(0.4) : Color.purple))
+            }
+            .buttonStyle(PressableStyle())
+            .disabled(vm.hasSpunWheelToday)
+            if vm.hasSpunWheelToday, vm.showWheel, let reward = vm.wheelReward {
+                TasksTabView.WheelRewardBannerView(reward: reward)
+            }
+        }
+        .card(accent: .purple)
     }
 
     private var chestsCard: some View {

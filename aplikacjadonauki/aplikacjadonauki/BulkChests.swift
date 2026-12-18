@@ -154,7 +154,7 @@ struct BulkChestSummaryView: View {
                         .frame(maxHeight: 170)
                     }
                     .padding(14)
-                    .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color.white.opacity(0.1)))
+                    .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color.white.opacity(0.1)))
                     .padding(.horizontal, 30)
                 }
 

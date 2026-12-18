@@ -1306,7 +1306,7 @@ struct AvatarDressingRoomView: View {
                     .foregroundColor(owned ? .primary : .secondary)
                 if !owned, let label = lockLabel(item) {
                     Text(label)
-                        .font(.system(size: 10, weight: .bold))
+                        .font(.caption2.weight(.bold))
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
                 }

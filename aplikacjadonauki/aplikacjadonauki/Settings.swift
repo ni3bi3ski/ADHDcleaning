@@ -6,6 +6,7 @@ struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var showResetConfirm = false
     @State private var showReminders = false
+    @AppStorage(Calm.key) private var calm = true
 
     let availableColors: [(name: String, color: Color)] = [
         ("Niebieski",    .blue),
@@ -63,6 +64,14 @@ struct SettingsView: View {
                     .foregroundStyle(.primary)
                 } footer: {
                     Text("Godziny powiadomień i przypomnienia o questach.")
+                }
+
+                Section {
+                    Toggle("Tryb spokojny", isOn: $calm)
+                } header: {
+                    Text("Wygląd")
+                } footer: {
+                    Text("Wyłącza migoczące gwiazdki, pulsowanie i kołysanie maskotki. Krótkie nagrody (konfetti, +XP) zostają.")
                 }
 
                 FantasyFontSection()

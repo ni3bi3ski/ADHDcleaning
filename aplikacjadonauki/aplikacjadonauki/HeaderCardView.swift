@@ -45,7 +45,7 @@ struct HeaderCardView: View {
     var body: some View {
         ZStack(alignment: .bottomLeading) {
             // — Gradient tło
-            RoundedRectangle(cornerRadius: 28)
+            RoundedRectangle(cornerRadius: 22)
                 .fill(LinearGradient(colors: cardColors, startPoint: .topLeading, endPoint: .bottomTrailing))
                 .frame(maxWidth: .infinity)
 
@@ -208,7 +208,7 @@ struct HeaderCardView: View {
             }
             .padding(20)
         }
-        .clipShape(RoundedRectangle(cornerRadius: 28))
+        .clipShape(RoundedRectangle(cornerRadius: 22))
         .shadow(color: cardColors[0].opacity(0.45), radius: 20, x: 0, y: 8)
         .onAppear {
             withAnimation(.spring(response: 0.8, dampingFraction: 0.75).delay(0.2)) {

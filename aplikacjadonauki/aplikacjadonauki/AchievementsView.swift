@@ -96,7 +96,7 @@ struct AchievementsView: View {
                         .font(.title2.weight(.heavy))
                         .contentTransition(.numericText())
                     Text("ukończone")
-                        .font(.system(size: 10, weight: .medium))
+                        .font(.caption2.weight(.medium))
                         .foregroundStyle(.secondary)
                 }
             }
@@ -148,7 +148,7 @@ struct AchievementCell: View {
                     .foregroundStyle(achievement.isUnlocked ? Color.white : Color.secondary)
                 if !achievement.isUnlocked {
                     Image(systemName: "lock.fill")
-                        .font(.system(size: 11, weight: .bold))
+                        .font(.caption2.weight(.bold))
                         .foregroundStyle(Color.white)
                         .padding(5)
                         .background(Circle().fill(Color.gray))
@@ -193,13 +193,13 @@ struct AchievementCell: View {
         .padding(14)
         .frame(maxWidth: .infinity, minHeight: 200)
         .background(
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
                 .fill(Color(.secondarySystemGroupedBackground))
                 .shadow(color: achievement.isUnlocked ? tint.opacity(0.16) : Color.black.opacity(0.04),
                         radius: 8, x: 0, y: 3)
         )
         .overlay(
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
                 .strokeBorder(achievement.isUnlocked ? tint.opacity(0.35) : Color.gray.opacity(0.12), lineWidth: 1)
         )
         .opacity(achievement.isUnlocked ? 1 : 0.75)

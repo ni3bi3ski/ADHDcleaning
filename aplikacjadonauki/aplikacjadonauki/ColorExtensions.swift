@@ -125,10 +125,10 @@ struct GameHUD: View {
             }
             .frame(height: 8)
             Text(text)
-                .font(.system(size: 10, weight: .bold))
+                .font(.system(size: 11, weight: .bold))
                 .monospacedDigit()
                 .foregroundStyle(.secondary)
-                .frame(width: 46, alignment: .trailing)
+                .frame(width: 52, alignment: .trailing)
         }
     }
 
@@ -238,22 +238,35 @@ struct TitleScreenView: View {
     }
 }
 
+// MARK: - Tryb spokojny (wyłącza pętlące się animacje tła i maskotki)
+enum Calm {
+    static let key = "ui.calm"
+    static var isOn: Bool { UserDefaults.standard.object(forKey: key) as? Bool ?? true }
+}
+
 struct PulseRing: View {
     var color: Color
     @State private var animate = false
+    @AppStorage(Calm.key) private var calm = true
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     var body: some View {
-        Circle()
-            .stroke(color.opacity(0.55), lineWidth: 3)
-            .scaleEffect(animate ? 1.55 : 1)
-            .opacity(animate ? 0 : 0.8)
-            .animation(.easeOut(duration: 1.8).repeatForever(autoreverses: false), value: animate)
-            .onAppear { animate = true }
+        if !calm && !reduceMotion {
+            Circle()
+                .stroke(color.opacity(0.55), lineWidth: 3)
+                .scaleEffect(animate ? 1.55 : 1)
+                .opacity(animate ? 0 : 0.8)
+                .animation(.easeOut(duration: 1.8).repeatForever(autoreverses: false), value: animate)
+                .onAppear { animate = true }
+        }
     }
 }
 
 struct SparkleField: View {
     var color: Color
     @State private var on = false
+    @AppStorage(Calm.key) private var calm = true
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private struct Spot {
         let x: CGFloat
@@ -272,19 +285,21 @@ struct SparkleField: View {
     ]
 
     var body: some View {
-        GeometryReader { geo in
-            ForEach(spots.indices, id: \.self) { i in
-                Image(systemName: "sparkle")
-                    .font(.system(size: spots[i].size))
-                    .foregroundStyle(color.opacity(0.6))
-                    .scaleEffect(on ? 1.2 : 0.55)
-                    .opacity(on ? 1 : 0.2)
-                    .animation(.easeInOut(duration: 1.6).repeatForever(autoreverses: true).delay(spots[i].delay), value: on)
-                    .position(x: geo.size.width * spots[i].x, y: spots[i].y)
+        if !calm && !reduceMotion {
+            GeometryReader { geo in
+                ForEach(spots.indices, id: \.self) { i in
+                    Image(systemName: "sparkle")
+                        .font(.system(size: spots[i].size))
+                        .foregroundStyle(color.opacity(0.6))
+                        .scaleEffect(on ? 1.2 : 0.55)
+                        .opacity(on ? 1 : 0.2)
+                        .animation(.easeInOut(duration: 1.6).repeatForever(autoreverses: true).delay(spots[i].delay), value: on)
+                        .position(x: geo.size.width * spots[i].x, y: spots[i].y)
+                }
             }
+            .allowsHitTesting(false)
+            .onAppear { on = true }
         }
-        .allowsHitTesting(false)
-        .onAppear { on = true }
     }
 }
 
@@ -293,13 +308,15 @@ struct MascotView: View {
     let message: String
     var accent: Color = .blue
     @State private var bob = false
+    @AppStorage(Calm.key) private var calm = true
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         HStack(spacing: 14) {
             Text(emoji)
                 .font(.system(size: 44))
-                .offset(y: bob ? -5 : 5)
-                .rotationEffect(.degrees(bob ? -5 : 5))
+                .offset(y: bob ? -5 : 0)
+                .rotationEffect(.degrees(bob ? -5 : 0))
                 .animation(.easeInOut(duration: 1.3).repeatForever(autoreverses: true), value: bob)
                 .frame(width: 66, height: 66)
                 .background(Circle().fill(accent.opacity(0.15)))
@@ -311,16 +328,16 @@ struct MascotView: View {
                 .padding(.vertical, 12)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(
-                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
                         .fill(accent.opacity(0.12))
                 )
                 .overlay(
-                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
                         .strokeBorder(accent.opacity(0.22), lineWidth: 1)
                 )
                 .animation(.snappy, value: message)
         }
-        .onAppear { bob = true }
+        .onAppear { bob = !calm && !reduceMotion }
     }
 }
 

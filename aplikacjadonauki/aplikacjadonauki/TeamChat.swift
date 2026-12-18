@@ -231,7 +231,7 @@ struct TeamChatView: View {
                     Text(m.text)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 8)
-                        .background(RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .background(RoundedRectangle(cornerRadius: 14, style: .continuous)
                             .fill(mine ? Color.blue : Color(.secondarySystemBackground)))
                         .foregroundStyle(mine ? Color.white : Color.primary)
                     Text(m.date, style: .time)

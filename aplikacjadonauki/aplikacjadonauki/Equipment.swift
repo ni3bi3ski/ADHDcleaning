@@ -270,7 +270,7 @@ struct EquipmentView: View {
             Spacer()
         }
         .padding(14)
-        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color(.secondarySystemGroupedBackground)))
+        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color(.secondarySystemGroupedBackground)))
     }
 
     private func slotRow(_ slot: EquipSlot) -> some View {
@@ -347,7 +347,7 @@ struct EquipmentView: View {
                         } label: {
                             Image(systemName: "ellipsis.circle")
                                 .font(.title3)
-                                .frame(width: 32, height: 32)
+                                .frame(width: 44, height: 44)
                         }
                     }
                 }

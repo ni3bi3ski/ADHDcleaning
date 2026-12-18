@@ -11,13 +11,14 @@ struct GameLayer: ViewModifier {
 
     @ObservedObject private var game = GameStore.shared
     @Environment(\.scenePhase) private var scenePhase
+    @AppStorage(Calm.key) private var calm = true
 
     func body(content: Content) -> some View {
         content
             .overlay {
                 if game.theme == .fantasy {
                     ZStack {
-                        EmberField()
+                        if !calm { EmberField() }
                         FantasyFrame()
                     }
                     .allowsHitTesting(false)

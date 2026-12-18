@@ -617,7 +617,7 @@ struct BossCard: View {
                 .controlSize(.mini)
                 if boss.defeated {
                     Text("POKONANY")
-                        .font(.system(size: 10, weight: .black))
+                        .font(.caption2.weight(.black))
                         .foregroundStyle(Color.white)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 4)
@@ -631,7 +631,7 @@ struct BossCard: View {
                     PixelGridView(rows: BossCatalog.rows(boss.kind),
                                   palette: BossCatalog.palette(boss.kind),
                                   size: 88)
-                        .offset(x: hit ? 8 : 0, y: boss.defeated ? 0 : (Int(t * 2) % 2 == 0 ? 0 : -3))
+                        .offset(x: hit ? 8 : 0, y: (boss.defeated || Calm.isOn) ? 0 : (Int(t * 2) % 2 == 0 ? 0 : -3))
                         .colorMultiply(hit ? Color.red : Color.white)
                         .saturation(boss.defeated ? 0 : 1)
                         .opacity(boss.defeated ? 0.45 : 1)

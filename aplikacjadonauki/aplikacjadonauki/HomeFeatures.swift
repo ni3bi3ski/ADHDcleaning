@@ -183,3 +183,35 @@ struct ProgressTimelineCard: View {
         .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color(.systemFill)))
     }
 }
+
+
+// MARK: - Cele (misje dnia, misje bohatera, boss, wyzwanie tygodnia)
+struct GoalsView: View {
+    @ObservedObject var vm: AppViewModel
+    var accent: Color
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 14) {
+                    MissionsCard(vm: vm, accent: accent)
+                    HeroMissionsCard(vm: vm, accent: accent)
+                    BossCard(vm: vm, accent: accent)
+                    if let challenge = vm.weeklyChallenge {
+                        WeeklyChallengeCardView(challenge: challenge)
+                    }
+                }
+                .padding(16)
+            }
+            .background(Color(.systemGroupedBackground))
+            .navigationTitle("Cele")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Gotowe") { dismiss() }.bold()
+                }
+            }
+        }
+    }
+}

@@ -105,6 +105,6 @@ struct PixelMascotView: View {
         .offset(y: bob ? -6 : 4)
         .rotationEffect(.degrees(bob ? -4 : 4))
         .animation(.easeInOut(duration: 1.1).repeatForever(autoreverses: true), value: bob)
-        .onAppear { bob = true }
+        .onAppear { bob = !Calm.isOn }
     }
 }

@@ -302,7 +302,6 @@ struct CleaningTask: Identifiable, Codable, Equatable, Sendable {
     var isCustom: Bool = false
     var lastCompleted: Date? = nil
     var note: String? = nil
-    var reminderHour: Int? = nil
     var awardedExp: Int? = nil
     var awardedGold: Int? = nil
 
@@ -669,7 +668,6 @@ struct PlayerProfile: Codable, Sendable {
     var name: String = "Sprzątacz"
     var bio: String = ""
     var avatarEmoji: String = "🧹"
-    var accentColorName: String = "blue"
     var selectedTitle: String? = nil
 
     var totalTasksCompleted: Int  = 0

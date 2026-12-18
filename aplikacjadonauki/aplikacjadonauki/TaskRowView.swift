@@ -96,7 +96,7 @@ struct TaskRowView: View {
     }
 
     private var rowBackground: some View {
-        RoundedRectangle(cornerRadius: 18, style: .continuous)
+        RoundedRectangle(cornerRadius: 14, style: .continuous)
             .fill(isDone ? Color.green.opacity(0.07) : Color(.secondarySystemGroupedBackground))
             .overlay(alignment: .leading) {
                 Capsule()
@@ -106,7 +106,7 @@ struct TaskRowView: View {
                     .padding(.leading, 6)
             }
             .overlay(
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
                     .strokeBorder(rarity.color.opacity(isDone ? 0 : (difficulty == .hard ? 0.55 : 0.2)), lineWidth: difficulty == .hard ? 1.5 : 1)
             )
             .shadow(color: isDone ? Color.clear : (difficulty == .hard ? Color.purple.opacity(0.28) : Color.black.opacity(0.06)), radius: difficulty == .hard ? 12 : 8, x: 0, y: 3)
