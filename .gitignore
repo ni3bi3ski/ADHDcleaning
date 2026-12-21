@@ -6,3 +6,6 @@ DerivedData/
 build/
 .build/
 GoogleService-Info.plist
+xcuserdata/
+.DS_Store
+aplikacjadonauki/aplikacjadonauki/GoogleService-Info.plist

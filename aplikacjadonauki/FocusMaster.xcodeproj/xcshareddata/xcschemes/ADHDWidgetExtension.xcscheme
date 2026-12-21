@@ -18,7 +18,7 @@
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "5F90F35C30D2D747004F513B"
                BuildableName = "ADHDWidgetExtension.appex"
-               ReferencedContainer = "container:aplikacjadonauki.xcodeproj">
+               ReferencedContainer = "container:FocusMaster.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
          <BuildActionEntry
@@ -31,7 +31,7 @@
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "C88648202F4DD2D100DFB910"
                BuildableName = "aplikacjadonauki.app"
-               ReferencedContainer = "container:aplikacjadonauki.xcodeproj">
+               ReferencedContainer = "container:FocusMaster.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -63,7 +63,7 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "5F90F35C30D2D747004F513B"
             BuildableName = "ADHDWidgetExtension.appex"
-            ReferencedContainer = "container:aplikacjadonauki.xcodeproj">
+            ReferencedContainer = "container:FocusMaster.xcodeproj">
          </BuildableReference>
       </RemoteRunnable>
       <MacroExpansion>
@@ -71,7 +71,7 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "C88648202F4DD2D100DFB910"
             BuildableName = "aplikacjadonauki.app"
-            ReferencedContainer = "container:aplikacjadonauki.xcodeproj">
+            ReferencedContainer = "container:FocusMaster.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <EnvironmentVariables>
@@ -106,7 +106,7 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "C88648202F4DD2D100DFB910"
             BuildableName = "aplikacjadonauki.app"
-            ReferencedContainer = "container:aplikacjadonauki.xcodeproj">
+            ReferencedContainer = "container:FocusMaster.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

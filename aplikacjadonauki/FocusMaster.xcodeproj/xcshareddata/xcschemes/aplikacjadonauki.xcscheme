@@ -17,7 +17,7 @@
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "C88648202F4DD2D100DFB910"
                BuildableName = "aplikacjadonauki.app"
-               ReferencedContainer = "container:aplikacjadonauki.xcodeproj">
+               ReferencedContainer = "container:FocusMaster.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -46,7 +46,7 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "C88648202F4DD2D100DFB910"
             BuildableName = "aplikacjadonauki.app"
-            ReferencedContainer = "container:aplikacjadonauki.xcodeproj">
+            ReferencedContainer = "container:FocusMaster.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -62,7 +62,7 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "C88648202F4DD2D100DFB910"
             BuildableName = "aplikacjadonauki.app"
-            ReferencedContainer = "container:aplikacjadonauki.xcodeproj">
+            ReferencedContainer = "container:FocusMaster.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>
