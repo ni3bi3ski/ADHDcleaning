@@ -11,12 +11,12 @@ struct SettingsView: View {
     let availableColors: [(name: String, color: Color)] = [
         ("Niebieski",    .blue),
         ("Fioletowy",    .purple),
-        ("Różowy",       .pink),
+        ("Rozowy",       .pink),
         ("Czerwony",     .red),
-        ("Pomarańczowy", .orange),
-        ("Żółty",        .yellow),
+        ("Pomaranczowy", .orange),
+        ("Zolty",        .yellow),
         ("Zielony",      .green),
-        ("Miętowy",      .mint),
+        ("Mietowy",      .mint),
         ("Turkusowy",    .teal),
         ("Indygo",       .indigo)
     ]
@@ -25,7 +25,6 @@ struct SettingsView: View {
         NavigationStack {
             Form {
 
-                // MARK: - Kolor akcentu
                 Section("Kolor akcentu") {
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 12) {
@@ -63,24 +62,25 @@ struct SettingsView: View {
                     }
                     .foregroundStyle(.primary)
                 } footer: {
-                    Text("Godziny powiadomień i przypomnienia o questach.")
+                    Text("Godziny powiadomien i przypomnienia o questach.")
                 }
 
                 Section {
                     Toggle("Tryb spokojny", isOn: $calm)
                 } header: {
-                    Text("Wygląd")
+                    Text("Wyglad")
                 } footer: {
-                    Text("Wyłącza migoczące gwiazdki, pulsowanie i kołysanie maskotki. Krótkie nagrody (konfetti, +XP) zostają.")
+                    Text("Wylacza migoczace gwiazdki, pulsowanie i kolysanie maskotki. Krotkie nagrody (konfetti, +XP) zostaja.")
                 }
 
                 FantasyFontSection()
 
                 AccountSyncSection(vm: vm)
 
+                DeleteAccountSection(vm: vm)
+
                 GameSettingsSection()
 
-                // MARK: - Konto
                 Section("Konto") {
                     HStack {
                         Label("Gracz", systemImage: "person.fill")
@@ -102,7 +102,6 @@ struct SettingsView: View {
                     }
                 }
 
-                // MARK: - Aplikacja
                 Section("Aplikacja") {
                     HStack {
                         Label("Wersja", systemImage: "info.circle.fill")
@@ -112,7 +111,6 @@ struct SettingsView: View {
                     }
                 }
 
-                // MARK: - Danger Zone
                 Section {
                     Button(role: .destructive) {
                         showResetConfirm = true
@@ -122,7 +120,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Strefa niebezpieczna")
                 } footer: {
-                    Text("Ta operacja jest nieodwracalna. Wszystkie zadania, XP i gold zostaną usunięte.")
+                    Text("Ta operacja jest nieodwracalna. Wszystkie zadania, XP i gold zostana usuniete.")
                 }
             }
             .navigationTitle("Ustawienia")
@@ -135,7 +133,7 @@ struct SettingsView: View {
                 }
             }
             .confirmationDialog(
-                "Resetować wszystkie dane?",
+                "Resetowac wszystkie dane?",
                 isPresented: $showResetConfirm,
                 titleVisibility: .visible
             ) {
@@ -145,7 +143,7 @@ struct SettingsView: View {
                 }
                 Button("Anuluj", role: .cancel) {}
             } message: {
-                Text("Stracisz cały postęp, XP i gold.")
+                Text("Stracisz caly postep, XP i gold.")
             }
         }
     }
