@@ -3,7 +3,7 @@ import FirebaseAuth
 import FirebaseFirestore
 
 extension AuthManager {
-    /// Trwale usuwa konto: dane w Firestore oraz konto w Firebase Auth.
+    /// Trwale usuwa konto: wiadomości w drużynach, dane w Firestore oraz konto w Firebase Auth.
     func deleteAccount(vm: AppViewModel) {
         guard let user = Auth.auth().currentUser else { return }
         busy = true
@@ -12,10 +12,27 @@ extension AuthManager {
             do {
                 let uid = user.uid
                 let db = Firestore.firestore()
+
+                // Drużyny: usuń własne wiadomości i wypisz się z listy członków
+                let teams = try? await db.collection("teams").whereField("members", arrayContains: uid).getDocuments()
+                for team in teams?.documents ?? [] {
+                    let msgs = try? await team.reference.collection("messages").whereField("uid", isEqualTo: uid).getDocuments()
+                    for m in msgs?.documents ?? [] {
+                        try? await m.reference.delete()
+                    }
+                    try? await team.reference.updateData([
+                        "members": FieldValue.arrayRemove([uid]),
+                        "names.\(uid)": FieldValue.delete()
+                    ])
+                }
+
                 try? await db.collection("users").document(uid)
                     .collection("data").document("state").delete()
                 try? await db.collection("users").document(uid).delete()
                 try await user.delete()
+
+                TeamBoss.shared.leave()
+                TeamChatStore.shared.stop()
                 Self.wipeLocalData()
                 vm.loadFromCloud()
                 message = "Konto zostało trwale usunięte."
@@ -63,7 +80,7 @@ struct DeleteAccountSection: View {
                     }
                     Button("Anuluj", role: .cancel) {}
                 } message: {
-                    Text("Usuniemy Twoje konto, postęp i dane z chmury. Nie da się tego cofnąć.")
+                    Text("Usuniemy Twoje konto, postęp, wiadomości w drużynach i dane z chmury. Nie da się tego cofnąć.")
                 }
             } header: {
                 Text("Usuń konto")

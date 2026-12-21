@@ -6,6 +6,34 @@ import UIKit
 import FirebaseAuth
 import FirebaseFirestore
 
+// MARK: - Moderacja czatu: filtr wulgaryzmow i zablokowani uzytkownicy
+enum ChatModeration {
+    static let contactEmail = "kontakt@jarekzurawski.pl"
+
+    private static let stems = [
+        "kurw", "chuj", "pierdol", "spierdal", "pizd", "jebac", "jebany", "jebnij", "pojeb",
+        "dziwk", "szmat", "cipa", "cipk", "fuck", "shit", "bitch", "cunt", "nigg", "faggot", "whore"
+    ]
+
+    static func isObjectionable(_ text: String) -> Bool {
+        let folded = text.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "pl_PL"))
+        let spaced = String(folded.map { $0.isLetter ? $0 : " " })
+        return stems.contains { spaced.contains($0) }
+    }
+}
+
+enum BlockedUsers {
+    private static let key = "chat.blockedUIDs"
+
+    static var all: Set<String> {
+        Set(UserDefaults.standard.stringArray(forKey: key) ?? [])
+    }
+
+    static func save(_ set: Set<String>) {
+        UserDefaults.standard.set(Array(set), forKey: key)
+    }
+}
+
 // MARK: - Czat druzyny (Firestore: teams/{KOD}/messages)
 @MainActor
 final class TeamChatStore: ObservableObject {
@@ -22,6 +50,7 @@ final class TeamChatStore: ObservableObject {
 
     @Published var messages: [Message] = []
     @Published var unread = 0
+    @Published var blocked: Set<String> = BlockedUsers.all
     var chatOpen = false
 
     private var listener: ListenerRegistration?
@@ -30,6 +59,10 @@ final class TeamChatStore: ObservableObject {
 
     private var myUID: String { Auth.auth().currentUser?.uid ?? "" }
     private func readKey(_ code: String) -> String { "chat.lastRead.\(code)" }
+
+    var visibleMessages: [Message] {
+        messages.filter { !blocked.contains($0.uid) }
+    }
 
     func start(code: String) {
         if currentCode == code, listener != nil { return }
@@ -77,7 +110,9 @@ final class TeamChatStore: ObservableObject {
         for change in snap.documentChanges where change.type == .added {
             guard !change.document.metadata.hasPendingWrites,
                   let m = list.first(where: { $0.id == change.document.documentID }),
-                  m.uid != myUID, !m.system else { continue }
+                  m.uid != myUID, !m.system,
+                  !blocked.contains(m.uid),
+                  !ChatModeration.isObjectionable(m.text) else { continue }
             notify(m)
         }
     }
@@ -91,7 +126,10 @@ final class TeamChatStore: ObservableObject {
     private func recomputeUnread() {
         guard let code = currentCode else { unread = 0; return }
         let last = UserDefaults.standard.double(forKey: readKey(code))
-        unread = messages.filter { $0.uid != myUID && !$0.system && $0.date.timeIntervalSince1970 > last }.count
+        unread = messages.filter {
+            $0.uid != myUID && !$0.system && !blocked.contains($0.uid)
+                && $0.date.timeIntervalSince1970 > last
+        }.count
     }
 
     private func notify(_ m: Message) {
@@ -114,9 +152,11 @@ final class TeamChatStore: ObservableObject {
                                   trigger: UNTimeIntervalNotificationTrigger(timeInterval: 1, repeats: false)))
     }
 
-    func send(_ raw: String) {
+    @discardableResult
+    func send(_ raw: String) -> Bool {
         let text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty, let code = currentCode, !myUID.isEmpty else { return }
+        guard !text.isEmpty, let code = currentCode, !myUID.isEmpty else { return false }
+        guard !ChatModeration.isObjectionable(text) else { return false }
         let name = UserDefaults.standard.string(forKey: "team.name") ?? "Bohater"
         Firestore.firestore().collection("teams").document(code).collection("messages").addDocument(data: [
             "uid": myUID,
@@ -125,6 +165,7 @@ final class TeamChatStore: ObservableObject {
             "createdAt": FieldValue.serverTimestamp(),
             "system": false
         ]) { _ in }
+        return true
     }
 
     func sendSystem(id: String, text: String) {
@@ -137,11 +178,43 @@ final class TeamChatStore: ObservableObject {
             "system": true
         ]) { _ in }
     }
+
+    // MARK: Zglaszanie i blokowanie
+    func report(_ m: Message) {
+        guard let code = currentCode, !myUID.isEmpty else { return }
+        Firestore.firestore().collection("reports").addDocument(data: [
+            "reporterUid": myUID,
+            "reportedUid": m.uid,
+            "reportedName": m.name,
+            "team": code,
+            "messageId": m.id,
+            "text": String(m.text.prefix(500)),
+            "createdAt": FieldValue.serverTimestamp()
+        ]) { _ in }
+    }
+
+    func block(_ uid: String) {
+        guard !uid.isEmpty, uid != myUID else { return }
+        var set = blocked
+        set.insert(uid)
+        blocked = set
+        BlockedUsers.save(set)
+        recomputeUnread()
+    }
+
+    func unblockAll() {
+        blocked = []
+        BlockedUsers.save([])
+        recomputeUnread()
+    }
 }
 
 struct TeamChatView: View {
     @ObservedObject private var chat = TeamChatStore.shared
     @State private var draft = ""
+    @State private var showFilterAlert = false
+    @State private var showReportedAlert = false
+    @State private var blockCandidate: TeamChatStore.Message?
 
     private let quick = ["💪 Do roboty!", "🎉 Brawo!", "⏳ Dołączam do skupienia", "🫶 Trzymaj się!"]
 
@@ -152,13 +225,18 @@ struct TeamChatView: View {
             ScrollViewReader { proxy in
                 ScrollView {
                     LazyVStack(spacing: 8) {
-                        if chat.messages.isEmpty {
+                        Text("Zasady czatu: bez wulgaryzmów i hejtu. Nadużycia zgłoś przez menu ⋯ przy wiadomości albo zablokuj użytkownika.")
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                            .padding(.bottom, 4)
+                        if chat.visibleMessages.isEmpty {
                             Text("Brak wiadomości. Napisz pierwszą!")
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                                 .padding(.top, 40)
                         }
-                        ForEach(chat.messages) { m in
+                        ForEach(chat.visibleMessages) { m in
                             bubble(m).id(m.id)
                         }
                     }
@@ -184,8 +262,7 @@ struct TeamChatView: View {
                     .lineLimit(1...4)
                     .textFieldStyle(.roundedBorder)
                 Button {
-                    chat.send(draft)
-                    draft = ""
+                    sendDraft()
                 } label: {
                     Image(systemName: "paperplane.fill")
                         .font(.title3)
@@ -196,6 +273,49 @@ struct TeamChatView: View {
         }
         .navigationTitle("Czat drużyny")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Menu {
+                    if let url = URL(string: "mailto:\(ChatModeration.contactEmail)?subject=Focus%20Master") {
+                        Link(destination: url) {
+                            Label("Kontakt z twórcą", systemImage: "envelope")
+                        }
+                    }
+                    if !chat.blocked.isEmpty {
+                        Button {
+                            chat.unblockAll()
+                        } label: {
+                            Label("Odblokuj wszystkich (\(chat.blocked.count))", systemImage: "hand.raised")
+                        }
+                    }
+                } label: {
+                    Image(systemName: "ellipsis.circle")
+                }
+            }
+        }
+        .alert("Wiadomość odrzucona", isPresented: $showFilterAlert) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Wiadomość zawiera niedozwolone słowa. Zmień treść i spróbuj ponownie.")
+        }
+        .alert("Dziękujemy za zgłoszenie", isPresented: $showReportedAlert) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Sprawdzimy wiadomość i w razie potrzeby usuniemy treść oraz zablokujemy użytkownika. Możesz też zablokować go od razu.")
+        }
+        .confirmationDialog(
+            "Zablokować użytkownika?",
+            isPresented: Binding(get: { blockCandidate != nil }, set: { if !$0 { blockCandidate = nil } }),
+            titleVisibility: .visible
+        ) {
+            Button("Zablokuj", role: .destructive) {
+                if let m = blockCandidate { chat.block(m.uid) }
+                blockCandidate = nil
+            }
+            Button("Anuluj", role: .cancel) { blockCandidate = nil }
+        } message: {
+            Text("Nie zobaczysz już wiadomości od \(blockCandidate?.name ?? "tego użytkownika"). Możesz odblokować w menu ⋯.")
+        }
         .onAppear {
             chat.chatOpen = true
             chat.markRead()
@@ -206,14 +326,25 @@ struct TeamChatView: View {
         }
     }
 
+    private func sendDraft() {
+        let text = draft
+        if ChatModeration.isObjectionable(text) {
+            showFilterAlert = true
+        } else {
+            chat.send(text)
+            draft = ""
+        }
+    }
+
     private func scrollToEnd(_ proxy: ScrollViewProxy) {
-        guard let last = chat.messages.last else { return }
+        guard let last = chat.visibleMessages.last else { return }
         withAnimation { proxy.scrollTo(last.id, anchor: .bottom) }
     }
 
     @ViewBuilder
     private func bubble(_ m: TeamChatStore.Message) -> some View {
         let mine = m.uid == myUID
+        let hidden = !mine && !m.system && ChatModeration.isObjectionable(m.text)
         if m.system {
             Text(m.text)
                 .font(.caption)
@@ -224,11 +355,31 @@ struct TeamChatView: View {
                 if mine { Spacer(minLength: 40) }
                 VStack(alignment: mine ? .trailing : .leading, spacing: 2) {
                     if !mine {
-                        Text(m.name)
-                            .font(.caption2.weight(.bold))
-                            .foregroundStyle(.secondary)
+                        HStack(spacing: 6) {
+                            Text(m.name)
+                                .font(.caption2.weight(.bold))
+                                .foregroundStyle(.secondary)
+                            Menu {
+                                Button {
+                                    chat.report(m)
+                                    showReportedAlert = true
+                                } label: {
+                                    Label("Zgłoś wiadomość", systemImage: "exclamationmark.bubble")
+                                }
+                                Button(role: .destructive) {
+                                    blockCandidate = m
+                                } label: {
+                                    Label("Zablokuj użytkownika", systemImage: "hand.raised.fill")
+                                }
+                            } label: {
+                                Image(systemName: "ellipsis.circle")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
                     }
-                    Text(m.text)
+                    Text(hidden ? "Wiadomość ukryta (niewłaściwa treść)" : m.text)
+                        .italic(hidden)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 8)
                         .background(RoundedRectangle(cornerRadius: 14, style: .continuous)
