@@ -517,6 +517,21 @@ extension ShopItem {
     static let rawDefaults: [ShopItem] = [
 
         // MARK: Nagrody
+
+        ShopItem(title: "Telefon bez wyrzutów 📱", icon: "iphone", cost: 30, category: .reward, description: "10 minut scrollowania bez poczucia winy"),
+        ShopItem(title: "Ulubiona playlista na głośno 🎧", icon: "headphones", cost: 25, category: .reward, description: "Włącz muzykę, która Cię nakręca"),
+        ShopItem(title: "Rozmowa ze znajomym ☎️", icon: "phone.fill", cost: 35, category: .reward, description: "Zadzwoń lub napisz do kogoś bliskiego"),
+        ShopItem(title: "Spacer bez celu 🚶", icon: "figure.walk", cost: 40, category: .reward, description: "Wyjdź na 20 minut, bez trasy i bez planu"),
+        ShopItem(title: "Drzemka 20 minut 😴", icon: "moon.zzz.fill", cost: 40, category: .reward, description: "Zasłużony reset dla głowy"),
+        ShopItem(title: "Przekąska na osłodę 🍦", icon: "fork.knife", cost: 50, category: .reward, description: "Ulubiona rzecz do zjedzenia, bez liczenia"),
+        ShopItem(title: "Nowa muzyka 🎵", icon: "music.note", cost: 60, category: .reward, description: "Kup album albo odkryj nowego artystę"),
+        ShopItem(title: "Długa kąpiel 🛁", icon: "bathtub.fill", cost: 70, category: .reward, description: "Gorąca woda, spokój, zero zadań"),
+        ShopItem(title: "Roślinka lub kwiaty 🌱", icon: "leaf.fill", cost: 90, category: .reward, description: "Coś żywego do postawienia na biurku"),
+        ShopItem(title: "Wieczór planszówek 🎲", icon: "dice.fill", cost: 110, category: .reward, description: "Gra z kimś albo solo"),
+        ShopItem(title: "Wolny wieczór: zero zadań 🌙", icon: "moon.stars.fill", cost: 140, category: .reward, description: "Cały wieczór bez obowiązków"),
+        ShopItem(title: "Pielęgnacja dla siebie 🧴", icon: "drop.fill", cost: 160, category: .reward, description: "Maseczka, krem albo coś, co lubisz"),
+        ShopItem(title: "Drobiazg do 50 zł 🛒", icon: "cart.fill", cost: 220, category: .reward, description: "Mała rzecz, na którą masz ochotę"),
+        ShopItem(title: "Wycieczka za miasto 🚗", icon: "car.fill", cost: 350, category: .reward, description: "Zmiana otoczenia na pół dnia"),
         ShopItem(title: "Odcinek serialu",           icon: "tv.fill",               cost: 50,  category: .reward,  description: "Zasłużony odpoczynek — jeden odcinek ulubionego serialu 📺"),
         ShopItem(title: "Kawa na mieście",            icon: "cup.and.saucer.fill",   cost: 80,  category: .reward,  description: "Wyjdź na kawę do ulubionej kawiarni ☕"),
         ShopItem(title: "Godzina grania",             icon: "gamecontroller.fill",   cost: 60,  category: .reward,  description: "Pełna godzina bez wyrzutów sumienia 🎮"),

@@ -74,7 +74,10 @@ struct ShopView: View {
                 AddShopItemView(vm: vm)
             }
             .sensoryFeedback(.success, trigger: purchaseTick)
-            .onAppear { pickInitialCategory() }
+            .onAppear {
+                vm.addMissingShopDefaults()
+                pickInitialCategory()
+            }
             .confirmationDialog(
                 pending?.title ?? "",
                 isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } }),
@@ -242,7 +245,7 @@ struct ShopView: View {
             }
             .padding(.horizontal, 16)
 
-            LazyVGrid(columns: columns, spacing: 12) {
+            LazyVStack(spacing: 8) {
                 ForEach(sortedForDisplay(items)) { item in
                     ShopCard(item: item, gold: vm.gold) { tap(item) }
                 }
@@ -252,7 +255,7 @@ struct ShopView: View {
     }
 }
 
-// MARK: - Shop Card
+// MARK: - Shop Card (kompaktowy wiersz)
 private struct ShopCard: View {
     let item: ShopItem
     let gold: Int
@@ -263,106 +266,76 @@ private struct ShopCard: View {
     private var locked: Bool { !item.isPurchased && !canAfford }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .top) {
-                ZStack {
-                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+        HStack(spacing: 12) {
+            Image(systemName: item.icon)
+                .font(.body.weight(.semibold))
+                .foregroundStyle(Color.white)
+                .frame(width: 40, height: 40)
+                .background(
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
                         .fill(LinearGradient(colors: [tint, tint.opacity(0.6)],
                                              startPoint: .topLeading, endPoint: .bottomTrailing))
-                        .frame(width: 52, height: 52)
-                        .shadow(color: tint.opacity(0.35), radius: 6, x: 0, y: 3)
-                    Image(systemName: item.icon)
-                        .font(.title3.weight(.semibold))
-                        .foregroundStyle(Color.white)
-                        .symbolEffect(.bounce, value: item.isPurchased)
-                }
-                Spacer()
-                if item.isPurchased {
-                    Image(systemName: "checkmark.seal.fill")
-                        .font(.title3)
-                        .foregroundStyle(Color.green)
-                } else if item.isConsumable {
-                    Text("jednorazowy")
-                        .font(.caption2.weight(.bold))
+                )
+                .symbolEffect(.bounce, value: item.isPurchased)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(item.title)
+                    .font(.subheadline.weight(.bold))
+                    .lineLimit(1)
+                if !item.description.isEmpty {
+                    Text(item.description)
+                        .font(.caption)
                         .foregroundStyle(.secondary)
-                        .padding(.horizontal, 7)
-                        .padding(.vertical, 3)
-                        .background(Capsule().fill(Color(.systemFill)))
+                        .lineLimit(2)
                 }
             }
-
-            Text(item.title)
-                .font(.subheadline.weight(.bold))
-                .lineLimit(2)
-                .multilineTextAlignment(.leading)
-                .fixedSize(horizontal: false, vertical: true)
-
-            if !item.description.isEmpty {
-                Text(item.description)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(3)
-                    .multilineTextAlignment(.leading)
-            }
-
-            Spacer(minLength: 0)
-
+            Spacer(minLength: 8)
             actionButton
         }
-        .padding(14)
-        .frame(maxWidth: .infinity, minHeight: 190, alignment: .topLeading)
+        .padding(10)
         .background(
-            RoundedRectangle(cornerRadius: 22, style: .continuous)
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
                 .fill(item.isPurchased ? Color.green.opacity(0.08) : Color(.secondarySystemGroupedBackground))
-                .shadow(color: tint.opacity(locked ? 0 : 0.14), radius: 10, x: 0, y: 4)
         )
         .overlay(
-            RoundedRectangle(cornerRadius: 22, style: .continuous)
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
                 .strokeBorder(item.isPurchased ? Color.green.opacity(0.3) : tint.opacity(0.18), lineWidth: 1)
         )
-        .opacity(locked ? 0.65 : 1)
-        .saturation(locked ? 0.7 : 1)
+        .opacity(locked ? 0.7 : 1)
         .animation(.snappy, value: item.isPurchased)
     }
 
     @ViewBuilder
     private var actionButton: some View {
         if item.isPurchased && !item.isReusable {
-            Label("Masz", systemImage: "checkmark")
-                .font(.subheadline.weight(.bold))
+            Image(systemName: "checkmark.seal.fill")
+                .font(.title3)
                 .foregroundStyle(Color.green)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 9)
-                .background(Capsule().fill(Color.green.opacity(0.14)))
+                .frame(minWidth: 78)
         } else if item.isPurchased {
             Button(action: onTap) {
                 Label("Użyte", systemImage: "arrow.counterclockwise")
-                    .font(.subheadline.weight(.bold))
+                    .font(.footnote.weight(.bold))
                     .foregroundStyle(Color.green)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 9)
+                    .frame(minWidth: 78, minHeight: 36)
                     .background(Capsule().fill(Color.green.opacity(0.14)))
             }
             .buttonStyle(PressableStyle())
         } else if locked {
-            Text("Brakuje \(item.cost - gold) 🪙")
-                .font(.subheadline.weight(.semibold))
+            Text("🪙 \(item.cost)")
+                .font(.footnote.weight(.semibold))
                 .foregroundStyle(.secondary)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 9)
+                .frame(minWidth: 78, minHeight: 36)
                 .background(Capsule().fill(Color(.systemFill)))
         } else {
             Button(action: onTap) {
                 Text("🪙 \(item.cost)")
-                    .font(.subheadline.weight(.heavy))
+                    .font(.footnote.weight(.heavy))
                     .foregroundStyle(Color.white)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 9)
+                    .frame(minWidth: 78, minHeight: 36)
                     .background(
                         Capsule().fill(LinearGradient(colors: [.yellow, .orange],
                                                       startPoint: .leading, endPoint: .trailing))
                     )
-                    .shadow(color: Color.orange.opacity(0.4), radius: 6, x: 0, y: 3)
             }
             .buttonStyle(PressableStyle())
         }
@@ -470,5 +443,15 @@ struct AddShopItemView: View {
                 }
             }
         }
+    }
+}
+
+
+// MARK: - Dodawanie nowych przedmiotów do istniejącego zapisu
+extension AppViewModel {
+    func addMissingShopDefaults() {
+        let have = Set(shopItems.map { $0.id })
+        let missing = ShopItem.defaults.filter { !have.contains($0.id) && $0.category != .avatar }
+        if !missing.isEmpty { shopItems.append(contentsOf: missing) }
     }
 }
