@@ -285,7 +285,7 @@ struct TeamView: View {
                             Text(code)
                                 .font(.system(.title2, design: .monospaced).weight(.heavy))
                             Spacer()
-                            ShareLink(item: "Dołącz do mojej drużyny w ADHDcleaning! Kod: \(code)") {
+                            ShareLink(item: "Dołącz do mojej drużyny w Focus Master! Kod: \(code)") {
                                 Label("Udostępnij", systemImage: "square.and.arrow.up")
                             }
                         }
