@@ -18,13 +18,13 @@ extension AuthManager {
                 try await user.delete()
                 Self.wipeLocalData()
                 vm.loadFromCloud()
-                message = "Konto zostalo trwale usuniete."
+                message = "Konto zostało trwale usunięte."
             } catch {
                 let ns = error as NSError
                 if ns.domain == "FIRAuthErrorDomain" && ns.code == 17014 {
-                    message = "Ze wzgledow bezpieczenstwa zaloguj sie ponownie, a potem usun konto."
+                    message = "Ze względów bezpieczeństwa zaloguj się ponownie, a potem usuń konto."
                 } else {
-                    message = "Nie udalo sie usunac konta: \(ns.localizedDescription)"
+                    message = "Nie udało się usunąć konta: \(ns.localizedDescription)"
                 }
             }
             busy = false
@@ -50,25 +50,25 @@ struct DeleteAccountSection: View {
                 Button(role: .destructive) {
                     showConfirm = true
                 } label: {
-                    Label("Usun konto", systemImage: "person.crop.circle.badge.minus")
+                    Label("Usuń konto", systemImage: "person.crop.circle.badge.minus")
                 }
                 .disabled(auth.busy)
                 .confirmationDialog(
-                    "Usunac konto na stale?",
+                    "Usunąć konto na stałe?",
                     isPresented: $showConfirm,
                     titleVisibility: .visible
                 ) {
-                    Button("Usun konto", role: .destructive) {
+                    Button("Usuń konto", role: .destructive) {
                         auth.deleteAccount(vm: vm)
                     }
                     Button("Anuluj", role: .cancel) {}
                 } message: {
-                    Text("Usuniemy Twoje konto, postep i dane z chmury. Nie da sie tego cofnac.")
+                    Text("Usuniemy Twoje konto, postęp i dane z chmury. Nie da się tego cofnąć.")
                 }
             } header: {
-                Text("Usun konto")
+                Text("Usuń konto")
             } footer: {
-                Text("Trwale usuwa konto i dane w chmurze. Tej operacji nie mozna cofnac.")
+                Text("Trwale usuwa konto i dane w chmurze. Tej operacji nie można cofnąć.")
             }
         }
     }

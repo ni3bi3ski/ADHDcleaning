@@ -11,12 +11,12 @@ struct SettingsView: View {
     let availableColors: [(name: String, color: Color)] = [
         ("Niebieski",    .blue),
         ("Fioletowy",    .purple),
-        ("Rozowy",       .pink),
+        ("Różowy",       .pink),
         ("Czerwony",     .red),
-        ("Pomaranczowy", .orange),
-        ("Zolty",        .yellow),
+        ("Pomarańczowy", .orange),
+        ("Żółty",        .yellow),
         ("Zielony",      .green),
-        ("Mietowy",      .mint),
+        ("Miętowy",      .mint),
         ("Turkusowy",    .teal),
         ("Indygo",       .indigo)
     ]
@@ -62,15 +62,15 @@ struct SettingsView: View {
                     }
                     .foregroundStyle(.primary)
                 } footer: {
-                    Text("Godziny powiadomien i przypomnienia o questach.")
+                    Text("Godziny powiadomień i przypomnienia o questach.")
                 }
 
                 Section {
                     Toggle("Tryb spokojny", isOn: $calm)
                 } header: {
-                    Text("Wyglad")
+                    Text("Wygląd")
                 } footer: {
-                    Text("Wylacza migoczace gwiazdki, pulsowanie i kolysanie maskotki. Krotkie nagrody (konfetti, +XP) zostaja.")
+                    Text("Wyłącza migoczące gwiazdki, pulsowanie i kołysanie maskotki. Krótkie nagrody (konfetti, +XP) zostają.")
                 }
 
                 FantasyFontSection()
@@ -120,7 +120,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Strefa niebezpieczna")
                 } footer: {
-                    Text("Ta operacja jest nieodwracalna. Wszystkie zadania, XP i gold zostana usuniete.")
+                    Text("Ta operacja jest nieodwracalna. Wszystkie zadania, XP i gold zostaną usunięte.")
                 }
             }
             .navigationTitle("Ustawienia")
@@ -133,7 +133,7 @@ struct SettingsView: View {
                 }
             }
             .confirmationDialog(
-                "Resetowac wszystkie dane?",
+                "Resetować wszystkie dane?",
                 isPresented: $showResetConfirm,
                 titleVisibility: .visible
             ) {
@@ -143,7 +143,7 @@ struct SettingsView: View {
                 }
                 Button("Anuluj", role: .cancel) {}
             } message: {
-                Text("Stracisz caly postep, XP i gold.")
+                Text("Stracisz cały postęp, XP i gold.")
             }
         }
     }
