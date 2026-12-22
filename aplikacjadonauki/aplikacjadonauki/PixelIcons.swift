@@ -187,6 +187,7 @@ enum TabIconSprites {
 // MARK: - Animowane pixelowe niebo
 struct PixelSkyScene: View {
     @ObservedObject private var game = GameStore.shared
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private static let cloud: [String] = [
         "....####........",
@@ -196,7 +197,7 @@ struct PixelSkyScene: View {
     ]
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 0.12)) { timeline in
+        TimelineView(.animation(minimumInterval: 0.12, paused: Calm.isOn || reduceMotion)) { timeline in
             Canvas { ctx, size in
                 let t = timeline.date.timeIntervalSinceReferenceDate
                 let hour = Calendar.current.component(.hour, from: Date())

@@ -58,13 +58,16 @@ struct ContentView: View {
         }
         .overlay {
             if vm.showLevelUpBanner {
-                LevelUpView(
-                    newLevel: vm.levelUpValue,
-                    experience: vm.experience,
-                    totalTasks: vm.profile.totalTasksCompleted,
-                    pointsGranted: 1,
-                    onClose: { withAnimation { vm.showLevelUpBanner = false } }
-                )
+                ZStack {
+                    LevelUpView(
+                        newLevel: vm.levelUpValue,
+                        experience: vm.experience,
+                        totalTasks: vm.profile.totalTasksCompleted,
+                        pointsGranted: 1,
+                        onClose: { withAnimation { vm.showLevelUpBanner = false } }
+                    )
+                    FMLevelUpRays().ignoresSafeArea()
+                }
                 .transition(.opacity)
                 .zIndex(10)
             }
@@ -116,6 +119,7 @@ private struct HomeTab: View {
     @State private var showStatsSheet = false
     @State private var showPomodoro   = false
     @State private var showGoals      = false
+    @AppStorage("fm.home.more") private var showMore = false
     @ObservedObject private var game      = GameStore.shared
     @ObservedObject private var pomodoro  = PomodoroEngine.shared
     @ObservedObject private var hero      = HeroMissions.shared
@@ -131,15 +135,14 @@ private struct HomeTab: View {
                 SparkleField(color: accentColor)
 
                 ScrollView(showsIndicators: false) {
-                    VStack(spacing: 12) {
-                        heroCard
-                        nowCard
-                        quickRow
+                    VStack(spacing: FMSpace.l) {
+                        dayCard
+                        nextStepCard
                         claimBar
                         if vm.profile.pointsToAllocate > 0 { allocateCard }
-                        activeBoostsSection
+                        quickRow
                         goalsCard
-                        moodCard
+                        moreSection
                     }
                     .padding(.horizontal, 16)
                     .frame(maxWidth: UIDevice.current.userInterfaceIdiom == .pad ? CGFloat(720) : CGFloat.infinity)
@@ -179,42 +182,66 @@ private struct HomeTab: View {
         return "Jedno małe zadanie. Dasz radę! 💪"
     }
 
-    // MARK: - Hero Card (kompaktowy: poziom, imię, postęp dnia)
-    private var heroCard: some View {
+    // MARK: - Dzień (kim jestem + postęp dnia)
+    private var dayCard: some View {
         let daily = vm.tasks.filter { $0.frequency == .daily }
         let done = daily.filter { $0.isDone }.count
-        return HStack(spacing: 12) {
-            ZStack {
-                Circle()
-                    .fill(LinearGradient(colors: [accentColor, accentColor.opacity(0.6)],
-                                         startPoint: .topLeading, endPoint: .bottomTrailing))
-                    .frame(width: 44, height: 44)
-                PulseRing(color: accentColor)
-                    .frame(width: 44, height: 44)
-                Text("\(vm.level)")
-                    .font(.system(size: 20, weight: .black))
-                    .foregroundColor(.white)
+        return VStack(alignment: .leading, spacing: FMSpace.m) {
+            HStack(spacing: FMSpace.m) {
+                FMLevelBadge(level: vm.level, accent: accentColor)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(vm.profile.name).font(.headline).lineLimit(1)
+                    Text(vm.profile.displayTitle)
+                        .font(.subheadline)
+                        .foregroundStyle(FMColor.secondaryText)
+                        .lineLimit(1)
+                }
+                Spacer(minLength: 0)
             }
-            VStack(alignment: .leading, spacing: 1) {
-                Text(vm.profile.name)
-                    .font(.headline)
-                    .lineLimit(1)
-                Text(vm.profile.displayTitle)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
+            FMDayProgress(done: done, total: daily.count, accent: accentColor)
+        }
+        .fmPanel(accent: accentColor, padding: FMSpace.m)
+    }
+
+    // MARK: - Następny krok (jedyna główna akcja)
+    @ViewBuilder
+    private var nextStepCard: some View {
+        if let task = vm.pendingTasks.first {
+            FMNextStepCard(title: task.title, xp: task.exp, gold: task.exp / 3, accent: accentColor) {
+                HapticManager.notification(true)
+                SoundManager.shared.playTick()
+                withAnimation(.snappy) { vm.toggle(task: task) }
             }
-            Spacer(minLength: 8)
-            VStack(alignment: .trailing, spacing: 4) {
-                Text("Dzienne \(done)/\(daily.count)")
-                    .font(.subheadline.weight(.bold))
-                    .foregroundColor(accentColor)
-                ProgressView(value: Double(done), total: Double(max(daily.count, 1)))
-                    .tint(accentColor)
-                    .frame(width: 84)
+        } else {
+            FMStateView(kind: .success,
+                        title: "Wszystko zrobione",
+                        message: mascotMessage)
+        }
+    }
+
+    // MARK: - Więcej (rzadziej używane)
+    private var moreSection: some View {
+        VStack(spacing: FMSpace.m) {
+            Button {
+                withAnimation(.snappy) { showMore.toggle() }
+            } label: {
+                HStack {
+                    Text(showMore ? "Mniej" : "Więcej")
+                    Spacer()
+                    Image(systemName: "chevron.down").rotationEffect(.degrees(showMore ? 180 : 0))
+                }
+                .font(.subheadline.weight(.semibold))
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(PressableStyle())
+            .accessibilityValue(showMore ? "Rozwinięte" : "Zwinięte")
+
+            if showMore {
+                activeBoostsSection
+                moodCard
             }
         }
-        .card(accent: accentColor, padding: 12)
     }
 
     // MARK: - Allocate Points Card
@@ -351,47 +378,6 @@ private struct HomeTab: View {
         .buttonStyle(PressableStyle())
     }
 
-    // MARK: - Teraz (kompaktowe: zadanie + duży przycisk)
-    @ViewBuilder
-    private var nowCard: some View {
-        if let task = vm.pendingTasks.first {
-            HStack(spacing: 12) {
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack(spacing: 6) {
-                        Image(systemName: "bolt.fill").font(.caption).foregroundColor(accentColor)
-                        Text("Teraz").font(.caption.bold()).foregroundStyle(.secondary)
-                        Text("\(task.exp) XP · \(task.exp / 3) 🪙")
-                            .font(.caption).foregroundStyle(.secondary)
-                    }
-                    Text(task.title)
-                        .font(.headline)
-                        .lineLimit(2)
-                    Text("\(mascotEmoji) \(mascotMessage)")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                }
-                Spacer(minLength: 8)
-                Button {
-                    HapticManager.notification(true)
-                    SoundManager.shared.playTick()
-                    vm.toggle(task: task)
-                } label: {
-                    Image(systemName: "checkmark")
-                        .font(.title3.weight(.heavy))
-                        .foregroundColor(.white)
-                        .frame(width: 52, height: 52)
-                        .background(Circle().fill(accentColor))
-                }
-                .buttonStyle(PressableStyle())
-                .accessibilityLabel("Zrobione")
-            }
-            .card(accent: accentColor, padding: 14)
-        } else {
-            MascotView(emoji: mascotEmoji, message: mascotMessage, accent: accentColor)
-        }
-    }
-
     // MARK: - Szybki rząd (Pomodoro, Nagrody)
     private func mmss(_ t: TimeInterval) -> String {
         let s = Int(t.rounded(.up))
@@ -399,40 +385,41 @@ private struct HomeTab: View {
     }
 
     private var quickRow: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: FMSpace.m) {
             actionChip(emoji: "🍅",
                        title: pomodoro.running ? mmss(pomodoro.remaining) : "Pomodoro",
-                       tint: .red, disabled: false) {
+                       tint: .red) {
                 HapticManager.impact(.light)
                 showPomodoro = true
             }
-            actionChip(emoji: "🎁", title: "Nagrody", tint: .orange, disabled: false) {
-                HapticManager.impact(.light)
-                game.showRewards = true
+            if claimables.isEmpty {
+                actionChip(emoji: "🎁", title: "Nagrody", tint: .orange) {
+                    HapticManager.impact(.light)
+                    game.showRewards = true
+                }
             }
         }
     }
 
-    private func actionChip(emoji: String, title: String, tint: Color, disabled: Bool,
+    private func actionChip(emoji: String, title: String, tint: Color,
                             action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack(spacing: 6) {
                 Text(emoji).font(.title3)
                 Text(title)
-                    .font(.footnote.weight(.semibold))
-                    .foregroundColor(.primary)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Color.primary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
                     .monospacedDigit()
             }
-            .frame(maxWidth: .infinity, minHeight: 44)
-            .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(tint.opacity(disabled ? 0.05 : 0.12)))
-            .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .strokeBorder(tint.opacity(disabled ? 0.1 : 0.25), lineWidth: 1))
-            .opacity(disabled ? 0.6 : 1)
+            .frame(maxWidth: .infinity, minHeight: 48)
+            .background(FMNotchedRect(notch: 3).fill(tint.opacity(0.15)))
+            .overlay(FMNotchedRect(notch: 3).stroke(tint.opacity(0.7), lineWidth: 2))
+            .contentShape(Rectangle())
         }
         .buttonStyle(PressableStyle())
-        .disabled(disabled)
+        .accessibilityLabel(title)
     }
 
     // MARK: - Active Boosts

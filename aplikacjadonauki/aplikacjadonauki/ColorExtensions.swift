@@ -4,7 +4,6 @@ import SwiftUI
 import UserNotifications
 
 extension Color {
-    /// Appkowe kolory po nazwie (Achievement.color, TaskCategory.colorName)
     static func appColor(named name: String) -> Color {
         switch name {
         case "red":     return .red
@@ -23,7 +22,6 @@ extension Color {
         }
     }
 
-    /// Inicjalizator z hex
     init?(hex: String) {
         let hex = hex.trimmingCharacters(in: .whitespacesAndNewlines)
         let scanner = Scanner(string: hex)
@@ -47,7 +45,6 @@ extension TaskFrequency {
     }
 }
 
-// NOWE – dla WeeklyChallengeCardView
 extension TaskCategory {
     var swiftUIColor: Color {
         Color.appColor(named: colorName)
@@ -81,7 +78,7 @@ struct GameHUD: View {
                     .rotationEffect(.degrees(-90))
                     .animation(.spring(response: 0.6, dampingFraction: 0.8), value: vm.levelProgress)
                 Text("\(vm.level)")
-                    .font(.system(size: 15, weight: .black, design: .rounded))
+                    .font(.system(.footnote, design: .rounded).weight(.black))
                     .contentTransition(.numericText())
             }
             .frame(width: 40, height: 40)
@@ -90,7 +87,7 @@ struct GameHUD: View {
                 hudBar(value: Double(vm.playerHP) / 100,
                        color: vm.playerHP < 30 ? .red : .green,
                        icon: "heart.fill",
-                       text: "\(vm.playerHP)")
+                       text: vm.playerHP < 30 ? "⚠︎ \(vm.playerHP)" : "\(vm.playerHP)")
                 hudBar(value: vm.isMasterLevel ? 1 : vm.levelProgress,
                        color: .blue,
                        icon: "bolt.fill",
@@ -102,6 +99,11 @@ struct GameHUD: View {
             hudChip(icon: "🔥", text: "\(vm.streak)", color: .orange)
                 .animation(.snappy, value: vm.streak)
         }
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+        .fmDamage(on: vm.playerHP)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Status bohatera")
+        .accessibilityValue("Poziom \(vm.level), życie \(vm.playerHP) na 100, złoto \(vm.gold), seria \(vm.streak)")
         .frame(maxWidth: 720)
         .padding(.horizontal, 14)
         .padding(.vertical, 8)
@@ -116,19 +118,20 @@ struct GameHUD: View {
                 .frame(width: 16)
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
-                    Capsule().fill(Color(.systemFill))
+                    Capsule().fill(FMColor.track)
                     Capsule()
                         .fill(color.gradient)
                         .frame(width: geo.size.width * CGFloat(max(0, min(1, value))))
                         .animation(.spring(response: 0.5), value: value)
                 }
             }
-            .frame(height: 8)
+            .frame(height: 10)
             Text(text)
-                .font(.system(size: 11, weight: .bold))
+                .font(.caption.weight(.bold))
                 .monospacedDigit()
-                .foregroundStyle(.secondary)
-                .frame(width: 52, alignment: .trailing)
+                .foregroundStyle(Color.primary)
+                .fixedSize()
+                .frame(minWidth: 52, alignment: .trailing)
         }
     }
 
@@ -136,7 +139,7 @@ struct GameHUD: View {
         HStack(spacing: 4) {
             PixelIconView(kind: icon == "🪙" ? .coin : .flame, size: 16)
             Text(text)
-                .font(.system(size: 13, weight: .heavy, design: .rounded))
+                .font(.system(.footnote, design: .rounded).weight(.heavy))
                 .contentTransition(.numericText())
         }
         .padding(.horizontal, 9)
@@ -238,7 +241,6 @@ struct TitleScreenView: View {
     }
 }
 
-// MARK: - Tryb spokojny (wyłącza pętlące się animacje tła i maskotki)
 enum Calm {
     static let key = "ui.calm"
     static var isOn: Bool { UserDefaults.standard.object(forKey: key) as? Bool ?? true }
@@ -351,20 +353,26 @@ struct GainPop: Identifiable {
 private struct GainPopLabel: View {
     let pop: GainPop
     @State private var up = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     var body: some View {
         Text(pop.text)
             .font(.headline.weight(.heavy))
             .foregroundStyle(Color.white)
             .padding(.horizontal, 14)
             .padding(.vertical, 8)
-            .background(Capsule().fill(pop.color.gradient))
-            .shadow(color: pop.color.opacity(0.45), radius: 8, x: 0, y: 4)
-            .scaleEffect(up ? 1.1 : 0.8)
-            .offset(x: pop.dx, y: up ? -120 : 0)
-            .opacity(up ? 0 : 1)
-            .onAppear {
-                withAnimation(.easeOut(duration: 1.3)) { up = true }
+            .background {
+                ZStack {
+                    FMNotchedRect(notch: 3).fill(pop.color)
+                    FMNotchedRect(notch: 3).fill(Color.black.opacity(0.3))
+                }
             }
+            .overlay(FMNotchedRect(notch: 3).stroke(Color.white.opacity(0.6), lineWidth: 1.5))
+            .scaleEffect(up ? 1.1 : 0.7)
+            .offset(x: pop.dx, y: up ? (reduceMotion ? -40 : -120) : 0)
+            .opacity(up ? 0 : 1)
+            .onAppear { withAnimation(.easeOut(duration: 1.3)) { up = true } }
+            .accessibilityHidden(true)
     }
 }
 
@@ -391,6 +399,7 @@ struct GainPopOverlay: View {
     private func add(_ text: String, _ color: Color, _ dx: CGFloat) {
         let pop = GainPop(text: text, color: color, dx: dx)
         pops.append(pop)
+        AccessibilityNotification.Announcement(text.replacingOccurrences(of: "🪙", with: "złota")).post()
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.6) {
             pops.removeAll { $0.id == pop.id }
         }
