@@ -5,9 +5,9 @@ struct AchievementsView: View {
     @Environment(\.dismiss) var dismiss
 
     enum Filter: String, CaseIterable {
-        case all      = "Wszystkie"
+        case all = "Wszystkie"
         case unlocked = "Zdobyte"
-        case locked   = "Do zdobycia"
+        case locked = "Do zdobycia"
     }
 
     @State private var filter: Filter = .all
@@ -15,16 +15,14 @@ struct AchievementsView: View {
     private var unlockedCount: Int { vm.achievements.filter { $0.isUnlocked }.count }
     private var totalCount: Int { max(vm.achievements.count, 1) }
     private var progress: Double { Double(unlockedCount) / Double(totalCount) }
-    private var earnedXP: Int {
-        vm.achievements.filter { $0.isUnlocked }.reduce(0) { $0 + $1.xpReward }
-    }
+    private var earnedXP: Int { vm.achievements.filter { $0.isUnlocked }.reduce(0) { $0 + $1.xpReward } }
 
     private var shown: [Achievement] {
         let base: [Achievement]
         switch filter {
-        case .all:      base = vm.achievements
+        case .all: base = vm.achievements
         case .unlocked: base = vm.achievements.filter { $0.isUnlocked }
-        case .locked:   base = vm.achievements.filter { !$0.isUnlocked }
+        case .locked: base = vm.achievements.filter { !$0.isUnlocked }
         }
         return base.sorted { a, b in
             if a.isUnlocked != b.isUnlocked { return a.isUnlocked }
@@ -39,21 +37,21 @@ struct AchievementsView: View {
                     summaryCard
 
                     Picker("Filtr", selection: $filter.animation(.snappy)) {
-                        ForEach(Filter.allCases, id: \.self) { f in
-                            Text(f.rawValue).tag(f)
-                        }
+                        ForEach(Filter.allCases, id: \.self) { f in Text(f.rawValue).tag(f) }
                     }
                     .pickerStyle(.segmented)
                     .padding(.horizontal)
 
                     if shown.isEmpty {
-                        Text(filter == .unlocked ? "Jeszcze nic nie zdobyłeś, ale to dopiero początek! 💪" : "Masz wszystko, jesteś legendą! 🏆")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                            .multilineTextAlignment(.center)
-                            .padding(30)
+                        FMStateView(
+                            kind: filter == .locked ? .success : .empty,
+                            title: filter == .unlocked ? "Pierwsze trofeum przed Tobą" : "Wszystko odblokowane",
+                            message: filter == .unlocked ? "Ukończ pierwsze zadanie, aby zdobyć osiągnięcie." : "Masz wszystkie osiągnięcia. Legenda!" ,
+                            accent: .purple
+                        )
+                        .padding(.horizontal)
                     } else {
-                        LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 156), spacing: FMSpacing.sm)], spacing: FMSpacing.sm) {
                             ForEach(shown) { achievement in
                                 AchievementCell(achievement: achievement)
                             }
@@ -69,139 +67,94 @@ struct AchievementsView: View {
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Zamknij") { dismiss() }
-                        .fontWeight(.semibold)
+                    Button("Zamknij") { dismiss() }.fontWeight(.semibold)
                 }
             }
         }
     }
 
-    // MARK: - Podsumowanie
     private var summaryCard: some View {
         HStack(spacing: 20) {
             ZStack {
-                Circle()
-                    .stroke(Color.purple.opacity(0.15), lineWidth: 12)
+                Circle().stroke(Color.purple.opacity(0.15), lineWidth: 12)
                 Circle()
                     .trim(from: 0, to: progress)
-                    .stroke(
-                        LinearGradient(colors: [.purple, .pink],
-                                       startPoint: .topLeading, endPoint: .bottomTrailing),
-                        style: StrokeStyle(lineWidth: 12, lineCap: .round)
-                    )
+                    .stroke(LinearGradient(colors: [.purple, .pink], startPoint: .topLeading, endPoint: .bottomTrailing), style: StrokeStyle(lineWidth: 12, lineCap: .round))
                     .rotationEffect(.degrees(-90))
                     .animation(.spring(response: 0.6, dampingFraction: 0.8), value: progress)
                 VStack(spacing: 0) {
-                    Text("\(Int(progress * 100))%")
-                        .font(.title2.weight(.heavy))
-                        .contentTransition(.numericText())
-                    Text("ukończone")
-                        .font(.caption2.weight(.medium))
-                        .foregroundStyle(.secondary)
+                    Text("\(Int(progress * 100))%").font(.title2.weight(.heavy)).contentTransition(.numericText())
+                    Text("ukończone").font(.caption2.weight(.medium)).foregroundStyle(.secondary)
                 }
             }
             .frame(width: 100, height: 100)
 
             VStack(alignment: .leading, spacing: 8) {
-                Text("\(unlockedCount) z \(vm.achievements.count)")
-                    .font(.title3.weight(.bold))
-                Text("odblokowanych osiągnięć")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                Text("\(unlockedCount) z \(vm.achievements.count)").font(.title3.weight(.bold))
+                Text("odblokowanych osiągnięć").font(.subheadline).foregroundStyle(.secondary)
                 Label("+\(earnedXP) XP zdobyte", systemImage: "bolt.fill")
-                    .font(.caption.weight(.bold))
-                    .foregroundColor(.blue)
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 4)
+                    .font(.caption.weight(.bold)).foregroundColor(.blue)
+                    .padding(.horizontal, 10).padding(.vertical, 4)
                     .background(Capsule().fill(Color.blue.opacity(0.12)))
             }
             Spacer(minLength: 0)
         }
-        .card(accent: .purple, padding: 18)
+        .fmCard(accent: .purple, padding: 18)
         .padding(.horizontal)
     }
 }
 
-// MARK: - Kafelek osiągnięcia
 struct AchievementCell: View {
     let achievement: Achievement
-
     private var tint: Color { achievement.swiftUIColor }
 
     var body: some View {
-        VStack(spacing: 10) {
-            ZStack {
-                if achievement.isUnlocked {
-                    Circle()
-                        .fill(tint.opacity(0.35))
-                        .frame(width: 64, height: 64)
-                        .blur(radius: 10)
-                }
-                Circle()
-                    .fill(achievement.isUnlocked
-                          ? AnyShapeStyle(LinearGradient(colors: [tint, tint.opacity(0.6)],
-                                                         startPoint: .topLeading, endPoint: .bottomTrailing))
-                          : AnyShapeStyle(Color(.systemFill)))
-                    .frame(width: 60, height: 60)
-                Image(systemName: achievement.icon)
-                    .font(.title2)
-                    .foregroundStyle(achievement.isUnlocked ? Color.white : Color.secondary)
-                if !achievement.isUnlocked {
-                    Image(systemName: "lock.fill")
-                        .font(.caption2.weight(.bold))
-                        .foregroundStyle(Color.white)
-                        .padding(5)
-                        .background(Circle().fill(Color.gray))
-                        .offset(x: 22, y: 22)
-                }
-            }
-            .frame(height: 66)
+        VStack(spacing: FMSpacing.sm) {
+            FMAchievementMedallion(unlocked: achievement.isUnlocked, tint: tint, icon: achievement.icon)
 
             VStack(spacing: 4) {
                 Text(achievement.title)
-                    .font(.subheadline.weight(.bold))
-                    .foregroundColor(achievement.isUnlocked ? .primary : .secondary)
+                    .font(FMFont.cardTitle())
+                    .foregroundStyle(achievement.isUnlocked ? FMTheme.primaryText : FMTheme.secondaryText)
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
+
                 Text(achievement.description)
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .font(FMFont.caption())
+                    .foregroundStyle(FMTheme.secondaryText)
                     .multilineTextAlignment(.center)
-                    .lineLimit(3)
+                    .lineLimit(4)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
             Spacer(minLength: 0)
 
             if achievement.isUnlocked {
-                VStack(spacing: 2) {
-                    Text("+\(achievement.xpReward) XP")
-                        .font(.caption.weight(.heavy))
-                        .foregroundColor(tint)
+                VStack(spacing: 3) {
+                    Label("+\(achievement.xpReward) XP", systemImage: "bolt.fill")
+                        .font(FMFont.captionStrong())
+                        .foregroundStyle(tint)
                     if let date = achievement.unlockedDate {
                         Text(date.formatted(date: .abbreviated, time: .omitted))
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .font(FMFont.caption())
+                            .foregroundStyle(FMTheme.secondaryText)
                     }
                 }
             } else {
-                Text("Nagroda: +\(achievement.xpReward) XP")
-                    .font(.caption2.weight(.semibold))
-                    .foregroundStyle(.tertiary)
+                Label("Zablokowane", systemImage: "lock.fill")
+                    .font(FMFont.captionStrong())
+                    .foregroundStyle(FMTheme.secondaryText)
             }
         }
-        .padding(14)
-        .frame(maxWidth: .infinity, minHeight: 200)
-        .background(
-            RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .fill(Color(.secondarySystemGroupedBackground))
-                .shadow(color: achievement.isUnlocked ? tint.opacity(0.16) : Color.black.opacity(0.04),
-                        radius: 8, x: 0, y: 3)
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .strokeBorder(achievement.isUnlocked ? tint.opacity(0.35) : Color.gray.opacity(0.12), lineWidth: 1)
-        )
-        .opacity(achievement.isUnlocked ? 1 : 0.75)
+        .padding(FMSpacing.md)
+        .frame(maxWidth: .infinity, minHeight: 190)
+        .background { RoundedRectangle(cornerRadius: FMRadius.large, style: .continuous).fill(FMTheme.surface) }
+        .overlay {
+            RoundedRectangle(cornerRadius: FMRadius.large, style: .continuous)
+                .strokeBorder(achievement.isUnlocked ? tint.opacity(0.38) : FMTheme.hairline, lineWidth: achievement.isUnlocked ? 1.5 : 1)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(achievement.title)
+        .accessibilityValue(achievement.isUnlocked ? "Odblokowane, nagroda \(achievement.xpReward) XP" : "Zablokowane. \(achievement.description)")
     }
 }

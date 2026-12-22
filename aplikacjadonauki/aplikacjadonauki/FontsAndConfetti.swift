@@ -3,7 +3,6 @@ import Combine
 import SwiftUI
 import UserNotifications
 
-// MARK: - Czcionka w motywie Fantasy
 enum FantasyFont: String, CaseIterable, Identifiable {
     case standard, serif, rounded, mono
     var id: String { rawValue }
@@ -50,6 +49,7 @@ struct FantasyFontSection: View {
 struct ConfettiBurst: View {
     let trigger: Int
     @State private var phase = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private struct Piece {
         let angle: Double
@@ -83,6 +83,8 @@ struct ConfettiBurst: View {
         }
         .allowsHitTesting(false)
         .onChange(of: trigger) { _, _ in
+            guard !reduceMotion else { return }
+
             var t = Transaction()
             t.disablesAnimations = true
             withTransaction(t) { phase = 1 }
