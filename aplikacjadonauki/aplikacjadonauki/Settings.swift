@@ -10,15 +10,15 @@ struct SettingsView: View {
 
     let availableColors: [(name: String, color: Color)] = [
         ("Niebieski",    .blue),
-        ("Fioletowy",    .purple),
-        ("Różowy",       .pink),
-        ("Czerwony",     .red),
+        ("Fioletowy",   .purple),
+        ("Różowy",      .pink),
+        ("Czerwony",    .red),
         ("Pomarańczowy", .orange),
-        ("Żółty",        .yellow),
-        ("Zielony",      .green),
-        ("Miętowy",      .mint),
-        ("Turkusowy",    .teal),
-        ("Indygo",       .indigo)
+        ("Żółty",       .yellow),
+        ("Zielony",     .green),
+        ("Miętowy",     .mint),
+        ("Turkusowy",   .teal),
+        ("Indygo",      .indigo)
     ]
 
     var body: some View {
@@ -106,7 +106,7 @@ struct SettingsView: View {
                     HStack {
                         Label("Wersja", systemImage: "info.circle.fill")
                         Spacer()
-                        Text("1.0.0")
+                        Text(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0")
                             .foregroundStyle(.secondary)
                     }
                 }
