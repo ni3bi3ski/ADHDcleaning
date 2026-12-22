@@ -8,67 +8,39 @@ struct TaskRowView: View {
     let difficulty: TaskDifficulty
     let onToggle: () -> Void
 
-    private var tint: Color { category.swiftUIColor }
+    @Environment(\.dynamicTypeSize) private var typeSize
 
-    private var rarity: (name: String, color: Color, icon: String) {
-        switch difficulty {
-        case .easy:   return ("Zwykłe", .green, "circle.fill")
-        case .medium: return ("Rzadkie", .blue, "diamond.fill")
-        case .hard:   return ("Epickie", .purple, "star.fill")
-        }
-    }
+    private var tint: Color { category.swiftUIColor }
+    private var rarity: FMRarity { FMRarity(difficulty) }
 
     var body: some View {
         Button {
             if !isDone { SoundManager.shared.playCoin() }
             onToggle()
         } label: {
-            HStack(spacing: 14) {
+            HStack(spacing: FMSpace.m) {
                 checkbox
 
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: FMSpace.xs) {
                     Text(title)
                         .font(.body.weight(isDone ? .regular : .semibold))
-                        .strikethrough(isDone, color: .secondary)
-                        .foregroundStyle(isDone ? AnyShapeStyle(.tertiary) : AnyShapeStyle(.primary))
-                        .lineLimit(2)
+                        .strikethrough(isDone, color: FMColor.secondaryText)
+                        .foregroundStyle(isDone ? FMColor.secondaryText : Color.primary)
+                        .lineLimit(3)
                         .multilineTextAlignment(.leading)
 
-                    HStack(spacing: 6) {
-                        Image(systemName: category.icon)
-                        Text(category.rawValue)
-                        Text("·")
-                        Image(systemName: rarity.icon).foregroundStyle(rarity.color)
-                        Text(rarity.name).foregroundStyle(rarity.color)
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: FMSpace.m) { categoryLabel; FMRarityBadge(rarity: rarity) }
+                        VStack(alignment: .leading, spacing: 2) { categoryLabel; FMRarityBadge(rarity: rarity) }
                     }
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
                 }
 
-                Spacer(minLength: 8)
-
-                if isDone {
-                    Image(systemName: "checkmark.seal.fill")
-                        .font(.title3)
-                        .foregroundStyle(Color.green.opacity(0.55))
-                } else {
-                    Text("+\(exp) XP")
-                        .font(.caption.weight(.bold))
-                        .foregroundStyle(Color.white)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 5)
-                        .background(
-                            Capsule().fill(
-                                LinearGradient(colors: [rarity.color, rarity.color.opacity(0.7)],
-                                               startPoint: .leading, endPoint: .trailing)
-                            )
-                        )
-                }
+                Spacer(minLength: FMSpace.s)
+                trailing
             }
-            .padding(.leading, 20)
-            .padding(.trailing, 14)
-            .padding(.vertical, 12)
-            .frame(minHeight: 66)
+            .padding(.horizontal, FMSpace.m)
+            .padding(.vertical, FMSpace.m)
+            .frame(minHeight: 64)
             .background { rowBackground }
             .contentShape(Rectangle())
         }
@@ -76,39 +48,72 @@ struct TaskRowView: View {
         .sensoryFeedback(isDone ? SensoryFeedback.success : SensoryFeedback.impact(weight: .light),
                          trigger: isDone)
         .animation(.snappy, value: isDone)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(title)
+        .accessibilityValue("\(isDone ? "Zrobione" : "Do zrobienia"), \(exp) XP, \(rarity.title), \(category.rawValue)")
+        .accessibilityHint(isDone ? "Dotknij dwa razy, aby cofnąć" : "Dotknij dwa razy, aby oznaczyć jako zrobione")
+        .accessibilityAddTraits(.isButton)
+    }
+
+    private var categoryLabel: some View {
+        Label {
+            Text(category.rawValue)
+        } icon: {
+            Image(systemName: category.icon)
+        }
+        .font(.footnote)
+        .foregroundStyle(FMColor.secondaryText)
+    }
+
+    @ViewBuilder private var trailing: some View {
+        if isDone {
+            Label("Zrobione", systemImage: "checkmark.seal.fill")
+                .labelStyle(DoneLabelStyle(iconOnly: typeSize.isAccessibilitySize))
+        } else {
+            Text("+\(exp) XP")
+                .font(.footnote.weight(.bold))
+                .foregroundStyle(Color.primary)
+                .padding(.horizontal, FMSpace.m)
+                .frame(minHeight: 32)
+                .background(FMNotchedRect(notch: 3).fill(rarity.tint.opacity(0.22)))
+                .overlay(FMNotchedRect(notch: 3).stroke(rarity.tint, lineWidth: 2))
+        }
     }
 
     private var checkbox: some View {
         ZStack {
-            Circle()
-                .strokeBorder(isDone ? Color.green : tint.opacity(0.55), lineWidth: 2.5)
-                .frame(width: 30, height: 30)
+            FMNotchedRect(notch: 4).fill(isDone ? FMColor.success : Color.clear)
+            FMNotchedRect(notch: 4).stroke(isDone ? FMColor.success : tint, lineWidth: 3)
             if isDone {
-                Circle()
-                    .fill(Color.green)
-                    .frame(width: 30, height: 30)
                 Image(systemName: "checkmark")
-                    .font(.system(size: 14, weight: .heavy))
+                    .font(.system(size: 18, weight: .heavy))
                     .foregroundStyle(Color.white)
                     .symbolEffect(.bounce, value: isDone)
             }
         }
+        .frame(width: 32, height: 32)
+        .frame(width: 44, height: 44)
     }
 
     private var rowBackground: some View {
-        RoundedRectangle(cornerRadius: 14, style: .continuous)
-            .fill(isDone ? Color.green.opacity(0.07) : Color(.secondarySystemGroupedBackground))
-            .overlay(alignment: .leading) {
-                Capsule()
-                    .fill(isDone ? Color.green.opacity(0.5) : rarity.color)
-                    .frame(width: 4)
-                    .padding(.vertical, 12)
-                    .padding(.leading, 6)
-            }
-            .overlay(
-                RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    .strokeBorder(rarity.color.opacity(isDone ? 0 : (difficulty == .hard ? 0.55 : 0.2)), lineWidth: difficulty == .hard ? 1.5 : 1)
-            )
-            .shadow(color: isDone ? Color.clear : (difficulty == .hard ? Color.purple.opacity(0.28) : Color.black.opacity(0.06)), radius: difficulty == .hard ? 12 : 8, x: 0, y: 3)
+        ZStack {
+            if !isDone { FMNotchedRect(notch: 4).fill(Color.black.opacity(0.2)).offset(y: 3) }
+            FMNotchedRect(notch: 4).fill(isDone ? FMColor.doneSurface : FMColor.surface)
+            FMNotchedRect(notch: 4).stroke(
+                isDone ? FMColor.success.opacity(0.6) : rarity.tint.opacity(rarity == .epic ? 1 : 0.65),
+                lineWidth: rarity == .epic ? 3 : 2)
+        }
+    }
+}
+
+private struct DoneLabelStyle: LabelStyle {
+    let iconOnly: Bool
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: 4) {
+            configuration.icon
+            if !iconOnly { configuration.title }
+        }
+        .font(.footnote.weight(.semibold))
+        .foregroundStyle(FMColor.success)
     }
 }

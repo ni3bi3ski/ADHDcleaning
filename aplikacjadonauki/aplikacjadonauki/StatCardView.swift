@@ -6,17 +6,26 @@ struct StatCardView: View {
     let color: Color
 
     var body: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: FMSpace.s) {
+            Rectangle().fill(color).frame(height: 4)
             Text(title)
                 .font(.subheadline)
-                .foregroundColor(.secondary)
+                .foregroundStyle(FMColor.secondaryText)
+                .multilineTextAlignment(.center)
             Text(value)
-                .font(.title).bold()
-                .foregroundColor(color)
+                .font(FMFont.number)
+                .foregroundStyle(.primary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
         }
         .frame(maxWidth: .infinity)
-        .padding()
-        .background(.regularMaterial)
-        .cornerRadius(16)
+        .fmPanel(accent: color, padding: FMSpace.m)
+        .accessibilityElement(children: .combine)
     }
+}
+
+#Preview {
+    HStack { StatCardView(title: "Zadania", value: "128", color: .blue)
+             StatCardView(title: "Seria", value: "7", color: .orange) }
+        .padding()
 }
