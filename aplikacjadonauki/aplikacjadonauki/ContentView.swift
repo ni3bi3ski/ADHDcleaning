@@ -73,7 +73,7 @@ struct ContentView: View {
         .modifier(GameLayer(vm: vm, selectedTab: $selectedTab, showTitle: showTitle))
         .overlay {
             if showTitle {
-                TitleScreenView(
+                TitleScreenV2(
                     name: vm.profile.name,
                     level: vm.level,
                     streak: vm.streak,
@@ -306,7 +306,15 @@ private struct HomeTab: View {
                         Text(mood.rawEmoji)
                             .font(.largeTitle)
                             .frame(width: 56, height: 56)
-                            .background(Circle().fill(vm.currentMood == mood ? accentColor.opacity(0.2) : Color.clear))
+                            .background {
+                                if vm.currentMood == mood {
+                                    Image("kenneyButtonSquare")
+                                        .resizable()
+                                        .scaledToFit()
+                                        .colorMultiply(accentColor)
+                                        .opacity(0.85)
+                                }
+                            }
                     }
                     .buttonStyle(PressableStyle())
                     .accessibilityLabel(mood.rawValue)
@@ -314,6 +322,8 @@ private struct HomeTab: View {
             }
         }
         .padding(20)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(KenneyBackground(accent: accentColor))
         .presentationDetents([.height(190)])
     }
 
@@ -332,7 +342,7 @@ private struct HomeTab: View {
     }
 
     private var avatarCard: some View {
-        let shape = RoundedRectangle(cornerRadius: 22, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
         return ZStack(alignment: .bottom) {
             LinearGradient(
                 colors: [Color(red: 0.32, green: 0.52, blue: 0.85),
@@ -375,7 +385,7 @@ private struct HomeTab: View {
         }
         .frame(height: 200)
         .clipShape(shape)
-        .overlay(shape.strokeBorder(accentColor.opacity(0.3), lineWidth: 1))
+        .overlay(shape.strokeBorder(accentColor.opacity(0.22), lineWidth: 1))
         .overlay(alignment: .topTrailing) { boostChip }
     }
     // MARK: - Kolejne questy
@@ -479,9 +489,13 @@ private struct HomeTab: View {
         Button { showStatsSheet = true } label: {
             HStack(spacing: 12) {
                 ZStack {
-                    Circle().fill(Color.yellow.opacity(0.15)).frame(width: 40, height: 40)
+                    Image("kenneyButtonSquare")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 40, height: 40)
+                        .colorMultiply(.yellow)
                     Image(systemName: "plus.circle.fill")
-                        .foregroundColor(.yellow).font(.title3)
+                        .foregroundColor(.white).font(.title3)
                 }
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Masz \(vm.profile.pointsToAllocate) punkt(y) do rozdania!")
@@ -492,13 +506,7 @@ private struct HomeTab: View {
                 Spacer()
                 Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
             }
-            .padding(14)
-            .background(
-                RoundedRectangle(cornerRadius: 14)
-                    .fill(Color.yellow.opacity(0.10))
-                    .overlay(RoundedRectangle(cornerRadius: 14)
-                        .strokeBorder(Color.yellow.opacity(0.35), lineWidth: 1))
-            )
+            .kenneyCard(accent: .yellow, padding: 14)
         }
         .buttonStyle(PressableStyle())
     }
