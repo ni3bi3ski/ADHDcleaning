@@ -40,6 +40,7 @@ struct ShopView: View {
                         }
                     }
                     goldCard
+                    if !PurchaseManager.shared.isFullUnlocked { premiumBanner }
                     categoryFilter
                     ForEach(groupedItems, id: \.0.rawValue) { group in
                         shopSection(category: group.0, items: group.1)
@@ -194,6 +195,33 @@ struct ShopView: View {
             }
         }
         .kenneyCard(accent: .orange)
+        .padding(.horizontal)
+    }
+
+    // MARK: - Pasek premium
+    private var premiumBanner: some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: "lock.fill")
+                .font(.subheadline.weight(.bold))
+                .foregroundStyle(Color.purple)
+                .frame(width: 34, height: 34)
+                .background(Circle().fill(Color.purple.opacity(0.14)))
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Część Sklepu jest w pełnej wersji")
+                    .font(.subheadline.weight(.bold))
+                Text("Pety, umiejętności, przedmioty i ubrania mają plakietkę PREMIUM.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 8)
+            Button("Odblokuj") { showPaywall = true }
+                .font(.caption.weight(.bold))
+                .foregroundStyle(Color.white)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 7)
+                .background(Capsule().fill(Color.purple))
+        }
+        .kenneyCard(accent: .purple, padding: 12)
         .padding(.horizontal)
     }
 
