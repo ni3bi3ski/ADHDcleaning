@@ -367,6 +367,7 @@ struct PetsView: View {
 
 // MARK: - Tło sekcji profilu
 private struct ProfileSectionBackground: View {
+    (.colorScheme) private var colorScheme
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 22, style: .continuous)
@@ -378,8 +379,8 @@ private struct ProfileSectionBackground: View {
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         .overlay {
             RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .strokeBorder(Color.black.opacity(0.06), lineWidth: 1)
+                .strokeBorder(Color.primary.opacity(colorScheme == .dark ? 0.08 : 0.04), lineWidth: 1)
         }
-        .shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 3)
+        .shadow(color: KenneyTheme.shadow(for: colorScheme), radius: 8, x: 0, y: 3)
     }
 }

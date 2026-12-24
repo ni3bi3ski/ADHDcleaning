@@ -211,6 +211,7 @@ struct AchievementCell: View {
 private struct AchievementCardBackground: View {
     var isUnlocked: Bool
     var tint: Color
+    (.colorScheme) private var colorScheme
 
     var body: some View {
         ZStack {
@@ -223,7 +224,7 @@ private struct AchievementCardBackground: View {
                 .fill(isUnlocked ? tint.opacity(0.05) : Color.clear)
         }
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .shadow(color: isUnlocked ? tint.opacity(0.16) : Color.black.opacity(0.04),
+        .shadow(color: isUnlocked ? tint.opacity(0.20) : KenneyTheme.shadow(for: colorScheme),
                 radius: 8, x: 0, y: 3)
     }
 }
