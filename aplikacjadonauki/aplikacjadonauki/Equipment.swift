@@ -219,7 +219,7 @@ final class EquipmentStore: ObservableObject {
         case .hard:   chance = 0.10
         }
         if let item = rollItem(source: .hardQuest, vm: vm, chance: chance) {
-            GameStore.shared.showToast("🎒 Znalezisko: \(item.icon) \(item.name) (\(item.rarity.title))")
+            GameStore.shared.showToast("Znalezisko: \(item.icon) \(item.name) (\(item.rarity.title))")
         }
     }
 }
@@ -258,7 +258,7 @@ struct EquipmentView: View {
     private var summaryCard: some View {
         let b = store.bonuses(for: cls)
         return HStack(spacing: 16) {
-            Text("🎒").font(.largeTitle)
+            Image(systemName: "bag").font(.largeTitle)
             VStack(alignment: .leading, spacing: 2) {
                 Text("Bonusy z ekwipunku").font(.headline)
                 Text("+\(Int((b.xp * 100).rounded()))% XP · +\(Int((b.gold * 100).rounded()))% Gold")
@@ -365,14 +365,14 @@ struct EquipmentView: View {
                                 Button {
                                     store.upgrade(item, vm: vm)
                                 } label: {
-                                    Label("Ulepsz za \(cost) 🪙", systemImage: "arrow.up.circle")
+                                    Label("Ulepsz za \(cost) złota", systemImage: "arrow.up.circle")
                                 }
                                 .disabled(vm.gold < cost)
                             }
                             Button(role: .destructive) {
                                 store.sell(item, vm: vm)
                             } label: {
-                                Label("Sprzedaj za \(item.rarity.sellValue) 🪙", systemImage: "banknote")
+                                Label("Sprzedaj za \(item.rarity.sellValue) złota", systemImage: "banknote")
                             }
                         } label: {
                             Image(systemName: "ellipsis.circle")
@@ -496,9 +496,9 @@ struct EquipmentCleanupCard: View {
                         let r = store.scrapDuplicates(vm: vm)
                         guard r.count > 0 else { return }
                         HapticManager.impact(.medium)
-                        GameStore.shared.showToast("♻️ Złomowano \(r.count) duplikatów: +\(r.gold) 🪙")
+                        GameStore.shared.showToast("Złomowano \(r.count) duplikatów: +\(r.gold) złota")
                     } label: {
-                        Label("Złomuj duplikaty (\(scrap.count)) · +\(scrap.gold) 🪙", systemImage: "arrow.3.trianglepath")
+                        Label("Złomuj duplikaty (\(scrap.count)) · +\(scrap.gold) złota", systemImage: "arrow.3.trianglepath")
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .equipActionLabel("kenneyButtonGreen")
                     }

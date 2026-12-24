@@ -121,9 +121,9 @@ final class HeroMissions: ObservableObject {
                 changed = true
                 vm.gold += s.missions[i].rewardGold
                 GameStore.addXP(vm, s.missions[i].rewardXP)
-                GameStore.shared.showToast("🛡️ Misja bohatera: \(s.missions[i].title)")
+                GameStore.shared.showToast("Misja bohatera: \(s.missions[i].title)")
                 if let item = EquipmentStore.shared.rollItem(source: .heroMission, vm: vm, chance: 0.2) {
-                    GameStore.shared.showToast("🛡️ Misja ukończona! Znalezisko: \(item.icon) \(item.name)")
+                    GameStore.shared.showToast("Misja ukończona! Znalezisko: \(item.icon) \(item.name)")
                 }
             }
         }
@@ -131,7 +131,7 @@ final class HeroMissions: ObservableObject {
             s.bonusGiven = true
             changed = true
             GameStore.shared.addChest(.wooden)
-            GameStore.shared.showToast("🎁 Misje bohatera ukończone! Drewniana skrzynia")
+            GameStore.shared.showToast("Misje bohatera ukończone! Drewniana skrzynia")
         }
         if changed {
             state = s
@@ -183,7 +183,7 @@ struct HeroMissionsCard: View {
             }
             ProgressView(value: Double(p), total: Double(max(1, m.target)))
                 .tint(m.done ? Color.green : accent)
-            Text("Nagroda: \(m.rewardGold) 🪙 · \(m.rewardXP) XP")
+            Text("Nagroda: \(m.rewardGold) złota · \(m.rewardXP) XP")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
         }
