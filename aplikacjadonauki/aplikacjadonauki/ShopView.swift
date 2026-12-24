@@ -55,7 +55,7 @@ struct ShopView: View {
                     .padding(.top, 160)
             }
             .overlay(alignment: .top) { toastView }
-            .navigationTitle(isPresented ? "Sklep 🛍️" : "")
+            .navigationTitle(isPresented ? "Sklep" : "")
             .navigationBarTitleDisplayMode(.large)
             .toolbar(isPresented ? Visibility.automatic : Visibility.hidden, for: .navigationBar)
             .toolbar {
@@ -87,7 +87,7 @@ struct ShopView: View {
                 titleVisibility: .visible,
                 presenting: pending
             ) { item in
-                Button("Kup za \(item.cost) 🪙") { purchase(item) }
+                Button("Kup za \(item.cost) złota") { purchase(item) }
                 Button("Anuluj", role: .cancel) {}
             } message: { item in
                 Text(item.description)
@@ -165,7 +165,7 @@ struct ShopView: View {
                                              startPoint: .topLeading, endPoint: .bottomTrailing))
                         .frame(width: 46, height: 46)
                         .shadow(color: Color.orange.opacity(0.45), radius: 10, x: 0, y: 4)
-                    Text("🪙").font(.system(size: 22))
+                    PixelGlyphIconView(emoji: "coin", size: 22)
                 }
                 VStack(alignment: .leading, spacing: 0) {
                     Text("Twoje złoto")
@@ -186,9 +186,12 @@ struct ShopView: View {
                             .font(.caption.weight(.semibold))
                             .lineLimit(1)
                         Spacer()
-                        Text("brakuje \(goal.cost - vm.gold) 🪙")
-                            .font(.caption.weight(.bold))
-                            .foregroundStyle(Color.orange)
+                        HStack(spacing: 4) {
+                            Text("brakuje \(goal.cost - vm.gold)")
+                            PixelGlyphIconView(emoji: "coin", size: 12)
+                        }
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(Color.orange)
                     }
                     KenneyProgressBar(progress: Double(vm.gold) / Double(max(goal.cost, 1)), tint: .orange, height: 10)
                 }
@@ -357,22 +360,28 @@ private struct ShopCard: View {
                 .frame(minWidth: 78, minHeight: 36)
                 .background(Capsule().fill(Color.purple.opacity(0.12)))
         } else if locked {
-            Text("🪙 \(item.cost)")
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(.secondary)
-                .frame(minWidth: 78, minHeight: 36)
-                .background(Capsule().fill(Color(.systemFill)))
+            HStack(spacing: 4) {
+                PixelGlyphIconView(emoji: "coin", size: 12)
+                Text("\(item.cost)")
+            }
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(.secondary)
+            .frame(minWidth: 78, minHeight: 36)
+            .background(Capsule().fill(Color(.systemFill)))
         } else {
             Button(action: onTap) {
-                Text("🪙 \(item.cost)")
-                    .font(.footnote.weight(.heavy))
-                    .foregroundStyle(Color.white)
-                    .frame(minWidth: 78, minHeight: 36)
-                    .background {
-                        Image("kenneyButtonBlue")
-                            .resizable(capInsets: KenneyTheme.barCap, resizingMode: .stretch)
-                    }
-                    .clipShape(Capsule())
+                HStack(spacing: 4) {
+                    PixelGlyphIconView(emoji: "coin", size: 12)
+                    Text("\(item.cost)")
+                }
+                .font(.footnote.weight(.heavy))
+                .foregroundStyle(Color.white)
+                .frame(minWidth: 78, minHeight: 36)
+                .background {
+                    Image("kenneyButtonBlue")
+                        .resizable(capInsets: KenneyTheme.barCap, resizingMode: .stretch)
+                }
+                .clipShape(Capsule())
             }
             .buttonStyle(PressableStyle())
         }
@@ -439,7 +448,7 @@ struct AddShopItemView: View {
             Form {
                 Section("Nagroda") {
                     TextField("Nazwa nagrody", text: $title)
-                    Stepper("Koszt: \(cost) 🪙", value: $cost, in: 10...1000, step: 10)
+                    Stepper("Koszt: \(cost) złota", value: $cost, in: 10...1000, step: 10)
                 }
 
                 Section("Ikona") {
