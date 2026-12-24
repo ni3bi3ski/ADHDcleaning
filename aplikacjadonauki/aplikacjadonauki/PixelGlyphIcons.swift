@@ -146,6 +146,8 @@ enum PixelGlyphMap {
         case "target": return .target
         case "smile", "happy", "cry": return .smile
         case "sparkle", "brain", "hand", "eye", "skull", "frown", "neutral": return .sparkle
+        case "\u{1F9D9}", "\u{1F9DD}", "\u{1F9DC}", "\u{271D}\u{FE0F}", "\u{271D}": return .sparkle
+        case "\u{1F9D1}", "\u{26CF}\u{FE0F}", "\u{26CF}", "\u{1FA93}": return .smile
         case "🧹", "🧽", "🧴", "🪣", "🧺", "🛁", "🪄", "🧼": return .broom
         case "🛡️", "🛡": return .shield
         case "🗡️", "🗡", "⚔️", "⚔", "🔨", "🏹", "🪶": return .sword

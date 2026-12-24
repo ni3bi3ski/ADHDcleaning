@@ -63,7 +63,7 @@ struct PaywallView: View {
 
             Text(trial.isTrialActive
                  ? trial.trialStatusText
-                 : "Odblokuj wszystko na zawsze")
+                 : "Odblokuj wszystko na zawsze — także przedmioty powyżej 149 złota")
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -108,7 +108,7 @@ struct PaywallView: View {
                 benefitRow(icon: "bag.fill", title: "Większy Ekwipunek",
                            detail: "Plecak bez limitu i ulepszanie przedmiotów do +5")
                 benefitRow(icon: "cart.fill", title: "Pełny Sklep",
-                           detail: "Pety, umiejętności, przedmioty i ubrania bez blokady PREMIUM")
+                           detail: "Wszystko powyżej 149 złota kupisz bez blokady PREMIUM")
                 benefitRow(icon: "shield.lefthalf.filled", title: "Misje bohatera",
                            detail: "Cała zakładka: questy, klasy, rasy i skrzynie")
                 benefitRow(icon: "infinity", title: "Bez limitu pokoi",
@@ -155,7 +155,7 @@ struct PaywallView: View {
                 .background(Color.green.opacity(0.14), in: Capsule())
             } else {
                 KenneyPrimaryButton(
-                    title: isWorking ? "Chwilkę…" : "Odblokuj za \(priceText)",
+                    title: isWorking ? "Chwilkę…" : "Odblokuj wszystko za \(priceText)",
                     icon: "lock.open.fill",
                     color: .green
                 ) {
