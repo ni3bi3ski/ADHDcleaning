@@ -464,7 +464,7 @@ struct TasksTabView: View {
                             Text("Społeczne").tag(TaskCategory.social)
                             Text("Dbanie o siebie").tag(TaskCategory.selfcare)
                             Text("Praca/Nauka").tag(TaskCategory.work)
-                            Text("➕ Własne").tag(TaskCategory.custom)
+                            Text("Własne").tag(TaskCategory.custom)
                         }
                     }
 
