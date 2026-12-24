@@ -227,15 +227,15 @@ private struct HomeTab: View {
         let heroM = hero.state?.missions ?? []
         let goalsDone = daily.filter { $0.done }.count + heroM.filter { $0.done }.count
         let goalsTotal = daily.count + heroM.count
-        let moodEmoji = MoodLevel.allCases.first(where: { vm.currentMood == $0 })?.rawEmoji ?? "🙂"
+        let moodEmoji = MoodLevel.allCases.first(where: { vm.currentMood == $0 })?.rawEmoji ?? ""
         return HStack(spacing: 10) {
-            homeTile(emoji: "🍅",
+            homeTile(emoji: "",
                      title: pomodoro.running ? mmss(pomodoro.remaining) : "Pomodoro",
                      badge: nil, tint: .red) { showPomodoro = true }
-            homeTile(emoji: "🎁", title: "Nagrody",
+            homeTile(emoji: "", title: "Nagrody",
                      badge: claimables.isEmpty ? nil : "\(claimables.count)",
                      tint: .orange) { game.showRewards = true }
-            homeTile(emoji: "🎯", title: "Cele",
+            homeTile(emoji: "", title: "Cele",
                      badge: "\(goalsDone)/\(goalsTotal)", tint: .blue) { showGoals = true }
             homeTile(emoji: "mood", title: "Nastrój",
                      badge: nil, tint: .purple) { showMood = true }
@@ -418,9 +418,9 @@ private struct HomeTab: View {
     private var todayStatsRow: some View {
         let xpLeft = vm.isMasterLevel ? 0 : Int(Double(vm.xpForNextLevel) * (1 - vm.levelProgress))
         return HStack(spacing: 10) {
-            statTile(emoji: "✅", value: "\(vm.todayTasksCompleted)", label: "Zrobione dziś")
-            statTile(emoji: "📋", value: "\(vm.pendingTasks.count)", label: "Do zrobienia")
-            statTile(emoji: "⚡️", value: vm.isMasterLevel ? "MAX" : "\(xpLeft)", label: "XP do poziomu")
+            statTile(emoji: "", value: "\(vm.todayTasksCompleted)", label: "Zrobione dziś")
+            statTile(emoji: "", value: "\(vm.pendingTasks.count)", label: "Do zrobienia")
+            statTile(emoji: "", value: vm.isMasterLevel ? "MAX" : "\(xpLeft)", label: "XP do poziomu")
         }
     }
 
@@ -440,7 +440,7 @@ private struct HomeTab: View {
         .kenneyCard(accent: accentColor, padding: 10)
     }
     // MARK: - Maskotka
-    private var mascotEmoji: String { vm.profile.pets.first?.icon ?? "🧹" }
+    private var mascotEmoji: String { vm.profile.pets.first?.icon ?? "" }
 
     private var mascotMessage: String {
         if vm.playerHP <= 25 { return "Uwaga, HP na wykończeniu! Zrób coś małego" }
@@ -557,7 +557,7 @@ private struct HomeTab: View {
                 game.showRewards = true
             } label: {
                 HStack(spacing: 10) {
-                    PixelGlyphIconView(emoji: "🎁", size: 24)
+                    PixelGlyphIconView(emoji: "", size: 24)
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Do odebrania")
                             .font(.subheadline.weight(.bold))
@@ -673,13 +673,13 @@ private struct HomeTab: View {
 
     private var quickRow: some View {
         HStack(spacing: 10) {
-            actionChip(emoji: "🍅",
+            actionChip(emoji: "",
                        title: pomodoro.running ? mmss(pomodoro.remaining) : "Pomodoro",
                        tint: .red, disabled: false) {
                 HapticManager.impact(.light)
                 showPomodoro = true
             }
-            actionChip(emoji: "🎁", title: "Nagrody", tint: .orange, disabled: false) {
+            actionChip(emoji: "", title: "Nagrody", tint: .orange, disabled: false) {
                 HapticManager.impact(.light)
                 game.showRewards = true
             }
