@@ -134,6 +134,13 @@ final class AppViewModel: ObservableObject {
     var hasIronWill:    Bool { profile.skills.contains("IronWill") }
     var hasLuckyStrike: Bool { profile.skills.contains("LuckyStrike") }
 
+    // MARK: - Limity wersji darmowej
+    static let freeInventorySlots = 8
+    var inventorySlotsLimit: Int {
+        PurchaseManager.shared.isFullUnlocked ? Int.max : AppViewModel.freeInventorySlots
+    }
+    var canAddInventoryItem: Bool { profile.inventory.count < inventorySlotsLimit }
+
     // MARK: - Today Stats
     var todayTasksCompleted: Int {
         let today = Calendar.current.startOfDay(for: Date())
@@ -436,6 +443,8 @@ final class AppViewModel: ObservableObject {
             shopItems.contains { $0.id.uuidString == id && $0.isPurchased }
         }
         guard available, gold >= recipe.resultCost else { return false }
+        let producesItem = !recipe.name.contains("HP") && !recipe.name.contains("XP")
+        guard !producesItem || canAddInventoryItem else { return false }
         gold -= recipe.resultCost
         if recipe.name.contains("HP") { playerHP = 100 }
         else if recipe.name.contains("XP") { profile.activeBoosts["doubleXP"] = Date().addingTimeInterval(86400) }
@@ -556,10 +565,21 @@ final class AppViewModel: ObservableObject {
             profile.activeBoosts["doubleXP"] = Date().addingTimeInterval(7200)
             rewardDescription = "2h 2x XP boost! ⚡"
         case 96...100:
-            let item = InventoryItem(name: "Skarb \(pet.name)", icon: "gift.fill",
-                                     description: "Rzadkie znalezisko z wyprawy 🗺️")
-            profile.inventory.append(item)
-            rewardDescription = "Rzadki przedmiot: \(item.name)! 🎁"
+            if canAddInventoryItem {
+                let item = InventoryItem(name: "Skarb \(pet.name)", icon: "gift.fill",
+                                         description: "Rzadkie znalezisko z wyprawy 🗺️")
+                if canAddInventoryItem {
+                profile.inventory.append(item)
+            } else {
+                gold += 100
+                rewardDescription = "Ekwipunek pełny — +100 złota"
+            }
+                rewardDescription = "Rzadki przedmiot: \(item.name)! 🎁"
+            } else {
+                let bonus = 100
+                gold += bonus
+                rewardDescription = "Ekwipunek pełny — +\(bonus) 🪙 złota"
+            }
         default: break
         }
 
