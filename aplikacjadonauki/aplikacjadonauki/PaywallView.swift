@@ -176,6 +176,13 @@ struct PaywallView: View {
             Button("Nie teraz") { dismiss() }
                 .font(.footnote)
                 .foregroundStyle(.tertiary)
+
+            HStack(spacing: 10) {
+                Link("Regulamin", destination: URL(string: "https://jarekzurawski.pl/focusmaster-terms.html")!)
+                Text("·").foregroundStyle(.secondary)
+                Link("Prywatność", destination: URL(string: "https://jarekzurawski.pl/focusmaster-privacy.html")!)
+            }
+            .font(.caption)
         }
     }
 
