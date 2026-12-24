@@ -48,7 +48,7 @@ struct LevelUpView: View {
                 Spacer()
 
                 Button(action: onClose) {
-                    Text(isMaster ? "🏆 Odbieram tytuł!" : "Super!")
+                    Text(isMaster ? "Odbieram tytuł!" : "Super!")
                         .font(.headline.weight(.heavy))
                         .foregroundStyle(Color.black)
                         .frame(maxWidth: .infinity)
@@ -108,7 +108,9 @@ struct LevelUpView: View {
                 .frame(width: 150, height: 150)
 
             if isMaster {
-                Text("🏆").font(.system(size: 76))
+                Image(systemName: "trophy.fill")
+                    .font(.system(size: 70))
+                    .foregroundStyle(Color.white)
             } else {
                 VStack(spacing: -4) {
                     Text("LVL")

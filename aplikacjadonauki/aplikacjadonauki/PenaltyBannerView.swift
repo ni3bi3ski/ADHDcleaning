@@ -9,7 +9,7 @@ struct PenaltyBannerView: View {
                 .foregroundColor(.blue)
                 .font(.title2)
             VStack(alignment: .leading, spacing: 2) {
-                Text("Nowy dzień, nowy start 🌱")
+                Text("Nowy dzień, nowy start")
                     .font(.headline).bold()
                 Text("Wczoraj zabrakło kilku zadań (−\(hpLost) HP). Dziś możesz zacząć od najmniejszego.")
                     .font(.subheadline)

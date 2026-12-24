@@ -3,8 +3,9 @@ import SwiftUI
 struct WeeklyResetBannerView: View {
     var body: some View {
         HStack(spacing: 12) {
-            Text("🔄")
+            Image(systemName: "arrow.triangle.2.circlepath")
                 .font(.title2)
+                .foregroundColor(.white)
             VStack(alignment: .leading, spacing: 2) {
                 Text("Nowy tydzień!")
                     .font(.headline).bold()

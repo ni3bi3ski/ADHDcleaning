@@ -18,7 +18,7 @@ struct AchievementBannerView: View {
             }
 
             VStack(alignment: .leading, spacing: 2) {
-                Text("Nowe osiągnięcie! 🎉")
+                Text("Nowe osiągnięcie!")
                     .font(.caption).bold()
                     .foregroundColor(.white.opacity(0.85))
                 Text(achievement.title)
@@ -46,8 +46,9 @@ struct AchievementBannerView: View {
 struct ChallengeCompletedBannerView: View {
     var body: some View {
         HStack(spacing: 12) {
-            Text("⚡")
+            Image(systemName: "bolt.fill")
                 .font(.title2)
+                .foregroundColor(.white)
             VStack(alignment: .leading, spacing: 2) {
                 Text("Wyzwanie ukończone!")
                     .font(.headline).bold()

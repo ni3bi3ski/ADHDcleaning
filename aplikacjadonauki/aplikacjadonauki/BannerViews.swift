@@ -11,7 +11,7 @@ struct LevelUpBannerView: View {
             Image(systemName: "star.fill")
                 .foregroundColor(.yellow).font(.title2)
             VStack(alignment: .leading, spacing: 2) {
-                Text("LEVEL UP! 🎉").font(.headline).bold()
+                Text("LEVEL UP!").font(.headline).bold()
                 Text("Osiągnąłeś poziom \(level)!")
                     .font(.subheadline).foregroundStyle(.secondary)
             }
