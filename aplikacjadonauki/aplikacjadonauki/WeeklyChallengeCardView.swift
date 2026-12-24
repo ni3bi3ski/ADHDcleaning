@@ -39,7 +39,6 @@ struct WeeklyChallengeCardView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            // — Kolorowy top-strip z gradientem
             HStack(spacing: 10) {
                 ZStack {
                     Circle()
@@ -73,7 +72,7 @@ struct WeeklyChallengeCardView: View {
                             .padding(.horizontal, 9).padding(.vertical, 4)
                             .background(Capsule().fill(categoryColor.opacity(0.12)))
                         HStack(spacing: 3) {
-                            Text(difficulty.icon)
+                            PixelGlyphIconView(emoji: difficulty.icon, size: 14)
                             Text(difficulty.rawValue)
                         }
                         .font(.caption2).bold()
@@ -87,9 +86,7 @@ struct WeeklyChallengeCardView: View {
 
             Divider().padding(.horizontal, 14)
 
-            // — Nagrody + czas
             HStack(spacing: 8) {
-                // Gold reward
                 HStack(spacing: 3) {
                     Image(systemName: "dollarsign.circle.fill").font(.caption2).foregroundColor(.yellow)
                     Text("+\(challenge.bonusGold) gold").font(.caption2).bold().foregroundStyle(.secondary)
@@ -97,7 +94,6 @@ struct WeeklyChallengeCardView: View {
                 .padding(.horizontal, 8).padding(.vertical, 4)
                 .background(Capsule().fill(Color.yellow.opacity(0.10)))
 
-                // XP reward
                 HStack(spacing: 3) {
                     Image(systemName: "bolt.fill").font(.caption2).foregroundColor(categoryColor)
                     Text(bonusXPText).font(.caption2).bold().foregroundStyle(.secondary)
@@ -107,7 +103,6 @@ struct WeeklyChallengeCardView: View {
 
                 Spacer()
 
-                // Dni + czas
                 if !challenge.isCompleted {
                     HStack(spacing: 3) {
                         Image(systemName: "clock.fill").font(.caption2).foregroundColor(urgencyColor)
@@ -123,7 +118,6 @@ struct WeeklyChallengeCardView: View {
 
             Divider().padding(.horizontal, 14)
 
-            // — Progress bar
             VStack(spacing: 6) {
                 GeometryReader { geo in
                     ZStack(alignment: .leading) {
@@ -153,7 +147,7 @@ struct WeeklyChallengeCardView: View {
                             .font(.caption2).bold()
                             .foregroundColor(daysLeft <= 1 ? .red : categoryColor)
                     } else if challenge.isCompleted {
-                        Text("🎉 Cel osiągnięty!").font(.caption2).bold().foregroundColor(.green)
+                        Text("Cel osiągnięty!").font(.caption2).bold().foregroundColor(.green)
                     }
                 }
             }
