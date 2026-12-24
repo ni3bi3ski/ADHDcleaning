@@ -25,6 +25,7 @@ struct TasksTabView: View {
                 VStack(spacing: 12) {
                     questsHeader
                     progressHeader
+                    nextQuestSection
                     bannersSection
                     badDayBanner
                     seasonSection
@@ -33,7 +34,7 @@ struct TasksTabView: View {
                     taskListSection
                 }
                 .padding(.top, UIDevice.current.userInterfaceIdiom == .pad ? 8 : 64)
-                .padding(.bottom, 12)
+                .padding(.bottom, 100)
             }
             .background(AppBackground(accent: .orange))
             .overlay(alignment: .top) {
@@ -114,6 +115,30 @@ struct TasksTabView: View {
             .accessibilityLabel("Dodaj zadanie")
         }
         .padding(.horizontal, 20)
+    }
+
+    // MARK: - Zacznij od tego
+    @ViewBuilder
+    private var nextQuestSection: some View {
+        if !badDayActive, selectedFilter == nil,
+           let next = vm.tasks.first(where: { !$0.isDone && $0.frequency == .daily && $0.difficulty == .easy })
+                    ?? vm.tasks.first(where: { !$0.isDone && $0.frequency == .daily }) {
+            VStack(alignment: .leading, spacing: 8) {
+                Label("Zacznij od tego", systemImage: "sparkles")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(Color.orange)
+                    .padding(.horizontal, 4)
+                TaskRowView(
+                    title: next.title,
+                    exp: next.exp,
+                    isDone: next.isDone,
+                    category: next.category,
+                    difficulty: next.difficulty,
+                    onToggle: { vm.toggle(task: next) }
+                )
+            }
+            .padding(.horizontal)
+        }
     }
 
     // MARK: - Wydarzenie sezonowe
