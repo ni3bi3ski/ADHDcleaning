@@ -40,6 +40,7 @@ struct ShopView: View {
                         }
                     }
                     goldCard
+                    if !PurchaseManager.shared.isFullUnlocked { premiumBanner }
                     categoryFilter
                     ForEach(groupedItems, id: \.0.rawValue) { group in
                         shopSection(category: group.0, items: group.1)
@@ -106,6 +107,10 @@ struct ShopView: View {
 
     // MARK: - Akcje
     private func tap(_ item: ShopItem) {
+        if item.isPremiumOnly && !PurchaseManager.shared.isFullUnlocked {
+            showPaywall = true
+            return
+        }
         if item.isPurchased {
             if item.isReusable {
                 withAnimation(.snappy) { vm.resetShopItem(item) }
@@ -205,9 +210,9 @@ struct ShopView: View {
                 .frame(width: 34, height: 34)
                 .background(Circle().fill(Color.purple.opacity(0.14)))
             VStack(alignment: .leading, spacing: 3) {
-                Text("Część Sklepu jest w pełnej wersji")
+                Text("Kilka przedmiotów jest w pełnej wersji")
                     .font(.subheadline.weight(.bold))
-                Text("Przedmioty do 149 złota kupisz od razu. Droższe mają plakietkę PREMIUM.")
+                Text("Smocze jajo, Zlota zbroja, Krysztalowa kula i Peleryna bohatera maja plakietke PREMIUM.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -273,7 +278,8 @@ struct ShopView: View {
 
             LazyVStack(spacing: 8) {
                 ForEach(sortedForDisplay(items)) { item in
-                    ShopCard(item: item, gold: vm.gold, premiumLocked: false) { tap(item) }
+                    ShopCard(item: item, gold: vm.gold,
+                             premiumLocked: item.isPremiumOnly && !PurchaseManager.shared.isFullUnlocked) { tap(item) }
                 }
             }
             .padding(.horizontal, 16)
@@ -498,7 +504,8 @@ struct AddShopItemView: View {
 extension AppViewModel {
     func addMissingShopDefaults() {
         let have = Set(shopItems.map { $0.id })
-        let missing = ShopItem.defaults.filter { !have.contains($0.id) && $0.category != .avatar }
+        var missing = ShopItem.defaults.filter { !have.contains($0.id) && $0.category != .avatar }
+        missing += ShopItem.premiumDefaults.filter { !have.contains($0.id) }
         if !missing.isEmpty { shopItems.append(contentsOf: missing) }
     }
 }
