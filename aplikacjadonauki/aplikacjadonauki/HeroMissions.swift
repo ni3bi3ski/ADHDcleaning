@@ -79,19 +79,19 @@ final class HeroMissions: ObservableObject {
     func generate(vm: AppViewModel) -> HeroMissionState {
         var list: [HeroMission] = []
         switch vm.profile.playerClass {
-        case .warrior: list.append(make("class", "⚔️", "Wojownik: 2 questy z kuchni lub fitnessu", [.kitchen, .fitness], 2, vm: vm))
-        case .mage:    list.append(make("class", "🧙", "Mag: 2 questy fokusowe lub z pracy i nauki", [.focus, .work], 2, vm: vm))
-        case .rogue:   list.append(make("class", "🗡️", "Łotrzyk: zarób 60 złota", [.gold], 60, vm: vm))
-        case .cleric:  list.append(make("class", "✝️", "Kapłan: 2 questy zdrowotne lub z dbania o siebie", [.health, .selfcare], 2, vm: vm))
-        case .ranger:  list.append(make("class", "🏹", "Leśniczy: ukończ 3 questy", [.tasks], 3, vm: vm))
+        case .warrior: list.append(make("class", "sword", "Wojownik: 2 questy z kuchni lub fitnessu", [.kitchen, .fitness], 2, vm: vm))
+        case .mage:    list.append(make("class", "sparkle", "Mag: 2 questy fokusowe lub z pracy i nauki", [.focus, .work], 2, vm: vm))
+        case .rogue:   list.append(make("class", "coin", "Łotrzyk: zarób 60 złota", [.gold], 60, vm: vm))
+        case .cleric:  list.append(make("class", "amulet", "Kapłan: 2 questy zdrowotne lub z dbania o siebie", [.health, .selfcare], 2, vm: vm))
+        case .ranger:  list.append(make("class", "target", "Leśniczy: ukończ 3 questy", [.tasks], 3, vm: vm))
         }
         switch vm.profile.race {
-        case .human?:  list.append(make("race", "🧑", "Człowiek: ukończ 5 questów", [.tasks], 5, vm: vm, gold: 25, xp: 25))
-        case .elf?:    list.append(make("race", "🧝", "Elf: zrób 1 sesję Pomodoro", [.pomodoro], 1, vm: vm, gold: 25, xp: 25))
-        case .dwarf?:  list.append(make("race", "⛏️", "Krasnolud: 2 questy w kuchni", [.kitchen], 2, vm: vm, gold: 25, xp: 25))
-        case .orc?:    list.append(make("race", "🪓", "Ork: 2 questy fitness", [.fitness], 2, vm: vm, gold: 25, xp: 25))
-        case .triton?: list.append(make("race", "🧜", "Tryton: 2 questy w łazience", [.bathroom], 2, vm: vm, gold: 25, xp: 25))
-        case nil:      list.append(make("race", "🎯", "Ukończ 3 questy", [.tasks], 3, vm: vm))
+        case .human?:  list.append(make("race", "smile", "Człowiek: ukończ 5 questów", [.tasks], 5, vm: vm, gold: 25, xp: 25))
+        case .elf?:    list.append(make("race", "sparkle", "Elf: zrób 1 sesję Pomodoro", [.pomodoro], 1, vm: vm, gold: 25, xp: 25))
+        case .dwarf?:  list.append(make("race", "hand", "Krasnolud: 2 questy w kuchni", [.kitchen], 2, vm: vm, gold: 25, xp: 25))
+        case .orc?:    list.append(make("race", "sword", "Ork: 2 questy fitness", [.fitness], 2, vm: vm, gold: 25, xp: 25))
+        case .triton?: list.append(make("race", "heart", "Tryton: 2 questy w łazience", [.bathroom], 2, vm: vm, gold: 25, xp: 25))
+        case nil:      list.append(make("race", "target", "Ukończ 3 questy", [.tasks], 3, vm: vm))
         }
         return HeroMissionState(day: Self.today(), missions: list, bonusGiven: false)
     }

@@ -15,10 +15,10 @@ enum GeneralReminders {
     }
 
     static let items: [Item] = [
-        Item(id: "daily-tasks-adhd", title: "Codzienne zadania", icon: "☀️", defaultMinutes: 8 * 60),
-        Item(id: "game.reward", title: "Nagroda dnia", icon: "🎁", defaultMinutes: 10 * 60),
-        Item(id: "game.boss", title: "Boss tygodnia", icon: "⚔️", defaultMinutes: 17 * 60 + 30),
-        Item(id: "game.streak", title: "Ochrona serii", icon: "🔥", defaultMinutes: 20 * 60),
+        Item(id: "daily-tasks-adhd", title: "Codzienne zadania", icon: "sun.max.fill", defaultMinutes: 8 * 60),
+        Item(id: "game.reward", title: "Nagroda dnia", icon: "gift.fill", defaultMinutes: 10 * 60),
+        Item(id: "game.boss", title: "Boss tygodnia", icon: "shield.lefthalf.filled", defaultMinutes: 17 * 60 + 30),
+        Item(id: "game.streak", title: "Ochrona serii", icon: "flame.fill", defaultMinutes: 20 * 60),
     ]
 
     static func enabled(_ id: String) -> Bool {
@@ -134,7 +134,7 @@ final class ReminderStore: ObservableObject {
         center.removePendingNotificationRequests(withIdentifiers: [id])
         guard GeneralReminders.enabled(id) else { return }
         let content = UNMutableNotificationContent()
-        content.title = "Daily Tasks! 🧹"
+        content.title = "Daily Tasks!"
         content.body = "Sprawdź zadania zanim stracisz HP!"
         content.sound = .default
         var comps = DateComponents()
@@ -171,9 +171,9 @@ struct ReminderSettingsView: View {
                     if vm.tasks.isEmpty {
                         Text("Brak questów.").foregroundStyle(.secondary)
                     }
-                    reminderGroup("☀️ Dzienne", .daily)
-                    reminderGroup("📅 Tygodniowe", .weekly)
-                    reminderGroup("🗓️ Miesięczne", .monthly)
+                    reminderGroup("Dzienne", .daily)
+                    reminderGroup("Tygodniowe", .weekly)
+                    reminderGroup("Miesięczne", .monthly)
                 } header: {
                     Text("Przypomnienia o questach")
                 } footer: {
@@ -224,7 +224,10 @@ struct ReminderSettingsView: View {
                     store.applyGeneral(vm: vm)
                 }
             )) {
-                Text("\(item.icon) \(item.title)")
+                HStack(spacing: 6) {
+                    Image(systemName: item.icon)
+                    Text(item.title)
+                }
             }
             if isOn {
                 DatePicker("", selection: timeBinding(minutes: GeneralReminders.minutes(item.id)) { value in
