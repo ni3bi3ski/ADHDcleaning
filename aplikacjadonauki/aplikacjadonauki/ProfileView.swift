@@ -58,33 +58,35 @@ struct AvatarPickerView: View {
     @Environment(\.dismiss) private var dismiss
 
     private let avatars = [
-        "🧹","🧽","🧴","🪣","🧺","🛁",
-        "🦸","🦹","🧙","🧝","🧛","🤖",
-        "🐱","🐶","🦊","🐺","🦁","🐯",
-        "🌟","⚡","🔥","💎","👑","🏆",
-        "🧠","💪","🎯","⚔️","🛡️","🎮",
+        "broom", "shield", "sword", "amulet", "coin", "gift",
+        "chest", "flame", "bolt", "heart", "bag", "tomato",
+        "target", "smile", "sparkle", "brain", "hand", "eye",
+        "skull", "frown", "neutral",
     ]
+
+    private func isSelected(_ name: String) -> Bool {
+        selected == name || PixelGlyphMap.glyph(for: selected) == PixelGlyphMap.glyph(for: name)
+    }
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 5), spacing: 16) {
-                    ForEach(avatars, id: \.self) { emoji in
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 4), spacing: 16) {
+                    ForEach(avatars, id: \.self) { name in
                         Button {
-                            selected = emoji
+                            selected = name
                             dismiss()
                         } label: {
-                            Text(emoji)
-                                .font(.system(size: 40))
+                            PixelGlyphIconView(emoji: name, size: 44)
                                 .frame(width: 64, height: 64)
                                 .background(
                                     RoundedRectangle(cornerRadius: 14)
-                                        .fill(selected == emoji
+                                        .fill(isSelected(name)
                                               ? Color.blue.opacity(0.2) : Color(.systemFill))
                                 )
                                 .overlay(
                                     RoundedRectangle(cornerRadius: 14)
-                                        .strokeBorder(selected == emoji
+                                        .strokeBorder(isSelected(name)
                                                       ? Color.blue : Color.clear, lineWidth: 2)
                                 )
                         }
