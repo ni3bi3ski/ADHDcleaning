@@ -1,0 +1,7 @@
+{
+  "images" : [
+    { "idiom" : "universal", "filename" : "kenneyStar.png", "scale" : "1x" },
+    { "idiom" : "universal", "filename" : "kenneyStar@2x.png", "scale" : "2x" }
+  ],
+  "info" : { "author" : "xcode", "version" : 1 }
+}

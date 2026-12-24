@@ -18,6 +18,14 @@ struct TaskRowView: View {
         }
     }
 
+    private var starCount: Int {
+        switch difficulty {
+        case .easy:   return 1
+        case .medium: return 2
+        case .hard:   return 3
+        }
+    }
+
     var body: some View {
         Button {
             if !isDone { SoundManager.shared.playCoin() }
@@ -38,7 +46,14 @@ struct TaskRowView: View {
                         Image(systemName: category.icon)
                         Text(category.rawValue)
                         Text("·")
-                        Image(systemName: rarity.icon).foregroundStyle(rarity.color)
+                        HStack(spacing: 2) {
+                            ForEach(0..<3, id: \.self) { i in
+                                Image(i < starCount ? "kenneyStar" : "kenneyStarOutline")
+                                    .resizable()
+                                    .scaledToFit()
+                                    .frame(width: 12, height: 12)
+                            }
+                        }
                         Text(rarity.name).foregroundStyle(rarity.color)
                     }
                     .font(.caption2)

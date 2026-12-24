@@ -632,11 +632,16 @@ private struct HomeTab: View {
                     SoundManager.shared.playTick()
                     vm.toggle(task: task)
                 } label: {
-                    Image(systemName: "checkmark")
-                        .font(.title3.weight(.heavy))
-                        .foregroundColor(.white)
-                        .frame(width: 52, height: 52)
-                        .background(Circle().fill(accentColor))
+                    ZStack {
+                        Image("kenneyBtnGreen")
+                            .resizable()
+                            .scaledToFit()
+                        Image("kenneyCheck")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 22, height: 22)
+                    }
+                    .frame(width: 56, height: 56)
                 }
                 .buttonStyle(PressableStyle())
                 .accessibilityLabel("Zrobione")
