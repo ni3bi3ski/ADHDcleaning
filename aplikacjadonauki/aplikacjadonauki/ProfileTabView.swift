@@ -275,7 +275,7 @@ struct ProfileTabView: View {
     private var petsSubtitle: String {
         let pets = vm.profile.pets
         if pets.isEmpty { return "Kup pierwszego peta w Sklepie" }
-        if pets.contains(where: { $0.isOnExpedition && $0.expeditionReady }) { return "🗺️ Wyprawa wróciła, odbierz nagrodę" }
+        if pets.contains(where: { $0.isOnExpedition && $0.expeditionReady }) { return "Wyprawa wróciła, odbierz nagrodę" }
         return "\(pets.count) · karmienie i wyprawy"
     }
 
@@ -354,19 +354,19 @@ struct PetsView: View {
                         Button("Odbierz") {
                             vm.claimExpeditionReward(pet)
                             if let reward = vm.lastClaimedExpeditionReward {
-                                GameStore.shared.showToast("🐾 \(pet.name): \(reward)")
+                                GameStore.shared.showToast("\(pet.name): \(reward)")
                             }
                         }
                         .buttonStyle(.borderedProminent)
                         .tint(.green)
                     } else if let end = pet.expeditionEndTime {
-                        Text("🗺️ \(end, style: .timer)")
+                        Text("\(end, style: .timer)")
                             .font(.caption.weight(.semibold))
                             .monospacedDigit()
                             .foregroundStyle(.secondary)
                     }
                 } else {
-                    Button("Nakarm · 5 🪙") { vm.feedPet(pet) }
+                    Button("Nakarm · 5 ") { vm.feedPet(pet) }
                         .buttonStyle(.bordered)
                         .disabled(vm.gold < 5)
                     Button("Wyprawa 8h") { vm.sendPetOnExpedition(pet) }

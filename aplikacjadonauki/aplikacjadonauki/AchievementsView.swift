@@ -52,7 +52,7 @@ struct AchievementsView: View {
                                 .resizable()
                                 .scaledToFit()
                                 .frame(width: 54, height: 54)
-                            Text(filter == .unlocked ? "Jeszcze nic nie zdobyłeś, ale to dopiero początek! 💪" : "Masz wszystko, jesteś legendą! 🏆")
+                            Text(filter == .unlocked ? "Jeszcze nic nie zdobyłeś, ale to dopiero początek! " : "Masz wszystko, jesteś legendą! ")
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                                 .multilineTextAlignment(.center)

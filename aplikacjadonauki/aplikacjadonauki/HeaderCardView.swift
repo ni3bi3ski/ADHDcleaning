@@ -78,7 +78,7 @@ struct HeaderCardView: View {
                                     .fill(Color.white.opacity(0.2))
                                     .frame(width: 48, height: 48)
                                 if isMasterLevel {
-                                    Text("🏆").font(.title2)
+                                    Text("").font(.title2)
                                 } else {
                                     Text("\(level)")
                                         .font(.system(size: 22, weight: .black, design: .rounded))
@@ -133,14 +133,14 @@ struct HeaderCardView: View {
 
                 // Streak row
                 HStack(spacing: 8) {
-                    Text("🔥")
+                    Text("")
                         .font(.title3)
                     VStack(alignment: .leading, spacing: 1) {
                         Text("Seria \(streak) \(streakWord) z rzędu")
                             .font(.subheadline).bold()
                             .foregroundColor(.white)
                         if streak >= 7 {
-                            Text("Absolutny ogień! Tak trzymaj 💪")
+                            Text("Absolutny ogień! Tak trzymaj ")
                                 .font(.caption2)
                                 .foregroundColor(.white.opacity(0.75))
                         } else if streak >= 3 {
@@ -155,7 +155,7 @@ struct HeaderCardView: View {
                     }
                     Spacer()
                     if streak >= 7 {
-                        Text("🔥 W ogniu!")
+                        Text("W ogniu!")
                             .font(.caption).bold()
                             .foregroundColor(.orange)
                             .padding(.horizontal, 10).padding(.vertical, 4)
@@ -196,7 +196,7 @@ struct HeaderCardView: View {
                     .frame(height: 10)
 
                     HStack {
-                        Text(isMasterLevel ? "Poziom MAX 🎉" : "Postęp do poziomu \(level + 1)")
+                        Text(isMasterLevel ? "Poziom MAX " : "Postęp do poziomu \(level + 1)")
                             .font(.caption2)
                             .foregroundColor(.white.opacity(0.70))
                         Spacer()
