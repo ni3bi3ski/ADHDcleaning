@@ -201,7 +201,7 @@ final class PomodoroEngine: ObservableObject {
         vm.playerHP = min(100, vm.playerHP + 10)
         GameStore.shared.addChest(.silver)
         let item = EquipmentStore.shared.rollItem(source: .pomodoro, vm: vm, chance: 0.4)
-        GameStore.shared.showToast("🍅 Seria 4 sesji! Srebrna skrzynia" + (item.map { " · \($0.icon) \($0.name)" } ?? ""))
+        GameStore.shared.showToast("Seria 4 sesji! Srebrna skrzynia" + (item.map { " · \($0.icon) \($0.name)" } ?? ""))
         vm.saveToCloud()
         vm.refreshAchievements()
     }
@@ -210,7 +210,7 @@ final class PomodoroEngine: ObservableObject {
         let center = UNUserNotificationCenter.current()
         center.requestAuthorization(options: [.alert, .sound]) { _, _ in }
         let content = UNMutableNotificationContent()
-        content.title = phase == .work ? "🍅 Koniec sesji skupienia!" : "⏰ Koniec przerwy"
+        content.title = phase == .work ? "Koniec sesji skupienia!" : "Koniec przerwy"
         content.body = phase == .work ? "Świetna robota! Czas na przerwę." : "Wracamy do działania?"
         content.sound = .default
         center.removePendingNotificationRequests(withIdentifiers: ["pomodoro.end", "pomodoro.pre"])

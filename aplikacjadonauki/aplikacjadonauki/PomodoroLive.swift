@@ -13,9 +13,9 @@ enum PomodoroLive {
         let key: String
         let emoji: String
         switch phase {
-        case .work:       key = "work";  emoji = "🍅"
-        case .shortBreak: key = "short"; emoji = "☕️"
-        case .longBreak:  key = "long";  emoji = "🌴"
+        case .work:       key = "work";  emoji = ""
+        case .shortBreak: key = "short"; emoji = ""
+        case .longBreak:  key = "long";  emoji = ""
         }
 
         let boss = GameStore.shared.boss
