@@ -21,7 +21,7 @@ struct FeaturesCard: View {
             Label("Skupienie", systemImage: "timer")
                 .font(.headline)
             LazyVGrid(columns: [GridItem(.flexible())], spacing: 10) {
-                tile("🍅", pomodoro.running ? "Pomodoro \(mmss(pomodoro.remaining))" : "Pomodoro",
+                tile("", pomodoro.running ? "Pomodoro \(mmss(pomodoro.remaining))" : "Pomodoro",
                      "Skupienie z przerwami") { showPomodoro = true }
             }
         }
