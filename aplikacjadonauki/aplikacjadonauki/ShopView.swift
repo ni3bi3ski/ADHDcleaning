@@ -40,7 +40,6 @@ struct ShopView: View {
                         }
                     }
                     goldCard
-                    if !PurchaseManager.shared.isFullUnlocked { premiumBanner }
                     categoryFilter
                     ForEach(groupedItems, id: \.0.rawValue) { group in
                         shopSection(category: group.0, items: group.1)
@@ -107,10 +106,6 @@ struct ShopView: View {
 
     // MARK: - Akcje
     private func tap(_ item: ShopItem) {
-        if item.cost >= 150 && !PurchaseManager.shared.isFullUnlocked {
-            showPaywall = true
-            return
-        }
         if item.isPurchased {
             if item.isReusable {
                 withAnimation(.snappy) { vm.resetShopItem(item) }
@@ -278,8 +273,7 @@ struct ShopView: View {
 
             LazyVStack(spacing: 8) {
                 ForEach(sortedForDisplay(items)) { item in
-                    ShopCard(item: item, gold: vm.gold,
-                             premiumLocked: item.cost >= 150 && !PurchaseManager.shared.isFullUnlocked) { tap(item) }
+                    ShopCard(item: item, gold: vm.gold, premiumLocked: false) { tap(item) }
                 }
             }
             .padding(.horizontal, 16)
