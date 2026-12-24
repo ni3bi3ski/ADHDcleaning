@@ -124,11 +124,11 @@ struct GameHUD: View {
                 }
             }
             .frame(height: 8)
-            Text(text)
+            Text(verbatim: (icon == "heart.fill" ? "HP " : "XP ") + text)
                 .font(.system(size: 11, weight: .bold))
                 .monospacedDigit()
                 .foregroundStyle(.secondary)
-                .frame(width: 52, alignment: .trailing)
+                .frame(width: 76, alignment: .trailing)
         }
     }
 
