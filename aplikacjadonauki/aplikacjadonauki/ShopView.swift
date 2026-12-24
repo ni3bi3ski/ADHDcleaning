@@ -107,7 +107,7 @@ struct ShopView: View {
 
     // MARK: - Akcje
     private func tap(_ item: ShopItem) {
-        if item.category.isPremium && !PurchaseManager.shared.isFullUnlocked {
+        if item.cost >= 150 && !PurchaseManager.shared.isFullUnlocked {
             showPaywall = true
             return
         }
@@ -212,7 +212,7 @@ struct ShopView: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text("Część Sklepu jest w pełnej wersji")
                     .font(.subheadline.weight(.bold))
-                Text("Pety, umiejętności, przedmioty i ubrania mają plakietkę PREMIUM.")
+                Text("Przedmioty do 149 złota kupisz od razu. Droższe mają plakietkę PREMIUM.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -279,7 +279,7 @@ struct ShopView: View {
             LazyVStack(spacing: 8) {
                 ForEach(sortedForDisplay(items)) { item in
                     ShopCard(item: item, gold: vm.gold,
-                             premiumLocked: item.category.isPremium && !PurchaseManager.shared.isFullUnlocked) { tap(item) }
+                             premiumLocked: item.cost >= 150 && !PurchaseManager.shared.isFullUnlocked) { tap(item) }
                 }
             }
             .padding(.horizontal, 16)
