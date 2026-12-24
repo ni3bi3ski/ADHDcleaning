@@ -687,6 +687,7 @@ final class AppViewModel: ObservableObject {
 
     // MARK: - Sklep
     func buyItem(_ item: ShopItem) {
+        if item.category.isPremium && !PurchaseManager.shared.isFullUnlocked { return }
         guard gold >= item.cost,
               let idx = shopItems.firstIndex(where: { $0.id == item.id }) else { return }
         gold -= item.cost

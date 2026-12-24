@@ -10,6 +10,7 @@ struct ShopView: View {
     @State private var toast: String? = nil
     @State private var purchaseTick = 0
     @State private var didPickCategory = false
+    @State private var showPaywall = false
 
     private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
 
@@ -70,6 +71,7 @@ struct ShopView: View {
                     }
                 }
             }
+            .sheet(isPresented: $showPaywall) { PaywallView() }
             .sheet(isPresented: $showAddItem) {
                 AddShopItemView(vm: vm)
             }
@@ -104,6 +106,10 @@ struct ShopView: View {
 
     // MARK: - Akcje
     private func tap(_ item: ShopItem) {
+        if item.category.isPremium && !PurchaseManager.shared.isFullUnlocked {
+            showPaywall = true
+            return
+        }
         if item.isPurchased {
             if item.isReusable {
                 withAnimation(.snappy) { vm.resetShopItem(item) }
@@ -241,7 +247,8 @@ struct ShopView: View {
 
             LazyVStack(spacing: 8) {
                 ForEach(sortedForDisplay(items)) { item in
-                    ShopCard(item: item, gold: vm.gold) { tap(item) }
+                    ShopCard(item: item, gold: vm.gold,
+                             premiumLocked: item.category.isPremium && !PurchaseManager.shared.isFullUnlocked) { tap(item) }
                 }
             }
             .padding(.horizontal, 16)
@@ -253,6 +260,7 @@ struct ShopView: View {
 private struct ShopCard: View {
     let item: ShopItem
     let gold: Int
+    let premiumLocked: Bool
     let onTap: () -> Void
 
     private var tint: Color { item.category.swiftUIColor }
@@ -314,6 +322,12 @@ private struct ShopCard: View {
                     .background(Capsule().fill(Color.green.opacity(0.14)))
             }
             .buttonStyle(PressableStyle())
+        } else if premiumLocked {
+            Label("PREMIUM", systemImage: "lock.fill")
+                .font(.caption2.weight(.heavy))
+                .foregroundStyle(Color.purple)
+                .frame(minWidth: 78, minHeight: 36)
+                .background(Capsule().fill(Color.purple.opacity(0.12)))
         } else if locked {
             Text("🪙 \(item.cost)")
                 .font(.footnote.weight(.semibold))
@@ -346,6 +360,13 @@ extension ShopItem {
 
 // MARK: - ShopCategory helpers
 extension ShopCategory {
+    var isPremium: Bool {
+        switch self {
+        case .pet, .skill, .item, .avatar: return true
+        case .reward, .potion:             return false
+        }
+    }
+
     var icon: String {
         switch self {
         case .reward: return "gift.fill"
