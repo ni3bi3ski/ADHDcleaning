@@ -112,6 +112,7 @@ final class HeroMissions: ObservableObject {
 
     func evaluate(vm: AppViewModel) {
         guard vm.profile.characterCreated == true else { return }
+        guard PurchaseManager.shared.isFullUnlocked else { return }
         refresh(vm: vm)
         guard var s = state else { return }
         var changed = false
@@ -146,7 +147,31 @@ struct HeroMissionsCard: View {
     var accent: Color
     @ObservedObject private var hero = HeroMissions.shared
 
+    @State private var showPaywall = false
+
     var body: some View {
+        Group {
+            if PurchaseManager.shared.isFullUnlocked { content } else { lockedCard }
+        }
+        .sheet(isPresented: $showPaywall) { PaywallView() }
+    }
+
+    private var lockedCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label("Misje bohatera", systemImage: "shield.lefthalf.filled")
+                .font(.headline)
+            Text("Klasy, rasy i skrzynie z nagrodami odblokujesz w pełnej wersji.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            KenneyPrimaryButton(title: "Odblokuj pełną wersję", color: .blue) {
+                showPaywall = true
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .kenneyCard(accent: accent)
+    }
+
+    private var content: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Label("Misje bohatera", systemImage: "shield.lefthalf.filled")
@@ -174,7 +199,7 @@ struct HeroMissionsCard: View {
         let p = min(hero.progress(m, vm: vm), m.target)
         return VStack(alignment: .leading, spacing: 4) {
             HStack {
-                Text(m.emoji)
+                PixelOrEmojiView(emoji: m.emoji, size: 20)
                 Text(m.title).font(.subheadline.weight(.semibold))
                 Spacer()
                 Text(m.done ? "✓" : "\(p)/\(m.target)")
