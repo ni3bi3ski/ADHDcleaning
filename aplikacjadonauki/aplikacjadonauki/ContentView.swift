@@ -182,7 +182,11 @@ private struct HomeTab: View {
                 HapticManager.impact(.light)
                 showBoosts = true
             } label: {
-                Text("⚡ \(n)")
+                HStack(spacing: 2) {
+                Image(systemName: "bolt.fill")
+                    .font(.caption2)
+                Text("\(n)")
+            }
                     .font(.caption.weight(.heavy))
                     .foregroundStyle(Color.white)
                     .padding(.horizontal, 10)
@@ -233,7 +237,7 @@ private struct HomeTab: View {
                      tint: .orange) { game.showRewards = true }
             homeTile(emoji: "🎯", title: "Cele",
                      badge: "\(goalsDone)/\(goalsTotal)", tint: .blue) { showGoals = true }
-            homeTile(emoji: moodEmoji, title: "Nastrój",
+            homeTile(emoji: "mood", title: "Nastrój",
                      badge: nil, tint: .purple) { showMood = true }
         }
     }
@@ -303,8 +307,7 @@ private struct HomeTab: View {
                         vm.logMood(mood)
                         showMood = false
                     } label: {
-                        Text(mood.rawEmoji)
-                            .font(.largeTitle)
+                        MoodIconView(mood: mood, size: 44)
                             .frame(width: 56, height: 56)
                             .background {
                                 if vm.currentMood == mood {
@@ -440,11 +443,11 @@ private struct HomeTab: View {
     private var mascotEmoji: String { vm.profile.pets.first?.icon ?? "🧹" }
 
     private var mascotMessage: String {
-        if vm.playerHP <= 25 { return "Uwaga, HP na wykończeniu! Zrób coś małego 💊" }
-        if vm.pendingTasks.isEmpty { return "Wszystko zrobione. Jesteś legendą! 🏆" }
-        if !vm.hasSpunWheelToday { return "Hej! Koło nagród czeka na Ciebie 🎡" }
-        if vm.streak >= 3 { return "Seria \(vm.streak)! Nie psuj jej 🔥" }
-        return "Jedno małe zadanie. Dasz radę! 💪"
+        if vm.playerHP <= 25 { return "Uwaga, HP na wykończeniu! Zrób coś małego" }
+        if vm.pendingTasks.isEmpty { return "Wszystko zrobione. Jesteś legendą!" }
+        if !vm.hasSpunWheelToday { return "Hej! Koło nagród czeka na Ciebie" }
+        if vm.streak >= 3 { return "Seria \(vm.streak)! Nie psuj jej" }
+        return "Jedno małe zadanie. Dasz radę!"
     }
 
     // MARK: - Hero Card (kompaktowy: poziom, imię, postęp dnia)
@@ -520,8 +523,7 @@ private struct HomeTab: View {
             ForEach(MoodLevel.allCases) { mood in
                 let selected = vm.currentMood == mood
                 Button { vm.logMood(mood) } label: {
-                    Text(mood.rawEmoji)
-                        .font(.title2)
+                    MoodIconView(mood: mood, size: 32)
                         .scaleEffect(selected ? 1.15 : 1)
                         .frame(width: 44, height: 44)
                         .background(Circle().fill(selected ? accentColor.opacity(0.2) : Color.clear))
@@ -555,7 +557,7 @@ private struct HomeTab: View {
                 game.showRewards = true
             } label: {
                 HStack(spacing: 10) {
-                    Text("🎁").font(.title2)
+                    PixelGlyphIconView(emoji: "🎁", size: 24)
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Do odebrania")
                             .font(.subheadline.weight(.bold))
@@ -606,7 +608,7 @@ private struct HomeTab: View {
                     .tint(accentColor)
                 if let boss = game.boss {
                     let pct = boss.maxHP > 0 ? Int(Double(boss.hp) / Double(boss.maxHP) * 100) : 0
-                    Text(boss.defeated ? "⚔️ Boss tygodnia pokonany" : "⚔️ \(BossCatalog.name(boss.kind)) · \(pct)% HP")
+                    Text(boss.defeated ? "Boss tygodnia pokonany" : "\(BossCatalog.name(boss.kind)) · \(pct)% HP")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
