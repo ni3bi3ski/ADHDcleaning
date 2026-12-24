@@ -244,6 +244,7 @@ struct EquipmentView: View {
                 }
                 .padding()
             }
+            .background(KenneyBackground(accent: .orange))
             .navigationTitle("Ekwipunek")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -269,8 +270,7 @@ struct EquipmentView: View {
             }
             Spacer()
         }
-        .padding(14)
-        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color(.secondarySystemGroupedBackground)))
+        .kenneyCard(accent: .orange, padding: 14)
     }
 
     private func slotRow(_ slot: EquipSlot) -> some View {
@@ -279,7 +279,14 @@ struct EquipmentView: View {
             Text(item?.icon ?? slot.icon)
                 .font(.title2)
                 .frame(width: 46, height: 46)
-                .background(Circle().fill((item?.rarity.color ?? Color.gray).opacity(0.18)))
+                .background {
+                Image("kenneyButtonSquare")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 46, height: 46)
+                    .opacity(0.90)
+                    .colorMultiply(item?.rarity.color ?? .gray)
+            }
             VStack(alignment: .leading, spacing: 2) {
                 Text(slot.title).font(.caption).foregroundStyle(.secondary)
                 if let item {
@@ -298,24 +305,39 @@ struct EquipmentView: View {
                     .controlSize(.small)
             }
         }
-        .padding(10)
-        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color(.secondarySystemGroupedBackground)))
+        .kenneyCard(accent: .orange, padding: 10)
     }
 
     private var backpack: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Plecak (\(store.owned.count))").font(.headline)
             if store.owned.isEmpty {
-                Text("Pusto. Przedmioty wypadają ze skrzyń, bossów, trudnych questów i serii Pomodoro.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                VStack(spacing: 10) {
+                    Image("kenneyCross")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 38, height: 38)
+                    Text("Pusto. Przedmioty wypadają ze skrzyń, bossów, trudnych questów i serii Pomodoro.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 18)
             }
             ForEach(store.owned.sorted { $0.rarity.rawValue > $1.rarity.rawValue }) { item in
                 HStack(spacing: 12) {
                     Text(item.icon)
                         .font(.title3)
                         .frame(width: 40, height: 40)
-                        .background(Circle().fill(item.rarity.color.opacity(0.18)))
+                        .background {
+                        Image("kenneyButtonSquare")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 40, height: 40)
+                            .opacity(0.90)
+                            .colorMultiply(item.rarity.color)
+                    }
                         .overlay(LegendaryGlow(active: item.rarity == .legendary))
                     VStack(alignment: .leading, spacing: 2) {
                         Text(item.name + (item.level > 0 ? " +\(item.level)" : "")).font(.subheadline.weight(.semibold))
@@ -351,8 +373,7 @@ struct EquipmentView: View {
                         }
                     }
                 }
-                .padding(10)
-                .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color(.secondarySystemGroupedBackground)))
+                .kenneyCard(accent: .orange, padding: 10)
             }
         }
     }
