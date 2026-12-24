@@ -282,7 +282,7 @@ extension GameStore {
     func focusChanged(_ active: Bool, vm: AppViewModel) {
         if active {
             focusStart = Date()
-            showToast("🎯 Tryb skupienia: każde 5 minut rani bossa!")
+            showToast("Tryb skupienia: każde 5 minut rani bossa!")
             return
         }
         guard let start = focusStart else { return }
@@ -302,9 +302,9 @@ enum GameNotifications {
 
     static func reschedule(vm: AppViewModel, game: GameStore) {
         let streak = vm.streak
-        var bossBody = "🎯 Misje dnia czekają. Jeden mały quest na rozgrzewkę!"
+        var bossBody = "Misje dnia czekają. Jeden mały quest na rozgrzewkę!"
         if let boss = game.boss, !boss.defeated {
-            bossBody = "⚔️ \(BossCatalog.name(boss.kind)) czeka! Zostało \(boss.hp) HP. Jeden quest to jeden cios!"
+            bossBody = "\(BossCatalog.name(boss.kind)) czeka! Zostało \(boss.hp) HP. Jeden quest to jeden cios!"
         }
         let center = UNUserNotificationCenter.current()
         center.getNotificationSettings { settings in
@@ -319,12 +319,12 @@ enum GameNotifications {
             }
             center.removePendingNotificationRequests(withIdentifiers: ids)
             schedule(center, id: "game.reward", hour: GeneralReminders.hour("game.reward"), minute: GeneralReminders.minute("game.reward"),
-                     title: "🎁 Nagroda dnia", body: "Odbierz dzienną nagrodę i skrzynię!")
+                     title: "Nagroda dnia", body: "Odbierz dzienną nagrodę i skrzynię!")
             schedule(center, id: "game.boss", hour: GeneralReminders.hour("game.boss"), minute: GeneralReminders.minute("game.boss"),
                      title: "Boss tygodnia", body: bossBody)
             if streak > 0 {
                 schedule(center, id: "game.streak", hour: GeneralReminders.hour("game.streak"), minute: GeneralReminders.minute("game.streak"),
-                         title: "🔥 Seria \(streak) tyg.", body: "Zrób jeden mały quest i nie psuj serii!")
+                         title: "Seria \(streak) tyg.", body: "Zrób jeden mały quest i nie psuj serii!")
             }
         }
     }
@@ -416,7 +416,7 @@ extension GameStore {
             state.chestGiven = true
             changed = true
             addChest(.silver)
-            showToast("🎁 Misje dnia ukończone! Srebrna skrzynia")
+            showToast("Misje dnia ukończone! Srebrna skrzynia")
             GameAudio.shared.play(.reward)
         }
         if changed {
@@ -489,10 +489,10 @@ extension GameStore {
             vm.gold += 100
             Self.addXP(vm, 100)
             GameAudio.shared.play(.levelUp)
-            showToast("🏆 \(name) pokonany! Złota skrzynia i 100 🪙" + (bossDrop.map { " · \($0.icon) \($0.name)" } ?? ""))
+            showToast("\(name) pokonany! Złota skrzynia i 100 złota" + (bossDrop.map { " · \($0.icon) \($0.name)" } ?? ""))
         } else {
             GameAudio.shared.play(.tap)
-            showToast("⚔️ \(name): -\(total)\(crit ? " KRYTYK!" : "")")
+            showToast("\(name): -\(total)\(crit ? " KRYTYK!" : "")")
         }
     }
 }
@@ -655,8 +655,8 @@ struct BossCard: View {
                     Text("\(boss.hp) / \(boss.maxHP) HP" + (team.isActive ? " · 👥 \(team.memberCount)" : ""))
                         .font(.caption.weight(.bold))
                         .foregroundStyle(.secondary)
-                    Text(boss.defeated ? "Nagroda odebrana: złota skrzynia 🎁"
-                                       : "Każdy ukończony quest zadaje obrażenia ⚔️")
+                    Text(boss.defeated ? "Nagroda odebrana: złota skrzynia"
+                                       : "Każdy ukończony quest zadaje obrażenia")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                 }

@@ -97,19 +97,19 @@ enum QuestBreakdown {
 
     static func label(_ c: TaskCategory) -> String {
         switch c {
-        case .kitchen:  return "🍴 Kuchnia"
-        case .bathroom: return "🚿 Łazienka"
-        case .living:   return "🛋 Salon"
-        case .bedroom:  return "🛏 Sypialnia"
-        case .general:  return "🏠 Ogólne"
-        case .health:   return "❤️ Zdrowie"
-        case .fitness:  return "🏃 Fitness"
-        case .focus:    return "🧠 Fokus"
-        case .finance:  return "💰 Finanse"
-        case .social:   return "💬 Społeczne"
-        case .selfcare: return "🧖 Dbanie o siebie"
-        case .work:     return "📚 Praca/Nauka"
-        case .custom:   return "➕ Własne"
+        case .kitchen:  return "Kuchnia"
+        case .bathroom: return "Łazienka"
+        case .living:   return "Salon"
+        case .bedroom:  return "Sypialnia"
+        case .general:  return "Ogólne"
+        case .health:   return "Zdrowie"
+        case .fitness:  return "Fitness"
+        case .focus:    return "Fokus"
+        case .finance:  return "Finanse"
+        case .social:   return "Społeczne"
+        case .selfcare: return "Dbanie o siebie"
+        case .work:     return "Praca/Nauka"
+        case .custom:   return "Własne"
         }
     }
 }
@@ -176,9 +176,9 @@ struct QuestBreakdownView: View {
                             }
                         }
                         Picker("Trudność", selection: $difficulty) {
-                            Text("😊 Łatwe").tag(TaskDifficulty.easy)
-                            Text("😤 Średnie").tag(TaskDifficulty.medium)
-                            Text("💀 Trudne").tag(TaskDifficulty.hard)
+                            Label("Łatwe", systemImage: "face.smiling").tag(TaskDifficulty.easy)
+                            Label("Średnie", systemImage: "flame.fill").tag(TaskDifficulty.medium)
+                            Label("Trudne", systemImage: "skull.fill").tag(TaskDifficulty.hard)
                         }
                         .pickerStyle(.segmented)
                         Picker("Częstotliwość", selection: $frequency) {
@@ -228,7 +228,7 @@ struct QuestBreakdownView: View {
         vm.tasks.append(contentsOf: created)
         OneShotTasks.register(created.map { $0.id })
         vm.saveToCloud()
-        GameStore.shared.showToast("🪄 Dodano \(created.count) małych questów")
+        GameStore.shared.showToast("Dodano \(created.count) małych questów")
         dismiss()
     }
 }
