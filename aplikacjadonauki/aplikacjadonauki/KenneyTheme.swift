@@ -6,6 +6,10 @@ enum KenneyTheme {
     static let panelPadding: CGFloat = 16
     static let panelCap = EdgeInsets(top: 18, leading: 18, bottom: 18, trailing: 18)
     static let barCap = EdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 12)
+
+    static func shadow(for scheme: ColorScheme) -> Color {
+        scheme == .dark ? Color.black.opacity(0.42) : Color.black.opacity(0.06)
+    }
 }
 
 // MARK: - Tło
@@ -57,6 +61,7 @@ private struct KenneyDotField: View {
 // MARK: - Karta
 struct KenneyPanel<Content: View>: View {
     var accent: Color = .blue
+    (.colorScheme) private var colorScheme
     @ViewBuilder var content: () -> Content
 
     var body: some View {
@@ -78,13 +83,14 @@ struct KenneyPanel<Content: View>: View {
                 RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
                     .strokeBorder(accent.opacity(0.22), lineWidth: 1)
             }
-            .shadow(color: Color.black.opacity(0.06), radius: 8, x: 0, y: 3)
+            .shadow(color: KenneyTheme.shadow(for: colorScheme), radius: 8, x: 0, y: 3)
     }
 }
 
 struct KenneyCardModifier: ViewModifier {
     var accent: Color
     var padding: CGFloat
+    (.colorScheme) private var colorScheme
 
     func body(content: Content) -> some View {
         content
@@ -105,7 +111,7 @@ struct KenneyCardModifier: ViewModifier {
                 RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
                     .strokeBorder(accent.opacity(0.22), lineWidth: 1)
             }
-            .shadow(color: Color.black.opacity(0.06), radius: 8, x: 0, y: 3)
+            .shadow(color: KenneyTheme.shadow(for: colorScheme), radius: 8, x: 0, y: 3)
     }
 }
 
