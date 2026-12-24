@@ -10,6 +10,9 @@ struct aplikacjadonaukiApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .task {
+                    PurchaseManager.shared.start()
+                }
         }
     }
 }
