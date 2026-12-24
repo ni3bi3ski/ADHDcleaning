@@ -166,7 +166,9 @@ struct TasksTabView: View {
     private var badDayBanner: some View {
         if badDayActive {
             HStack(spacing: 10) {
-                Text("🛌").font(.title2)
+                Image(systemName: "bed.double.fill")
+                    .font(.title2)
+                    .foregroundStyle(.indigo)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Zły dzień: tryb minimum")
                         .font(.subheadline).bold()
@@ -196,7 +198,7 @@ struct TasksTabView: View {
         let p     = daily.isEmpty ? 0.0 : Double(done) / Double(daily.count)
         let message: String = {
             if daily.isEmpty { return "Dodaj pierwsze zadanie" }
-            if p >= 1 { return "Wszystko zrobione! 🎉" }
+            if p >= 1 { return "Wszystko zrobione!" }
             if done == 0 { return "Zacznij od najmniejszego zadania" }
             if p >= 0.5 { return "Ponad połowa, jedziesz!" }
             return "Dobrze Ci idzie, tak trzymaj"
@@ -296,7 +298,7 @@ struct TasksTabView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: 52, height: 52)
-                    Text("Wszystko zrobione! 🎉")
+                    Text("Wszystko zrobione!")
                         .font(.title3).bold()
                     Text("Brak zadań w tej kategorii")
                         .font(.subheadline).foregroundStyle(.secondary)
@@ -420,7 +422,7 @@ struct TasksTabView: View {
                 Image(systemName: reward.icon)
                     .font(.title2).foregroundColor(.purple)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("🎉 Nagroda z koła!").font(.subheadline).bold()
+                    Text("Nagroda z koła!").font(.subheadline).bold()
                     Text(reward.rawValue).font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer()
@@ -450,27 +452,27 @@ struct TasksTabView: View {
 
                     Section("Kategoria") {
                         Picker("Kategoria", selection: $category) {
-                            Text("🍴 Kuchnia").tag(TaskCategory.kitchen)
-                            Text("🚿 Łazienka").tag(TaskCategory.bathroom)
-                            Text("🛋 Salon").tag(TaskCategory.living)
-                            Text("🛏 Sypialnia").tag(TaskCategory.bedroom)
-                            Text("🏠 Ogólne").tag(TaskCategory.general)
+                            Text("Kuchnia").tag(TaskCategory.kitchen)
+                            Text("Łazienka").tag(TaskCategory.bathroom)
+                            Text("Salon").tag(TaskCategory.living)
+                            Text("Sypialnia").tag(TaskCategory.bedroom)
+                            Text("Ogólne").tag(TaskCategory.general)
                             Label("Zdrowie", systemImage: "heart.fill").tag(TaskCategory.health)
-                            Text("🏃 Fitness").tag(TaskCategory.fitness)
-                            Text("🧠 Fokus").tag(TaskCategory.focus)
-                            Text("💰 Finanse").tag(TaskCategory.finance)
-                            Text("💬 Społeczne").tag(TaskCategory.social)
-                            Text("🧖 Dbanie o siebie").tag(TaskCategory.selfcare)
-                            Text("📚 Praca/Nauka").tag(TaskCategory.work)
+                            Text("Fitness").tag(TaskCategory.fitness)
+                            Text("Fokus").tag(TaskCategory.focus)
+                            Text("Finanse").tag(TaskCategory.finance)
+                            Text("Społeczne").tag(TaskCategory.social)
+                            Text("Dbanie o siebie").tag(TaskCategory.selfcare)
+                            Text("Praca/Nauka").tag(TaskCategory.work)
                             Text("➕ Własne").tag(TaskCategory.custom)
                         }
                     }
 
                     Section("Trudność") {
                         Picker("Trudność", selection: $difficulty) {
-                            Text("😊 Łatwe").tag(TaskDifficulty.easy)
-                            Text("😤 Średnie").tag(TaskDifficulty.medium)
-                            Text("💀 Trudne").tag(TaskDifficulty.hard)
+                            Text("Łatwe").tag(TaskDifficulty.easy)
+                            Text("Średnie").tag(TaskDifficulty.medium)
+                            Text("Trudne").tag(TaskDifficulty.hard)
                         }
                         .pickerStyle(.segmented)
                     }
@@ -572,7 +574,7 @@ struct RandomQuestView: View {
 
     var body: some View {
         VStack(spacing: 16) {
-            Text("🎲 Losuj quest")
+            Text("Losuj quest")
                 .font(.title2.weight(.heavy))
                 .padding(.top, 20)
 
@@ -621,7 +623,7 @@ struct RandomQuestView: View {
                     HapticManager.notification(true)
                     dismiss()
                 } label: {
-                    Text("Zrobione ✅")
+                    Text("Zrobione ")
                         .font(.headline)
                         .foregroundStyle(Color.white)
                         .frame(maxWidth: .infinity)
@@ -634,7 +636,7 @@ struct RandomQuestView: View {
                     .font(.subheadline.weight(.semibold))
                     .disabled(rolling)
             } else if pool.isEmpty {
-                Text("Wszystko zrobione! 🎉")
+                Text("Wszystko zrobione!")
                     .font(.headline)
                     .padding(.vertical, 30)
             } else {
@@ -783,7 +785,7 @@ struct WeeklyReportView: View {
             ScrollView {
                 VStack(spacing: 12) {
                     barChart(cur)
-                    tile("✅", "Zadania (ostatnie 7 dni)", "\(cur.tasks)", delta(cur.tasks, prev.tasks))
+                    tile("", "Zadania (ostatnie 7 dni)", "\(cur.tasks)", delta(cur.tasks, prev.tasks))
                     tile("🍅", "Sesje Pomodoro", "\(cur.pomodoro)", delta(cur.pomodoro, prev.pomodoro))
                     tile("⚡️", "XP z zadań", "\(cur.xp)", delta(cur.xp, prev.xp))
                     tile("🪙", "Złoto z zadań", "\(cur.gold)", delta(cur.gold, prev.gold))
