@@ -46,6 +46,7 @@ struct ProfileTabView: View {
     @State private var showDressingRoom = false
     @State private var showTitlePicker  = false
     @State private var showCharacterSheet = false
+    @State private var showRooms          = false
 
     private var accent: Color { settings.colorFor(settings.accentColorName) }
 
@@ -71,6 +72,7 @@ struct ProfileTabView: View {
             .sheet(isPresented: $showDressingRoom) { AvatarDressingRoomView(vm: vm) }
             .sheet(isPresented: $showTitlePicker)  { TitlePickerView(vm: vm) }
             .sheet(isPresented: $showCharacterSheet) { CharacterSheetView(vm: vm) }
+            .sheet(isPresented: $showRooms) { RoomsView(vm: vm) }
             .sensoryFeedback(.selection, trigger: vm.currentMood)
         }
     }
@@ -181,6 +183,11 @@ struct ProfileTabView: View {
                          subtitle: petsSubtitle) {
                 showPets = true
             }
+            Divider().padding(.leading, 62)
+            characterRow(icon: "house.fill", color: .green, title: "Pokoje",
+                         subtitle: roomsSubtitle) {
+                showRooms = true
+            }
         }
         .padding(.vertical, 4)
         .background { ProfileSectionBackground() }
@@ -259,6 +266,12 @@ struct ProfileTabView: View {
     }
 
     // MARK: - Pety (wiersz w sekcji Postać, szczegóły w arkuszu)
+    private var roomsSubtitle: String {
+        let rooms = vm.profile.rooms
+        if rooms.isEmpty { return "Dodaj pierwsze pomieszczenie" }
+        return vm.canAddRoom ? "\(rooms.count) pomieszczeń" : "\(rooms.count) · limit darmowej wersji"
+    }
+
     private var petsSubtitle: String {
         let pets = vm.profile.pets
         if pets.isEmpty { return "Kup pierwszego peta w Sklepie" }
@@ -382,5 +395,88 @@ private struct ProfileSectionBackground: View {
                 .strokeBorder(Color.primary.opacity(colorScheme == .dark ? 0.08 : 0.04), lineWidth: 1)
         }
         .shadow(color: KenneyTheme.shadow(for: colorScheme), radius: 8, x: 0, y: 3)
+    }
+}
+
+// MARK: - Pokoje
+struct RoomsView: View {
+    @ObservedObject var vm: AppViewModel
+    @Environment(\.dismiss) private var dismiss
+    @State private var name = ""
+    @State private var showPaywall = false
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 12) {
+                    counterCard
+                    if vm.profile.rooms.isEmpty {
+                        Text("Dodaj pomieszczenia, które sprzątasz: kuchnia, łazienka, salon.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                            .padding(20)
+                    }
+                    ForEach(vm.profile.rooms) { room in
+                        HStack(spacing: 12) {
+                            Image(systemName: room.icon)
+                                .font(.title3)
+                                .foregroundStyle(Color.green)
+                                .frame(width: 40, height: 40)
+                                .background(Circle().fill(Color.green.opacity(0.15)))
+                            Text(room.name).font(.subheadline.weight(.semibold))
+                            Spacer()
+                            Button(role: .destructive) { vm.removeRoom(room) } label: {
+                                Image(systemName: "trash")
+                            }
+                            .buttonStyle(.borderless)
+                        }
+                        .kenneyCard(accent: .green, padding: 12)
+                    }
+                    addCard
+                }
+                .padding(16)
+            }
+            .background(KenneyBackground(accent: .green))
+            .navigationTitle("Pokoje")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Gotowe") { dismiss() }.bold()
+                }
+            }
+            .sheet(isPresented: $showPaywall) { PaywallView() }
+        }
+    }
+
+    private var counterCard: some View {
+        let limit = vm.roomsLimit
+        return HStack {
+            Label("Pomieszczenia", systemImage: "house.fill").font(.headline)
+            Spacer()
+            KenneyStatusBadge(text: limit == Int.max ? "\(vm.profile.rooms.count) / bez limitu" : "\(vm.profile.rooms.count) / \(limit)",
+                              color: vm.canAddRoom ? .green : .orange)
+        }
+        .kenneyCard(accent: .green, padding: 12)
+    }
+
+    private var addCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            TextField("Nazwa pomieszczenia", text: $name)
+                .textFieldStyle(.roundedBorder)
+            if vm.canAddRoom {
+                KenneyPrimaryButton(title: "Dodaj pokój", color: .green) {
+                    if vm.addRoom(name: name) { name = "" }
+                }
+            } else {
+                Text("Osiągnięto limit 3 pokoi w wersji darmowej.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                KenneyPrimaryButton(title: "Odblokuj pełną wersję", color: .blue) {
+                    showPaywall = true
+                }
+            }
+        }
+        .kenneyCard(accent: .green, padding: 12)
     }
 }

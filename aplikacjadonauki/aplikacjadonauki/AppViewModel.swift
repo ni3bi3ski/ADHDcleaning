@@ -141,6 +141,25 @@ final class AppViewModel: ObservableObject {
     }
     var canAddInventoryItem: Bool { profile.inventory.count < inventorySlotsLimit }
 
+    static let freeRoomsLimit = 3
+    var roomsLimit: Int { PurchaseManager.shared.isFullUnlocked ? Int.max : AppViewModel.freeRoomsLimit }
+    var canAddRoom: Bool { profile.rooms.count < roomsLimit }
+
+    @discardableResult
+    func addRoom(name: String, icon: String = "house.fill") -> Bool {
+        guard canAddRoom else { return false }
+        let clean = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !clean.isEmpty else { return false }
+        profile.rooms.append(Room(name: String(clean.prefix(20)), icon: icon))
+        saveToCloud()
+        return true
+    }
+
+    func removeRoom(_ room: Room) {
+        profile.rooms.removeAll { $0.id == room.id }
+        saveToCloud()
+    }
+
     // MARK: - Today Stats
     var todayTasksCompleted: Int {
         let today = Calendar.current.startOfDay(for: Date())

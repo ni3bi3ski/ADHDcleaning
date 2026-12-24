@@ -51,6 +51,13 @@ struct InventoryItem: Codable, Identifiable, Sendable {
     }
 }
 
+// MARK: - Room
+struct Room: Codable, Identifiable, Sendable, Equatable {
+    var id: UUID = UUID()
+    var name: String
+    var icon: String = "house.fill"
+}
+
 // MARK: - Pet
 struct Pet: Codable, Identifiable, Sendable {
     var id: UUID = UUID()
@@ -714,6 +721,7 @@ struct PlayerProfile: Codable, Sendable {
 
     var pointsToAllocate: Int       = 0
     var inventory: [InventoryItem]  = []
+    var rooms: [Room] = []
     var pets: [Pet]                 = []
     var playerClass: PlayerClass    = .warrior
     var skills: Set<String>         = []
