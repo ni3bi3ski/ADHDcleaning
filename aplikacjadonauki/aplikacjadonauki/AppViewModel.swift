@@ -470,9 +470,10 @@ final class AppViewModel: ObservableObject {
         guard !Calendar.current.isDate(today, inSameDayAs: lastDailyReset) else { return }
 
         let notDoneYesterday = tasks.filter { $0.frequency == .daily && !$0.isDone }
-        if !notDoneYesterday.isEmpty && !profile.hasSkipPenalty && !BadDay.wasActive(on: lastDailyReset) {
-            let hpPenalty   = notDoneYesterday.count * hpPenaltyForMissedTask()
-            let goldPenalty = notDoneYesterday.count * 2
+        let wasActiveBefore = !dailyStats.isEmpty
+        if wasActiveBefore && !notDoneYesterday.isEmpty && !profile.hasSkipPenalty && !BadDay.wasActive(on: lastDailyReset) {
+            let hpPenalty   = min(10, notDoneYesterday.count * hpPenaltyForMissedTask())
+            let goldPenalty = min(10, notDoneYesterday.count * 2)
             playerHP         -= hpPenalty
             gold              = max(0, gold - goldPenalty)
             dailyPenaltyAmount = hpPenalty
