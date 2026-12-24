@@ -535,7 +535,7 @@ struct MissionsCard: View {
                     .foregroundStyle(.secondary)
             }
         }
-        .card(accent: accent)
+        .kenneyCard(accent: accent)
     }
 
     private func missionRow(_ mission: DailyMission, base: MissionBaseline) -> some View {
@@ -662,6 +662,6 @@ struct BossCard: View {
                 }
             }
         }
-        .card(accent: .red)
+        .kenneyCard(accent: .red)
     }
 }

@@ -26,7 +26,7 @@ struct FeaturesCard: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .card(accent: accent)
+        .kenneyCard(accent: accent)
         .onAppear { pomodoro.vm = vm }
         .sheet(isPresented: $showPomodoro) { PomodoroView(vm: vm) }
     }
@@ -169,7 +169,7 @@ struct ProgressTimelineCard: View {
                 .foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .card(accent: .purple)
+        .kenneyCard(accent: .purple)
         .padding(.horizontal)
     }
 

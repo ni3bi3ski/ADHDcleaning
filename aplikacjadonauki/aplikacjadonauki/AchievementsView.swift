@@ -64,7 +64,7 @@ struct AchievementsView: View {
                 .padding(.vertical, 12)
                 .padding(.bottom, 24)
             }
-            .background(AppBackground(accent: .purple))
+            .background(KenneyBackground(accent: .purple))
             .navigationTitle("Osiągnięcia")
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
@@ -117,7 +117,7 @@ struct AchievementsView: View {
             }
             Spacer(minLength: 0)
         }
-        .card(accent: .purple, padding: 18)
+        .kenneyCard(accent: .purple, padding: 18)
         .padding(.horizontal)
     }
 }

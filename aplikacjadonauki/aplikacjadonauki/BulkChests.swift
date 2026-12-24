@@ -83,7 +83,7 @@ struct OpenAllChestsCard: View {
                         .padding(.vertical, 5)
                         .background(Capsule().fill(Color.orange))
                 }
-                .card(accent: .orange, padding: 14)
+                .kenneyCard(accent: .orange, padding: 14)
             }
             .buttonStyle(PressableStyle())
         }

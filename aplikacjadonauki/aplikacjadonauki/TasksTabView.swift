@@ -36,7 +36,7 @@ struct TasksTabView: View {
                 .padding(.top, UIDevice.current.userInterfaceIdiom == .pad ? 8 : 64)
                 .padding(.bottom, 100)
             }
-            .background(AppBackground(accent: .orange))
+            .background(KenneyBackground(accent: .orange))
             .overlay(alignment: .top) {
                 ConfettiBurst(trigger: vm.todayTasksCompleted)
                     .padding(.top, 140)
@@ -230,7 +230,7 @@ struct TasksTabView: View {
             }
             Spacer(minLength: 0)
         }
-        .card(accent: .orange)
+        .kenneyCard(accent: .orange)
         .padding(.horizontal)
         .animation(.snappy, value: done)
     }
@@ -758,7 +758,7 @@ struct WeeklyReportView: View {
             }
             Spacer()
         }
-        .card(accent: .orange, padding: 12)
+        .kenneyCard(accent: .orange, padding: 12)
     }
 
     private func barChart(_ s: WeeklyReport.Summary) -> some View {
@@ -776,7 +776,7 @@ struct WeeklyReportView: View {
             }
         }
         .frame(height: 140, alignment: .bottom)
-        .card(accent: .orange, padding: 12)
+        .kenneyCard(accent: .orange, padding: 12)
     }
 
     var body: some View {

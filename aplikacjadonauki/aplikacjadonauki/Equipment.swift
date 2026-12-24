@@ -478,7 +478,7 @@ struct EquipmentCleanupCard: View {
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             }
-            .card(accent: .orange, padding: 14)
+            .kenneyCard(accent: .orange, padding: 14)
         }
     }
 }

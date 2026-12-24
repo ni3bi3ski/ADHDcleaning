@@ -61,7 +61,7 @@ struct ProfileTabView: View {
                 .padding(.top, hudTopInset)
                 .padding(.bottom, 12)
             }
-            .background(AppBackground(accent: accent))
+            .background(KenneyBackground(accent: accent))
             .toolbar(.hidden, for: .navigationBar)
             .sheet(isPresented: $showAchievements) { AchievementsView(vm: vm) }
             .sheet(isPresented: $showEquipment) { EquipmentView(vm: vm) }
@@ -150,7 +150,7 @@ struct ProfileTabView: View {
 
         }
         .frame(maxWidth: .infinity)
-        .card(accent: accent, padding: 16)
+        .kenneyCard(accent: accent, padding: 16)
         .padding(.horizontal)
     }
 
@@ -256,7 +256,7 @@ struct ProfileTabView: View {
                     }
                 }
             }
-            .card(accent: .yellow)
+            .kenneyCard(accent: .yellow)
         }
         .buttonStyle(PressableStyle())
         .padding(.horizontal)
@@ -313,7 +313,7 @@ struct PetsView: View {
                     ForEach(vm.profile.pets) { pet in
                         TimelineView(.periodic(from: .now, by: 20)) { _ in
                             petRow(pet)
-                                .card(accent: .pink, padding: 12)
+                                .kenneyCard(accent: .pink, padding: 12)
                         }
                     }
                 }

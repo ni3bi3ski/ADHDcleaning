@@ -166,7 +166,7 @@ struct HeroMissionsCard: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .card(accent: accent)
+        .kenneyCard(accent: accent)
         .onAppear { hero.evaluate(vm: vm) }
     }
 

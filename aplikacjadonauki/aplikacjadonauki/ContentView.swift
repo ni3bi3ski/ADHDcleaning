@@ -130,7 +130,7 @@ private struct HomeTab: View {
     var body: some View {
         NavigationStack {
             ZStack(alignment: .top) {
-                AppBackground(accent: accentColor)
+                KenneyBackground(accent: accentColor)
                 SparkleField(color: accentColor)
 
                 ScrollView(showsIndicators: false) {
@@ -425,7 +425,7 @@ private struct HomeTab: View {
                 .minimumScaleFactor(0.8)
         }
         .frame(maxWidth: .infinity)
-        .card(accent: accentColor, padding: 10)
+        .kenneyCard(accent: accentColor, padding: 10)
     }
     // MARK: - Maskotka
     private var mascotEmoji: String { vm.profile.pets.first?.icon ?? "🧹" }
@@ -473,7 +473,7 @@ private struct HomeTab: View {
                     .frame(width: 84)
             }
         }
-        .card(accent: accentColor, padding: 12)
+        .kenneyCard(accent: accentColor, padding: 12)
     }
 
     // MARK: - Allocate Points Card
@@ -526,7 +526,7 @@ private struct HomeTab: View {
                 .accessibilityLabel(mood.rawValue)
             }
         }
-        .card(accent: accentColor, padding: 10)
+        .kenneyCard(accent: accentColor, padding: 10)
         .sensoryFeedback(.selection, trigger: vm.currentMood)
     }
 
@@ -567,7 +567,7 @@ private struct HomeTab: View {
                         .padding(.vertical, 5)
                         .background(Capsule().fill(accentColor))
                 }
-                .card(accent: accentColor, padding: 12)
+                .kenneyCard(accent: accentColor, padding: 12)
             }
             .buttonStyle(PressableStyle())
         }
@@ -605,7 +605,7 @@ private struct HomeTab: View {
                         .foregroundStyle(.secondary)
                 }
             }
-            .card(accent: accentColor, padding: 14)
+            .kenneyCard(accent: accentColor, padding: 14)
         }
         .buttonStyle(PressableStyle())
     }
@@ -646,7 +646,7 @@ private struct HomeTab: View {
                 .buttonStyle(PressableStyle())
                 .accessibilityLabel("Zrobione")
             }
-            .card(accent: accentColor, padding: 14)
+            .kenneyCard(accent: accentColor, padding: 14)
         } else {
             MascotView(emoji: mascotEmoji, message: mascotMessage, accent: accentColor)
         }

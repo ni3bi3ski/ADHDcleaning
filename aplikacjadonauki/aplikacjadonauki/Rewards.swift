@@ -38,7 +38,7 @@ struct RewardsCard: View {
                         .foregroundStyle(.tertiary)
                 }
             }
-            .card(accent: accent, padding: 12)
+            .kenneyCard(accent: accent, padding: 12)
         }
         .buttonStyle(PressableStyle())
     }
@@ -136,7 +136,7 @@ struct RewardsCenterView: View {
                     .frame(maxWidth: .infinity)
             }
         }
-        .card(accent: .orange)
+        .kenneyCard(accent: .orange)
     }
 
     private func dayCell(_ index: Int) -> some View {
@@ -209,7 +209,7 @@ struct RewardsCenterView: View {
                 TasksTabView.WheelRewardBannerView(reward: reward)
             }
         }
-        .card(accent: .purple)
+        .kenneyCard(accent: .purple)
     }
 
     private var chestsCard: some View {
@@ -247,7 +247,7 @@ struct RewardsCenterView: View {
                 }
             }
         }
-        .card(accent: .purple)
+        .kenneyCard(accent: .purple)
     }
 }
 

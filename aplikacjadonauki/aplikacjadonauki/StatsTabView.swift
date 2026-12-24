@@ -56,7 +56,7 @@ struct StatsTabView: View {
                 .padding(.top, isPresented ? 12 : hudTopInset)
                 .padding(.bottom, 24)
             }
-            .background(AppBackground(accent: .purple))
+            .background(KenneyBackground(accent: .purple))
             .navigationTitle(isPresented ? "Statystyki" : "")
             .navigationBarTitleDisplayMode(.large)
             .toolbar(isPresented ? Visibility.automatic : Visibility.hidden, for: .navigationBar)
@@ -119,7 +119,7 @@ struct StatsTabView: View {
                 }
             }
         }
-        .card(accent: .yellow)
+        .kenneyCard(accent: .yellow)
         .padding(.horizontal)
     }
 
@@ -168,7 +168,7 @@ struct StatsTabView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .card(accent: .purple)
+        .kenneyCard(accent: .purple)
         .padding(.horizontal)
     }
 
@@ -214,7 +214,7 @@ struct StatsTabView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .card(accent: .purple)
+        .kenneyCard(accent: .purple)
         .padding(.horizontal)
     }
 
@@ -256,7 +256,7 @@ struct StatsTabView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .card(accent: .blue)
+        .kenneyCard(accent: .blue)
         .padding(.horizontal)
     }
 
@@ -296,7 +296,7 @@ struct StatsTabView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .card(accent: .yellow)
+        .kenneyCard(accent: .yellow)
         .padding(.horizontal)
     }
 
@@ -344,7 +344,7 @@ struct StatsTabView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .card(accent: .purple)
+        .kenneyCard(accent: .purple)
         .padding(.horizontal)
     }
 
@@ -364,7 +364,7 @@ struct StatsTabView: View {
                 Spacer()
                 Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
             }
-            .card(accent: .purple, padding: 12)
+            .kenneyCard(accent: .purple, padding: 12)
         }
         .buttonStyle(PressableStyle())
         .padding(.horizontal)
@@ -391,7 +391,7 @@ struct StatsTabView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .card(accent: .purple)
+        .kenneyCard(accent: .purple)
         .padding(.horizontal)
     }
 
@@ -448,7 +448,7 @@ struct StatsTabView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .card(accent: .purple)
+        .kenneyCard(accent: .purple)
         .padding(.horizontal)
     }
 
@@ -471,7 +471,7 @@ struct StatsTabView: View {
                 .foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .card(accent: .teal)
+        .kenneyCard(accent: .teal)
         .padding(.horizontal)
     }
 

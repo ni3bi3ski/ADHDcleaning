@@ -47,7 +47,7 @@ struct ShopView: View {
                 .padding(.top, isPresented ? 16 : hudTopInset)
                 .padding(.bottom, 40)
             }
-            .background(AppBackground(accent: .orange))
+            .background(KenneyBackground(accent: .orange))
             .overlay(alignment: .top) {
                 ConfettiBurst(trigger: purchaseTick)
                     .padding(.top, 160)
@@ -188,7 +188,7 @@ struct ShopView: View {
                 }
             }
         }
-        .card(accent: .orange)
+        .kenneyCard(accent: .orange)
         .padding(.horizontal)
     }
 
