@@ -1,0 +1,41 @@
+{
+  "identifier" : "A1B2C3D4-0000-4000-8000-000000000001",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "9.99",
+      "familyShareable" : false,
+      "internalID" : "6F1C2A90-1111-4222-8333-444455556666",
+      "localizations" : [
+        {
+          "description" : "Odblokowuje wszystkie funkcje FocusMaster na zawsze.",
+          "displayName" : "Pełna wersja",
+          "locale" : "pl_PL"
+        }
+      ],
+      "productID" : "pl.jarekzurawski.focusmaster.full",
+      "referenceName" : "Full Unlock",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_applicationInternalID" : "",
+    "_developerTeamID" : "",
+    "_failTransactionsEnabled" : false,
+    "_lastSynchronizedDate" : 0,
+    "_locale" : "pl_PL",
+    "_storefront" : "POL",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}
