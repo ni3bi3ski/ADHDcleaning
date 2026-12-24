@@ -747,7 +747,10 @@ struct WeeklyReportView: View {
 
     private func tile(_ emoji: String, _ title: String, _ value: String, _ note: String = "") -> some View {
         HStack(spacing: 12) {
-            Text(emoji).font(.title2)
+            if !emoji.isEmpty {
+                PixelGlyphIconView(emoji: emoji, size: 22)
+                    .frame(width: 26, height: 26)
+            }
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.caption).foregroundStyle(.secondary)
                 Text(value).font(.headline)
@@ -786,13 +789,13 @@ struct WeeklyReportView: View {
                 VStack(spacing: 12) {
                     barChart(cur)
                     tile("", "Zadania (ostatnie 7 dni)", "\(cur.tasks)", delta(cur.tasks, prev.tasks))
-                    tile("🍅", "Sesje Pomodoro", "\(cur.pomodoro)", delta(cur.pomodoro, prev.pomodoro))
-                    tile("⚡️", "XP z zadań", "\(cur.xp)", delta(cur.xp, prev.xp))
-                    tile("🪙", "Złoto z zadań", "\(cur.gold)", delta(cur.gold, prev.gold))
-                    tile("📅", "Najlepszy dzień", cur.bestDay ?? "Jeszcze brak")
-                    tile("🏆", "Pokonani bossowie", cur.bosses.isEmpty ? "Brak w tym tygodniu" : cur.bosses.joined(separator: ", "))
+                    tile("tomato", "Sesje Pomodoro", "\(cur.pomodoro)", delta(cur.pomodoro, prev.pomodoro))
+                    tile("bolt", "XP z zadań", "\(cur.xp)", delta(cur.xp, prev.xp))
+                    tile("coin", "Złoto z zadań", "\(cur.gold)", delta(cur.gold, prev.gold))
+                    tile("flame", "Najlepszy dzień", cur.bestDay ?? "Jeszcze brak")
+                    tile("chest", "Pokonani bossowie", cur.bosses.isEmpty ? "Brak w tym tygodniu" : cur.bosses.joined(separator: ", "))
                     if cur.hpLost > 0 {
-                        tile("💔", "Utracone HP", "\(cur.hpLost)")
+                        tile("heart", "Utracone HP", "\(cur.hpLost)")
                     }
                 }
                 .padding()
