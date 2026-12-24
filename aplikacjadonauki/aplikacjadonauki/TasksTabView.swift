@@ -150,7 +150,7 @@ struct TasksTabView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(event.name)
                         .font(.subheadline).bold()
-                    Text("Pierwszy quest dnia: +25 🪙, +25 XP i szansa na przedmiot · jeszcze \(SeasonalEvents.daysLeft(event)) dni")
+                    Text("Pierwszy quest dnia: +25 złota, +25 XP i szansa na przedmiot · jeszcze \(SeasonalEvents.daysLeft(event)) dni")
                         .font(.caption2).foregroundStyle(.secondary)
                 }
                 Spacer()
@@ -198,7 +198,7 @@ struct TasksTabView: View {
             if daily.isEmpty { return "Dodaj pierwsze zadanie" }
             if p >= 1 { return "Wszystko zrobione! 🎉" }
             if done == 0 { return "Zacznij od najmniejszego zadania" }
-            if p >= 0.5 { return "Ponad połowa, jedziesz! 🔥" }
+            if p >= 0.5 { return "Ponad połowa, jedziesz!" }
             return "Dobrze Ci idzie, tak trzymaj"
         }()
         return HStack(spacing: 18) {
@@ -455,7 +455,7 @@ struct TasksTabView: View {
                             Text("🛋 Salon").tag(TaskCategory.living)
                             Text("🛏 Sypialnia").tag(TaskCategory.bedroom)
                             Text("🏠 Ogólne").tag(TaskCategory.general)
-                            Text("❤️ Zdrowie").tag(TaskCategory.health)
+                            Label("Zdrowie", systemImage: "heart.fill").tag(TaskCategory.health)
                             Text("🏃 Fitness").tag(TaskCategory.fitness)
                             Text("🧠 Fokus").tag(TaskCategory.focus)
                             Text("💰 Finanse").tag(TaskCategory.finance)
@@ -584,7 +584,7 @@ struct RandomQuestView: View {
                     Text(task.title)
                         .font(.headline)
                         .multilineTextAlignment(.center)
-                    Text("+\(task.exp) XP · +\(task.gold) 🪙")
+                    Text("+\(task.exp) XP · +\(task.gold) złota")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -849,7 +849,7 @@ enum SeasonalEvents {
         UserDefaults.standard.set(today, forKey: key)
         vm.gold += 25
         GameStore.addXP(vm, 25)
-        var text = "\(event.emoji) \(event.name): +25 🪙 +25 XP"
+        var text = "\(event.emoji) \(event.name): +25 złota +25 XP"
         if let item = EquipmentStore.shared.rollItem(source: .heroMission, vm: vm, chance: 0.25) {
             text += " · \(item.icon) \(item.name)"
         }
