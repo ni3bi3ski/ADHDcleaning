@@ -372,14 +372,14 @@ private struct ProfileSectionBackground: View {
         ZStack {
             RoundedRectangle(cornerRadius: 22, style: .continuous)
                 .fill(Color(.secondarySystemGroupedBackground))
-            Image("kenneyPanel")
-                .resizable(capInsets: KenneyTheme.panelCap, resizingMode: .stretch)
-                .opacity(0.12)
+            Image("fantasyPanel")
+                .resizable(capInsets: KenneyTheme.frameCap, resizingMode: .stretch)
+                .opacity(0.45)
         }
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         .overlay {
             RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .strokeBorder(Color.primary.opacity(colorScheme == .dark ? 0.08 : 0.04), lineWidth: 1)
+                .strokeBorder(KenneyTheme.gold.opacity(0.24), lineWidth: 1)
         }
         .shadow(color: KenneyTheme.shadow(for: colorScheme), radius: 8, x: 0, y: 3)
     }
