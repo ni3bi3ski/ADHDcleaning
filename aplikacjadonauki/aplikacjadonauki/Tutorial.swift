@@ -102,8 +102,18 @@ struct TutorialOverlay: View {
                 }
                 .padding(20)
                 .background(
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 24, style: .continuous)
+                            .fill(Color(.systemBackground))
+                        Image("fantasyPanel")
+                            .resizable(capInsets: KenneyTheme.frameCap, resizingMode: .stretch)
+                            .opacity(0.45)
+                    }
+                    .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+                )
+                .overlay(
                     RoundedRectangle(cornerRadius: 24, style: .continuous)
-                        .fill(Color(.systemBackground))
+                        .strokeBorder(KenneyTheme.gold.opacity(0.28), lineWidth: 1)
                 )
                 .padding(.horizontal, 20)
                 .id(index)
