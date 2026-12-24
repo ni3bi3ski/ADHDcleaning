@@ -211,7 +211,7 @@ struct AchievementCell: View {
 private struct AchievementCardBackground: View {
     var isUnlocked: Bool
     var tint: Color
-    (.colorScheme) private var colorScheme
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         ZStack {

@@ -367,7 +367,7 @@ struct PetsView: View {
 
 // MARK: - Tło sekcji profilu
 private struct ProfileSectionBackground: View {
-    (.colorScheme) private var colorScheme
+    @Environment(\.colorScheme) private var colorScheme
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 22, style: .continuous)

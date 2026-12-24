@@ -61,7 +61,7 @@ private struct KenneyDotField: View {
 // MARK: - Karta
 struct KenneyPanel<Content: View>: View {
     var accent: Color = .blue
-    (.colorScheme) private var colorScheme
+    @Environment(\.colorScheme) private var colorScheme
     @ViewBuilder var content: () -> Content
 
     var body: some View {
@@ -90,7 +90,7 @@ struct KenneyPanel<Content: View>: View {
 struct KenneyCardModifier: ViewModifier {
     var accent: Color
     var padding: CGFloat
-    (.colorScheme) private var colorScheme
+    @Environment(\.colorScheme) private var colorScheme
 
     func body(content: Content) -> some View {
         content
