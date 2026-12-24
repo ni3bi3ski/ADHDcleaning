@@ -95,7 +95,7 @@ struct StatsTabView: View {
                         allocTick += 1
                     } label: {
                         VStack(spacing: 4) {
-                            Text(stat.icon).font(.title2)
+                            PixelOrEmojiView(emoji: stat.icon, size: 24)
                             Text(stat.rawValue)
                                 .font(.caption.weight(.semibold))
                                 .multilineTextAlignment(.center)
@@ -189,8 +189,7 @@ struct StatsTabView: View {
                 let value = vm.profile.stats[stat] ?? 1
                 let c = color(for: stat)
                 HStack(spacing: 12) {
-                    Text(stat.icon)
-                        .font(.title3)
+                    PixelOrEmojiView(emoji: stat.icon, size: 22)
                         .frame(width: 40, height: 40)
                         .background(Circle().fill(c.opacity(0.14)))
                     VStack(alignment: .leading, spacing: 3) {
@@ -227,8 +226,7 @@ struct StatsTabView: View {
                 let isSelected = vm.profile.playerClass == cls
                 Button { if vm.profile.characterCreated != true { vm.profile.playerClass = cls } } label: {
                     HStack(spacing: 12) {
-                        Text(cls.icon)
-                            .font(.title2)
+                        PixelOrEmojiView(emoji: cls.icon, size: 26)
                             .frame(width: 44, height: 44)
                             .background(RoundedRectangle(cornerRadius: 12, style: .continuous)
                                 .fill(isSelected ? Color.blue.opacity(0.15) : Color(.systemFill)))
@@ -307,7 +305,7 @@ struct StatsTabView: View {
             Label("Historia tygodni", systemImage: "chart.bar.fill")
                 .font(.headline)
             if weeks.isEmpty {
-                Text("Brak historii, graj dalej! 🚀")
+                Text("Brak historii, graj dalej!")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             } else {
@@ -352,7 +350,7 @@ struct StatsTabView: View {
     private var weeklyReportButton: some View {
         Button { showWeeklyReport = true } label: {
             HStack(spacing: 12) {
-                Text("📊").font(.title2)
+                PixelOrEmojiView(emoji: "sparkle", size: 24)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Raport tygodnia")
                         .font(.subheadline.weight(.bold))
