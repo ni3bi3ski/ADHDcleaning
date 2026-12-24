@@ -183,11 +183,7 @@ struct ProfileTabView: View {
             }
         }
         .padding(.vertical, 4)
-        .background(
-            RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .fill(Color(.secondarySystemGroupedBackground))
-                .shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 3)
-        )
+        .background { ProfileSectionBackground() }
         .padding(.horizontal)
     }
 
@@ -199,7 +195,13 @@ struct ProfileTabView: View {
                     .font(.body)
                     .foregroundColor(.white)
                     .frame(width: 34, height: 34)
-                    .background(RoundedRectangle(cornerRadius: 9).fill(color.gradient))
+                    .background {
+                    Image("kenneyButtonSquare")
+                        .resizable()
+                        .scaledToFit()
+                        .opacity(0.85)
+                        .colorMultiply(color)
+                }
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title).font(.subheadline.weight(.semibold)).foregroundColor(.primary)
                     Text(subtitle).font(.caption).foregroundStyle(.secondary)
@@ -226,16 +228,10 @@ struct ProfileTabView: View {
                         .font(.headline)
                         .foregroundColor(.primary)
                     Spacer()
-                    Text("\(vm.unlockedAchievements.count)/\(vm.achievements.count)")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.secondary)
+                    KenneyStatusBadge(text: "\(vm.unlockedAchievements.count)/\(vm.achievements.count)", color: .yellow)
                     Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
                 }
-                ProgressView(
-                    value: Double(vm.unlockedAchievements.count),
-                    total: Double(max(vm.achievements.count, 1))
-                )
-                .tint(.yellow)
+                KenneyProgressBar(progress: Double(vm.unlockedAchievements.count) / Double(max(vm.achievements.count, 1)), tint: .yellow, height: 10)
 
                 if recent.isEmpty {
                     Text("Ukończ zadania, żeby odblokować pierwsze osiągnięcie!")
@@ -284,11 +280,7 @@ struct ProfileTabView: View {
             }
         }
         .padding(.vertical, 4)
-        .background(
-            RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .fill(Color(.secondarySystemGroupedBackground))
-                .shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 3)
-        )
+        .background { ProfileSectionBackground() }
         .padding(.horizontal)
     }
 }
@@ -319,7 +311,7 @@ struct PetsView: View {
                 }
                 .padding(16)
             }
-            .background(Color(.systemGroupedBackground))
+            .background(KenneyBackground(accent: .pink))
             .navigationTitle("Pety")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -340,8 +332,7 @@ struct PetsView: View {
                 Text("Lvl \(pet.level) · \(pet.hp)/100 HP")
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                ProgressView(value: Double(min(max(pet.hp, 0), 100)), total: 100)
-                    .tint(.pink)
+                KenneyProgressBar(progress: Double(min(max(pet.hp, 0), 100)) / 100, tint: .pink, height: 8)
             }
             Spacer(minLength: 0)
             VStack(spacing: 6) {
@@ -371,5 +362,24 @@ struct PetsView: View {
             }
             .controlSize(.small)
         }
+    }
+}
+
+// MARK: - Tło sekcji profilu
+private struct ProfileSectionBackground: View {
+    var body: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .fill(Color(.secondarySystemGroupedBackground))
+            Image("kenneyPanel")
+                .resizable(capInsets: KenneyTheme.panelCap, resizingMode: .stretch)
+                .opacity(0.12)
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .strokeBorder(Color.black.opacity(0.06), lineWidth: 1)
+        }
+        .shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 3)
     }
 }

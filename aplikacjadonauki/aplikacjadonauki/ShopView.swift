@@ -183,8 +183,7 @@ struct ShopView: View {
                             .font(.caption.weight(.bold))
                             .foregroundStyle(Color.orange)
                     }
-                    ProgressView(value: Double(vm.gold), total: Double(max(goal.cost, 1)))
-                        .tint(.orange)
+                    KenneyProgressBar(progress: Double(vm.gold) / Double(max(goal.cost, 1)), tint: .orange, height: 10)
                 }
             }
         }
@@ -236,12 +235,7 @@ struct ShopView: View {
                 Text(category.rawValue)
                     .font(.headline)
                 Spacer()
-                Text("\(items.filter { $0.isPurchased }.count)/\(items.count)")
-                    .font(.caption.weight(.bold))
-                    .foregroundStyle(.secondary)
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 4)
-                    .background(Capsule().fill(Color(.systemFill)))
+                KenneyStatusBadge(text: "\(items.filter { $0.isPurchased }.count)/\(items.count)", color: category.swiftUIColor)
             }
             .padding(.horizontal, 16)
 
@@ -271,11 +265,13 @@ private struct ShopCard: View {
                 .font(.body.weight(.semibold))
                 .foregroundStyle(Color.white)
                 .frame(width: 40, height: 40)
-                .background(
-                    RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .fill(LinearGradient(colors: [tint, tint.opacity(0.6)],
-                                             startPoint: .topLeading, endPoint: .bottomTrailing))
-                )
+                .background {
+                Image("kenneyButtonSquare")
+                    .resizable()
+                    .scaledToFit()
+                    .opacity(0.75)
+                    .colorMultiply(tint)
+            }
                 .symbolEffect(.bounce, value: item.isPurchased)
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.title)
@@ -292,10 +288,7 @@ private struct ShopCard: View {
             actionButton
         }
         .padding(10)
-        .background(
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .fill(item.isPurchased ? Color.green.opacity(0.08) : Color(.secondarySystemGroupedBackground))
-        )
+        .background { ShopRowBackground(tint: tint, purchased: item.isPurchased) }
         .overlay(
             RoundedRectangle(cornerRadius: 14, style: .continuous)
                 .strokeBorder(item.isPurchased ? Color.green.opacity(0.3) : tint.opacity(0.18), lineWidth: 1)
@@ -307,9 +300,10 @@ private struct ShopCard: View {
     @ViewBuilder
     private var actionButton: some View {
         if item.isPurchased && !item.isReusable {
-            Image(systemName: "checkmark.seal.fill")
-                .font(.title3)
-                .foregroundStyle(Color.green)
+            Image("kenneyCheckmark")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 26, height: 26)
                 .frame(minWidth: 78)
         } else if item.isPurchased {
             Button(action: onTap) {
@@ -332,10 +326,11 @@ private struct ShopCard: View {
                     .font(.footnote.weight(.heavy))
                     .foregroundStyle(Color.white)
                     .frame(minWidth: 78, minHeight: 36)
-                    .background(
-                        Capsule().fill(LinearGradient(colors: [.yellow, .orange],
-                                                      startPoint: .leading, endPoint: .trailing))
-                    )
+                    .background {
+                        Image("kenneyButtonBlue")
+                            .resizable(capInsets: KenneyTheme.barCap, resizingMode: .stretch)
+                    }
+                    .clipShape(Capsule())
             }
             .buttonStyle(PressableStyle())
         }
@@ -453,5 +448,24 @@ extension AppViewModel {
         let have = Set(shopItems.map { $0.id })
         let missing = ShopItem.defaults.filter { !have.contains($0.id) && $0.category != .avatar }
         if !missing.isEmpty { shopItems.append(contentsOf: missing) }
+    }
+}
+
+// MARK: - Tło wiersza sklepu
+private struct ShopRowBackground: View {
+    var tint: Color
+    var purchased: Bool
+
+    var body: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
+                .fill(purchased ? Color.green.opacity(0.08) : Color(.secondarySystemGroupedBackground))
+            Image("kenneyPanel")
+                .resizable(capInsets: KenneyTheme.panelCap, resizingMode: .stretch)
+                .opacity(0.12)
+            RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
+                .fill(tint.opacity(0.04))
+        }
+        .clipShape(RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous))
     }
 }
