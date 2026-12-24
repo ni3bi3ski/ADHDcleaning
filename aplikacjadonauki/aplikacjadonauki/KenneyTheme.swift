@@ -146,6 +146,7 @@ struct KenneyPrimaryButton: View {
     let title: String
     var icon: String? = nil
     var color: KenneyButtonColor = .green
+    var compact: Bool = false
     let action: () -> Void
 
     @Environment(\.isEnabled) private var isEnabled
@@ -160,11 +161,11 @@ struct KenneyPrimaryButton: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }
-            .font(.headline)
+            .font(compact ? .subheadline.weight(.bold) : .headline)
             .foregroundStyle(Color.white)
-            .padding(.horizontal, 18)
-            .padding(.vertical, 12)
-            .frame(maxWidth: .infinity)
+            .padding(.horizontal, compact ? 12 : 18)
+            .padding(.vertical, compact ? 7 : 12)
+            .frame(maxWidth: compact ? nil : CGFloat.infinity)
             .background {
                 Image(color.imageName)
                     .resizable(capInsets: KenneyTheme.barCap, resizingMode: .stretch)

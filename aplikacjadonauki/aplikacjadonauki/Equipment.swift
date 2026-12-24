@@ -291,18 +291,22 @@ struct EquipmentView: View {
                 Text(slot.title).font(.caption).foregroundStyle(.secondary)
                 if let item {
                     Text(item.name).font(.subheadline.weight(.bold))
-                    Text("\(item.rarity.title) · \(item.bonusText(for: cls))")
-                        .font(.caption)
-                        .foregroundStyle(item.rarity.color)
+                    HStack(spacing: 6) {
+                        KenneyStatusBadge(text: item.rarity.title.uppercased(), color: item.rarity.color)
+                        Text(item.bonusText(for: cls))
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                    }
                 } else {
                     Text("Puste").font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
                 }
             }
             Spacer()
             if item != nil {
-                Button("Zdejmij") { store.unequip(slot, vm: vm) }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
+                KenneyPrimaryButton(title: "Zdejmij", color: .blue, compact: true) {
+                    store.unequip(slot, vm: vm)
+                }
             }
         }
         .kenneyCard(accent: .orange, padding: 10)
@@ -341,17 +345,21 @@ struct EquipmentView: View {
                         .overlay(LegendaryGlow(active: item.rarity == .legendary))
                     VStack(alignment: .leading, spacing: 2) {
                         Text(item.name + (item.level > 0 ? " +\(item.level)" : "")).font(.subheadline.weight(.semibold))
-                        Text("\(item.slot.title) · \(item.rarity.title) · \(item.bonusText(for: cls))" + (item.classAffinity == cls ? " ⭐" : ""))
+                        KenneyStatusBadge(text: item.rarity.title.uppercased(), color: item.rarity.color)
+                        Text("\(item.slot.title) · \(item.bonusText(for: cls))" + (item.classAffinity == cls ? " ⭐" : ""))
                             .font(.caption)
-                            .foregroundStyle(item.rarity.color)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(2)
                     }
                     Spacer()
                     let isOn = store.equipped[item.slot.rawValue] == item.id
                     HStack(spacing: 8) {
-                        Button(isOn ? "Założone" : "Załóż") { store.equip(item, vm: vm) }
-                            .buttonStyle(.borderedProminent)
-                            .controlSize(.small)
-                            .disabled(isOn)
+                        KenneyPrimaryButton(title: isOn ? "Założone" : "Załóż",
+                                            color: isOn ? .blue : .green,
+                                            compact: true) {
+                            store.equip(item, vm: vm)
+                        }
+                        .disabled(isOn)
                         Menu {
                             if let cost = store.upgradeCost(item) {
                                 Button {
@@ -478,8 +486,9 @@ struct EquipmentCleanupCard: View {
                     } label: {
                         Label("Połącz 3 w 1 → wyższa rzadkość (×\(merges))", systemImage: "arrow.up.circle.fill")
                             .frame(maxWidth: .infinity, alignment: .leading)
+                            .equipActionLabel("kenneyButtonBlue")
                     }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(KenneyPressStyle())
                 }
 
                 if scrap.count > 0 {
@@ -491,8 +500,9 @@ struct EquipmentCleanupCard: View {
                     } label: {
                         Label("Złomuj duplikaty (\(scrap.count)) · +\(scrap.gold) 🪙", systemImage: "arrow.3.trianglepath")
                             .frame(maxWidth: .infinity, alignment: .leading)
+                            .equipActionLabel("kenneyButtonGreen")
                     }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(KenneyPressStyle())
                 }
 
                 Text("Zostaje po jednym egzemplarzu każdego przedmiotu, założone nie są ruszane. Najpierw łącz, potem złomuj.")
@@ -553,5 +563,21 @@ struct LegendaryGlow: View {
                     withAnimation(.easeInOut(duration: 1.2).repeatForever(autoreverses: true)) { pulse = true }
                 }
         }
+    }
+}
+
+// MARK: - Etykieta akcji Kenney
+private extension View {
+    func equipActionLabel(_ imageName: String) -> some View {
+        self
+            .font(.subheadline.weight(.bold))
+            .foregroundStyle(Color.white)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 10)
+            .background {
+                Image(imageName)
+                    .resizable(capInsets: KenneyTheme.barCap, resizingMode: .stretch)
+            }
+            .clipShape(Capsule())
     }
 }
