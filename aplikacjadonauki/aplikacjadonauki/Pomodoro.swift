@@ -262,6 +262,9 @@ struct PomodoroView: View {
                 }
                 .frame(width: 220, height: 220)
 
+                KenneyProgressBar(progress: engine.progress, tint: engine.phase.color, height: 12)
+                    .frame(width: 220)
+
                 HStack(spacing: 10) {
                     ForEach(0..<4, id: \.self) { i in
                         Circle()

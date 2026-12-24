@@ -468,8 +468,7 @@ private struct HomeTab: View {
                 Text("Dzienne \(done)/\(daily.count)")
                     .font(.subheadline.weight(.bold))
                     .foregroundColor(accentColor)
-                ProgressView(value: Double(done), total: Double(max(daily.count, 1)))
-                    .tint(accentColor)
+                KenneyProgressBar(progress: Double(done) / Double(max(daily.count, 1)), tint: accentColor, height: 10)
                     .frame(width: 84)
             }
         }

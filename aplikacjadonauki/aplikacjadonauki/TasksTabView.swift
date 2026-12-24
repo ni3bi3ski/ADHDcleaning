@@ -292,9 +292,10 @@ struct TasksTabView: View {
         LazyVStack(spacing: 10) {
             if filteredTasks.isEmpty {
                 VStack(spacing: 14) {
-                    Image(systemName: "checkmark.seal.fill")
-                        .font(.system(size: 52))
-                        .foregroundStyle(.green)
+                    Image("kenneyCheckmark")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 52, height: 52)
                     Text("Wszystko zrobione! 🎉")
                         .font(.title3).bold()
                     Text("Brak zadań w tej kategorii")
