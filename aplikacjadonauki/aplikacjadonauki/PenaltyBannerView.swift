@@ -5,23 +5,23 @@ struct PenaltyBannerView: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Image(systemName: "heart.slash.fill")
-                .foregroundColor(.red)
+            Image(systemName: "sunrise.fill")
+                .foregroundColor(.blue)
                 .font(.title2)
             VStack(alignment: .leading, spacing: 2) {
-                Text("Kara! 💀")
+                Text("Nowy dzień, nowy start 🌱")
                     .font(.headline).bold()
-                Text("Utracono \(hpLost) HP za niewykonane zadania!")
+                Text("Wczoraj zabrakło kilku zadań (−\(hpLost) HP). Dziś możesz zacząć od najmniejszego.")
                     .font(.subheadline)
                     .foregroundColor(.secondary)
             }
             Spacer()
         }
         .padding()
-        .background(RoundedRectangle(cornerRadius: 14).fill(Color.red.opacity(0.1)))
+        .background(RoundedRectangle(cornerRadius: 14).fill(Color.blue.opacity(0.1)))
         .overlay(
             RoundedRectangle(cornerRadius: 14)
-                .strokeBorder(Color.red.opacity(0.25), lineWidth: 1)
+                .strokeBorder(Color.blue.opacity(0.25), lineWidth: 1)
         )
     }
 }
