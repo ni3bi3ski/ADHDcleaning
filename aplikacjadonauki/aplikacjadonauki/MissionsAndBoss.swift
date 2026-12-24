@@ -28,12 +28,12 @@ struct DailyMission: Codable, Identifiable {
         }
     }
 
-    var emoji: String {
+    var glyph: String {
         switch kind {
-        case .quests: return "✅"
-        case .xp:     return "⚡️"
-        case .gold:   return "🪙"
-        case .hard:   return "💀"
+        case .quests: return "target"
+        case .xp:     return "bolt"
+        case .gold:   return "coin"
+        case .hard:   return "skull"
         }
     }
 }
@@ -408,7 +408,7 @@ extension GameStore {
             if missionProgress(state.missions[i], base: state.base, vm: vm) >= state.missions[i].target {
                 state.missions[i].done = true
                 changed = true
-                showToast("✅ Misja: \(state.missions[i].title)")
+                showToast("Misja: \(state.missions[i].title)")
                 GameAudio.shared.play(.coin)
             }
         }
@@ -542,9 +542,16 @@ struct MissionsCard: View {
         let progress = min(mission.target, game.missionProgress(mission, base: base, vm: vm))
         let fraction = mission.target > 0 ? Double(progress) / Double(mission.target) : 0
         return HStack(spacing: 10) {
-            Text(mission.done ? "✔️" : mission.emoji)
-                .font(.title3)
-                .frame(width: 30)
+            Group {
+                if mission.done {
+                    Image(systemName: "checkmark.circle.fill")
+                        .foregroundStyle(Color.green)
+                } else {
+                    PixelGlyphIconView(emoji: mission.glyph, size: 22)
+                }
+            }
+            .font(.title3)
+            .frame(width: 30)
             VStack(alignment: .leading, spacing: 5) {
                 HStack {
                     Text(mission.title)
@@ -652,7 +659,7 @@ struct BossCard: View {
                         }
                     }
                     .frame(height: 12)
-                    Text("\(boss.hp) / \(boss.maxHP) HP" + (team.isActive ? " · 👥 \(team.memberCount)" : ""))
+                    Text("\(boss.hp) / \(boss.maxHP) HP" + (team.isActive ? " · \(team.memberCount) os." : ""))
                         .font(.caption.weight(.bold))
                         .foregroundStyle(.secondary)
                     Text(boss.defeated ? "Nagroda odebrana: złota skrzynia"
