@@ -278,18 +278,13 @@ struct PomodoroView: View {
                     .multilineTextAlignment(.center)
 
                 HStack(spacing: 12) {
-                    Button {
+                    KenneyPrimaryButton(
+                        title: engine.running ? "Pauza" : "Start",
+                        icon: engine.running ? "pause.fill" : "play.fill",
+                        color: engine.running ? .blue : .green
+                    ) {
                         if engine.running { engine.pause() } else { engine.start() }
-                    } label: {
-                        Label(engine.running ? "Pauza" : "Start",
-                              systemImage: engine.running ? "pause.fill" : "play.fill")
-                            .font(.headline)
-                            .foregroundStyle(Color.white)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 14)
-                            .background(Capsule().fill(engine.phase.color.gradient))
                     }
-                    .buttonStyle(PressableStyle())
 
                     if engine.phase != .work {
                         Button("Pomiń przerwę") { engine.skipBreak() }

@@ -406,11 +406,7 @@ struct TasksTabView: View {
                 .font(.subheadline).bold()
                 .foregroundColor(color)
             Spacer()
-            Text("\(done)/\(total)")
-                .font(.caption).bold()
-                .foregroundStyle(.secondary)
-                .padding(.horizontal, 10).padding(.vertical, 4)
-                .background(Capsule().fill(Color(.systemFill)))
+            KenneyStatusBadge(text: "\(done)/\(total)", color: color)
         }
         .padding(.horizontal, 16)
         .padding(.top, 8)

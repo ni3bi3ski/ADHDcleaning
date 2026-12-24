@@ -253,9 +253,7 @@ private struct HomeTab: View {
                     .monospacedDigit()
             }
             .frame(maxWidth: .infinity, minHeight: 72)
-            .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(tint.opacity(0.12)))
-            .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .strokeBorder(tint.opacity(0.25), lineWidth: 1))
+            .background { KenneyTileBackground(tint: tint) }
             .overlay(alignment: .topTrailing) {
                 if let badge {
                     Text(badge)

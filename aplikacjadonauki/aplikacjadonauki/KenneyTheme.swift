@@ -294,3 +294,27 @@ struct KenneyStatusBadge: View {
     }
     .background(KenneyBackground(accent: .orange))
 }
+
+// MARK: - Tło kafelka
+struct KenneyTileBackground: View {
+    var tint: Color
+
+    var body: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .fill(Color(.secondarySystemGroupedBackground))
+            Image("kenneyButtonSquare")
+                .resizable(
+                    capInsets: EdgeInsets(top: 10, leading: 10, bottom: 10, trailing: 10),
+                    resizingMode: .stretch
+                )
+                .opacity(0.22)
+                .colorMultiply(tint)
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .strokeBorder(tint.opacity(0.32), lineWidth: 1)
+        }
+    }
+}
