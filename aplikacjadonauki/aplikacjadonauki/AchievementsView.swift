@@ -47,11 +47,17 @@ struct AchievementsView: View {
                     .padding(.horizontal)
 
                     if shown.isEmpty {
-                        Text(filter == .unlocked ? "Jeszcze nic nie zdobyłeś, ale to dopiero początek! 💪" : "Masz wszystko, jesteś legendą! 🏆")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                            .multilineTextAlignment(.center)
-                            .padding(30)
+                        VStack(spacing: 12) {
+                            Image(filter == .unlocked ? "kenneyStarOutline" : "kenneyStar")
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 54, height: 54)
+                            Text(filter == .unlocked ? "Jeszcze nic nie zdobyłeś, ale to dopiero początek! 💪" : "Masz wszystko, jesteś legendą! 🏆")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                                .multilineTextAlignment(.center)
+                        }
+                        .padding(30)
                     } else {
                         LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
                             ForEach(shown) { achievement in
@@ -137,12 +143,12 @@ struct AchievementCell: View {
                         .frame(width: 64, height: 64)
                         .blur(radius: 10)
                 }
-                Circle()
-                    .fill(achievement.isUnlocked
-                          ? AnyShapeStyle(LinearGradient(colors: [tint, tint.opacity(0.6)],
-                                                         startPoint: .topLeading, endPoint: .bottomTrailing))
-                          : AnyShapeStyle(Color(.systemFill)))
+                Image("kenneyButtonSquare")
+                    .resizable()
+                    .scaledToFit()
                     .frame(width: 60, height: 60)
+                    .opacity(achievement.isUnlocked ? 0.90 : 0.22)
+                    .colorMultiply(achievement.isUnlocked ? tint : .gray)
                 Image(systemName: achievement.icon)
                     .font(.title2)
                     .foregroundStyle(achievement.isUnlocked ? Color.white : Color.secondary)
@@ -192,16 +198,32 @@ struct AchievementCell: View {
         }
         .padding(14)
         .frame(maxWidth: .infinity, minHeight: 200)
-        .background(
-            RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .fill(Color(.secondarySystemGroupedBackground))
-                .shadow(color: achievement.isUnlocked ? tint.opacity(0.16) : Color.black.opacity(0.04),
-                        radius: 8, x: 0, y: 3)
-        )
+        .background { AchievementCardBackground(isUnlocked: achievement.isUnlocked, tint: tint) }
         .overlay(
             RoundedRectangle(cornerRadius: 22, style: .continuous)
                 .strokeBorder(achievement.isUnlocked ? tint.opacity(0.35) : Color.gray.opacity(0.12), lineWidth: 1)
         )
         .opacity(achievement.isUnlocked ? 1 : 0.75)
+    }
+}
+
+// MARK: - Tło kafla osiągnięcia
+private struct AchievementCardBackground: View {
+    var isUnlocked: Bool
+    var tint: Color
+
+    var body: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .fill(Color(.secondarySystemGroupedBackground))
+            Image("kenneyPanel")
+                .resizable(capInsets: KenneyTheme.panelCap, resizingMode: .stretch)
+                .opacity(isUnlocked ? 0.14 : 0.07)
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .fill(isUnlocked ? tint.opacity(0.05) : Color.clear)
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .shadow(color: isUnlocked ? tint.opacity(0.16) : Color.black.opacity(0.04),
+                radius: 8, x: 0, y: 3)
     }
 }
