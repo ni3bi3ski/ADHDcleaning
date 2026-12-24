@@ -201,7 +201,7 @@ struct AchievementCell: View {
         .background { AchievementCardBackground(isUnlocked: achievement.isUnlocked, tint: tint) }
         .overlay(
             RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .strokeBorder(achievement.isUnlocked ? tint.opacity(0.35) : KenneyTheme.gold.opacity(0.22), lineWidth: 1)
+                .strokeBorder(achievement.isUnlocked ? tint.opacity(0.35) : Color.gray.opacity(0.12), lineWidth: 1)
         )
         .opacity(achievement.isUnlocked ? 1 : 0.75)
     }
@@ -217,9 +217,9 @@ private struct AchievementCardBackground: View {
         ZStack {
             RoundedRectangle(cornerRadius: 22, style: .continuous)
                 .fill(Color(.secondarySystemGroupedBackground))
-            Image("fantasyPanel")
-                .resizable(capInsets: KenneyTheme.frameCap, resizingMode: .stretch)
-                .opacity(isUnlocked ? 0.55 : 0.30)
+            Image("kenneyPanel")
+                .resizable(capInsets: KenneyTheme.panelCap, resizingMode: .stretch)
+                .opacity(isUnlocked ? 0.14 : 0.07)
             RoundedRectangle(cornerRadius: 22, style: .continuous)
                 .fill(isUnlocked ? tint.opacity(0.05) : Color.clear)
         }

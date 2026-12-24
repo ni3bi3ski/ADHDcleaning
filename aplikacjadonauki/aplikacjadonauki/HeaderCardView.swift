@@ -209,13 +209,6 @@ struct HeaderCardView: View {
             .padding(20)
         }
         .clipShape(RoundedRectangle(cornerRadius: 22))
-        .overlay {
-            Image("fantasyPanel")
-                .resizable(capInsets: KenneyTheme.frameCap, resizingMode: .stretch)
-                .opacity(0.35)
-                .clipShape(RoundedRectangle(cornerRadius: 22))
-                .allowsHitTesting(false)
-        }
         .shadow(color: cardColors[0].opacity(0.45), radius: 20, x: 0, y: 8)
         .onAppear {
             withAnimation(.spring(response: 0.8, dampingFraction: 0.75).delay(0.2)) {

@@ -6,34 +6,9 @@ enum KenneyTheme {
     static let panelPadding: CGFloat = 16
     static let panelCap = EdgeInsets(top: 18, leading: 18, bottom: 18, trailing: 18)
     static let barCap = EdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 12)
-    static let frameCap = EdgeInsets(top: 18, leading: 18, bottom: 18, trailing: 18)
-    static let gold = Color(red: 0.86, green: 0.71, blue: 0.26)
 
     static func shadow(for scheme: ColorScheme) -> Color {
-        scheme == .dark ? Color.black.opacity(0.42) : Color.black.opacity(0.08)
-    }
-}
-
-// MARK: - Ramiączka fantasy
-extension View {
-    func fantasyFrame(cornerRadius: CGFloat = 18,
-                      tint: Color = KenneyTheme.gold,
-                      line: CGFloat = 1) -> some View {
-        self
-            .background {
-                ZStack {
-                    Image("fantasyPanel")
-                        .resizable(capInsets: KenneyTheme.frameCap, resizingMode: .stretch)
-                        .opacity(0.55)
-                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                        .fill(tint.opacity(0.05))
-                }
-            }
-            .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
-            .overlay {
-                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                    .strokeBorder(tint.opacity(0.22), lineWidth: line)
-            }
+        scheme == .dark ? Color.black.opacity(0.42) : Color.black.opacity(0.06)
     }
 }
 
@@ -96,9 +71,9 @@ struct KenneyPanel<Content: View>: View {
                 ZStack {
                     RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
                         .fill(Color(.secondarySystemGroupedBackground))
-                    Image("fantasyPanel")
-                        .resizable(capInsets: KenneyTheme.frameCap, resizingMode: .stretch)
-                        .opacity(0.45)
+                    Image("kenneyPanel")
+                        .resizable(capInsets: KenneyTheme.panelCap, resizingMode: .stretch)
+                        .opacity(0.14)
                     RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
                         .fill(accent.opacity(0.05))
                 }
@@ -106,7 +81,7 @@ struct KenneyPanel<Content: View>: View {
             .clipShape(RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous))
             .overlay {
                 RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
-                    .strokeBorder(KenneyTheme.gold.opacity(0.28), lineWidth: 1)
+                    .strokeBorder(accent.opacity(0.22), lineWidth: 1)
             }
             .shadow(color: KenneyTheme.shadow(for: colorScheme), radius: 8, x: 0, y: 3)
     }
@@ -124,9 +99,9 @@ struct KenneyCardModifier: ViewModifier {
                 ZStack {
                     RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
                         .fill(Color(.secondarySystemGroupedBackground))
-                    Image("fantasyPanel")
-                        .resizable(capInsets: KenneyTheme.frameCap, resizingMode: .stretch)
-                        .opacity(0.45)
+                    Image("kenneyPanel")
+                        .resizable(capInsets: KenneyTheme.panelCap, resizingMode: .stretch)
+                        .opacity(0.12)
                     RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
                         .fill(accent.opacity(0.05))
                 }
@@ -134,7 +109,7 @@ struct KenneyCardModifier: ViewModifier {
             .clipShape(RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous))
             .overlay {
                 RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
-                    .strokeBorder(KenneyTheme.gold.opacity(0.28), lineWidth: 1)
+                    .strokeBorder(accent.opacity(0.22), lineWidth: 1)
             }
             .shadow(color: KenneyTheme.shadow(for: colorScheme), radius: 8, x: 0, y: 3)
     }
@@ -309,6 +284,30 @@ struct KenneyStatusBadge: View {
     }
 }
 
+#Preview {
+    ScrollView {
+        VStack(spacing: 16) {
+            KenneyPanel(accent: .orange) {
+                VStack(alignment: .leading, spacing: 12) {
+                    KenneySectionHeader(title: "Misje dnia", icon: "target", accent: .orange)
+                    KenneyProgressBar(progress: 0.62, tint: .orange)
+                    HStack {
+                        KenneyCheckbox(isOn: true)
+                        KenneyCheckbox(isOn: false)
+                        KenneyStarRating(count: 2)
+                        Spacer()
+                        KenneyStatusBadge(text: "+25 XP", color: .blue)
+                    }
+                }
+            }
+            KenneyPrimaryButton(title: "Zrobione", icon: "checkmark", color: .green) {}
+            KenneyPrimaryButton(title: "Dalej", icon: "arrow.right", color: .blue) {}
+        }
+        .padding()
+    }
+    .background(KenneyBackground(accent: .orange))
+}
+
 // MARK: - Tło kafelka
 struct KenneyTileBackground: View {
     var tint: Color
@@ -317,15 +316,18 @@ struct KenneyTileBackground: View {
         ZStack {
             RoundedRectangle(cornerRadius: 16, style: .continuous)
                 .fill(Color(.secondarySystemGroupedBackground))
-            Image("fantasyPanel")
-                .resizable(capInsets: EdgeInsets(top: 10, leading: 10, bottom: 10, trailing: 10),
-                           resizingMode: .stretch)
-                .opacity(0.40)
+            Image("kenneyButtonSquare")
+                .resizable(
+                    capInsets: EdgeInsets(top: 10, leading: 10, bottom: 10, trailing: 10),
+                    resizingMode: .stretch
+                )
+                .opacity(0.22)
+                .colorMultiply(tint)
         }
         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
         .overlay {
             RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .strokeBorder(KenneyTheme.gold.opacity(0.30), lineWidth: 1)
+                .strokeBorder(tint.opacity(0.32), lineWidth: 1)
         }
     }
 }
