@@ -4,14 +4,13 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 APP="aplikacjadonauki/aplikacjadonauki"
 
-mapfile -t FILES < <(find "$APP" -name '*.swift' ! -name 'KenneyTheme.swift')
-
-perl -pi -e '
+find "$APP" -name '*.swift' ! -name 'KenneyTheme.swift' -exec perl -pi -e '
   s/AppBackground\(accent:/KenneyBackground(accent:/g;
   s/\.card\(accent:/.kenneyCard(accent:/g;
-' "${FILES[@]}"
+' {} +
 
-echo "Podmieniono tła i karty w ${#FILES[@]} plikach Swift."
+COUNT=$(find "$APP" -name '*.swift' ! -name 'KenneyTheme.swift' | wc -l | tr -d ' ')
+echo "Przetworzono plików Swift: $COUNT"
 echo "Pozostałe bezpośrednie użycia AppBackground / .card(accent:):"
 
 matches=$(grep -RIn --include='*.swift' -E 'AppBackground\(|\.card\(accent:' "$APP" || true)
