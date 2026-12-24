@@ -8,6 +8,7 @@ struct PaywallView: View {
 
     @State private var isWorking = false
     @State private var showRestoreInfo = false
+    @State private var showError = false
 
     var body: some View {
         ZStack {
@@ -37,6 +38,11 @@ struct PaywallView: View {
             Button("OK", role: .cancel) {}
         } message: {
             Text(purchases.lastError ?? "Twoje zakupy zostały przywrócone.")
+        }
+        .alert("Nie udało się", isPresented: $showError) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(purchases.lastError ?? "Spróbuj ponownie.")
         }
     }
 
@@ -99,12 +105,12 @@ struct PaywallView: View {
         KenneyPanel(accent: .orange) {
             VStack(alignment: .leading, spacing: 14) {
                 KenneySectionHeader(title: "Co odblokujesz", icon: "sparkles", accent: .orange)
-                benefitRow(icon: "bag.fill", title: "Cały Ekwipunek",
-                           detail: "Wszystkie sloty, ulepszanie i złomowanie duplikatów")
+                benefitRow(icon: "bag.fill", title: "Większy Ekwipunek",
+                           detail: "Plecak bez limitu i ulepszanie przedmiotów do +5")
                 benefitRow(icon: "cart.fill", title: "Pełny Sklep",
-                           detail: "Zakupy za złoto i rzadkie przedmioty bez limitu")
-                benefitRow(icon: "shield.lefthalf.filled", title: "Misje Bohatera",
-                           detail: "Klasy, rasy i skrzynie z nagrodami")
+                           detail: "Pety, umiejętności, przedmioty i ubrania bez blokady PREMIUM")
+                benefitRow(icon: "shield.lefthalf.filled", title: "Misje bohatera",
+                           detail: "Cała zakładka: questy, klasy, rasy i skrzynie")
                 benefitRow(icon: "infinity", title: "Bez limitu pokoi",
                            detail: "Dodawaj dowolną liczbę pomieszczeń")
             }
@@ -191,6 +197,8 @@ struct PaywallView: View {
         let success = await purchases.purchaseFullUnlock()
         if success {
             dismiss()
+        } else if purchases.lastError != nil {
+            showError = true
         }
     }
 

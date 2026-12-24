@@ -199,6 +199,10 @@ final class EquipmentStore: ObservableObject {
 
     @discardableResult
     func rollItem(source: DropSource, vm: AppViewModel, chance: Double) -> EquipmentItem? {
+        guard vm.canAddEquipmentItem else {
+            GameStore.shared.showToast("Plecak pełny (\(vm.equipmentSlotsLimit) slotów). Więcej miejsc w pełnej wersji.")
+            return nil
+        }
         guard Double.random(in: 0...1) <= chance else { return nil }
         let cls = vm.profile.playerClass
         let preferred = EquipmentCatalog.all.filter { $0.cls == cls }
@@ -228,6 +232,7 @@ struct EquipmentView: View {
     @ObservedObject var vm: AppViewModel
     @ObservedObject private var store = EquipmentStore.shared
     @Environment(\.dismiss) private var dismiss
+    @State private var showPaywall = false
 
     private var cls: PlayerClass { vm.profile.playerClass }
 
@@ -236,15 +241,18 @@ struct EquipmentView: View {
             ScrollView {
                 VStack(spacing: 16) {
                     summaryCard
+                    if !PurchaseManager.shared.isFullUnlocked { lockedCard }
                     VStack(spacing: 10) {
                         ForEach(EquipSlot.allCases) { slot in slotRow(slot) }
                     }
+                    slotsCard
                     EquipmentCleanupCard(vm: vm, store: store)
                     backpack
                 }
                 .padding()
             }
             .background(KenneyBackground(accent: .orange))
+            .sheet(isPresented: $showPaywall) { PaywallView() }
             .navigationTitle("Ekwipunek")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -253,6 +261,29 @@ struct EquipmentView: View {
                 }
             }
         }
+    }
+
+    private var slotsCard: some View {
+        let used = vm.profile.inventory.count
+        let limit = vm.inventorySlotsLimit
+        let isFull = !vm.canAddInventoryItem
+        return VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                Image(systemName: isFull ? "exclamationmark.triangle.fill" : "bag.badge.plus")
+                Text(limit == Int.max ? "Sloty: \(used) / bez limitu" : "Sloty: \(used) / \(limit)")
+                    .font(.subheadline.weight(.bold))
+                Spacer()
+            }
+            if isFull {
+                Text("Ekwipunek pełny. Nowe przedmioty nie zmieszczą się.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                KenneyPrimaryButton(title: "Odblokuj pełną wersję", color: .blue) {
+                    showPaywall = true
+                }
+            }
+        }
+        .kenneyCard(accent: .orange, padding: 12)
     }
 
     private var summaryCard: some View {
@@ -314,7 +345,7 @@ struct EquipmentView: View {
 
     private var backpack: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Plecak (\(store.owned.count))").font(.headline)
+            Text("Plecak (\(store.owned.count)/\(vm.equipmentSlotsLimit == Int.max ? "∞" : "\(vm.equipmentSlotsLimit)"))").font(.headline)
             if store.owned.isEmpty {
                 VStack(spacing: 10) {
                     Image("kenneyCross")
@@ -385,6 +416,21 @@ struct EquipmentView: View {
             }
         }
     }
+
+    private var lockedCard: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label("Większy plecak i ulepszanie", systemImage: "lock.fill")
+                .font(.headline)
+            Text("Darmowo mieszczą się \(AppViewModel.freeEquipmentSlots) przedmioty. W pełnej wersji plecak jest bez limitu, a przedmioty ulepszysz do +5.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            KenneyPrimaryButton(title: "Odblokuj pełną wersję", color: .blue) {
+                showPaywall = true
+            }
+        }
+        .kenneyCard(accent: .orange, padding: 14)
+    }
+
 }
 
 // MARK: - Porządki w ekwipunku (złomowanie i łączenie duplikatów)
@@ -521,6 +567,7 @@ extension EquipmentStore {
     static let legendaryPityLimit = 20
 
     func upgradeCost(_ item: EquipmentItem) -> Int? {
+        guard PurchaseManager.shared.isFullUnlocked else { return nil }
         guard item.level < Self.maxUpgrade else { return nil }
         let base = [100, 250, 500, 900, 1500][item.level]
         let mult = [0.5, 1.0, 1.5, 2.0][item.rarity.rawValue]

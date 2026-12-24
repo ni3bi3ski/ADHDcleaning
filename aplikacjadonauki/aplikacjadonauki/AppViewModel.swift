@@ -145,6 +145,10 @@ final class AppViewModel: ObservableObject {
     var roomsLimit: Int { PurchaseManager.shared.isFullUnlocked ? Int.max : AppViewModel.freeRoomsLimit }
     var canAddRoom: Bool { profile.rooms.count < roomsLimit }
 
+    static let freeEquipmentSlots = 10
+    var equipmentSlotsLimit: Int { PurchaseManager.shared.isFullUnlocked ? Int.max : AppViewModel.freeEquipmentSlots }
+    var canAddEquipmentItem: Bool { EquipmentStore.shared.owned.count < equipmentSlotsLimit }
+
     @discardableResult
     func addRoom(name: String, icon: String = "house.fill") -> Bool {
         guard canAddRoom else { return false }
