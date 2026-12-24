@@ -138,6 +138,7 @@ private struct HomeTab: View {
                         heroCard
                         avatarCard
                         nowCard
+                        upNextSection
                         moreQuestsButton
                         tilesRow
                         if vm.profile.pointsToAllocate > 0 { allocateCard }
@@ -196,20 +197,20 @@ private struct HomeTab: View {
     // MARK: - Przycisk Kolejne questy
     @ViewBuilder
     private var moreQuestsButton: some View {
-        let more = max(0, vm.pendingTasks.count - 1)
+        let more = max(0, vm.pendingTasks.count - 3)
         if more > 0 {
             Button {
                 HapticManager.impact(.light)
                 showUpNext = true
             } label: {
                 HStack {
-                    Text("Kolejne questy (\(more))")
+                    Text("Zobacz wszystkie (+\(more))")
                         .font(.subheadline.weight(.semibold))
                     Spacer()
                     Image(systemName: "chevron.up").font(.caption)
                 }
                 .foregroundStyle(.secondary)
-                .padding(.horizontal, 14)
+                .kenneyCard(accent: accentColor, padding: 12)
                 .frame(minHeight: 44)
             }
             .buttonStyle(PressableStyle())
@@ -616,8 +617,13 @@ private struct HomeTab: View {
                     HStack(spacing: 6) {
                         Image(systemName: "bolt.fill").font(.caption).foregroundColor(accentColor)
                         Text("Teraz").font(.caption.bold()).foregroundStyle(.secondary)
-                        Text("\(task.exp) XP · \(task.exp / 3) 🪙")
-                            .font(.caption).foregroundStyle(.secondary)
+                        HStack(spacing: 3) {
+                            Text("\(task.exp) XP · \(task.exp / 3)")
+                            Image(systemName: "bitcoinsign.circle.fill")
+                                .foregroundStyle(.yellow)
+                        }
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                     }
                     Text(task.title)
                         .font(.headline)

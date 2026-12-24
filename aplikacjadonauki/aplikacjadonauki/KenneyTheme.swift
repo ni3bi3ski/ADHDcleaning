@@ -229,13 +229,19 @@ struct KenneyProgressBar: View {
     var body: some View {
         GeometryReader { geo in
             ZStack(alignment: .leading) {
-                Image("kenneyBarTrack")
-                    .resizable(capInsets: KenneyTheme.barCap, resizingMode: .stretch)
-                    .frame(height: height)
-                Image("kenneyBarFill")
-                    .resizable(capInsets: KenneyTheme.barCap, resizingMode: .stretch)
-                    .frame(width: max(height, geo.size.width * clamped), height: height)
-                    .colorMultiply(tint)
+                Capsule()
+                    .fill(Color.primary.opacity(0.14))
+                Capsule()
+                    .fill(LinearGradient(colors: [tint.opacity(0.80), tint],
+                                         startPoint: .top, endPoint: .bottom))
+                    .frame(width: max(height, geo.size.width * clamped))
+                    .overlay(alignment: .top) {
+                        Capsule()
+                            .fill(Color.white.opacity(0.28))
+                            .frame(height: height * 0.28)
+                            .padding(.horizontal, height * 0.3)
+                            .padding(.top, height * 0.12)
+                    }
                     .animation(.spring(response: 0.45, dampingFraction: 0.8), value: clamped)
             }
             .clipShape(Capsule())
