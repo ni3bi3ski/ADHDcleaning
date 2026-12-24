@@ -66,7 +66,9 @@ struct OpenAllChestsCard: View {
                 onDone(result)
             } label: {
                 HStack(spacing: 12) {
-                    Text("🎁").font(.title2)
+                    Image(systemName: "gift.fill")
+                        .font(.title2)
+                        .foregroundStyle(.orange)
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Otwórz wszystkie skrzynie")
                             .font(.subheadline.weight(.heavy))
@@ -105,9 +107,11 @@ struct BulkChestSummaryView: View {
         return "Otwarto \(n) \(word)!"
     }
 
-    private func row(_ emoji: String, _ text: String) -> some View {
+    private func row(_ symbol: String, _ text: String, _ tint: Color) -> some View {
         HStack(spacing: 12) {
-            Text(emoji).font(.title2)
+            Image(systemName: symbol)
+                .font(.title2)
+                .foregroundStyle(tint)
             Text(text)
                 .font(.headline)
                 .foregroundStyle(Color.white)
@@ -121,17 +125,19 @@ struct BulkChestSummaryView: View {
 
             VStack(spacing: 18) {
                 Spacer()
-                Text("🎁").font(.system(size: 64))
+                Image(systemName: "gift.fill")
+                    .font(.system(size: 64))
+                    .foregroundStyle(.orange)
                 Text(title)
                     .font(.title2.weight(.heavy))
                     .foregroundStyle(Color.white)
 
                 VStack(spacing: 10) {
-                    if result.gold > 0 { row("🪙", "+\(result.gold) złota") }
-                    if result.xp > 0   { row("⚡️", "+\(result.xp) XP") }
-                    if result.hp > 0   { row("❤️", "+\(result.hp) HP") }
+                    if result.gold > 0 { row("dollarsign.circle.fill", "+\(result.gold) złota", .yellow) }
+                    if result.xp > 0   { row("bolt.fill", "+\(result.xp) XP", .yellow) }
+                    if result.hp > 0   { row("heart.fill", "+\(result.hp) HP", .red) }
                     if result.gold == 0 && result.xp == 0 && result.hp == 0 && result.extras.isEmpty {
-                        row("📦", "Skrzynie były puste")
+                        row("shippingbox.fill", "Skrzynie były puste", .gray)
                     }
                 }
                 .padding(.horizontal, 36)
