@@ -154,6 +154,7 @@ struct TitleScreenView: View {
     @State private var appear = false
     @State private var float = false
     @State private var blink = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ZStack {
@@ -220,10 +221,14 @@ struct TitleScreenView: View {
         }
         .contentShape(Rectangle())
         .onTapGesture { onStart() }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityLabel("Rozpocznij")
+        .accessibilityHint("Otwiera ekran główny gry")
         .onAppear {
             appear = true
-            float = true
-            blink = true
+            float = !reduceMotion
+            blink = !reduceMotion
         }
     }
 
@@ -351,6 +356,8 @@ struct GainPop: Identifiable {
 private struct GainPopLabel: View {
     let pop: GainPop
     @State private var up = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     var body: some View {
         Text(pop.text)
             .font(.headline.weight(.heavy))
@@ -359,10 +366,11 @@ private struct GainPopLabel: View {
             .padding(.vertical, 8)
             .background(Capsule().fill(pop.color.gradient))
             .shadow(color: pop.color.opacity(0.45), radius: 8, x: 0, y: 4)
-            .scaleEffect(up ? 1.1 : 0.8)
-            .offset(x: pop.dx, y: up ? -120 : 0)
-            .opacity(up ? 0 : 1)
+            .scaleEffect(reduceMotion ? 1 : (up ? 1.1 : 0.8))
+            .offset(x: reduceMotion ? 0 : pop.dx, y: reduceMotion ? 0 : (up ? -120 : 0))
+            .opacity(reduceMotion ? 1 : (up ? 0 : 1))
             .onAppear {
+                guard !reduceMotion else { return }
                 withAnimation(.easeOut(duration: 1.3)) { up = true }
             }
     }
@@ -439,9 +447,11 @@ struct CardModifier: ViewModifier {
     }
 }
 
+@available(*, deprecated, message: "Użyj .dsCard() — karta oparta o DSPalette z DesignTokens.swift")
 extension View {
+    /// Zgodność API: deleguje do DSCardModifier (tokeny z DesignTokens.swift).
     func card(accent: Color = .gray, padding: CGFloat = 16) -> some View {
-        modifier(CardModifier(accent: accent, padding: padding))
+        modifier(DSCardModifier(emphasis: .plain, padding: padding))
     }
 }
 

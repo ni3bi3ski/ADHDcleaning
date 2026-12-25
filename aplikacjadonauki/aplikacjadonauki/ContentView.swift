@@ -31,6 +31,7 @@ struct ContentView: View {
                 .tag(4)
         }
         .tint(settings.colorFor(settings.accentColorName))
+        .dsTheme(accent: settings.colorFor(settings.accentColorName))
         .fontDesign(game.theme == .fantasy ? (FantasyFont(rawValue: fantasyFont) ?? .standard).design : Font.Design.rounded)
         .preferredColorScheme(game.theme == .fantasy ? ColorScheme.dark : nil)
         .onAppear { vm.ensureAvatarExtras() }
