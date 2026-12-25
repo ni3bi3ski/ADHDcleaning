@@ -96,26 +96,28 @@ struct StatsTabView: View {
                     } label: {
                         VStack(spacing: 4) {
                             Text(stat.icon).font(.title2)
+                                .accessibilityHidden(true)
                             Text(stat.rawValue)
-                                .font(.caption.weight(.semibold))
+                                .font(.footnote.weight(.semibold))
                                 .multilineTextAlignment(.center)
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.7)
                             Text("+1")
-                                .font(.caption2.weight(.heavy))
-                                .foregroundStyle(Color.white)
+                                .font(.caption.weight(.heavy))
+                                .foregroundStyle(c.dsReadableOn)
                                 .padding(.horizontal, 8)
                                 .padding(.vertical, 2)
                                 .background(Capsule().fill(c.gradient))
                         }
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 12)
-                        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(c.opacity(0.12)))
-                        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .background(RoundedRectangle(cornerRadius: DS.Radius.row, style: .continuous).fill(c.opacity(0.12)))
+                        .overlay(RoundedRectangle(cornerRadius: DS.Radius.row, style: .continuous)
                             .strokeBorder(c.opacity(0.35), lineWidth: 1))
                     }
                     .buttonStyle(PressableStyle())
                     .disabled(vm.profile.pointsToAllocate == 0)
+                    .accessibilityLabel("Dodaj punkt do \(stat.rawValue)")
                 }
             }
         }
@@ -123,7 +125,7 @@ struct StatsTabView: View {
         .padding(.horizontal)
     }
 
-    // MARK: - Ostatnie 7 dni (przeniesione z Profilu)
+    // MARK: - Ostatnie 7 dni
     private var weekCard: some View {
         let activity = vm.profile.last7DaysActivity
         return VStack(alignment: .leading, spacing: 12) {
@@ -146,14 +148,15 @@ struct StatsTabView: View {
                             if active {
                                 Image(systemName: "checkmark")
                                     .font(.system(size: 13, weight: .heavy))
-                                    .foregroundStyle(Color.white)
+                                    .foregroundStyle(Color.purple.dsReadableOn)
                             }
                         }
                         Text(dayLabel(for: i))
-                            .font(.caption2)
+                            .font(.caption)
                             .foregroundStyle(.secondary)
                     }
                     .frame(maxWidth: .infinity)
+                    .accessibilityLabel("\(dayLabel(for: i)): \(active ? "aktywny" : "brak aktywności")")
                 }
             }
             if vm.profile.consecutiveDailyDays > 0 {
@@ -180,7 +183,7 @@ struct StatsTabView: View {
         return days[dayIdx]
     }
 
-    // MARK: - Atrybuty (kompaktowa lista)
+    // MARK: - Atrybuty
     private var statsGrid: some View {
         VStack(alignment: .leading, spacing: 12) {
             Label("Atrybuty", systemImage: "chart.bar.xaxis")
@@ -193,6 +196,7 @@ struct StatsTabView: View {
                         .font(.title3)
                         .frame(width: 40, height: 40)
                         .background(Circle().fill(c.opacity(0.14)))
+                        .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 3) {
                         HStack {
                             Text(stat.rawValue).font(.subheadline.weight(.bold))
@@ -203,7 +207,7 @@ struct StatsTabView: View {
                                 .contentTransition(.numericText())
                         }
                         Text(stat.description)
-                            .font(.caption2)
+                            .font(.footnote)
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                         ProgressView(value: Double(min(value, 10)), total: 10)
@@ -211,6 +215,7 @@ struct StatsTabView: View {
                     }
                 }
                 .animation(.snappy, value: value)
+                .accessibilityElement(children: .combine)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -230,7 +235,7 @@ struct StatsTabView: View {
                         Text(cls.icon)
                             .font(.title2)
                             .frame(width: 44, height: 44)
-                            .background(RoundedRectangle(cornerRadius: 12, style: .continuous)
+                            .background(RoundedRectangle(cornerRadius: DS.Radius.control, style: .continuous)
                                 .fill(isSelected ? Color.blue.opacity(0.15) : Color(.systemFill)))
                         VStack(alignment: .leading, spacing: 2) {
                             Text(cls.rawValue).font(.subheadline.weight(.bold)).foregroundColor(.primary)
@@ -243,16 +248,17 @@ struct StatsTabView: View {
                     }
                     .padding(10)
                     .background(
-                        RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        RoundedRectangle(cornerRadius: DS.Radius.row, style: .continuous)
                             .fill(isSelected ? Color.blue.opacity(0.08) : Color.clear)
                     )
                     .overlay(
-                        RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        RoundedRectangle(cornerRadius: DS.Radius.row, style: .continuous)
                             .strokeBorder(isSelected ? Color.blue.opacity(0.4) : Color(.separator).opacity(0.4), lineWidth: 1)
                     )
                     .animation(.snappy, value: isSelected)
                 }
                 .buttonStyle(PressableStyle())
+                .accessibilityAddTraits(isSelected ? .isSelected : [])
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -276,7 +282,7 @@ struct StatsTabView: View {
                 HStack(spacing: 12) {
                     Image(systemName: owned ? skill.icon : "lock.fill")
                         .font(.body.weight(.semibold))
-                        .foregroundStyle(owned ? Color.white : Color.secondary)
+                        .foregroundStyle(owned ? skill.color.dsReadableOn : Color.secondary)
                         .frame(width: 38, height: 38)
                         .background(Circle().fill(owned ? AnyShapeStyle(skill.color.gradient) : AnyShapeStyle(Color(.systemFill))))
                     VStack(alignment: .leading, spacing: 2) {
@@ -286,9 +292,10 @@ struct StatsTabView: View {
                     Spacer()
                     if owned {
                         Image(systemName: "checkmark.seal.fill").foregroundColor(.green)
+                            .accessibilityLabel("Posiadane")
                     } else {
                         Text("W sklepie")
-                            .font(.caption2.weight(.semibold))
+                            .font(.caption.weight(.semibold))
                             .foregroundStyle(.secondary)
                     }
                 }
@@ -320,6 +327,7 @@ struct StatsTabView: View {
                     .cornerRadius(6)
                 }
                 .frame(height: 150)
+                .accessibilityLabel("Wykres ukończonych zadań w tygodniach")
 
                 ForEach(vm.weekHistory.prefix(3)) { week in
                     HStack {
@@ -327,7 +335,7 @@ struct StatsTabView: View {
                             Text("Tydzień \(week.weekNumber)")
                                 .font(.subheadline.weight(.semibold))
                             Text(week.startDate.formatted(date: .abbreviated, time: .omitted))
-                                .font(.caption2)
+                                .font(.caption)
                                 .foregroundStyle(.secondary)
                         }
                         Spacer()
@@ -335,7 +343,7 @@ struct StatsTabView: View {
                             Text("\(week.tasksCompleted) zadań")
                                 .font(.subheadline.weight(.semibold))
                             Text("+\(week.expEarned) XP")
-                                .font(.caption2)
+                                .font(.caption)
                                 .foregroundStyle(.secondary)
                         }
                     }
@@ -348,11 +356,12 @@ struct StatsTabView: View {
         .padding(.horizontal)
     }
 
-    // MARK: - Raport tygodnia (przeniesiony z Questów)
+    // MARK: - Raport tygodnia
     private var weeklyReportButton: some View {
         Button { showWeeklyReport = true } label: {
             HStack(spacing: 12) {
                 Text("📊").font(.title2)
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Raport tygodnia")
                         .font(.subheadline.weight(.bold))
@@ -362,7 +371,7 @@ struct StatsTabView: View {
                         .foregroundStyle(.secondary)
                 }
                 Spacer()
-                Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
+                Image(systemName: "chevron.right").font(.caption).foregroundStyle(.secondary)
             }
             .card(accent: .purple, padding: 12)
         }
@@ -370,7 +379,7 @@ struct StatsTabView: View {
         .padding(.horizontal)
     }
 
-    // MARK: - Całe życie bohatera (z dawnego ProfileView)
+    // MARK: - Całe życie bohatera
     private var lifetimeCard: some View {
         VStack(alignment: .leading, spacing: 12) {
             Label("Całe życie bohatera", systemImage: "chart.bar.fill")
@@ -395,7 +404,7 @@ struct StatsTabView: View {
         .padding(.horizontal)
     }
 
-    // MARK: - Zadania wg kategorii (z dawnego ProfileView)
+    // MARK: - Zadania wg kategorii
     private var categoryCard: some View {
         let items: [(TaskCategory, Int)] = [
             (.kitchen,  vm.profile.kitchenTasksCompleted),
@@ -441,7 +450,7 @@ struct StatsTabView: View {
                 }
                 if items.allSatisfy({ $0.1 == 0 }) {
                     Text("Ukończ zadania, żeby zobaczyć statystyki!")
-                        .font(.subheadline).foregroundStyle(.tertiary)
+                        .font(.subheadline).foregroundStyle(.secondary)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 8)
                 }
@@ -452,7 +461,7 @@ struct StatsTabView: View {
         .padding(.horizontal)
     }
 
-    // MARK: - Skupienie (podsumowanie sesji Pomodoro)
+    // MARK: - Skupienie
     private var focusSummaryCard: some View {
         let sessions = vm.profile.focusSessions
         let longest = sessions.map { $0.duration }.max() ?? 0
@@ -478,10 +487,11 @@ struct StatsTabView: View {
     private func focusStat(_ title: String, _ value: String) -> some View {
         VStack(spacing: 2) {
             Text(value).font(.title3.weight(.heavy))
-            Text(title).font(.caption2).foregroundStyle(.secondary)
+            Text(title).font(.footnote).foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 8)
-        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color(.systemFill)))
+        .background(RoundedRectangle(cornerRadius: DS.Radius.control, style: .continuous).fill(Color(.systemFill)))
+        .accessibilityElement(children: .combine)
     }
 }
