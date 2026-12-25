@@ -3,25 +3,25 @@ import SwiftUI
 struct PenaltyBannerView: View {
     let hpLost: Int
 
+    @Environment(\.dsPalette) private var p
+
     var body: some View {
-        HStack(spacing: 12) {
-            Image(systemName: "heart.slash.fill")
-                .foregroundColor(.red)
-                .font(.title2)
+        HStack(spacing: DS.Space.s) {
+            Image(systemName: "battery.25")
+                .font(.title3)
+                .foregroundStyle(p.warning)
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                Text("Kara! 💀")
-                    .font(.headline).bold()
-                Text("Utracono \(hpLost) HP za niewykonane zadania!")
-                    .font(.subheadline)
-                    .foregroundColor(.secondary)
+                Text("Energia spadła o \(hpLost) HP")
+                    .font(.dsLabel)
+                Text("Zaległe zadania kosztowały trochę energii. Jutro wystarczy jedno małe zadanie, żeby ruszyć dalej.")
+                    .font(.dsMeta)
+                    .foregroundStyle(p.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            Spacer()
+            Spacer(minLength: 0)
         }
-        .padding()
-        .background(RoundedRectangle(cornerRadius: 14).fill(Color.red.opacity(0.1)))
-        .overlay(
-            RoundedRectangle(cornerRadius: 14)
-                .strokeBorder(Color.red.opacity(0.25), lineWidth: 1)
-        )
+        .dsCard(padding: DS.Space.s)
+        .accessibilityElement(children: .combine)
     }
 }

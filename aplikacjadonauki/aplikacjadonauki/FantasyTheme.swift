@@ -105,6 +105,7 @@ struct EmberField: View {
 struct GameSettingsSection: View {
     @ObservedObject private var game = GameStore.shared
     @Environment(\.dismiss) private var dismiss
+    @AppStorage(Calm.key) private var calm = true
 
     var body: some View {
         Group {
@@ -115,6 +116,14 @@ struct GameSettingsSection: View {
                     }
                 }
                 .pickerStyle(.segmented)
+            }
+
+            Section {
+                Toggle("Tryb spokojny", isOn: $calm)
+            } header: {
+                Text("Wygląd")
+            } footer: {
+                Text("Ogranicza animacje tła, iskry, konfetti i pływające nagrody. Przydatne przy wrażliwości na ruch lub gdy chcesz mniej bodźców.")
             }
 
             Section {
