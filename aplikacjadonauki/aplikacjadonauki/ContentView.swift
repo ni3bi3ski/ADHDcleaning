@@ -14,7 +14,7 @@ struct ContentView: View {
                 .tabItem { Label { Text("Główna") } icon: { PixelTabIcon.image(.home) } }
                 .tag(0)
 
-            TasksTabView(vm: vm)
+            QuestsTabView(vm: vm)
                 .tabItem { Label { Text("Questy") } icon: { PixelTabIcon.image(.quests) } }
                 .tag(1)
 
