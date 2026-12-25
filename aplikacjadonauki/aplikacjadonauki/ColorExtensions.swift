@@ -47,7 +47,6 @@ extension TaskFrequency {
     }
 }
 
-// NOWE – dla WeeklyChallengeCardView
 extension TaskCategory {
     var swiftUIColor: Color {
         Color.appColor(named: colorName)
@@ -67,6 +66,9 @@ struct GameHUD: View {
     var accent: Color
     var atTop: Bool = true
 
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @ScaledMetric(relativeTo: .caption) private var ringSize: CGFloat = 40
+
     var body: some View {
         HStack(spacing: 10) {
             ZStack {
@@ -79,12 +81,11 @@ struct GameHUD: View {
                         style: StrokeStyle(lineWidth: 4, lineCap: .round)
                     )
                     .rotationEffect(.degrees(-90))
-                    .animation(.spring(response: 0.6, dampingFraction: 0.8), value: vm.levelProgress)
                 Text("\(vm.level)")
                     .font(.system(size: 15, weight: .black, design: .rounded))
                     .contentTransition(.numericText())
             }
-            .frame(width: 40, height: 40)
+            .frame(width: ringSize, height: ringSize)
 
             VStack(alignment: .leading, spacing: 4) {
                 hudBar(value: Double(vm.playerHP) / 100,
@@ -97,17 +98,29 @@ struct GameHUD: View {
                        text: vm.isMasterLevel ? "MAX" : "\(Int(Double(vm.xpForNextLevel) * vm.levelProgress))/\(vm.xpForNextLevel)")
             }
 
-            hudChip(icon: "🪙", text: "\(vm.gold)", color: .yellow)
+            hudChip(kind: .coin, text: "\(vm.gold)", color: .yellow)
                 .animation(.snappy, value: vm.gold)
-            hudChip(icon: "🔥", text: "\(vm.streak)", color: .orange)
+            hudChip(kind: .flame, text: "\(vm.streak)", color: .orange)
                 .animation(.snappy, value: vm.streak)
         }
         .frame(maxWidth: 720)
         .padding(.horizontal, 14)
         .padding(.vertical, 8)
         .frame(maxWidth: .infinity)
-        .background(.ultraThinMaterial, ignoresSafeAreaEdges: atTop ? Edge.Set.top : Edge.Set.bottom)
+        .background(hudBackground, ignoresSafeAreaEdges: atTop ? Edge.Set.top : Edge.Set.bottom)
         .overlay(alignment: atTop ? Alignment.bottom : Alignment.top) { Divider() }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Poziom \(vm.level)")
+        .accessibilityValue("\(vm.playerHP) HP, \(vm.gold) złota, seria \(vm.streak)")
+    }
+
+    @ViewBuilder
+    private var hudBackground: some View {
+        if reduceTransparency {
+            Color(.systemBackground)
+        } else {
+            Rectangle().fill(.ultraThinMaterial)
+        }
     }
 
     private func hudBar(value: Double, color: Color, icon: String, text: String) -> some View {
@@ -125,18 +138,22 @@ struct GameHUD: View {
             }
             .frame(height: 8)
             Text(text)
-                .font(.system(size: 11, weight: .bold))
+                .font(.caption2.weight(.bold))
                 .monospacedDigit()
                 .foregroundStyle(.secondary)
-                .frame(width: 52, alignment: .trailing)
+                .lineLimit(1)
+                .fixedSize()
+                .frame(minWidth: 52, alignment: .trailing)
         }
     }
 
-    private func hudChip(icon: String, text: String, color: Color) -> some View {
+    private func hudChip(kind: PixelIconView.Kind, text: String, color: Color) -> some View {
         HStack(spacing: 4) {
-            PixelIconView(kind: icon == "🪙" ? .coin : .flame, size: 16)
+            PixelIconView(kind: kind, size: 16)
             Text(text)
-                .font(.system(size: 13, weight: .heavy, design: .rounded))
+                .font(.footnote.weight(.heavy))
+                .monospacedDigit()
+                .lineLimit(1)
                 .contentTransition(.numericText())
         }
         .padding(.horizontal, 9)
@@ -325,6 +342,7 @@ struct MascotView: View {
                 .animation(.easeInOut(duration: 1.3).repeatForever(autoreverses: true), value: bob)
                 .frame(width: 66, height: 66)
                 .background(Circle().fill(accent.opacity(0.15)))
+                .accessibilityHidden(true)
 
             Text(message)
                 .font(.subheadline.weight(.semibold))
@@ -449,7 +467,6 @@ struct CardModifier: ViewModifier {
 
 @available(*, deprecated, message: "Użyj .dsCard() — karta oparta o DSPalette z DesignTokens.swift")
 extension View {
-    /// Zgodność API: deleguje do DSCardModifier (tokeny z DesignTokens.swift).
     func card(accent: Color = .gray, padding: CGFloat = 16) -> some View {
         modifier(DSCardModifier(emphasis: .plain, padding: padding))
     }
