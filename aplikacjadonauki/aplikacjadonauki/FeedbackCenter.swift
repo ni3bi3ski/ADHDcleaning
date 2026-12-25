@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import Combine
 
 // MARK: - Model zdarzenia
 enum FeedbackKind {
@@ -34,7 +35,7 @@ struct FeedbackItem: Identifiable {
     }
 }
 
-// MARK: - Kolejka (jedno zdarzenie naraz)
+// MARK: - Kolejka
 final class FeedbackQueue: ObservableObject {
     @Published private(set) var current: FeedbackItem?
 

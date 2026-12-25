@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import Combine
 
 // MARK: - Skala
 enum DS {
@@ -27,7 +28,7 @@ enum DS {
     }
 }
 
-// MARK: - Typografia (Dynamic Type, bez stałych rozmiarów i .caption2)
+// MARK: - Typografia
 extension Font {
     static let dsTitle    = Font.title3.weight(.bold)
     static let dsHeadline = Font.headline
@@ -55,7 +56,6 @@ extension Color {
         return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
     }
 
-    /// Biały lub ciemny tekst — ten, który daje lepszy kontrast na tym kolorze.
     var dsReadableOn: Color {
         dsLuminance > 0.179 ? Color(red: 0.10, green: 0.07, blue: 0.16) : .white
     }
@@ -109,7 +109,6 @@ extension EnvironmentValues {
     }
 }
 
-/// Wstrzykuje paletę. `fantasy: nil` = czyta z GameStore (produkcja), wartość = nadpisanie (Previews).
 struct DSThemeModifier: ViewModifier {
     var accent: Color
     var fantasy: Bool?
@@ -220,7 +219,7 @@ struct DSProgressBar: View {
     }
 }
 
-// MARK: - Dekoracje (tryb spokojny + Reduce Motion w jednym miejscu)
+// MARK: - Dekoracje
 struct DSDecorative: ViewModifier {
     @AppStorage(Calm.key) private var calm = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -232,6 +231,5 @@ struct DSDecorative: ViewModifier {
 }
 
 extension View {
-    /// Pokazuje widok tylko, gdy tryb spokojny jest wyłączony i Reduce Motion nie jest aktywne.
     func dsDecorative() -> some View { modifier(DSDecorative()) }
 }
