@@ -97,9 +97,6 @@ struct GameLayer: ViewModifier {
                         game.refreshMissions(vm: vm)
                         game.refreshBoss(vm: vm)
                     }
-                    if !showTitle && game.tutorialDone && !game.showTutorial && game.canClaimToday {
-                        game.showRewards = true
-                    }
                 case .background:
                     GameAudio.shared.pause()
                     GameNotifications.reschedule(vm: vm, game: game)
@@ -129,8 +126,6 @@ struct GameLayer: ViewModifier {
         GameAudio.shared.startMusic()
         if !game.tutorialDone {
             withAnimation { game.showTutorial = true }
-        } else if game.canClaimToday {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { game.showRewards = true }
         }
     }
 
@@ -144,8 +139,5 @@ struct GameLayer: ViewModifier {
         }
         GameAudio.shared.play(.reward)
         if switchTab { selectedTab = 1 }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
-            if game.canClaimToday { game.showRewards = true }
-        }
     }
 }
