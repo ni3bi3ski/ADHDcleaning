@@ -24,23 +24,6 @@ struct GameLayer: ViewModifier {
                     .allowsHitTesting(false)
                 }
             }
-            .overlay(alignment: .top) {
-                Group {
-                    if let text = game.toast {
-                        Text(text)
-                            .font(.subheadline.weight(.bold))
-                            .foregroundStyle(Color.white)
-                            .padding(.horizontal, 16)
-                            .padding(.vertical, 10)
-                            .background(Capsule().fill(Color.black.opacity(0.82)))
-                            .overlay(Capsule().strokeBorder(Color.white.opacity(0.2), lineWidth: 1))
-                            .padding(.top, 74)
-                            .transition(.move(edge: .top).combined(with: .opacity))
-                    }
-                }
-                .animation(.spring(response: 0.4, dampingFraction: 0.8), value: game.toast)
-                .allowsHitTesting(false)
-            }
             .overlay {
                 if game.showTutorial {
                     TutorialOverlay(

@@ -37,25 +37,11 @@ struct ContentView: View {
         .onAppear { vm.ensureAvatarExtras() }
         .onChange(of: vm.shopItems.count) { _, _ in vm.ensureAvatarExtras() }
         .modifier(HUDPlacement(vm: vm, accent: settings.colorFor(settings.accentColorName)))
-        .overlay(alignment: .top) {
-            GainPopOverlay(experience: vm.experience, gold: vm.gold)
-                .padding(.top, 120)
-        }
         .sensoryFeedback(.selection, trigger: selectedTab)
         .overlay(alignment: .top) {
-            VStack(spacing: 8) {
-                if vm.showAchievementBanner, let ach = vm.newlyUnlockedAchievement {
-                    AchievementBannerView(achievement: ach)
-                        .transition(.move(edge: .top).combined(with: .opacity))
-                }
-                if vm.showChallengeCompletedBanner {
-                    ChallengeCompletedBannerView()
-                        .transition(.move(edge: .top).combined(with: .opacity))
-                }
-            }
-            .padding(.top, 8)
-            .animation(.spring(response: 0.4, dampingFraction: 0.8), value: vm.showAchievementBanner)
-            .animation(.spring(response: 0.4, dampingFraction: 0.8), value: vm.showChallengeCompletedBanner)
+            FeedbackOverlay(vm: vm)
+                .padding(.top, 64)
+                .zIndex(9)
         }
         .overlay {
             if vm.showLevelUpBanner {
