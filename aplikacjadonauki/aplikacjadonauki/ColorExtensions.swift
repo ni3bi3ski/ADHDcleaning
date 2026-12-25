@@ -105,7 +105,7 @@ struct GameHUD: View {
         .padding(.horizontal, 14)
         .padding(.vertical, 8)
         .frame(maxWidth: .infinity)
-        .background(hudBackground, ignoresSafeAreaEdges: atTop ? Edge.Set.top : Edge.Set.bottom)
+        .background { hudBackground }
         .overlay(alignment: atTop ? Alignment.bottom : Alignment.top) { Divider() }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Poziom \(vm.level)")
@@ -114,11 +114,14 @@ struct GameHUD: View {
 
     @ViewBuilder
     private var hudBackground: some View {
-        if reduceTransparency {
-            Color(.systemBackground)
-        } else {
-            Rectangle().fill(.ultraThinMaterial)
+        Group {
+            if reduceTransparency {
+                Color(.systemBackground)
+            } else {
+                Rectangle().fill(.ultraThinMaterial)
+            }
         }
+        .ignoresSafeArea(edges: atTop ? Edge.Set.top : Edge.Set.bottom)
     }
 
     private func hudBar(value: Double, color: Color, icon: String, text: String) -> some View {
@@ -463,7 +466,6 @@ struct CardModifier: ViewModifier {
     }
 }
 
-@available(*, deprecated, message: "Użyj .dsCard() — karta oparta o DSPalette z DesignTokens.swift")
 extension View {
     func card(accent: Color = .gray, padding: CGFloat = 16) -> some View {
         modifier(DSCardModifier(emphasis: .plain, padding: padding))
