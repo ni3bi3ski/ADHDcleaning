@@ -77,7 +77,7 @@ struct TaskRowView: View {
         .accessibilityLabel(title)
         .accessibilityValue(isDone ? "Zrobione" : "Do zrobienia, \(exp) XP, \(rarity.name)")
         .accessibilityHint(isDone ? "Podwójnie dotknij, aby cofnąć" : "Podwójnie dotknij, aby oznaczyć jako zrobione")
-        .accessibilityAddTraits(isDone ? [.isButton, .isSelected] : .isButton)
+        .accessibilityAddTraits(isDone ? AccessibilityTraits.isSelected : AccessibilityTraits())
     }
 
     @ViewBuilder

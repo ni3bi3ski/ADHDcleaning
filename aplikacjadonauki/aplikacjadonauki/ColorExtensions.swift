@@ -4,7 +4,6 @@ import SwiftUI
 import UserNotifications
 
 extension Color {
-    /// Appkowe kolory po nazwie (Achievement.color, TaskCategory.colorName)
     static func appColor(named name: String) -> Color {
         switch name {
         case "red":     return .red
@@ -23,7 +22,6 @@ extension Color {
         }
     }
 
-    /// Inicjalizator z hex
     init?(hex: String) {
         let hex = hex.trimmingCharacters(in: .whitespacesAndNewlines)
         let scanner = Scanner(string: hex)
@@ -147,7 +145,7 @@ struct GameHUD: View {
         }
     }
 
-    private func hudChip(kind: PixelIconView.Kind, text: String, color: Color) -> some View {
+    private func hudChip(kind: PixelIconKind, text: String, color: Color) -> some View {
         HStack(spacing: 4) {
             PixelIconView(kind: kind, size: 16)
             Text(text)
@@ -260,7 +258,7 @@ struct TitleScreenView: View {
     }
 }
 
-// MARK: - Tryb spokojny (wyłącza pętlące się animacje tła i maskotki)
+// MARK: - Tryb spokojny
 enum Calm {
     static let key = "ui.calm"
     static var isOn: Bool { UserDefaults.standard.object(forKey: key) as? Bool ?? true }
