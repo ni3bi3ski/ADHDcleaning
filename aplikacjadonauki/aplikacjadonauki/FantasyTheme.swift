@@ -69,30 +69,35 @@ struct FantasyFrame: View {
 }
 
 struct EmberField: View {
+    @AppStorage(Calm.key) private var calm = true
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     var body: some View {
-        TimelineView(.animation(minimumInterval: 0.06)) { timeline in
-            Canvas { ctx, size in
-                let t = timeline.date.timeIntervalSinceReferenceDate
-                let w = Double(size.width)
-                let h = Double(size.height)
-                for i in 0..<18 {
-                    let seed = Double(i) * 12.9898
-                    let rx = abs(sin(seed) * 43758.5453).truncatingRemainder(dividingBy: 1)
-                    let ry = abs(sin(seed * 1.7) * 24634.6345).truncatingRemainder(dividingBy: 1)
-                    let speed = 14 + ry * 22
-                    let span = h + 20
-                    let progress = (t * speed + ry * h).truncatingRemainder(dividingBy: span) / span
-                    let y = h - progress * span
-                    let x = rx * w + sin(t * 0.8 + seed) * 10
-                    let s: Double = i % 3 == 0 ? 3 : 2
-                    let alpha = max(0, 1 - progress) * 0.7
-                    ctx.fill(Path(CGRect(x: x, y: y, width: s, height: s)),
-                             with: .color(Color.orange.opacity(alpha)))
+        if !calm && !reduceMotion {
+            TimelineView(.animation(minimumInterval: 0.06)) { timeline in
+                Canvas { ctx, size in
+                    let t = timeline.date.timeIntervalSinceReferenceDate
+                    let w = Double(size.width)
+                    let h = Double(size.height)
+                    for i in 0..<18 {
+                        let seed = Double(i) * 12.9898
+                        let rx = abs(sin(seed) * 43758.5453).truncatingRemainder(dividingBy: 1)
+                        let ry = abs(sin(seed * 1.7) * 24634.6345).truncatingRemainder(dividingBy: 1)
+                        let speed = 14 + ry * 22
+                        let span = h + 20
+                        let progress = (t * speed + ry * h).truncatingRemainder(dividingBy: span) / span
+                        let y = h - progress * span
+                        let x = rx * w + sin(t * 0.8 + seed) * 10
+                        let s: Double = i % 3 == 0 ? 3 : 2
+                        let alpha = max(0, 1 - progress) * 0.7
+                        ctx.fill(Path(CGRect(x: x, y: y, width: s, height: s)),
+                                 with: .color(Color.orange.opacity(alpha)))
+                    }
                 }
             }
+            .ignoresSafeArea()
+            .allowsHitTesting(false)
         }
-        .ignoresSafeArea()
-        .allowsHitTesting(false)
     }
 }
 

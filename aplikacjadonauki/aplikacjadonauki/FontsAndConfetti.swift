@@ -50,6 +50,8 @@ struct FantasyFontSection: View {
 struct ConfettiBurst: View {
     let trigger: Int
     @State private var phase = 0
+    @AppStorage(Calm.key) private var calm = true
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private struct Piece {
         let angle: Double
@@ -83,6 +85,7 @@ struct ConfettiBurst: View {
         }
         .allowsHitTesting(false)
         .onChange(of: trigger) { _, _ in
+            guard !calm, !reduceMotion else { return }
             var t = Transaction()
             t.disablesAnimations = true
             withTransaction(t) { phase = 1 }
