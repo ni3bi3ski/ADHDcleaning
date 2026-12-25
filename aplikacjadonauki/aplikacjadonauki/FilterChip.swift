@@ -7,19 +7,28 @@ struct FilterChip: View {
     let isSelected: Bool
     let action: () -> Void
 
+    @Environment(\.dsPalette) private var p
+
     var body: some View {
         Button(action: action) {
             HStack(spacing: 6) {
-                Image(systemName: icon).font(.caption.weight(.semibold))
-                Text(label).font(.subheadline.weight(.semibold))
+                Image(systemName: icon)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(isSelected ? p.onAccent : color)
+                Text(label)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(isSelected ? p.onAccent : p.textPrimary)
             }
-            .foregroundStyle(isSelected ? Color.white : color)
             .padding(.horizontal, 14)
             .padding(.vertical, 9)
+            .frame(minHeight: 44)
             .background(Capsule().fill(isSelected ? color : color.opacity(0.12)))
-            .shadow(color: isSelected ? color.opacity(0.35) : Color.clear, radius: 6, x: 0, y: 3)
+            .overlay(
+                Capsule().strokeBorder(color.opacity(isSelected ? 0 : 0.45), lineWidth: 1)
+            )
         }
         .buttonStyle(PressableStyle())
         .animation(.snappy, value: isSelected)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
