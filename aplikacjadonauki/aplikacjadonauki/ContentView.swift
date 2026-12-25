@@ -194,7 +194,7 @@ private struct HomeTab: View {
                     .frame(width: 44, height: 44)
                 Text("\(vm.level)")
                     .font(.system(size: 20, weight: .black))
-                    .foregroundColor(.white)
+                    .foregroundColor(accentColor.dsReadableOn)
             }
             VStack(alignment: .leading, spacing: 1) {
                 Text(vm.profile.name)
@@ -303,8 +303,8 @@ private struct HomeTab: View {
                     }
                     Spacer()
                     Text("ODBIERZ")
-                        .font(.caption2.weight(.black))
-                        .foregroundStyle(Color.white)
+                        .font(.caption.weight(.black))
+                        .foregroundStyle(accentColor.dsReadableOn)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 5)
                         .background(Capsule().fill(accentColor))
@@ -380,12 +380,13 @@ private struct HomeTab: View {
                 } label: {
                     Image(systemName: "checkmark")
                         .font(.title3.weight(.heavy))
-                        .foregroundColor(.white)
+                        .foregroundColor(accentColor.dsReadableOn)
                         .frame(width: 52, height: 52)
                         .background(Circle().fill(accentColor))
                 }
                 .buttonStyle(PressableStyle())
                 .accessibilityLabel("Zrobione")
+                .accessibilityHint("Oznacza zadanie \(task.title) jako zrobione")
             }
             .card(accent: accentColor, padding: 14)
         } else {
