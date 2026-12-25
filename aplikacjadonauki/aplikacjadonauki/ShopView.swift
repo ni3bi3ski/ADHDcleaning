@@ -11,6 +11,9 @@ struct ShopView: View {
     @State private var purchaseTick = 0
     @State private var didPickCategory = false
 
+    @Environment(\.horizontalSizeClass) private var hSize
+    @Environment(\.dsPalette) private var p
+
     private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
 
     private var groupedItems: [(ShopCategory, [ShopItem])] {
@@ -32,8 +35,9 @@ struct ShopView: View {
                         TabTitleHeader(title: "") {
                             Button { showAddItem = true } label: {
                                 Image(systemName: "plus.circle.fill")
-                                    .font(.system(size: 34))
-                                    .foregroundColor(.blue)
+                                    .font(.title2)
+                                    .foregroundStyle(p.accent)
+                                    .frame(width: DS.Size.touch, height: DS.Size.touch)
                             }
                             .accessibilityLabel("Dodaj nagrodę")
                         }
@@ -46,6 +50,8 @@ struct ShopView: View {
                 }
                 .padding(.top, isPresented ? 16 : hudTopInset)
                 .padding(.bottom, 40)
+                .frame(maxWidth: hSize == .regular ? DS.Layout.readableWidth : .infinity)
+                .frame(maxWidth: .infinity)
             }
             .background(AppBackground(accent: .orange))
             .overlay(alignment: .top) {
@@ -68,6 +74,7 @@ struct ShopView: View {
                         Image(systemName: "plus.circle.fill")
                             .font(.title3)
                     }
+                    .accessibilityLabel("Dodaj nagrodę")
                 }
             }
             .sheet(isPresented: $showAddItem) {
@@ -84,7 +91,7 @@ struct ShopView: View {
                 titleVisibility: .visible,
                 presenting: pending
             ) { item in
-                Button("Kup za \(item.cost) 🪙") { purchase(item) }
+                Button("Kup za \(item.cost) złota") { purchase(item) }
                 Button("Anuluj", role: .cancel) {}
             } message: { item in
                 Text(item.description)
@@ -92,7 +99,7 @@ struct ShopView: View {
         }
     }
 
-    // MARK: - Domyślna kategoria (pierwsza, w której coś kupisz)
+    // MARK: - Domyślna kategoria
     private func pickInitialCategory() {
         guard !didPickCategory else { return }
         didPickCategory = true
@@ -133,12 +140,11 @@ struct ShopView: View {
     private var toastView: some View {
         if let toast {
             Label("Kupiono: \(toast)", systemImage: "checkmark.circle.fill")
-                .font(.subheadline.weight(.bold))
-                .foregroundStyle(Color.white)
+                .font(.dsLabel)
+                .foregroundStyle(p.success.dsReadableOn)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 10)
-                .background(Capsule().fill(Color.green.gradient))
-                .shadow(color: Color.green.opacity(0.4), radius: 10, x: 0, y: 4)
+                .background(Capsule().fill(p.success))
                 .padding(.top, isPresented ? 8 : hudTopInset)
                 .transition(.move(edge: .top).combined(with: .opacity))
         }
@@ -157,8 +163,9 @@ struct ShopView: View {
                         .fill(LinearGradient(colors: [.yellow, .orange],
                                              startPoint: .topLeading, endPoint: .bottomTrailing))
                         .frame(width: 46, height: 46)
-                        .shadow(color: Color.orange.opacity(0.45), radius: 10, x: 0, y: 4)
-                    Text("🪙").font(.system(size: 22))
+                    Image(systemName: "circle.fill")
+                        .font(.title3)
+                        .foregroundStyle(Color.orange.dsReadableOn)
                 }
                 VStack(alignment: .leading, spacing: 0) {
                     Text("Twoje złoto")
@@ -179,7 +186,7 @@ struct ShopView: View {
                             .font(.caption.weight(.semibold))
                             .lineLimit(1)
                         Spacer()
-                        Text("brakuje \(goal.cost - vm.gold) 🪙")
+                        Text("brakuje \(goal.cost - vm.gold) złota")
                             .font(.caption.weight(.bold))
                             .foregroundStyle(Color.orange)
                     }
@@ -190,9 +197,10 @@ struct ShopView: View {
         }
         .card(accent: .orange)
         .padding(.horizontal)
+        .accessibilityElement(children: .combine)
     }
 
-    // MARK: - Category Filter (kategorie, na końcu „Wszystkie")
+    // MARK: - Filtr kategorii
     private var categoryFilter: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
@@ -211,7 +219,6 @@ struct ShopView: View {
         }
     }
 
-    // MARK: - Kolejnosc: do kupienia, za drogie, kupione
     private func sortedForDisplay(_ items: [ShopItem]) -> [ShopItem] {
         func rank(_ i: ShopItem) -> Int {
             if i.isPurchased && !i.isReusable { return 2 }
@@ -224,13 +231,13 @@ struct ShopView: View {
             .map { $0.element }
     }
 
-    // MARK: - Shop Section
+    // MARK: - Sekcja sklepu
     private func shopSection(category: ShopCategory, items: [ShopItem]) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 10) {
                 Image(systemName: category.icon)
                     .font(.caption.weight(.bold))
-                    .foregroundStyle(Color.white)
+                    .foregroundStyle(category.swiftUIColor.dsReadableOn)
                     .frame(width: 28, height: 28)
                     .background(Circle().fill(category.swiftUIColor.gradient))
                 Text(category.rawValue)
@@ -244,6 +251,7 @@ struct ShopView: View {
                     .background(Capsule().fill(Color(.systemFill)))
             }
             .padding(.horizontal, 16)
+            .accessibilityElement(children: .combine)
 
             LazyVStack(spacing: 8) {
                 ForEach(sortedForDisplay(items)) { item in
@@ -255,37 +263,53 @@ struct ShopView: View {
     }
 }
 
-// MARK: - Shop Card (kompaktowy wiersz)
+// MARK: - Shop Card
 private struct ShopCard: View {
     let item: ShopItem
     let gold: Int
     let onTap: () -> Void
 
+    @Environment(\.dsPalette) private var p
+
     private var tint: Color { item.category.swiftUIColor }
     private var canAfford: Bool { gold >= item.cost }
     private var locked: Bool { !item.isPurchased && !canAfford }
+
+    private var stateLabel: String {
+        if item.isPurchased && !item.isReusable { return "Kupione" }
+        if item.isPurchased { return "Użyte" }
+        if locked { return "Za mało złota" }
+        return "Do kupienia"
+    }
 
     var body: some View {
         HStack(spacing: 12) {
             Image(systemName: item.icon)
                 .font(.body.weight(.semibold))
-                .foregroundStyle(Color.white)
+                .foregroundStyle(tint.dsReadableOn)
                 .frame(width: 40, height: 40)
                 .background(
-                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    RoundedRectangle(cornerRadius: DS.Radius.control, style: .continuous)
                         .fill(LinearGradient(colors: [tint, tint.opacity(0.6)],
                                              startPoint: .topLeading, endPoint: .bottomTrailing))
                 )
                 .symbolEffect(.bounce, value: item.isPurchased)
+                .accessibilityHidden(true)
+
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.title)
                     .font(.subheadline.weight(.bold))
-                    .lineLimit(1)
+                    .lineLimit(2)
                 if !item.description.isEmpty {
                     Text(item.description)
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .lineLimit(2)
+                }
+                if locked {
+                    Text("Za mało złota")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(p.warning)
                 }
             }
             Spacer(minLength: 8)
@@ -293,15 +317,18 @@ private struct ShopCard: View {
         }
         .padding(10)
         .background(
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .fill(item.isPurchased ? Color.green.opacity(0.08) : Color(.secondarySystemGroupedBackground))
+            RoundedRectangle(cornerRadius: DS.Radius.row, style: .continuous)
+                .fill(item.isPurchased ? p.track : p.surface)
         )
         .overlay(
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .strokeBorder(item.isPurchased ? Color.green.opacity(0.3) : tint.opacity(0.18), lineWidth: 1)
+            RoundedRectangle(cornerRadius: DS.Radius.row, style: .continuous)
+                .strokeBorder(item.isPurchased ? p.success.opacity(0.3) : tint.opacity(0.18), lineWidth: 1)
         )
-        .opacity(locked ? 0.7 : 1)
+        .opacity(locked ? 0.75 : 1)
         .animation(.snappy, value: item.isPurchased)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(item.title)
+        .accessibilityValue("\(stateLabel), \(item.cost) złota")
     }
 
     @ViewBuilder
@@ -309,29 +336,30 @@ private struct ShopCard: View {
         if item.isPurchased && !item.isReusable {
             Image(systemName: "checkmark.seal.fill")
                 .font(.title3)
-                .foregroundStyle(Color.green)
+                .foregroundStyle(p.success)
                 .frame(minWidth: 78)
+                .accessibilityHidden(true)
         } else if item.isPurchased {
             Button(action: onTap) {
-                Label("Użyte", systemImage: "arrow.counterclockwise")
+                Label("Użyj", systemImage: "arrow.counterclockwise")
                     .font(.footnote.weight(.bold))
-                    .foregroundStyle(Color.green)
-                    .frame(minWidth: 78, minHeight: 36)
-                    .background(Capsule().fill(Color.green.opacity(0.14)))
+                    .foregroundStyle(p.success)
+                    .frame(minWidth: 78, minHeight: DS.Size.touch)
+                    .background(Capsule().fill(p.success.opacity(0.14)))
             }
             .buttonStyle(PressableStyle())
         } else if locked {
-            Text("🪙 \(item.cost)")
+            Text("\(item.cost) złota")
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(.secondary)
-                .frame(minWidth: 78, minHeight: 36)
+                .frame(minWidth: 78, minHeight: DS.Size.touch)
                 .background(Capsule().fill(Color(.systemFill)))
         } else {
             Button(action: onTap) {
-                Text("🪙 \(item.cost)")
+                Text("\(item.cost) złota")
                     .font(.footnote.weight(.heavy))
-                    .foregroundStyle(Color.white)
-                    .frame(minWidth: 78, minHeight: 36)
+                    .foregroundStyle(Color.orange.dsReadableOn)
+                    .frame(minWidth: 78, minHeight: DS.Size.touch)
                     .background(
                         Capsule().fill(LinearGradient(colors: [.yellow, .orange],
                                                       startPoint: .leading, endPoint: .trailing))
@@ -395,7 +423,7 @@ struct AddShopItemView: View {
             Form {
                 Section("Nagroda") {
                     TextField("Nazwa nagrody", text: $title)
-                    Stepper("Koszt: \(cost) 🪙", value: $cost, in: 10...1000, step: 10)
+                    Stepper("Koszt: \(cost) złota", value: $cost, in: 10...1000, step: 10)
                 }
 
                 Section("Ikona") {
@@ -420,6 +448,7 @@ struct AddShopItemView: View {
                                     )
                             }
                             .buttonStyle(.plain)
+                            .accessibilityLabel(icon)
                         }
                     }
                     .padding(.vertical, 4)
@@ -445,7 +474,6 @@ struct AddShopItemView: View {
         }
     }
 }
-
 
 // MARK: - Dodawanie nowych przedmiotów do istniejącego zapisu
 extension AppViewModel {

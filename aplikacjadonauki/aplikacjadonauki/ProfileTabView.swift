@@ -47,6 +47,9 @@ struct ProfileTabView: View {
     @State private var showTitlePicker  = false
     @State private var showCharacterSheet = false
 
+    @Environment(\.horizontalSizeClass) private var hSize
+    @Environment(\.dsPalette) private var p
+
     private var accent: Color { settings.colorFor(settings.accentColorName) }
 
     var body: some View {
@@ -58,6 +61,8 @@ struct ProfileTabView: View {
                     achievementsPreview
                     accountSection
                 }
+                .frame(maxWidth: hSize == .regular ? DS.Layout.readableWidth : .infinity)
+                .frame(maxWidth: .infinity)
                 .padding(.top, hudTopInset)
                 .padding(.bottom, 12)
             }
@@ -102,11 +107,10 @@ struct ProfileTabView: View {
                 }
                 Text(vm.isMasterLevel ? "MAX" : "LVL \(vm.level)")
                     .font(.caption.weight(.heavy))
-                    .foregroundStyle(Color.white)
+                    .foregroundStyle(accent.dsReadableOn)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 4)
                     .background(Capsule().fill(accent.gradient))
-                    .shadow(color: accent.opacity(0.4), radius: 6, x: 0, y: 3)
                     .offset(y: 12)
             }
             .padding(.bottom, 10)
@@ -119,14 +123,16 @@ struct ProfileTabView: View {
                     HStack(spacing: 5) {
                         Text(vm.profile.displayTitle)
                             .font(.footnote.weight(.semibold))
-                        Image(systemName: "chevron.down").font(.caption2.weight(.bold))
+                        Image(systemName: "chevron.down").font(.caption.weight(.bold))
                     }
                     .foregroundColor(accent)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 6)
+                    .frame(minHeight: DS.Size.touch)
                     .background(Capsule().fill(accent.opacity(0.13)))
                 }
                 .buttonStyle(PressableStyle())
+                .accessibilityLabel("Tytuł: \(vm.profile.displayTitle). Zmień")
 
                 Button { showCharacterSheet = true } label: {
                     Text((vm.profile.race.map { $0.icon + " " + $0.rawValue + " · " } ?? "") + vm.profile.playerClass.icon + " " + vm.profile.playerClass.rawValue)
@@ -136,9 +142,11 @@ struct ProfileTabView: View {
                         .foregroundColor(.primary)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 6)
+                        .frame(minHeight: DS.Size.touch)
                         .background(Capsule().fill(Color(.systemFill)))
                 }
                 .buttonStyle(PressableStyle())
+                .accessibilityLabel("Karta postaci")
             }
 
             if !vm.profile.bio.isEmpty {
@@ -184,9 +192,8 @@ struct ProfileTabView: View {
         }
         .padding(.vertical, 4)
         .background(
-            RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .fill(Color(.secondarySystemGroupedBackground))
-                .shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 3)
+            RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous)
+                .fill(p.surface)
         )
         .padding(.horizontal)
     }
@@ -197,21 +204,24 @@ struct ProfileTabView: View {
             HStack(spacing: 14) {
                 Image(systemName: icon)
                     .font(.body)
-                    .foregroundColor(.white)
+                    .foregroundStyle(color.dsReadableOn)
                     .frame(width: 34, height: 34)
                     .background(RoundedRectangle(cornerRadius: 9).fill(color.gradient))
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title).font(.subheadline.weight(.semibold)).foregroundColor(.primary)
                     Text(subtitle).font(.caption).foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer()
-                Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
+                Image(systemName: "chevron.right").font(.caption).foregroundStyle(.secondary)
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 10)
+            .frame(minHeight: DS.Size.rowMin)
             .contentShape(Rectangle())
         }
         .buttonStyle(PressableStyle())
+        .accessibilityLabel("\(title), \(subtitle)")
     }
 
     // MARK: - Osiągnięcia
@@ -229,7 +239,7 @@ struct ProfileTabView: View {
                     Text("\(vm.unlockedAchievements.count)/\(vm.achievements.count)")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.secondary)
-                    Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
+                    Image(systemName: "chevron.right").font(.caption).foregroundStyle(.secondary)
                 }
                 ProgressView(
                     value: Double(vm.unlockedAchievements.count),
@@ -247,10 +257,10 @@ struct ProfileTabView: View {
                         ForEach(recent) { ach in
                             Image(systemName: ach.icon)
                                 .font(.title3)
-                                .foregroundStyle(Color.white)
+                                .foregroundStyle(ach.swiftUIColor.dsReadableOn)
                                 .frame(width: 46, height: 46)
                                 .background(Circle().fill(ach.swiftUIColor.gradient))
-                                .shadow(color: ach.swiftUIColor.opacity(0.35), radius: 5, x: 0, y: 3)
+                                .accessibilityLabel(ach.title)
                         }
                         Spacer(minLength: 0)
                     }
@@ -262,15 +272,15 @@ struct ProfileTabView: View {
         .padding(.horizontal)
     }
 
-    // MARK: - Pety (wiersz w sekcji Postać, szczegóły w arkuszu)
+    // MARK: - Pety
     private var petsSubtitle: String {
         let pets = vm.profile.pets
         if pets.isEmpty { return "Kup pierwszego peta w Sklepie" }
-        if pets.contains(where: { $0.isOnExpedition && $0.expeditionReady }) { return "🗺️ Wyprawa wróciła, odbierz nagrodę" }
+        if pets.contains(where: { $0.isOnExpedition && $0.expeditionReady }) { return "Wyprawa wróciła, odbierz nagrodę" }
         return "\(pets.count) · karmienie i wyprawy"
     }
 
-    // MARK: - Konto (edycja profilu i ustawienia)
+    // MARK: - Konto
     private var accountSection: some View {
         VStack(spacing: 0) {
             characterRow(icon: "pencil", color: accent, title: "Edytuj profil",
@@ -285,9 +295,8 @@ struct ProfileTabView: View {
         }
         .padding(.vertical, 4)
         .background(
-            RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .fill(Color(.secondarySystemGroupedBackground))
-                .shadow(color: Color.black.opacity(0.05), radius: 8, x: 0, y: 3)
+            RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous)
+                .fill(p.surface)
         )
         .padding(.horizontal)
     }
@@ -356,13 +365,13 @@ struct PetsView: View {
                         .buttonStyle(.borderedProminent)
                         .tint(.green)
                     } else if let end = pet.expeditionEndTime {
-                        Text("🗺️ \(end, style: .timer)")
+                        Text("\(end, style: .timer)")
                             .font(.caption.weight(.semibold))
                             .monospacedDigit()
                             .foregroundStyle(.secondary)
                     }
                 } else {
-                    Button("Nakarm · 5 🪙") { vm.feedPet(pet) }
+                    Button("Nakarm · 5 złota") { vm.feedPet(pet) }
                         .buttonStyle(.bordered)
                         .disabled(vm.gold < 5)
                     Button("Wyprawa 8h") { vm.sendPetOnExpedition(pet) }
