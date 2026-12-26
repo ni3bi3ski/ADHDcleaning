@@ -47,28 +47,6 @@ final class NotificationManager: ObservableObject {
         _ = await requestPermission()
     }
 
-    func scheduleDailyReminder(hour: Int, minute: Int, title: String = "Twój quest na dziś") {
-        center.removePendingNotificationRequests(withIdentifiers: [reminderID])
-
-        let content = UNMutableNotificationContent()
-        content.title = title
-        content.body = "Zajmie mniej niż 5 minut. Zacznij od jednego."
-        content.sound = .default
-
-        var comps = DateComponents()
-        comps.hour = hour
-        comps.minute = minute
-
-        let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: true)
-        let request = UNNotificationRequest(
-            identifier: reminderID,
-            content: content,
-            trigger: trigger
-        )
-        center.add(request)
-        Task { await refreshPending() }
-    }
-
     func cancelDailyReminder() {
         center.removePendingNotificationRequests(withIdentifiers: [reminderID])
         Task { await refreshPending() }
