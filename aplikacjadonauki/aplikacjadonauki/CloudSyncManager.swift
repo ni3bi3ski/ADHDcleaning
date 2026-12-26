@@ -170,6 +170,7 @@ final class AuthManager: ObservableObject {
     func signOut(vm: AppViewModel) {
         do {
             try Auth.auth().signOut()
+            UserDefaults.standard.set(false, forKey: "auth.startSkipped")
             message = "Wylogowano. Postęp zostaje na tym urządzeniu."
             vm.loadFromCloud()
         } catch {

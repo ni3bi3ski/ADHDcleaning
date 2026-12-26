@@ -1,5 +1,6 @@
 import SwiftUI
 import FirebaseCore
+import FirebaseAuth
 import Combine
 
 @main
@@ -8,6 +9,10 @@ struct aplikacjadonaukiApp: App {
         if FirebaseApp.app() == nil {
             FirebaseApp.configure()
         }
+        #if DEBUG
+        try? Auth.auth().signOut()
+        UserDefaults.standard.removeObject(forKey: "auth.startSkipped")
+        #endif
     }
 
     var body: some Scene {

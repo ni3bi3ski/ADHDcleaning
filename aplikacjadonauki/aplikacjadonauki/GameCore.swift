@@ -113,7 +113,7 @@ final class GameStore: ObservableObject {
         let d = UserDefaults.standard
         theme = GameTheme(rawValue: d.string(forKey: "game.theme") ?? "") ?? .classic
         sfxOn = d.object(forKey: "game.sfx") as? Bool ?? true
-        musicOn = d.object(forKey: "game.music") as? Bool ?? true
+        musicOn = d.object(forKey: "game.music") as? Bool ?? false
         tutorialDone = d.bool(forKey: "game.tutorialDone")
         welcomeChestGiven = d.bool(forKey: "game.welcomeChest")
         chests = d.dictionary(forKey: "game.chests") as? [String: Int] ?? [:]
