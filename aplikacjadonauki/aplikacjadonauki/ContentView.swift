@@ -110,7 +110,9 @@ struct ContentView: View {
 // MARK: - Questy (siatka, filtr Do zrobienia)
 struct QuestsView: View {
     @ObservedObject var vm: AppViewModel
+    @ObservedObject private var premium = PremiumStore.shared
     @State private var showAddTask     = false
+    @State private var showPaywall     = false
     @State private var showRandomQuest = false
     @State private var showBreakdown   = false
     @State private var selectedFilter: TaskFrequency? = nil
@@ -148,6 +150,14 @@ struct QuestsView: View {
             .reduce(0) { $0 + $1.expEarned }
     }
 
+    private var customTaskCount: Int {
+        vm.tasks.filter { $0.isCustom }.count
+    }
+
+    private var limitReached: Bool {
+        !premium.isPremium && customTaskCount >= PremiumStore.freeCustomTaskLimit
+    }
+
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -160,6 +170,7 @@ struct QuestsView: View {
                     activeBoostsRow
                     filterSection
                     taskGridSection
+                    premiumFooter
                 }
                 .padding(.top, 8)
                 .padding(.bottom, 170)
@@ -172,6 +183,9 @@ struct QuestsView: View {
             .toolbar(.hidden, for: .navigationBar)
             .sheet(isPresented: $showAddTask) {
                 TasksTabView.AddTaskView(vm: vm)
+            }
+            .sheet(isPresented: $showPaywall) {
+                PremiumPaywallView()
             }
             .sheet(isPresented: $showRandomQuest) {
                 RandomQuestView(vm: vm)
@@ -186,6 +200,15 @@ struct QuestsView: View {
             .onChange(of: vm.todayTasksCompleted) { _, n in
                 if n > 0 { SeasonalEvents.claimDailyBonus(vm: vm) }
             }
+        }
+    }
+
+    private func openAddTask() {
+        if limitReached {
+            HapticManager.impact(.soft)
+            showPaywall = true
+        } else {
+            showAddTask = true
         }
     }
 
@@ -242,7 +265,7 @@ struct QuestsView: View {
 
             HStack(spacing: 10) {
                 Button {
-                    showAddTask = true
+                    openAddTask()
                 } label: {
                     Label("Dodaj zadanie", systemImage: "plus.circle.fill")
                         .font(.caption.weight(.bold))
@@ -486,6 +509,30 @@ struct QuestsView: View {
         }
     }
 
+    // MARK: Premium
+    @ViewBuilder
+    private var premiumFooter: some View {
+        if premium.isPremium {
+            HStack(spacing: 8) {
+                Image(systemName: "crown.fill")
+                    .foregroundStyle(.orange)
+                Text("Premium aktywne — dziękujemy!")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 16)
+        } else {
+            PremiumUpsellCard(
+                title: "Własne zadania: \(min(customTaskCount, PremiumStore.freeCustomTaskLimit)) z \(PremiumStore.freeCustomTaskLimit)",
+                message: "W Premium dodasz ich bez limitu, a do tego odblokujesz wszystkie motywy, pełne statystyki i kopię w iCloud."
+            ) {
+                showPaywall = true
+            }
+            .padding(.horizontal, 16)
+        }
+    }
+
     // MARK: Pusty stan
     private var emptyState: some View {
         VStack(spacing: 12) {
@@ -501,7 +548,7 @@ struct QuestsView: View {
                 }
             } else {
                 KenneyPrimaryButton(title: "Dodaj zadanie", icon: "plus", color: .blue, compact: true) {
-                    showAddTask = true
+                    openAddTask()
                 }
             }
         }
@@ -590,21 +637,13 @@ private struct QuestTile: View {
     }
 
     private static let sprites: [[String]] = [
-        // garnek
         ["........", "..####..", ".######.", "#w####w#", "#w####w#", "#w####w#", ".######.", "..####.."],
-        // kropla
         ["...##...", "..####..", ".#####+.", "#######+", "#######+", ".######.", "..####..", "...##..."],
-        // sofa
         ["........", "#......#", "########", "#++++++#", "#++++++#", "########", "#......#", "........"],
-        // łóżko
         ["........", "#......#", "#wwwwww#", "########", "#++++++#", "#++++++#", "########", "........"],
-        // biurko
         ["........", "..####..", ".######.", "########", "#......#", "#......#", "#......#", "........"],
-        // koszulka
         ["..####..", ".######.", "########", "#.####.#", "..####..", "..####..", "..####..", "........"],
-        // kosz
         ["........", "..####..", ".######.", "#++++++#", "#+#++#+#", "#++++++#", ".######.", "..####.."],
-        // miotła
         ["....##..", "...##...", "..##....", ".##.....", "##......", "#.#.....", "..#.....", "...#...."],
     ]
 
