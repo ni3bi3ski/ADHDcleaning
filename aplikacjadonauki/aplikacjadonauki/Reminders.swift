@@ -136,8 +136,8 @@ final class ReminderStore: ObservableObject {
         center.removePendingNotificationRequests(withIdentifiers: [id])
         guard GeneralReminders.enabled(id) else { return }
         let content = UNMutableNotificationContent()
-        content.title = "Daily Tasks!"
-        content.body = "Sprawdź zadania zanim stracisz HP!"
+        content.title = "Twój quest na dziś"
+        content.body = ReminderStore.nudge()
         content.sound = .default
         var comps = DateComponents()
         comps.hour = GeneralReminders.hour(id)
