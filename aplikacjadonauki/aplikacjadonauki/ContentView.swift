@@ -152,7 +152,6 @@ struct QuestsView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 14) {
-                    questsHeader
                     progressHeader
                     nextQuestSection
                     bannersSection
@@ -190,63 +189,7 @@ struct QuestsView: View {
         }
     }
 
-    // MARK: Pasek akcji
-    private var questsHeader: some View {
-        HStack(spacing: 12) {
-            if vm.chaosModeActive {
-                Label("Chaos", systemImage: "flame.fill")
-                    .font(.caption.weight(.bold))
-                    .foregroundColor(.red)
-                    .padding(.horizontal, 10).padding(.vertical, 5)
-                    .background(Capsule().fill(Color.red.opacity(0.12)))
-            }
-            Spacer()
-            Menu {
-                Button { showRandomQuest = true } label: {
-                    Label("Losuj quest", systemImage: "dice")
-                }
-                Button { showBreakdown = true } label: {
-                    Label("Podziel quest", systemImage: "wand.and.stars")
-                }
-                Divider()
-                Button {
-                    HapticManager.impact(vm.chaosModeActive ? .soft : .heavy)
-                    vm.toggleChaosMode()
-                } label: {
-                    Label(vm.chaosModeActive ? "Wyłącz Chaos Mode" : "Chaos Mode",
-                          systemImage: vm.chaosModeActive ? "xmark.circle" : "bolt.fill")
-                }
-                if !badDayActive && BadDay.isAvailable {
-                    Button {
-                        if BadDay.activate() {
-                            withAnimation { badDayActive = true }
-                            HapticManager.impact(.soft)
-                        }
-                    } label: {
-                        Label("Zły dzień (raz w tygodniu)", systemImage: "bed.double.fill")
-                    }
-                }
-            } label: {
-                Image(systemName: "ellipsis.circle.fill")
-                    .font(.system(size: 34))
-                    .foregroundColor(.secondary)
-                    .frame(width: 44, height: 44)
-            }
-            .accessibilityLabel("Więcej")
-            Button {
-                showAddTask = true
-            } label: {
-                Image(systemName: "plus.circle.fill")
-                    .font(.system(size: 34))
-                    .foregroundColor(.blue)
-            }
-            .buttonStyle(PressableStyle())
-            .accessibilityLabel("Dodaj zadanie")
-        }
-        .padding(.horizontal, 20)
-    }
-
-    // MARK: Postęp dnia (kompaktowy)
+    // MARK: Postęp dnia + akcje
     private var progressHeader: some View {
         let daily = vm.tasks.filter { $0.frequency == .daily }
         let done  = daily.filter { $0.isDone }.count
@@ -258,39 +201,100 @@ struct QuestsView: View {
             if p >= 0.5 { return "Ponad połowa, jedziesz!" }
             return "Dobrze Ci idzie, tak trzymaj"
         }()
-        return HStack(spacing: 14) {
-            ZStack {
-                Circle().stroke(Color.orange.opacity(0.18), lineWidth: 6)
-                Circle()
-                    .trim(from: 0, to: p)
-                    .stroke(
-                        LinearGradient(colors: [.orange, .yellow],
-                                       startPoint: .topLeading, endPoint: .bottomTrailing),
-                        style: StrokeStyle(lineWidth: 6, lineCap: .round)
-                    )
-                    .rotationEffect(.degrees(-90))
-                Text("\(Int(p * 100))%")
-                    .font(.caption.weight(.heavy))
-                    .contentTransition(.numericText())
-            }
-            .frame(width: 44, height: 44)
+        return VStack(spacing: 12) {
+            HStack(spacing: 14) {
+                ZStack {
+                    Circle().stroke(Color.orange.opacity(0.18), lineWidth: 6)
+                    Circle()
+                        .trim(from: 0, to: p)
+                        .stroke(
+                            LinearGradient(colors: [.orange, .yellow],
+                                           startPoint: .topLeading, endPoint: .bottomTrailing),
+                            style: StrokeStyle(lineWidth: 6, lineCap: .round)
+                        )
+                        .rotationEffect(.degrees(-90))
+                    Text("\(Int(p * 100))%")
+                        .font(.caption.weight(.heavy))
+                        .contentTransition(.numericText())
+                }
+                .frame(width: 44, height: 44)
 
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Misje dnia: \(done) z \(daily.count)")
-                    .font(.headline)
-                Text(message)
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(Color.orange)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Misje dnia: \(done) z \(daily.count)")
+                        .font(.headline)
+                    Text(message)
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(Color.orange)
+                }
+                Spacer(minLength: 0)
+                VStack(alignment: .trailing, spacing: 2) {
+                    Text("+\(todayXP)")
+                        .font(.subheadline.weight(.heavy))
+                        .foregroundStyle(.blue)
+                        .contentTransition(.numericText())
+                    Text("XP dziś")
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                }
             }
-            Spacer(minLength: 0)
-            VStack(alignment: .trailing, spacing: 2) {
-                Text("+\(todayXP)")
-                    .font(.subheadline.weight(.heavy))
-                    .foregroundStyle(.blue)
-                    .contentTransition(.numericText())
-                Text("XP dziś")
-                    .font(.caption2.weight(.semibold))
-                    .foregroundStyle(.secondary)
+
+            Divider()
+
+            HStack(spacing: 10) {
+                Button {
+                    showAddTask = true
+                } label: {
+                    Label("Dodaj zadanie", systemImage: "plus.circle.fill")
+                        .font(.caption.weight(.bold))
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.small)
+                .tint(.blue)
+                .accessibilityLabel("Dodaj zadanie")
+
+                if vm.chaosModeActive {
+                    Label("Chaos", systemImage: "flame.fill")
+                        .font(.caption.weight(.bold))
+                        .foregroundColor(.red)
+                        .padding(.horizontal, 8).padding(.vertical, 3)
+                        .background(Capsule().fill(Color.red.opacity(0.12)))
+                }
+
+                Spacer(minLength: 0)
+
+                Menu {
+                    Button { showRandomQuest = true } label: {
+                        Label("Losuj quest", systemImage: "dice")
+                    }
+                    Button { showBreakdown = true } label: {
+                        Label("Podziel quest", systemImage: "wand.and.stars")
+                    }
+                    Divider()
+                    Button {
+                        HapticManager.impact(vm.chaosModeActive ? .soft : .heavy)
+                        vm.toggleChaosMode()
+                    } label: {
+                        Label(vm.chaosModeActive ? "Wyłącz Chaos Mode" : "Chaos Mode",
+                              systemImage: vm.chaosModeActive ? "xmark.circle" : "bolt.fill")
+                    }
+                    if !badDayActive && BadDay.isAvailable {
+                        Button {
+                            if BadDay.activate() {
+                                withAnimation { badDayActive = true }
+                                HapticManager.impact(.soft)
+                            }
+                        } label: {
+                            Label("Zły dzień (raz w tygodniu)", systemImage: "bed.double.fill")
+                        }
+                    }
+                } label: {
+                    Label("Więcej", systemImage: "ellipsis.circle.fill")
+                        .font(.caption.weight(.bold))
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.small)
+                .tint(.secondary)
+                .accessibilityLabel("Więcej opcji")
             }
         }
         .kenneyCard(accent: .orange, padding: 12)
