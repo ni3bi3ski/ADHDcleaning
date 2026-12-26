@@ -11,7 +11,7 @@ struct NotificationSettingsSection: View {
 
     var body: some View {
         Section {
-            Toggle("Codzienne przypomnienie", isOn: $enabled)
+            Toggle("Codzienne przypomnienie o queście", isOn: $enabled)
                 .onChange(of: enabled) { _, newValue in
                     Task { await apply(enabled: newValue) }
                 }
@@ -30,9 +30,9 @@ struct NotificationSettingsSection: View {
                 }
             }
         } header: {
-            Text("Powiadomienia")
+            Text("Codzienne przypomnienie")
         } footer: {
-            Text("Jedno krótkie przypomnienie dziennie o Twoim queście. Bez reklam i bez codziennych spamów.")
+            Text("Jedno krótkie powiadomienie dziennie o Twoim queście. Niezależne od przypomnień o zadaniach powyżej.")
         }
         .onAppear {
             time = Calendar.current.date(
