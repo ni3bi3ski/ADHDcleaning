@@ -16,19 +16,6 @@ class SettingsStore: ObservableObject {
     }
 
     func colorFor(_ name: String) -> Color {
-        if GameStore.shared.theme == .fantasy { return FantasyPalette.gold }
-        switch name.lowercased() {
-        case "niebieski", "blue":         return .blue
-        case "fioletowy", "purple":       return .purple
-        case "różowy", "pink":            return .pink
-        case "czerwony", "red":           return .red
-        case "pomarańczowy", "orange":    return .orange
-        case "żółty", "yellow":           return .yellow
-        case "zielony", "green":          return .green
-        case "miętowy", "mint":           return .mint
-        case "turkusowy", "teal":         return .teal
-        case "indygo", "indigo":          return .indigo
-        default:                          return .blue
-        }
+        FocusAccent.color(for: name)
     }
 }
