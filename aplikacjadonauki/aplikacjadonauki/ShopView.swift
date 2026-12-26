@@ -294,7 +294,12 @@ private struct ShopCard: View {
     let premiumLocked: Bool
     let onTap: () -> Void
 
-    private var tint: Color { item.category.swiftUIColor }
+    private var tint: Color {
+        guard item.category == .reward else { return item.category.swiftUIColor }
+        let palette: [Color] = [.purple, .pink, .orange, .teal, .blue, .green]
+        let sum = item.title.unicodeScalars.reduce(0) { $0 &+ Int($1.value) }
+        return palette[sum % palette.count]
+    }
     private var canAfford: Bool { gold >= item.cost }
     private var locked: Bool { !item.isPurchased && !canAfford }
 

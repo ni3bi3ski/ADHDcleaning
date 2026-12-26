@@ -152,7 +152,7 @@ struct ProfileTabView: View {
 
         }
         .frame(maxWidth: .infinity)
-        .kenneyCard(accent: accent, padding: 16)
+        .kenneyCard(accent: Dopamine.tangerine, padding: 16)
         .padding(.horizontal)
     }
 

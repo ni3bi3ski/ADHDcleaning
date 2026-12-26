@@ -194,7 +194,7 @@ struct KenneyProgressBar: View {
         GeometryReader { geo in
             ZStack(alignment: .leading) {
                 Capsule()
-                    .fill(Color.primary.opacity(0.14))
+                    .fill(Dopamine.ink.opacity(0.18))
                 Capsule()
                     .fill(LinearGradient(colors: [tint.opacity(0.80), tint],
                                          startPoint: .top, endPoint: .bottom))
