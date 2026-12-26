@@ -26,9 +26,9 @@ struct HomeTabView: View {
                     VStack(spacing: FocusSpace.l) {
                         avatarScene
                         nowSection
-                        upNextSection
-                        rewardsRow
                         quickActions
+                        rewardsRow
+                        upNextSection
                     }
                     .padding(.horizontal, FocusSpace.l)
                     .padding(.top, hudTopInset)
@@ -75,24 +75,24 @@ struct HomeTabView: View {
                 Spacer()
                 Rectangle()
                     .fill(Color(red: 0.42, green: 0.75, blue: 0.40))
-                    .frame(height: 6)
+                    .frame(height: 5)
                 Rectangle()
                     .fill(Color(red: 0.30, green: 0.60, blue: 0.35))
-                    .frame(height: 30)
+                    .frame(height: 20)
             }
             HStack(alignment: .bottom, spacing: FocusSpace.s) {
                 ZStack(alignment: .bottom) {
                     Ellipse()
                         .fill(Color.black.opacity(0.22))
-                        .frame(width: 90, height: 12)
-                        .offset(y: -22)
+                        .frame(width: 64, height: 9)
+                        .offset(y: -14)
                     PixelAvatarSprite(equipped: vm.profile.equippedAvatar,
-                                      size: 150,
+                                      size: 100,
                                       animated: true,
                                       mood: avatarMood)
-                        .offset(y: 6)
+                        .offset(y: 4)
                 }
-                .frame(width: 160, height: 190)
+                .frame(width: 110, height: 130)
 
                 Text(mascotMessage)
                     .font(FocusType.bodyStrong)
@@ -106,11 +106,11 @@ struct HomeTabView: View {
                             .fill(FocusPalette.surface.opacity(0.94))
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.bottom, 70)
+                    .padding(.bottom, 40)
             }
             .padding(.horizontal, FocusSpace.m)
         }
-        .frame(height: 200)
+        .frame(height: 140)
         .clipShape(shape)
         .overlay(shape.strokeBorder(accent.opacity(0.25), lineWidth: 1))
         .accessibilityElement(children: .ignore)
