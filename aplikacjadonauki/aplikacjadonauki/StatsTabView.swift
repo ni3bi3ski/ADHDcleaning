@@ -97,9 +97,21 @@ struct StatsTabView: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
-            KenneyPrimaryButton(title: "Odblokuj statystyki", icon: "crown.fill", color: .purple, compact: true) {
+            Button {
                 showPaywall = true
+            } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: "crown.fill")
+                    Text("Odblokuj statystyki")
+                        .font(.subheadline.weight(.bold))
+                }
+                .foregroundStyle(.white)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 11)
+                .background(RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
+                    .fill(Color.purple))
             }
+            .buttonStyle(PressableStyle())
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .kenneyCard(accent: .purple)
