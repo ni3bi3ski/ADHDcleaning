@@ -6,7 +6,7 @@ struct ContentView: View {
     @State private var selectedTab    = 0
     @ObservedObject private var game = GameStore.shared
     @ObservedObject private var premium = PremiumStore.shared
-    @State private var showTitle      = true
+    @State private var showTitle      = false
     @AppStorage("fantasy.font") private var fantasyFont = FantasyFont.standard.rawValue
 
     private var fantasyActive: Bool {
