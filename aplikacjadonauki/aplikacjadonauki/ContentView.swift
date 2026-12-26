@@ -511,6 +511,41 @@ struct QuestsView: View {
     }
 }
 
+// MARK: - Pixelowa ikona kategorii
+private struct QuestPixelGlyph: View {
+    let rows: [String]
+    let tint: Color
+    var size: CGFloat = 14
+
+    var body: some View {
+        PixelGridView(rows: rows,
+                      palette: ["#": tint, "+": tint.opacity(0.55), "w": Color.white.opacity(0.9)],
+                      size: size)
+    }
+}
+
+// MARK: - Segmentowy pasek postępu
+private struct SegmentProgressBar: View {
+    var progress: Double
+    var tint: Color
+    var segments: Int = 8
+    var height: CGFloat = 5
+
+    private var clamped: Double { min(max(progress, 0), 1) }
+
+    var body: some View {
+        HStack(spacing: 2) {
+            ForEach(0..<segments, id: \.self) { i in
+                let filled = (Double(i) + 1) / Double(segments) <= clamped + 0.001
+                RoundedRectangle(cornerRadius: 1, style: .continuous)
+                    .fill(filled ? tint : tint.opacity(0.18))
+            }
+        }
+        .frame(height: height)
+        .animation(.snappy, value: clamped)
+    }
+}
+
 // MARK: - Kafelek questa
 private struct QuestTile: View {
     let task: CleaningTask
@@ -541,6 +576,37 @@ private struct QuestTile: View {
         case .hard:   return 1.0
         }
     }
+
+    private var glyphRows: [String] {
+        let name = task.category.rawValue.lowercased()
+        if name.contains("kuch")     { return Self.sprites[0] }
+        if name.contains("łazien") || name.contains("lazien") { return Self.sprites[1] }
+        if name.contains("salon") || name.contains("pok") { return Self.sprites[2] }
+        if name.contains("sypial") || name.contains("łóż") || name.contains("loz") { return Self.sprites[3] }
+        if name.contains("biur") || name.contains("prac") { return Self.sprites[4] }
+        if name.contains("pran") || name.contains("ubran") { return Self.sprites[5] }
+        if name.contains("śmie") || name.contains("smie") { return Self.sprites[6] }
+        return Self.sprites[7]
+    }
+
+    private static let sprites: [[String]] = [
+        // garnek
+        ["........", "..####..", ".######.", "#w####w#", "#w####w#", "#w####w#", ".######.", "..####.."],
+        // kropla
+        ["...##...", "..####..", ".#####+.", "#######+", "#######+", ".######.", "..####..", "...##..."],
+        // sofa
+        ["........", "#......#", "########", "#++++++#", "#++++++#", "########", "#......#", "........"],
+        // łóżko
+        ["........", "#......#", "#wwwwww#", "########", "#++++++#", "#++++++#", "########", "........"],
+        // biurko
+        ["........", "..####..", ".######.", "########", "#......#", "#......#", "#......#", "........"],
+        // koszulka
+        ["..####..", ".######.", "########", "#.####.#", "..####..", "..####..", "..####..", "........"],
+        // kosz
+        ["........", "..####..", ".######.", "#++++++#", "#+#++#+#", "#++++++#", ".######.", "..####.."],
+        // miotła
+        ["....##..", "...##...", "..##....", ".##.....", "##......", "#.#.....", "..#.....", "...#...."],
+    ]
 
     var body: some View {
         Button {
@@ -573,9 +639,9 @@ private struct QuestTile: View {
                     .multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity, minHeight: 36, alignment: .topLeading)
 
-                HStack(spacing: 4) {
-                    Image(systemName: task.category.icon)
-                        .font(.caption2)
+                HStack(spacing: 5) {
+                    QuestPixelGlyph(rows: glyphRows, tint: tint, size: 14)
+                        .opacity(task.isDone ? 0.4 : 1)
                     Text(task.category.rawValue)
                         .lineLimit(1)
                     Text("·")
@@ -586,7 +652,7 @@ private struct QuestTile: View {
                 .font(.caption2.weight(.semibold))
                 .foregroundStyle(FocusPalette.textSecondary)
 
-                KenneyProgressBar(progress: difficultyFill, tint: tint, height: 4)
+                SegmentProgressBar(progress: difficultyFill, tint: tint)
                     .opacity(task.isDone ? 0.35 : 1)
             }
             .padding(12)
