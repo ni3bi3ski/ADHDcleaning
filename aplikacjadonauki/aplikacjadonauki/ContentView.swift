@@ -10,7 +10,7 @@ struct ContentView: View {
 
     var body: some View {
         TabView(selection: $selectedTab) {
-            HomeTab(vm: vm, settings: settings)
+            HomeTab(vm: vm, settings: settings, selectedTab: $selectedTab)
                 .tabItem { Label { Text("Główna") } icon: { PixelTabIcon.image(.home) } }
                 .tag(0)
 
@@ -111,296 +111,216 @@ struct ContentView: View {
 private struct HomeTab: View {
     @ObservedObject var vm: AppViewModel
     @ObservedObject var settings: SettingsStore
+    @Binding var selectedTab: Int
 
-    @State private var showShop       = false
-    @State private var showStatsSheet = false
-    @State private var showPomodoro   = false
-    @State private var showGoals      = false
-    @State private var showUpNext     = false
-    @State private var showMood       = false
-    @State private var showBoosts     = false
-    @ObservedObject private var game      = GameStore.shared
-    @ObservedObject private var pomodoro  = PomodoroEngine.shared
-    @ObservedObject private var hero      = HeroMissions.shared
+    @ObservedObject private var game = GameStore.shared
+    @ObservedObject private var pomodoro = PomodoroEngine.shared
 
-    private var accentColor: Color {
+    @State private var showPomodoro = false
+    @State private var showGoals = false
+    @State private var showMood = false
+    @State private var showNext = false
+
+    private var accent: Color {
         settings.colorFor(settings.accentColorName)
+    }
+
+    private var dailyTasks: [CleaningTask] {
+        vm.tasks.filter { $0.frequency == .daily }
+    }
+
+    private var dailyDone: Int {
+        dailyTasks.filter { $0.isDone }.count
+    }
+
+    private var rewardCount: Int {
+        var count = 0
+        if game.canClaimToday { count += 1 }
+        if !vm.hasSpunWheelToday { count += 1 }
+        count += ChestTier.allCases.reduce(0) { $0 + game.chestCount($1) }
+        return count
     }
 
     var body: some View {
         NavigationStack {
-            ZStack(alignment: .top) {
-                KenneyBackground(accent: accentColor)
-                SparkleField(color: accentColor)
+            ZStack {
+                KenneyBackground(accent: accent)
 
                 ScrollView(showsIndicators: false) {
-                    VStack(spacing: 12) {
-                        heroCard
-                        avatarCard
-                        nowCard
-                        upNextSection
-                        moreQuestsButton
-                        tilesRow
-                        if vm.profile.pointsToAllocate > 0 { allocateCard }
+                    VStack(spacing: FocusSpace.l) {
+                        dayHeader
+                        primaryQuest
+                        if rewardCount > 0 { rewardBar }
+                        nextSection
+                        toolsRow
+                        if vm.profile.pointsToAllocate > 0 { pointsRow }
                     }
-                    .padding(.horizontal, 16)
-                    .frame(maxWidth: UIDevice.current.userInterfaceIdiom == .pad ? CGFloat(720) : CGFloat.infinity)
+                    .padding(.horizontal, FocusSpace.l)
+                    .frame(maxWidth: UIDevice.current.userInterfaceIdiom == .pad ? 720 : .infinity)
                     .frame(maxWidth: .infinity)
                     .padding(.top, UIDevice.current.userInterfaceIdiom == .pad ? 8 : 64)
                     .padding(.bottom, 100)
                 }
             }
-            .overlay(alignment: .center) {
-                ConfettiBurst(trigger: vm.todayTasksCompleted)
-            }
             .toolbar(.hidden, for: .navigationBar)
-            .sheet(isPresented: $showStatsSheet) {
-                StatsTabView(vm: vm)
-            }
-            .sheet(isPresented: $showShop) {
-                ShopView(vm: vm)
-            }
             .sheet(isPresented: $showPomodoro) {
                 PomodoroView(vm: vm)
             }
             .sheet(isPresented: $showGoals) {
-                GoalsView(vm: vm, accent: accentColor)
+                GoalsView(vm: vm, accent: accent)
             }
-            .sheet(isPresented: $showUpNext) { upNextSheet }
-            .sheet(isPresented: $showMood) { moodSheet }
-            .sheet(isPresented: $showBoosts) { boostsSheet }
+            .sheet(isPresented: $showMood) {
+                moodSheet
+            }
+            .sheet(isPresented: $showNext) {
+                nextSheet
+            }
             .onAppear { pomodoro.vm = vm }
         }
     }
 
-    // MARK: - Chip boostów (w scenie)
-    @ViewBuilder
-    private var boostChip: some View {
-        let n = vm.profile.activeBoosts.filter { Date() < $0.value }.count
-        if n > 0 {
-            Button {
-                HapticManager.impact(.light)
-                showBoosts = true
-            } label: {
-                HStack(spacing: 2) {
-                Image(systemName: "bolt.fill")
-                    .font(.caption2)
-                Text("\(n)")
-            }
-                    .font(.caption.weight(.heavy))
-                    .foregroundStyle(Color.white)
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 5)
-                    .background(Capsule().fill(Color.orange))
-            }
-            .buttonStyle(PressableStyle())
-            .padding(10)
-        }
-    }
+    private var dayHeader: some View {
+        VStack(alignment: .leading, spacing: FocusSpace.s) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("Dziś")
+                    .font(FocusType.screenTitle)
+                    .foregroundStyle(FocusPalette.text)
 
-    // MARK: - Przycisk Kolejne questy
-    @ViewBuilder
-    private var moreQuestsButton: some View {
-        let more = max(0, vm.pendingTasks.count - 3)
-        if more > 0 {
-            Button {
-                HapticManager.impact(.light)
-                showUpNext = true
-            } label: {
-                HStack {
-                    Text("Zobacz wszystkie (+\(more))")
-                        .font(.subheadline.weight(.semibold))
-                    Spacer()
-                    Image(systemName: "chevron.up").font(.caption)
+                Spacer()
+
+                Text("\(dailyDone) z \(dailyTasks.count)")
+                    .font(FocusType.metaStrong)
+                    .foregroundStyle(FocusPalette.textSecondary)
+
+                Menu {
+                    Button("Cele") { showGoals = true }
+                    Button("Nastrój") { showMood = true }
+                    Button("Statystyki") { selectedTab = 2 }
+                } label: {
+                    Image(systemName: "ellipsis.circle")
+                        .font(.title3)
+                        .frame(width: 44, height: 44)
+                        .foregroundStyle(FocusPalette.textSecondary)
                 }
-                .foregroundStyle(.secondary)
-                .kenneyCard(accent: accentColor, padding: 12)
-                .frame(minHeight: 44)
+                .accessibilityLabel("Więcej")
             }
-            .buttonStyle(PressableStyle())
+
+            ProgressView(
+                value: Double(dailyDone),
+                total: Double(max(dailyTasks.count, 1))
+            )
+            .tint(accent)
         }
     }
 
-    // MARK: - Rząd kafelków
-    private var tilesRow: some View {
-        let daily = game.missionState?.missions ?? []
-        let heroM = hero.state?.missions ?? []
-        let goalsDone = daily.filter { $0.done }.count + heroM.filter { $0.done }.count
-        let goalsTotal = daily.count + heroM.count
-        let moodEmoji = MoodLevel.allCases.first(where: { vm.currentMood == $0 })?.rawEmoji ?? ""
-        return HStack(spacing: 10) {
-            homeTile(emoji: "",
-                     title: pomodoro.running ? mmss(pomodoro.remaining) : "Pomodoro",
-                     badge: nil, tint: .red) { showPomodoro = true }
-            homeTile(emoji: "", title: "Nagrody",
-                     badge: claimables.isEmpty ? nil : "\(claimables.count)",
-                     tint: .orange) { game.showRewards = true }
-            homeTile(emoji: "", title: "Cele",
-                     badge: "\(goalsDone)/\(goalsTotal)", tint: .blue) { showGoals = true }
-            homeTile(emoji: "mood", title: "Nastrój",
-                     badge: nil, tint: .purple) { showMood = true }
+    @ViewBuilder
+    private var primaryQuest: some View {
+        if let task = vm.pendingTasks.first {
+            VStack(alignment: .leading, spacing: FocusSpace.m) {
+                Text("TERAZ")
+                    .font(FocusType.metaStrong)
+                    .tracking(1.2)
+                    .foregroundStyle(accent)
+
+                Text(task.title)
+                    .font(FocusType.section)
+                    .foregroundStyle(FocusPalette.text)
+                    .lineLimit(2)
+
+                HStack(spacing: FocusSpace.xs) {
+                    Image(systemName: task.category.icon)
+                    Text(task.category.rawValue)
+                    Text("·")
+                    Text(String(repeating: "★", count: stars(for: task.difficulty)))
+                    Text("·")
+                    Text("+\(task.exp) XP")
+                }
+                .font(FocusType.meta)
+                .foregroundStyle(FocusPalette.textSecondary)
+
+                Button {
+                    HapticManager.notification(true)
+                    SoundManager.shared.playTick()
+                    vm.toggle(task: task)
+                } label: {
+                    Label("Zrobione", systemImage: "checkmark")
+                }
+                .buttonStyle(FocusPrimaryButtonStyle())
+            }
+            .focusCard(accent: accent, emphasis: .primary)
+        } else {
+            VStack(alignment: .leading, spacing: FocusSpace.m) {
+                Text("Wszystko na dziś zrobione")
+                    .font(FocusType.section)
+                    .foregroundStyle(FocusPalette.text)
+
+                Text("Możesz odpocząć albo dodać coś małego.")
+                    .font(FocusType.body)
+                    .foregroundStyle(FocusPalette.textSecondary)
+
+                Button("Dodaj quest") {
+                    selectedTab = 1
+                }
+                .buttonStyle(FocusSecondaryButtonStyle())
+            }
+            .focusCard(accent: accent)
         }
     }
 
-    private func homeTile(emoji: String, title: String, badge: String?, tint: Color,
-                          action: @escaping () -> Void) -> some View {
+    private var rewardBar: some View {
         Button {
             HapticManager.impact(.light)
-            action()
+            game.showRewards = true
         } label: {
-            VStack(spacing: 4) {
-                Text(emoji).font(.title2)
-                Text(title)
-                    .font(.caption.weight(.semibold))
-                    .foregroundColor(.primary)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
-                    .monospacedDigit()
-            }
-            .frame(maxWidth: .infinity, minHeight: 72)
-            .background { KenneyTileBackground(tint: tint) }
-            .overlay(alignment: .topTrailing) {
-                if let badge {
-                    Text(badge)
-                        .font(.caption2.weight(.black))
-                        .foregroundStyle(Color.white)
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 2)
-                        .background(Capsule().fill(tint))
-                        .offset(x: 4, y: -4)
+            HStack(spacing: FocusSpace.m) {
+                Image(systemName: "gift.fill")
+                    .font(.body)
+                    .foregroundStyle(accent)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Do odebrania")
+                        .font(FocusType.bodyStrong)
+                        .foregroundStyle(FocusPalette.text)
+
+                    Text("\(rewardCount) do odbioru")
+                        .font(FocusType.meta)
+                        .foregroundStyle(FocusPalette.textSecondary)
                 }
-            }
-        }
-        .buttonStyle(PressableStyle())
-    }
 
-    // MARK: - Arkusze
-    private var upNextSheet: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(spacing: 10) {
-                    todayStatsRow
-                    ForEach(Array(vm.pendingTasks.dropFirst()), id: \.id) { task in
-                        TaskRowView(
-                            title: task.title,
-                            exp: task.exp,
-                            isDone: task.isDone,
-                            category: task.category,
-                            difficulty: task.difficulty,
-                            onToggle: { vm.toggle(task: task) }
-                        )
-                    }
-                }
-                .padding(16)
-            }
-            .navigationTitle("Kolejne questy")
-            .navigationBarTitleDisplayMode(.inline)
-        }
-    }
-
-    private var moodSheet: some View {
-        VStack(spacing: 16) {
-            Text("Jak się dziś czujesz?").font(.headline)
-            HStack(spacing: 8) {
-                ForEach(MoodLevel.allCases) { mood in
-                    Button {
-                        vm.logMood(mood)
-                        showMood = false
-                    } label: {
-                        MoodIconView(mood: mood, size: 44)
-                            .frame(width: 56, height: 56)
-                            .background {
-                                if vm.currentMood == mood {
-                                    Image("kenneyButtonSquare")
-                                        .resizable()
-                                        .scaledToFit()
-                                        .colorMultiply(accentColor)
-                                        .opacity(0.85)
-                                }
-                            }
-                    }
-                    .buttonStyle(PressableStyle())
-                    .accessibilityLabel(mood.rawValue)
-                }
-            }
-        }
-        .padding(20)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(KenneyBackground(accent: accentColor))
-        .presentationDetents([.height(190)])
-    }
-
-    private var boostsSheet: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            activeBoostsSection
-            Spacer(minLength: 0)
-        }
-        .padding(20)
-        .presentationDetents([.height(200), .medium])
-    }    // MARK: - Awatar
-    private var avatarMood: AvatarMood {
-        if vm.playerHP <= 25 { return .sad }
-        if vm.todayTasksCompleted > 0 { return .happy }
-        return .normal
-    }
-
-    private var avatarCard: some View {
-        let shape = RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
-        return ZStack(alignment: .bottom) {
-            LinearGradient(
-                colors: [Color(red: 0.32, green: 0.52, blue: 0.85),
-                         Color(red: 0.68, green: 0.86, blue: 0.96)],
-                startPoint: .top, endPoint: .bottom
-            )
-            VStack(spacing: 0) {
                 Spacer()
-                Rectangle()
-                    .fill(Color(red: 0.42, green: 0.75, blue: 0.40))
-                    .frame(height: 6)
-                Rectangle()
-                    .fill(Color(red: 0.30, green: 0.60, blue: 0.35))
-                    .frame(height: 30)
-            }
-            HStack(alignment: .bottom, spacing: 8) {
-                ZStack(alignment: .bottom) {
-                    Ellipse()
-                        .fill(Color.black.opacity(0.22))
-                        .frame(width: 90, height: 12)
-                        .offset(y: -22)
-                    PixelAvatarSprite(equipped: vm.profile.equippedAvatar,
-                                      size: 150,
-                                      animated: true,
-                                      mood: avatarMood)
-                        .offset(y: 6)
-                }
-                .frame(width: 160, height: 190)
 
-                Text("\(mascotEmoji) \(mascotMessage)")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Color.primary)
-                    .multilineTextAlignment(.leading)
-                    .padding(12)
-                    .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(.ultraThinMaterial))
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.bottom, 70)
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(FocusPalette.textSecondary)
             }
-            .padding(.horizontal, 12)
         }
-        .frame(height: 200)
-        .clipShape(shape)
-        .overlay(shape.strokeBorder(accentColor.opacity(0.22), lineWidth: 1))
-        .overlay(alignment: .topTrailing) { boostChip }
+        .buttonStyle(.plain)
+        .focusCard(accent: accent)
     }
-    // MARK: - Kolejne questy
+
     @ViewBuilder
-    private var upNextSection: some View {
-        let upcoming = Array(vm.pendingTasks.dropFirst().prefix(2))
-        if !upcoming.isEmpty {
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Kolejne questy")
-                    .font(.caption).bold().foregroundStyle(.secondary)
-                    .padding(.horizontal, 4)
-                ForEach(upcoming, id: \.id) { task in
+    private var nextSection: some View {
+        let next = Array(vm.pendingTasks.dropFirst().prefix(2))
+
+        if !next.isEmpty {
+            VStack(alignment: .leading, spacing: FocusSpace.s) {
+                HStack {
+                    Text("Następne")
+                        .font(FocusType.metaStrong)
+                        .foregroundStyle(FocusPalette.textSecondary)
+
+                    Spacer()
+
+                    if vm.pendingTasks.count > 3 {
+                        Button("Wszystkie") {
+                            showNext = true
+                        }
+                        .font(FocusType.metaStrong)
+                        .foregroundStyle(accent)
+                    }
+                }
+
+                ForEach(next, id: \.id) { task in
                     TaskRowView(
                         title: task.title,
                         exp: task.exp,
@@ -414,317 +334,131 @@ private struct HomeTab: View {
         }
     }
 
-    // MARK: - Pasek Dziś
-    private var todayStatsRow: some View {
-        let xpLeft = vm.isMasterLevel ? 0 : Int(Double(vm.xpForNextLevel) * (1 - vm.levelProgress))
-        return HStack(spacing: 10) {
-            statTile(emoji: "", value: "\(vm.todayTasksCompleted)", label: "Zrobione dziś")
-            statTile(emoji: "", value: "\(vm.pendingTasks.count)", label: "Do zrobienia")
-            statTile(emoji: "", value: vm.isMasterLevel ? "MAX" : "\(xpLeft)", label: "XP do poziomu")
-        }
-    }
-
-    private func statTile(emoji: String, value: String, label: String) -> some View {
-        VStack(spacing: 2) {
-            Text(emoji).font(.title3)
-            Text(value)
-                .font(.headline.weight(.heavy))
-                .monospacedDigit()
-            Text(label)
-                .font(.caption2)
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
-        }
-        .frame(maxWidth: .infinity)
-        .kenneyCard(accent: accentColor, padding: 10)
-    }
-    // MARK: - Maskotka
-    private var mascotEmoji: String { vm.profile.pets.first?.icon ?? "" }
-
-    private var mascotMessage: String {
-        if vm.playerHP <= 25 { return "Uwaga, HP na wykończeniu! Zrób coś małego" }
-        if vm.pendingTasks.isEmpty { return "Wszystko zrobione. Jesteś legendą!" }
-        if !vm.hasSpunWheelToday { return "Hej! Koło nagród czeka na Ciebie" }
-        if vm.streak >= 3 { return "Seria \(vm.streak)! Nie psuj jej" }
-        return "Jedno małe zadanie. Dasz radę!"
-    }
-
-    // MARK: - Hero Card (kompaktowy: poziom, imię, postęp dnia)
-    private var heroCard: some View {
-        let daily = vm.tasks.filter { $0.frequency == .daily }
-        let done = daily.filter { $0.isDone }.count
-        return HStack(spacing: 12) {
-            ZStack {
-                Circle()
-                    .fill(LinearGradient(colors: [accentColor, accentColor.opacity(0.6)],
-                                         startPoint: .topLeading, endPoint: .bottomTrailing))
-                    .frame(width: 44, height: 44)
-                PulseRing(color: accentColor)
-                    .frame(width: 44, height: 44)
-                Text("\(vm.level)")
-                    .font(.system(size: 20, weight: .black))
-                    .foregroundColor(.white)
-            }
-            VStack(alignment: .leading, spacing: 1) {
-                Text(vm.profile.name)
-                    .font(.headline)
-                    .lineLimit(1)
-                Text(vm.profile.displayTitle)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-            }
-            Spacer(minLength: 8)
-            VStack(alignment: .trailing, spacing: 4) {
-                Text("Dzienne \(done)/\(daily.count)")
-                    .font(.subheadline.weight(.bold))
-                    .foregroundColor(accentColor)
-                KenneyProgressBar(progress: Double(done) / Double(max(daily.count, 1)), tint: accentColor, height: 10)
-                    .frame(width: 84)
-            }
-        }
-        .kenneyCard(accent: accentColor, padding: 12)
-    }
-
-    // MARK: - Allocate Points Card
-    private var allocateCard: some View {
-        Button { showStatsSheet = true } label: {
-            HStack(spacing: 12) {
-                ZStack {
-                    Image("kenneyButtonSquare")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 40, height: 40)
-                        .colorMultiply(.yellow)
-                    Image(systemName: "plus.circle.fill")
-                        .foregroundColor(.white).font(.title3)
-                }
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Masz \(vm.profile.pointsToAllocate) punkt(y) do rozdania!")
-                        .font(.subheadline).bold()
-                    Text("Kliknij aby rozdzielić statystyki")
-                        .font(.caption2).foregroundStyle(.secondary)
-                }
-                Spacer()
-                Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
-            }
-            .kenneyCard(accent: .yellow, padding: 14)
-        }
-        .buttonStyle(PressableStyle())
-    }
-
-    // MARK: - Nastrój (jeden rząd)
-    private var moodCard: some View {
-        HStack(spacing: 4) {
-            Text("Nastrój")
-                .font(.subheadline.weight(.bold))
-            Spacer(minLength: 4)
-            ForEach(MoodLevel.allCases) { mood in
-                let selected = vm.currentMood == mood
-                Button { vm.logMood(mood) } label: {
-                    MoodIconView(mood: mood, size: 32)
-                        .scaleEffect(selected ? 1.15 : 1)
-                        .frame(width: 44, height: 44)
-                        .background(Circle().fill(selected ? accentColor.opacity(0.2) : Color.clear))
-                        .overlay(Circle().strokeBorder(selected ? accentColor.opacity(0.5) : Color.clear, lineWidth: 1.5))
-                        .animation(.snappy, value: selected)
-                }
-                .buttonStyle(PressableStyle())
-                .accessibilityLabel(mood.rawValue)
-            }
-        }
-        .kenneyCard(accent: accentColor, padding: 10)
-        .sensoryFeedback(.selection, trigger: vm.currentMood)
-    }
-
-    // MARK: - Do odebrania (pokazuje się tylko, gdy coś czeka)
-    private var claimables: [String] {
-        var items: [String] = []
-        if game.canClaimToday { items.append("Nagroda dnia") }
-        if !vm.hasSpunWheelToday { items.append("Koło") }
-        let chests = ChestTier.allCases.reduce(0) { $0 + game.chestCount($1) }
-        if chests > 0 { items.append("Skrzynie (\(chests))") }
-        return items
-    }
-
-    @ViewBuilder
-    private var claimBar: some View {
-        let items = claimables
-        if !items.isEmpty {
-            Button {
-                HapticManager.impact(.light)
-                game.showRewards = true
-            } label: {
-                HStack(spacing: 10) {
-                    PixelGlyphIconView(emoji: "", size: 24)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Do odebrania")
-                            .font(.subheadline.weight(.bold))
-                            .foregroundColor(.primary)
-                        Text(items.joined(separator: " · "))
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                            .lineLimit(1)
-                    }
-                    Spacer()
-                    Text("ODBIERZ")
-                        .font(.caption2.weight(.black))
-                        .foregroundStyle(Color.white)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 5)
-                        .background(Capsule().fill(accentColor))
-                }
-                .kenneyCard(accent: accentColor, padding: 12)
-            }
-            .buttonStyle(PressableStyle())
-        }
-    }
-
-    // MARK: - Cele (jedna karta, szczegóły w arkuszu)
-    private var goalsCard: some View {
-        let daily = game.missionState?.missions ?? []
-        let heroM = hero.state?.missions ?? []
-        let done = daily.filter { $0.done }.count + heroM.filter { $0.done }.count
-        let total = daily.count + heroM.count
-        return Button {
-            HapticManager.impact(.light)
-            showGoals = true
-        } label: {
-            VStack(alignment: .leading, spacing: 8) {
-                HStack {
-                    Label("Cele", systemImage: "target")
-                        .font(.subheadline.weight(.bold))
-                        .foregroundColor(.primary)
-                    Spacer()
-                    Text("Dziś \(done)/\(total)")
-                        .font(.caption.weight(.heavy))
-                        .foregroundStyle(accentColor)
-                    Image(systemName: "chevron.right")
-                        .font(.caption)
-                        .foregroundStyle(.tertiary)
-                }
-                ProgressView(value: Double(done), total: Double(max(total, 1)))
-                    .tint(accentColor)
-                if let boss = game.boss {
-                    let pct = boss.maxHP > 0 ? Int(Double(boss.hp) / Double(boss.maxHP) * 100) : 0
-                    Text(boss.defeated ? "Boss tygodnia pokonany" : "\(BossCatalog.name(boss.kind)) · \(pct)% HP")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-            }
-            .kenneyCard(accent: accentColor, padding: 14)
-        }
-        .buttonStyle(PressableStyle())
-    }
-
-    // MARK: - Teraz (kompaktowe: zadanie + duży przycisk)
-    @ViewBuilder
-    private var nowCard: some View {
-        if let task = vm.pendingTasks.first {
-            HStack(spacing: 12) {
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack(spacing: 6) {
-                        Image(systemName: "bolt.fill").font(.caption).foregroundColor(accentColor)
-                        Text("Teraz").font(.caption.bold()).foregroundStyle(.secondary)
-                        HStack(spacing: 3) {
-                            Text("\(task.exp) XP · \(task.exp / 3)")
-                            Image(systemName: "bitcoinsign.circle.fill")
-                                .foregroundStyle(.yellow)
-                        }
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                    }
-                    Text(task.title)
-                        .font(.headline)
-                        .lineLimit(2)
-                }
-                Spacer(minLength: 8)
-                Button {
-                    HapticManager.notification(true)
-                    SoundManager.shared.playTick()
-                    vm.toggle(task: task)
-                } label: {
-                    ZStack {
-                        Image("kenneyBtnGreen")
-                            .resizable()
-                            .scaledToFit()
-                        Image("kenneyCheck")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 22, height: 22)
-                    }
-                    .frame(width: 56, height: 56)
-                }
-                .buttonStyle(PressableStyle())
-                .accessibilityLabel("Zrobione")
-            }
-            .kenneyCard(accent: accentColor, padding: 14)
-        } else {
-            MascotView(emoji: mascotEmoji, message: mascotMessage, accent: accentColor)
-        }
-    }
-
-    // MARK: - Szybki rząd (Pomodoro, Nagrody)
-    private func mmss(_ t: TimeInterval) -> String {
-        let s = Int(t.rounded(.up))
-        return String(format: "%02d:%02d", s / 60, s % 60)
-    }
-
-    private var quickRow: some View {
-        HStack(spacing: 10) {
-            actionChip(emoji: "",
-                       title: pomodoro.running ? mmss(pomodoro.remaining) : "Pomodoro",
-                       tint: .red, disabled: false) {
-                HapticManager.impact(.light)
+    private var toolsRow: some View {
+        HStack(spacing: FocusSpace.s) {
+            toolButton(
+                title: pomodoro.running ? mmss(pomodoro.remaining) : "Pomodoro",
+                icon: "timer"
+            ) {
                 showPomodoro = true
             }
-            actionChip(emoji: "", title: "Nagrody", tint: .orange, disabled: false) {
-                HapticManager.impact(.light)
-                game.showRewards = true
+
+            toolButton(title: "Cele", icon: "target") {
+                showGoals = true
+            }
+
+            toolButton(title: "Nastrój", icon: "face.smiling") {
+                showMood = true
             }
         }
     }
 
-    private func actionChip(emoji: String, title: String, tint: Color, disabled: Bool,
-                            action: @escaping () -> Void) -> some View {
+    private func toolButton(
+        title: String,
+        icon: String,
+        action: @escaping () -> Void
+    ) -> some View {
         Button(action: action) {
-            HStack(spacing: 6) {
-                Text(emoji).font(.title3)
+            VStack(spacing: FocusSpace.xs) {
+                Image(systemName: icon)
+                    .font(.title3)
                 Text(title)
-                    .font(.footnote.weight(.semibold))
-                    .foregroundColor(.primary)
+                    .font(FocusType.metaStrong)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
-                    .monospacedDigit()
             }
-            .frame(maxWidth: .infinity, minHeight: 44)
-            .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(tint.opacity(disabled ? 0.05 : 0.12)))
-            .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .strokeBorder(tint.opacity(disabled ? 0.1 : 0.25), lineWidth: 1))
-            .opacity(disabled ? 0.6 : 1)
+            .frame(maxWidth: .infinity, minHeight: 64)
         }
-        .buttonStyle(PressableStyle())
-        .disabled(disabled)
+        .buttonStyle(FocusSecondaryButtonStyle())
     }
 
-    // MARK: - Active Boosts
-    @ViewBuilder
-    private var activeBoostsSection: some View {
-        let boosts = vm.profile.activeBoosts.filter { Date() < $0.value }
-        if !boosts.isEmpty {
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Aktywne boosty")
-                    .font(.caption).bold().foregroundStyle(.secondary)
-                    .padding(.horizontal, 4)
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
-                        ForEach(Array(boosts.keys), id: \.self) { key in
-                            BoostBadgeView(key: key, expiry: boosts[key]!)
-                        }
+    private var pointsRow: some View {
+        Button {
+            selectedTab = 2
+        } label: {
+            HStack {
+                Image(systemName: "plus.circle.fill")
+                    .foregroundStyle(FocusPalette.warning)
+
+                Text("Masz \(vm.profile.pointsToAllocate) punkt(y) do rozdania")
+                    .font(FocusType.bodyStrong)
+                    .foregroundStyle(FocusPalette.text)
+
+                Spacer()
+
+                Image(systemName: "chevron.right")
+                    .font(.caption)
+                    .foregroundStyle(FocusPalette.textSecondary)
+            }
+        }
+        .buttonStyle(.plain)
+        .focusCard(accent: FocusPalette.warning)
+    }
+
+    private var moodSheet: some View {
+        VStack(spacing: FocusSpace.l) {
+            Text("Jak się dziś czujesz?")
+                .font(FocusType.section)
+
+            HStack(spacing: FocusSpace.s) {
+                ForEach(MoodLevel.allCases) { mood in
+                    Button {
+                        vm.logMood(mood)
+                        showMood = false
+                    } label: {
+                        MoodIconView(mood: mood, size: 44)
+                            .frame(width: 56, height: 56)
+                            .background {
+                                Circle()
+                                    .fill(vm.currentMood == mood
+                                          ? accent.opacity(0.18)
+                                          : Color.clear)
+                            }
                     }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(mood.rawValue)
                 }
             }
         }
+        .padding(FocusSpace.xl)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(FocusPalette.canvas)
+        .presentationDetents([.height(190)])
+    }
+
+    private var nextSheet: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: FocusSpace.s) {
+                    ForEach(Array(vm.pendingTasks.dropFirst()), id: \.id) { task in
+                        TaskRowView(
+                            title: task.title,
+                            exp: task.exp,
+                            isDone: task.isDone,
+                            category: task.category,
+                            difficulty: task.difficulty,
+                            onToggle: { vm.toggle(task: task) }
+                        )
+                    }
+                }
+                .padding(FocusSpace.l)
+            }
+            .background(FocusPalette.canvas)
+            .navigationTitle("Kolejne questy")
+            .navigationBarTitleDisplayMode(.inline)
+        }
+    }
+
+    private func stars(for difficulty: TaskDifficulty) -> Int {
+        switch difficulty {
+        case .easy: return 1
+        case .medium: return 2
+        case .hard: return 3
+        }
+    }
+
+    private func mmss(_ time: TimeInterval) -> String {
+        let seconds = Int(time.rounded(.up))
+        return String(format: "%02d:%02d", seconds / 60, seconds % 60)
     }
 }
