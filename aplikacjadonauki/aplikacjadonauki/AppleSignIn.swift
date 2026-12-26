@@ -39,7 +39,7 @@ final class AppleSignInCoordinator: NSObject, ObservableObject {
     private var currentNonce: String?
     private weak var vm: AppViewModel?
 
-    func start(vm: AppViewModel) {
+    func start(vm: AppViewModel?) {
         self.vm = vm
         errorMessage = nil
         let nonce = AppleNonce.random()
@@ -73,7 +73,6 @@ extension AppleSignInCoordinator: ASAuthorizationControllerDelegate {
             fullName: credential.fullName
         )
 
-        guard let vm else { return }
         AuthManager.shared.signInWithApple(credential: firebaseCredential, vm: vm)
     }
 
@@ -102,16 +101,18 @@ extension AppleSignInCoordinator: ASAuthorizationControllerPresentationContextPr
 
 // MARK: - AuthManager + Apple
 extension AuthManager {
-    func signInWithApple(credential: AuthCredential, vm: AppViewModel) {
+    func signInWithApple(credential: AuthCredential, vm: AppViewModel?) {
         busy = true
         message = nil
         Task {
             do {
                 let result = try await Auth.auth().signIn(with: credential)
                 CloudSyncManager.resetStamp()
-                vm.loadFromCloud()
+                if let vm {
+                    vm.loadFromCloud()
+                }
                 if result.user.email == nil {
-                    message = "Zalogowano przez Apple. Adres e-mail jest ukryty, więc synchronizacja działa tylko na tym koncie."
+                    message = "Zalogowano przez Apple. Adres e-mail jest ukryty."
                 } else {
                     message = "Zalogowano przez Apple. Pobieram postęp…"
                 }
@@ -136,7 +137,7 @@ extension AuthManager {
     }
 }
 
-// MARK: - Przycisk
+// MARK: - Przycisk (Ustawienia)
 struct AppleSignInButton: View {
     @ObservedObject var vm: AppViewModel
     @ObservedObject private var auth = AuthManager.shared
