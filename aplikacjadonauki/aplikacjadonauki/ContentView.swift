@@ -162,7 +162,7 @@ struct QuestsView: View {
                     filterSection
                     taskGridSection
                 }
-                .padding(.top, hudTopInset)
+                .padding(.top, 8)
                 .padding(.bottom, 170)
             }
             .background(KenneyBackground(accent: .orange))
