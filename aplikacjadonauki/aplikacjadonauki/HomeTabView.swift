@@ -7,23 +7,18 @@ struct HomeTabView: View {
     @State private var showPomodoro = false
     @State private var showTasks = false
     @ObservedObject private var game = GameStore.shared
-    @ObservedObject private var hero = HeroMissions.shared
     @ObservedObject private var pomodoro = PomodoroEngine.shared
 
     private var accent: Color {
         FocusAccent.color(for: settings.accentColorName)
     }
 
-    private var todayTasks: [TaskItem] {
-        vm.tasks.filter { $0.frequency == .daily }
+    private var todayCount: Int {
+        vm.tasks.filter { $0.frequency == .daily }.count
     }
 
     private var doneToday: Int {
-        todayTasks.filter(\.isDone).count
-    }
-
-    private var current: TaskItem? {
-        vm.pendingTasks.first
+        vm.tasks.filter { $0.frequency == .daily && $0.isDone }.count
     }
 
     var body: some View {
@@ -74,22 +69,22 @@ struct HomeTabView: View {
 
     private var dayProgress: some View {
         VStack(alignment: .leading, spacing: FocusSpace.xs) {
-            Text("Dziś \(doneToday) z \(todayTasks.count)")
+            Text("Dziś \(doneToday) z \(todayCount)")
                 .font(FocusType.metaStrong)
                 .foregroundStyle(FocusPalette.textSecondary)
             FocusProgressBar(
-                progress: Double(doneToday) / Double(max(todayTasks.count, 1)),
+                progress: Double(doneToday) / Double(max(todayCount, 1)),
                 tint: FocusPalette.success,
                 height: 10
             )
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("Dziś zrobione \(doneToday) z \(todayTasks.count)")
+        .accessibilityLabel("Dziś zrobione \(doneToday) z \(todayCount)")
     }
 
     @ViewBuilder
     private var nowSection: some View {
-        if let task = current {
+        if let task = vm.pendingTasks.first {
             VStack(alignment: .leading, spacing: FocusSpace.m) {
                 Text("TERAZ")
                     .font(FocusType.metaStrong)

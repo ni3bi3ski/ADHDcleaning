@@ -60,10 +60,10 @@ enum FocusAccent {
 struct FocusMotion {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    var cardSpring: Animation { reduceMotion ? .none : .snappy }
+    var cardSpring: Animation { reduceMotion ? .linear(duration: 0) : .snappy }
 
     var celebration: Animation {
-        reduceMotion ? .none : .spring(response: 0.4, dampingFraction: 0.8)
+        reduceMotion ? .linear(duration: 0) : .spring(response: 0.4, dampingFraction: 0.8)
     }
 
     var decorationsEnabled: Bool { !reduceMotion }
