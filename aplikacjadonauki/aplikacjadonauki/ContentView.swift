@@ -7,7 +7,18 @@ struct ContentView: View {
     @ObservedObject private var game = GameStore.shared
     @ObservedObject private var premium = PremiumStore.shared
     @State private var showTitle      = false
+    @Environment(\.scenePhase) private var scenePhase
     @AppStorage("fantasy.font") private var fantasyFont = FantasyFont.standard.rawValue
+
+    private static func tabIndex(for tab: String) -> Int {
+        switch tab {
+        case "quests":  return 1
+        case "stats":   return 2
+        case "shop":    return 3
+        case "profile": return 4
+        default:        return 0
+        }
+    }
 
     private var fantasyActive: Bool {
         game.theme == .fantasy && premium.isPremium
@@ -38,6 +49,16 @@ struct ContentView: View {
         .tint(settings.colorFor(settings.accentColorName))
         .fontDesign(fantasyActive ? (FantasyFont(rawValue: fantasyFont) ?? .standard).design : Font.Design.rounded)
         .preferredColorScheme(fantasyActive ? ColorScheme.dark : nil)
+        .onReceive(NotificationCenter.default.publisher(for: .pushOpenTab)) { note in
+            guard let tab = note.object as? String else { return }
+            PushRouter.pendingTab = nil
+            withAnimation(.easeInOut(duration: 0.2)) { selectedTab = Self.tabIndex(for: tab) }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            guard phase == .active, let tab = PushRouter.pendingTab else { return }
+            PushRouter.pendingTab = nil
+            selectedTab = Self.tabIndex(for: tab)
+        }
         .onAppear { vm.ensureAvatarExtras() }
         .onChange(of: vm.shopItems.count) { _, _ in vm.ensureAvatarExtras() }
         .modifier(HUDPlacement(vm: vm, accent: settings.colorFor(settings.accentColorName), isActive: selectedTab == 0))

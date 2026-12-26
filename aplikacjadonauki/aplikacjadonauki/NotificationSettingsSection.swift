@@ -47,6 +47,7 @@ struct NotificationSettingsSection: View {
             await manager.refreshPending()
         }
 
+        #if DEBUG
         Section {
             Button {
                 Task { await manager.sendTestNotification() }
@@ -63,6 +64,7 @@ struct NotificationSettingsSection: View {
         } footer: {
             Text("Ustaw, wróć do Ustawień i wyjdź z aplikacji na ekran główny. Banner pojawi się po 5 sekundach.")
         }
+        #endif
     }
 
     private func apply(enabled: Bool) async {

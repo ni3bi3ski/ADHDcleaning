@@ -184,6 +184,7 @@ final class AuthManager: ObservableObject {
         Task {
             do {
                 try await action()
+                Self.uploadPushToken()
                 CloudSyncManager.resetStamp()
                 vm.loadFromCloud()
                 message = success
@@ -192,6 +193,13 @@ final class AuthManager: ObservableObject {
             }
             busy = false
         }
+    }
+
+    private static func uploadPushToken() {
+        guard let uid = Auth.auth().currentUser?.uid,
+              let token = UserDefaults.standard.string(forKey: "push.fcmToken") else { return }
+        Firestore.firestore().collection("users").document(uid)
+            .setData(["fcmToken": token], merge: true)
     }
 
     private static func describe(_ error: Error) -> String {

@@ -65,6 +65,7 @@ final class NotificationManager: ObservableObject {
         Task { await refreshPending() }
     }
 
+    #if DEBUG
     func sendTestNotification(seconds: TimeInterval = 5) async {
         guard await requestPermission() else {
             print("TEST: brak zgody na powiadomienia")
@@ -94,4 +95,5 @@ final class NotificationManager: ObservableObject {
         }
         await refreshPending()
     }
+    #endif
 }

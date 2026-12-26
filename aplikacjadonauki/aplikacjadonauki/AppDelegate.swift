@@ -52,4 +52,24 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
     ) async -> UNNotificationPresentationOptions {
         [.banner, .sound]
     }
+
+    func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        didReceive response: UNNotificationResponse
+    ) async {
+        let info = response.notification.request.content.userInfo
+        guard let tab = info["tab"] as? String else { return }
+        await MainActor.run {
+            PushRouter.pendingTab = tab
+            NotificationCenter.default.post(name: .pushOpenTab, object: tab)
+        }
+    }
+}
+
+enum PushRouter {
+    static var pendingTab: String?
+}
+
+extension Notification.Name {
+    static let pushOpenTab = Notification.Name("push.openTab")
 }

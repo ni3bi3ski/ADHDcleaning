@@ -392,8 +392,8 @@ struct PremiumPaywallView: View {
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
             HStack(spacing: 14) {
-                Link("Regulamin", destination: URL(string: "https://focusmaster.app/terms")!)
-                Link("Prywatność", destination: URL(string: "https://focusmaster.app/privacy")!)
+                Link("Regulamin", destination: URL(string: "https://jarekzurawski.pl/focusmaster-terms.html")!)
+                Link("Prywatność", destination: URL(string: "https://jarekzurawski.pl/focusmaster-privacy.html")!)
             }
             .font(.system(size: 10, weight: .semibold))
         }
