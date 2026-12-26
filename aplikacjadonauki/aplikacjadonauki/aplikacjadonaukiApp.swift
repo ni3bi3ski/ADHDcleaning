@@ -25,6 +25,7 @@ struct aplikacjadonaukiApp: App {
         WindowGroup {
             RootView()
                 .task { PremiumStore.shared.start() }
+                .task { await NotificationManager.shared.refreshStatus() }
         }
     }
 }
