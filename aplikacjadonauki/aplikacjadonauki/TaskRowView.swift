@@ -20,6 +20,16 @@ struct TaskRowView: View {
         }
     }
 
+    private var stateText: String {
+        isDone ? "ukończone" : "do zrobienia"
+    }
+
+    private var hintText: String {
+        isDone
+            ? "Podwójne dotknięcie oznacza zadanie jako nieukończone"
+            : "Podwójne dotknięcie oznacza zadanie jako ukończone"
+    }
+
     var body: some View {
         Button {
             if !isDone {
@@ -46,8 +56,6 @@ struct TaskRowView: View {
                         Text(category.rawValue)
                         Text("·")
                         Text(String(repeating: "★", count: stars))
-                        Text("·")
-                        Text("+\\(exp) XP")
                     }
                     .font(FocusType.meta)
                     .foregroundStyle(FocusPalette.textSecondary)
@@ -56,7 +64,7 @@ struct TaskRowView: View {
                 Spacer(minLength: FocusSpace.s)
 
                 if !isDone {
-                    Text("+\\(exp)")
+                    Text("+\(exp) XP")
                         .font(FocusType.metaStrong)
                         .foregroundStyle(tint)
                         .padding(.horizontal, FocusSpace.s)
@@ -90,11 +98,7 @@ struct TaskRowView: View {
         )
         .animation(.snappy, value: isDone)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(
-            "\\(title), \\(category.rawValue), \\(stars) gwiazdki, \\(exp) XP, \\(isDone ? \"ukończone\" : \"do zrobienia\")"
-        )
-        .accessibilityHint(
-            "Podwójne dotknięcie oznacza zadanie jako \\(isDone ? \"nieukończone\" : \"ukończone\")"
-        )
+        .accessibilityLabel("\(title), \(category.rawValue), trudność \(stars) z 3, \(exp) XP, \(stateText)")
+        .accessibilityHint(hintText)
     }
 }
