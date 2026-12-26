@@ -126,9 +126,12 @@ struct ContentView: View {
             HeroMissions.shared.evaluate(vm: vm)
             OneShotTasks.cleanup(vm: vm)
         }
-        .onChange(of: vm.profile.totalTasksCompleted) { _, _ in
+        .onChange(of: vm.profile.totalTasksCompleted) { _, total in
             HeroMissions.shared.evaluate(vm: vm)
             OneShotTasks.scheduleCleanup(vm: vm)
+            if total == 2 {
+                Task { await NotificationManager.shared.requestPermissionWhenReady() }
+            }
         }
     }
 }

@@ -38,6 +38,15 @@ final class NotificationManager: ObservableObject {
         }
     }
 
+    func requestPermissionWhenReady() async {
+        let key = "push.permissionAsked"
+        guard !UserDefaults.standard.bool(forKey: key) else { return }
+        let settings = await center.notificationSettings()
+        guard settings.authorizationStatus == .notDetermined else { return }
+        UserDefaults.standard.set(true, forKey: key)
+        _ = await requestPermission()
+    }
+
     func scheduleDailyReminder(hour: Int, minute: Int, title: String = "Twój quest na dziś") {
         center.removePendingNotificationRequests(withIdentifiers: [reminderID])
 
