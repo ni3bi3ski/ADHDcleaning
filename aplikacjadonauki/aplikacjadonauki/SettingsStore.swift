@@ -354,13 +354,21 @@ struct PremiumPaywallView: View {
 
     private var purchaseSection: some View {
         VStack(spacing: 10) {
-            KenneyPrimaryButton(
-                title: store.isLoading ? "Chwilka..." : "Kontynuuj",
-                icon: "crown.fill",
-                color: .orange
-            ) {
+            Button {
                 Task { await store.purchase(selected) }
+            } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: "crown.fill")
+                    Text(store.isLoading ? "Chwilka..." : "Kontynuuj")
+                        .font(.headline)
+                }
+                .foregroundStyle(.white)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 14)
+                .background(RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
+                    .fill(Color.orange))
             }
+            .buttonStyle(PressableStyle())
             .disabled(store.isLoading)
 
             if selected.isSubscription {
