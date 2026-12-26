@@ -518,12 +518,12 @@ private struct ShopRowBackground: View {
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
-                .fill(purchased ? Color.green.opacity(0.08) : Color(.secondarySystemGroupedBackground))
+                .fill(FocusPalette.surface)
             Image("kenneyPanel")
                 .resizable(capInsets: KenneyTheme.panelCap, resizingMode: .stretch)
                 .opacity(0.12)
             RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
-                .fill(tint.opacity(0.04))
+                .fill(purchased ? Color.green.opacity(0.14) : tint.opacity(0.14))
         }
         .clipShape(RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous))
     }
