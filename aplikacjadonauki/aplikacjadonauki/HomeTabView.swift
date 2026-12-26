@@ -6,8 +6,12 @@ struct HomeTabView: View {
 
     @State private var showPomodoro = false
     @State private var showTasks = false
+    @State private var showGoals = false
+    @State private var showMood = false
+    @State private var showStats = false
     @ObservedObject private var game = GameStore.shared
     @ObservedObject private var pomodoro = PomodoroEngine.shared
+    @ObservedObject private var hero = HeroMissions.shared
 
     private var accent: Color {
         FocusAccent.color(for: settings.accentColorName)
@@ -27,8 +31,8 @@ struct HomeTabView: View {
                         quickActions
                     }
                     .padding(.horizontal, FocusSpace.l)
-                    .padding(.top, FocusSpace.m)
-                    .padding(.bottom, 100)
+                    .padding(.top, hudTopInset)
+                    .padding(.bottom, 140)
                     .frame(maxWidth: 640)
                     .frame(maxWidth: .infinity)
                 }
@@ -36,6 +40,9 @@ struct HomeTabView: View {
             .toolbar(.hidden, for: .navigationBar)
             .sheet(isPresented: $showPomodoro) { PomodoroView(vm: vm) }
             .sheet(isPresented: $showTasks) { TasksTabView(vm: vm) }
+            .sheet(isPresented: $showGoals) { GoalsView(vm: vm, accent: accent) }
+            .sheet(isPresented: $showMood) { moodSheet }
+            .sheet(isPresented: $showStats) { StatsTabView(vm: vm) }
             .onAppear { pomodoro.vm = vm }
         }
     }
@@ -259,6 +266,13 @@ struct HomeTabView: View {
 
     // MARK: - Skróty
 
+    private var goalsProgress: String {
+        let daily = game.missionState?.missions ?? []
+        let heroM = hero.state?.missions ?? []
+        let done = daily.filter { $0.done }.count + heroM.filter { $0.done }.count
+        return "\(done)/\(daily.count + heroM.count)"
+    }
+
     private var quickActions: some View {
         HStack(spacing: FocusSpace.m) {
             Button {
@@ -279,7 +293,56 @@ struct HomeTabView: View {
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(FocusSecondaryButtonStyle())
+
+            Menu {
+                Button { showGoals = true } label: {
+                    Label("Cele \(goalsProgress)", systemImage: "target")
+                }
+                Button { showMood = true } label: {
+                    Label("Nastrój", systemImage: "face.smiling")
+                }
+                if vm.profile.pointsToAllocate > 0 {
+                    Button { showStats = true } label: {
+                        Label("Rozdaj punkty (\(vm.profile.pointsToAllocate))", systemImage: "plus.circle")
+                    }
+                }
+            } label: {
+                Label("Więcej", systemImage: "ellipsis")
+                    .labelStyle(.iconOnly)
+                    .frame(width: FocusSpace.touch)
+            }
+            .buttonStyle(FocusSecondaryButtonStyle())
+            .accessibilityLabel("Więcej: cele, nastrój, punkty")
         }
+    }
+
+    private var moodSheet: some View {
+        VStack(spacing: FocusSpace.l) {
+            Text("Jak się dziś czujesz?")
+                .font(FocusType.section)
+            HStack(spacing: FocusSpace.s) {
+                ForEach(MoodLevel.allCases) { mood in
+                    Button {
+                        vm.logMood(mood)
+                        showMood = false
+                    } label: {
+                        MoodIconView(mood: mood, size: 44)
+                            .frame(width: 56, height: 56)
+                            .background {
+                                if vm.currentMood == mood {
+                                    Circle().fill(accent.opacity(0.25))
+                                }
+                            }
+                    }
+                    .buttonStyle(PressableStyle())
+                    .accessibilityLabel(mood.rawValue)
+                }
+            }
+        }
+        .padding(20)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(KenneyBackground(accent: accent))
+        .presentationDetents([.height(190)])
     }
 
     private func mmss(_ t: TimeInterval) -> String {
