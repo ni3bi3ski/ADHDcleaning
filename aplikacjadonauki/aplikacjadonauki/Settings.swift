@@ -3,11 +3,9 @@ import SwiftUI
 struct SettingsView: View {
     @ObservedObject var settings: SettingsStore
     @ObservedObject var vm: AppViewModel
-    @ObservedObject private var premium = PremiumStore.shared
     @Environment(\.dismiss) private var dismiss
     @State private var showResetConfirm = false
     @State private var showReminders = false
-    @State private var showPaywall = false
     @AppStorage(Calm.key) private var calm = true
 
     let availableColors: [(name: String, color: Color)] = [
@@ -26,26 +24,6 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
-
-                Section {
-                    Button { showPaywall = true } label: {
-                        HStack(spacing: 12) {
-                            Image(systemName: premium.isPremium ? "checkmark.seal.fill" : "crown.fill")
-                                .foregroundStyle(premium.isPremium ? Color.green : Color.purple)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("Pełna wersja")
-                                    .foregroundStyle(.primary)
-                                Text(premium.isPremium ? "Odblokowana" : "Odblokuj wszystkie funkcje")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                            }
-                            Spacer()
-                            Image(systemName: "chevron.right")
-                                .font(.caption)
-                                .foregroundStyle(.tertiary)
-                        }
-                    }
-                }
 
                 Section("Kolor akcentu") {
                     ScrollView(.horizontal, showsIndicators: false) {
@@ -97,7 +75,18 @@ struct SettingsView: View {
 
                 FantasyFontSection()
 
-                AccountSyncSection(vm: vm)
+                Section {
+                    NavigationLink {
+                        AccountAuthView(vm: vm)
+                    } label: {
+                        Label(AuthManager.shared.email == nil ? "Zaloguj się" : "Konto i synchronizacja",
+                              systemImage: "person.crop.circle")
+                    }
+                } header: {
+                    Text("Konto")
+                } footer: {
+                    Text("Zaloguj się, aby synchronizować postępy między urządzeniami. Konto jest opcjonalne.")
+                }
 
                 DeleteAccountSection(vm: vm)
 
@@ -147,7 +136,6 @@ struct SettingsView: View {
             }
             .navigationTitle("Ustawienia")
             .sheet(isPresented: $showReminders) { ReminderSettingsView(vm: vm) }
-            .sheet(isPresented: $showPaywall) { PremiumPaywallView() }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
