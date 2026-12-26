@@ -46,16 +46,6 @@ struct ShopView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 22) {
-                    if !isPresented {
-                        TabTitleHeader(title: "") {
-                            Button { showAddItem = true } label: {
-                                Image(systemName: "plus.circle.fill")
-                                    .font(.system(size: 34))
-                                    .foregroundColor(.blue)
-                            }
-                            .accessibilityLabel("Dodaj nagrodę")
-                        }
-                    }
                     goldCard
                     if !premiumUnlocked { premiumBanner }
                     picksSection
@@ -199,6 +189,14 @@ struct ShopView: View {
                         .animation(.snappy, value: vm.gold)
                 }
                 Spacer()
+                Button { showAddItem = true } label: {
+                    Label("Dodaj", systemImage: "plus.circle.fill")
+                        .font(.caption.weight(.bold))
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.small)
+                .tint(.orange)
+                .accessibilityLabel("Dodaj nagrodę")
             }
 
             if let goal {
