@@ -37,6 +37,8 @@ struct AccountAuthView: View {
                 modePicker
                 form
                 submitButton
+                orDivider
+                AppleSignInButton(vm: vm)
                 secondaryActions
                 legal
             }
@@ -210,6 +212,21 @@ struct AccountAuthView: View {
         }
         .disabled(!canSubmit)
         .animation(.easeInOut(duration: 0.15), value: canSubmit)
+    }
+
+    private var orDivider: some View {
+        HStack(spacing: 12) {
+            Rectangle()
+                .fill(Color.secondary.opacity(0.25))
+                .frame(height: 1)
+            Text("lub")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+            Rectangle()
+                .fill(Color.secondary.opacity(0.25))
+                .frame(height: 1)
+        }
+        .padding(.vertical, 2)
     }
 
     private var secondaryActions: some View {
