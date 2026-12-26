@@ -14,7 +14,7 @@ struct ContentView: View {
                 .tabItem { Label { Text("Główna") } icon: { PixelTabIcon.image(.home) } }
                 .tag(0)
 
-            TasksTabView(vm: vm)
+            QuestsView(vm: vm)
                 .tabItem { Label { Text("Questy") } icon: { PixelTabIcon.image(.quests) } }
                 .tag(1)
 
@@ -104,5 +104,454 @@ struct ContentView: View {
             HeroMissions.shared.evaluate(vm: vm)
             OneShotTasks.scheduleCleanup(vm: vm)
         }
+    }
+}
+
+// MARK: - Questy (siatka, filtr Do zrobienia)
+struct QuestsView: View {
+    @ObservedObject var vm: AppViewModel
+    @State private var showAddTask     = false
+    @State private var showRandomQuest = false
+    @State private var showBreakdown   = false
+    @State private var selectedFilter: TaskFrequency? = nil
+    @State private var openOnly = true
+    @State private var badDayActive = BadDay.isActiveToday
+
+    private let columns = [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)]
+
+    private var baseTasks: [CleaningTask] {
+        let base = selectedFilter == nil
+            ? vm.tasks
+            : vm.tasks.filter { $0.frequency == selectedFilter }
+        guard badDayActive else { return base }
+        func rank(_ d: TaskDifficulty) -> Int { d == .easy ? 0 : (d == .medium ? 1 : 2) }
+        let daily = base.filter { $0.frequency == .daily }
+        return Array(daily.sorted { rank($0.difficulty) < rank($1.difficulty) }.prefix(3))
+    }
+
+    private var nextTask: CleaningTask? {
+        guard !badDayActive, selectedFilter == nil else { return nil }
+        return vm.tasks.first(where: { !$0.isDone && $0.frequency == .daily && $0.difficulty == .easy })
+            ?? vm.tasks.first(where: { !$0.isDone && $0.frequency == .daily })
+    }
+
+    private var visibleTasks: [CleaningTask] {
+        let pool = baseTasks.filter { $0.id != nextTask?.id }
+        if openOnly { return pool.filter { !$0.isDone } }
+        return pool.filter { !$0.isDone } + pool.filter { $0.isDone }
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 14) {
+                    questsHeader
+                    progressHeader
+                    nextQuestSection
+                    bannersSection
+                    badDayBanner
+                    seasonSection
+                    activeBoostsRow
+                    filterSection
+                    taskGridSection
+                }
+                .padding(.top, hudTopInset)
+                .padding(.bottom, 170)
+            }
+            .background(KenneyBackground(accent: .orange))
+            .overlay(alignment: .top) {
+                ConfettiBurst(trigger: vm.todayTasksCompleted)
+                    .padding(.top, 140)
+            }
+            .toolbar(.hidden, for: .navigationBar)
+            .sheet(isPresented: $showAddTask) {
+                TasksTabView.AddTaskView(vm: vm)
+            }
+            .sheet(isPresented: $showRandomQuest) {
+                RandomQuestView(vm: vm)
+            }
+            .sheet(isPresented: $showBreakdown) {
+                QuestBreakdownView(vm: vm)
+            }
+            .onAppear {
+                vm.checkDailyReset()
+                badDayActive = BadDay.isActiveToday
+            }
+            .onChange(of: vm.todayTasksCompleted) { _, n in
+                if n > 0 { SeasonalEvents.claimDailyBonus(vm: vm) }
+            }
+        }
+    }
+
+    // MARK: Pasek akcji
+    private var questsHeader: some View {
+        HStack(spacing: 12) {
+            if vm.chaosModeActive {
+                Label("Chaos", systemImage: "flame.fill")
+                    .font(.caption.weight(.bold))
+                    .foregroundColor(.red)
+                    .padding(.horizontal, 10).padding(.vertical, 5)
+                    .background(Capsule().fill(Color.red.opacity(0.12)))
+            }
+            Spacer()
+            Menu {
+                Button { showRandomQuest = true } label: {
+                    Label("Losuj quest", systemImage: "dice")
+                }
+                Button { showBreakdown = true } label: {
+                    Label("Podziel quest", systemImage: "wand.and.stars")
+                }
+                Divider()
+                Button {
+                    HapticManager.impact(vm.chaosModeActive ? .soft : .heavy)
+                    vm.toggleChaosMode()
+                } label: {
+                    Label(vm.chaosModeActive ? "Wyłącz Chaos Mode" : "Chaos Mode",
+                          systemImage: vm.chaosModeActive ? "xmark.circle" : "bolt.fill")
+                }
+                if !badDayActive && BadDay.isAvailable {
+                    Button {
+                        if BadDay.activate() {
+                            withAnimation { badDayActive = true }
+                            HapticManager.impact(.soft)
+                        }
+                    } label: {
+                        Label("Zły dzień (raz w tygodniu)", systemImage: "bed.double.fill")
+                    }
+                }
+            } label: {
+                Image(systemName: "ellipsis.circle.fill")
+                    .font(.system(size: 34))
+                    .foregroundColor(.secondary)
+                    .frame(width: 44, height: 44)
+            }
+            .accessibilityLabel("Więcej")
+            Button {
+                showAddTask = true
+            } label: {
+                Image(systemName: "plus.circle.fill")
+                    .font(.system(size: 34))
+                    .foregroundColor(.blue)
+            }
+            .buttonStyle(PressableStyle())
+            .accessibilityLabel("Dodaj zadanie")
+        }
+        .padding(.horizontal, 20)
+    }
+
+    // MARK: Postęp dnia (kompaktowy)
+    private var progressHeader: some View {
+        let daily = vm.tasks.filter { $0.frequency == .daily }
+        let done  = daily.filter { $0.isDone }.count
+        let p     = daily.isEmpty ? 0.0 : Double(done) / Double(daily.count)
+        let message: String = {
+            if daily.isEmpty { return "Dodaj pierwsze zadanie" }
+            if p >= 1 { return "Wszystko zrobione!" }
+            if done == 0 { return "Zacznij od najmniejszego zadania" }
+            if p >= 0.5 { return "Ponad połowa, jedziesz!" }
+            return "Dobrze Ci idzie, tak trzymaj"
+        }()
+        return HStack(spacing: 14) {
+            ZStack {
+                Circle().stroke(Color.orange.opacity(0.18), lineWidth: 6)
+                Circle()
+                    .trim(from: 0, to: p)
+                    .stroke(
+                        LinearGradient(colors: [.orange, .yellow],
+                                       startPoint: .topLeading, endPoint: .bottomTrailing),
+                        style: StrokeStyle(lineWidth: 6, lineCap: .round)
+                    )
+                    .rotationEffect(.degrees(-90))
+                Text("\(Int(p * 100))%")
+                    .font(.caption.weight(.heavy))
+                    .contentTransition(.numericText())
+            }
+            .frame(width: 44, height: 44)
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Misje dnia: \(done) z \(daily.count)")
+                    .font(.headline)
+                Text(message)
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Color.orange)
+            }
+            Spacer(minLength: 0)
+        }
+        .kenneyCard(accent: .orange, padding: 12)
+        .padding(.horizontal)
+        .animation(.snappy, value: done)
+    }
+
+    // MARK: Zacznij od tego
+    @ViewBuilder
+    private var nextQuestSection: some View {
+        if let next = nextTask {
+            VStack(alignment: .leading, spacing: 8) {
+                Label("Zacznij od tego", systemImage: "sparkles")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(Color.orange)
+                    .padding(.horizontal, 4)
+                TaskRowView(
+                    title: next.title,
+                    exp: next.exp,
+                    isDone: next.isDone,
+                    category: next.category,
+                    difficulty: next.difficulty,
+                    onToggle: { vm.toggle(task: next) }
+                )
+            }
+            .padding(.horizontal)
+        }
+    }
+
+    // MARK: Bannery
+    @ViewBuilder
+    private var bannersSection: some View {
+        if vm.showDailyPenaltyBanner {
+            PenaltyBannerView(hpLost: vm.dailyPenaltyAmount)
+                .padding(.horizontal, 16)
+                .transition(AnyTransition.move(edge: .top).combined(with: .opacity))
+                .animation(.easeInOut, value: vm.showDailyPenaltyBanner)
+        }
+        if vm.showWeeklyResetBanner {
+            WeeklyResetBannerView()
+                .padding(.horizontal, 16)
+                .transition(AnyTransition.move(edge: .top).combined(with: .opacity))
+                .animation(.easeInOut, value: vm.showWeeklyResetBanner)
+        }
+    }
+
+    // MARK: Zły dzień
+    @ViewBuilder
+    private var badDayBanner: some View {
+        if badDayActive {
+            HStack(spacing: 10) {
+                Image(systemName: "bed.double.fill")
+                    .font(.title2)
+                    .foregroundStyle(.indigo)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Zły dzień: tryb minimum")
+                        .font(.subheadline).bold()
+                    Text("Widzisz tylko 3 najłatwiejsze zadania. Dziś nie ma kar, a seria jest bezpieczna.")
+                        .font(.caption2).foregroundStyle(.secondary)
+                }
+                Spacer()
+                Button("Cofnij") {
+                    BadDay.cancel()
+                    withAnimation { badDayActive = false }
+                    HapticManager.impact(.soft)
+                }
+                .font(.caption.weight(.bold))
+                .buttonStyle(.bordered)
+                .controlSize(.small)
+            }
+            .padding(.horizontal, 16).padding(.vertical, 12)
+            .background(RoundedRectangle(cornerRadius: 14).fill(Color.indigo.opacity(0.12)))
+            .padding(.horizontal)
+        }
+    }
+
+    // MARK: Wydarzenie sezonowe
+    @ViewBuilder
+    private var seasonSection: some View {
+        if let event = SeasonalEvents.current() {
+            HStack(spacing: 10) {
+                Text(event.emoji).font(.title2)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(event.name)
+                        .font(.subheadline).bold()
+                    Text("Pierwszy quest dnia: +25 złota, +25 XP i szansa na przedmiot · jeszcze \(SeasonalEvents.daysLeft(event)) dni")
+                        .font(.caption2).foregroundStyle(.secondary)
+                }
+                Spacer()
+            }
+            .padding(.horizontal, 16).padding(.vertical, 10)
+            .background(RoundedRectangle(cornerRadius: 14).fill(Color.green.opacity(0.12)))
+            .padding(.horizontal)
+        }
+    }
+
+    // MARK: Aktywne boosty
+    @ViewBuilder
+    private var activeBoostsRow: some View {
+        let boosts = vm.profile.activeBoosts.filter { Date() < $0.value }
+        if !boosts.isEmpty {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(Array(boosts.keys), id: \.self) { key in
+                        BoostBadgeView(key: key, expiry: boosts[key]!)
+                    }
+                }
+                .padding(.horizontal)
+            }
+        }
+    }
+
+    // MARK: Filtry
+    private var filterSection: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                FilterChip(label: "Do zrobienia", icon: "circle.dashed", color: .green,
+                           isSelected: openOnly) {
+                    withAnimation(.snappy) { openOnly.toggle() }
+                }
+                FilterChip(label: "Wszystkie", icon: "list.bullet", color: .gray,
+                           isSelected: selectedFilter == nil) {
+                    withAnimation(.snappy) { selectedFilter = nil }
+                }
+                FilterChip(label: "Dzienne", icon: "sun.max.fill", color: .orange,
+                           isSelected: selectedFilter == .daily) {
+                    withAnimation(.snappy) { selectedFilter = .daily }
+                }
+                FilterChip(label: "Tygodniowe", icon: "calendar.badge.clock", color: .blue,
+                           isSelected: selectedFilter == .weekly) {
+                    withAnimation(.snappy) { selectedFilter = .weekly }
+                }
+                FilterChip(label: "Miesięczne", icon: "calendar", color: .purple,
+                           isSelected: selectedFilter == .monthly) {
+                    withAnimation(.snappy) { selectedFilter = .monthly }
+                }
+            }
+            .padding(.horizontal, 16)
+        }
+    }
+
+    // MARK: Siatka zadań
+    @ViewBuilder
+    private var taskGridSection: some View {
+        let tasks = visibleTasks
+        if tasks.isEmpty {
+            if nextTask == nil { emptyState }
+        } else {
+            let groups: [(String, String, Color, TaskFrequency)] = [
+                ("Dzienne", "sun.max.fill", .orange, .daily),
+                ("Tygodniowe", "calendar.badge.clock", .blue, .weekly),
+                ("Miesięczne", "calendar", .purple, .monthly)
+            ]
+            ForEach(groups, id: \.0) { group in
+                let items = tasks.filter { $0.frequency == group.3 }
+                if !items.isEmpty {
+                    let all = baseTasks.filter { $0.frequency == group.3 }
+                    VStack(alignment: .leading, spacing: 10) {
+                        HStack {
+                            Image(systemName: group.1)
+                                .foregroundColor(group.2)
+                                .font(.caption.bold())
+                            Text(group.0)
+                                .font(.subheadline).bold()
+                                .foregroundColor(group.2)
+                            Spacer()
+                            KenneyStatusBadge(text: "\(all.filter { $0.isDone }.count)/\(all.count)", color: group.2)
+                        }
+                        .padding(.horizontal, 16)
+
+                        LazyVGrid(columns: columns, spacing: 10) {
+                            ForEach(items) { task in
+                                QuestTile(task: task) { vm.toggle(task: task) }
+                                    .contextMenu {
+                                        if task.isCustom {
+                                            Button(role: .destructive) {
+                                                vm.deleteTask(at: IndexSet(integer: 0), in: [task])
+                                            } label: {
+                                                Label("Usuń zadanie", systemImage: "trash")
+                                            }
+                                        }
+                                    }
+                            }
+                        }
+                        .padding(.horizontal, 16)
+                    }
+                }
+            }
+        }
+    }
+
+    // MARK: Pusty stan
+    private var emptyState: some View {
+        VStack(spacing: 12) {
+            Image("kenneyCheckmark")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 48, height: 48)
+            Text(baseTasks.isEmpty ? "Brak zadań w tej kategorii" : "Wszystko zrobione!")
+                .font(.headline)
+            if openOnly && !baseTasks.isEmpty {
+                KenneyPrimaryButton(title: "Pokaż zrobione", color: .blue, compact: true) {
+                    withAnimation(.snappy) { openOnly = false }
+                }
+            } else {
+                KenneyPrimaryButton(title: "Dodaj zadanie", icon: "plus", color: .blue, compact: true) {
+                    showAddTask = true
+                }
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .kenneyCard(accent: .orange)
+        .padding(.horizontal)
+    }
+}
+
+// MARK: - Kafelek questa
+private struct QuestTile: View {
+    let task: CleaningTask
+    let onToggle: () -> Void
+
+    private var tint: Color { task.category.swiftUIColor }
+
+    var body: some View {
+        Button {
+            if !task.isDone {
+                SoundManager.shared.playCoin()
+            }
+            onToggle()
+        } label: {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
+                    Image(systemName: task.isDone ? "checkmark.circle.fill" : "circle")
+                        .font(.title2)
+                        .foregroundStyle(task.isDone ? FocusPalette.success : tint)
+                    Spacer(minLength: 4)
+                    if !task.isDone {
+                        Text("+\(task.exp) XP")
+                            .font(FocusType.metaStrong)
+                            .foregroundStyle(FocusPalette.text)
+                            .padding(.horizontal, FocusSpace.s)
+                            .padding(.vertical, FocusSpace.xxs)
+                            .background(Capsule().fill(tint.opacity(0.22)))
+                    }
+                }
+                Text(task.title)
+                    .font(.footnote.weight(.bold))
+                    .foregroundStyle(task.isDone ? FocusPalette.textSecondary : FocusPalette.text)
+                    .strikethrough(task.isDone, color: FocusPalette.textSecondary)
+                    .lineLimit(3)
+                    .multilineTextAlignment(.leading)
+                    .frame(maxWidth: .infinity, minHeight: 48, alignment: .topLeading)
+            }
+            .padding(12)
+            .background {
+                ZStack {
+                    RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
+                        .fill(task.isDone ? FocusPalette.canvas : FocusPalette.surface)
+                    if !task.isDone {
+                        RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
+                            .fill(tint.opacity(0.14))
+                    }
+                }
+            }
+            .overlay {
+                RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
+                    .strokeBorder(task.isDone ? Color.clear : tint.opacity(0.35), lineWidth: 1)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(PressableStyle())
+        .sensoryFeedback(task.isDone ? .success : .impact(weight: .light), trigger: task.isDone)
+        .animation(.snappy, value: task.isDone)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(task.title), \(task.category.rawValue), \(task.exp) XP, \(task.isDone ? "ukończone" : "do zrobienia")")
+        .accessibilityHint(task.isDone
+            ? "Podwójne dotknięcie oznacza zadanie jako nieukończone"
+            : "Podwójne dotknięcie oznacza zadanie jako ukończone")
     }
 }
