@@ -6,12 +6,21 @@ import StoreKit
 final class PurchaseManager {
     static let shared = PurchaseManager()
 
-    static let fullUnlockID = "pl.jarekzurawski.focusmaster.full"
+    enum Plan: String, CaseIterable, Identifiable {
+        case monthly = "pl.focusmaster.premium.monthly1"
+        case yearly = "pl.focusmaster.premium.yearly1"
+        case lifetime = "pl.focusmaster.premium.lifetime1"
 
-    private(set) var fullUnlockProduct: Product?
-    private(set) var isFullUnlocked = false
+        var id: String { rawValue }
+    }
+
+    private(set) var products: [Plan: Product] = [:]
+    private(set) var isPremium = false
     private(set) var isLoading = false
     private(set) var lastError: String?
+
+    var isFullUnlocked: Bool { isPremium }
+    var fullUnlockProduct: Product? { products[.lifetime] }
 
     private var updatesTask: Task<Void, Never>?
 
@@ -35,33 +44,42 @@ final class PurchaseManager {
         isLoading = true
         defer { isLoading = false }
         do {
-            let products = try await Product.products(for: [Self.fullUnlockID])
-            fullUnlockProduct = products.first
+            let fetched = try await Product.products(for: Plan.allCases.map(\.rawValue))
+            var mapped: [Plan: Product] = [:]
+            for product in fetched {
+                if let plan = Plan(rawValue: product.id) {
+                    mapped[plan] = product
+                }
+            }
+            products = mapped
         } catch {
             lastError = "Nie udało się pobrać produktów: \(error.localizedDescription)"
             print("[StoreKit] loadProducts error:", error)
         }
-        print("[StoreKit] products:", fullUnlockProduct?.id ?? "BRAK")
+    }
+
+    func price(for plan: Plan) -> String? {
+        products[plan]?.displayPrice
     }
 
     func refreshEntitlements() async {
-        var unlocked = false
+        var premium = false
         for await result in Transaction.currentEntitlements {
             guard case .verified(let transaction) = result else { continue }
-            if transaction.productID == Self.fullUnlockID,
-               transaction.revocationDate == nil {
-                unlocked = true
-            }
+            guard transaction.revocationDate == nil else { continue }
+            guard Plan(rawValue: transaction.productID) != nil else { continue }
+            if let expiry = transaction.expirationDate, expiry < Date() { continue }
+            premium = true
         }
-        isFullUnlocked = unlocked
+        isPremium = premium
     }
 
     @discardableResult
-    func purchaseFullUnlock() async -> Bool {
-        if fullUnlockProduct == nil {
+    func purchase(_ plan: Plan) async -> Bool {
+        if products[plan] == nil {
             await loadProducts()
         }
-        guard let product = fullUnlockProduct else {
+        guard let product = products[plan] else {
             lastError = lastError ?? "Produkt jest chwilowo niedostępny."
             return false
         }
@@ -74,7 +92,7 @@ final class PurchaseManager {
                     return false
                 }
                 await transaction.finish()
-                isFullUnlocked = true
+                await refreshEntitlements()
                 lastError = nil
                 return true
             case .userCancelled:
@@ -91,11 +109,16 @@ final class PurchaseManager {
         }
     }
 
+    @discardableResult
+    func purchaseFullUnlock() async -> Bool {
+        await purchase(.lifetime)
+    }
+
     func restorePurchases() async {
         do {
             try await AppStore.sync()
             await refreshEntitlements()
-            if !isFullUnlocked {
+            if !isPremium {
                 lastError = "Nie znaleziono wcześniejszych zakupów."
             }
         } catch {
@@ -105,9 +128,7 @@ final class PurchaseManager {
 
     private func handle(_ result: VerificationResult<Transaction>) async {
         guard case .verified(let transaction) = result else { return }
-        if transaction.productID == Self.fullUnlockID, transaction.revocationDate == nil {
-            isFullUnlocked = true
-        }
         await transaction.finish()
+        await refreshEntitlements()
     }
 }
