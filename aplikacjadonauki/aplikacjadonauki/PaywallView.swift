@@ -6,7 +6,7 @@ struct PaywallView: View {
     @State private var purchases = PurchaseManager.shared
     @State private var trial = TrialManager.shared
 
-    @State private var isWorking = false
+    @State private var workingPlan: PurchaseManager.Plan?
     @State private var showRestoreInfo = false
     @State private var showError = false
 
@@ -17,7 +17,7 @@ struct PaywallView: View {
             ScrollView {
                 VStack(spacing: 18) {
                     header
-                    pricePanel
+                    plans
                     benefitsPanel
                     actionButtons
                     footer
@@ -29,7 +29,7 @@ struct PaywallView: View {
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
         .task {
-            if purchases.fullUnlockProduct == nil {
+            if purchases.products.isEmpty {
                 await purchases.loadProducts()
             }
             await purchases.refreshEntitlements()
@@ -63,7 +63,7 @@ struct PaywallView: View {
 
             Text(trial.isTrialActive
                  ? trial.trialStatusText
-                 : "Odblokuj wszystko na zawsze — także przedmioty powyżej 149 złota")
+                 : "Wybierz plan i odblokuj wszystkie funkcje Focus Master")
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -71,33 +71,69 @@ struct PaywallView: View {
         .padding(.top, 8)
     }
 
-    private var pricePanel: some View {
-        KenneyPanel(accent: .purple) {
-            VStack(spacing: 8) {
-                if let product = purchases.fullUnlockProduct {
-                    Text(product.displayPrice)
-                        .font(.system(size: 40, weight: .black, design: .rounded))
-                    Text("jednorazowo, bez subskrypcji")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(.secondary)
-                } else if purchases.isLoading {
-                    ProgressView()
-                        .padding(.vertical, 12)
-                } else {
-                    Text("9,99 zł")
-                        .font(.system(size: 40, weight: .black, design: .rounded))
-                    Text("cena może się różnić w Twoim regionie")
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
+    private var plans: some View {
+        VStack(spacing: 12) {
+            planCard(
+                .yearly,
+                title: "Roczny",
+                detail: "14 dni gratis na start. Odnawiany co rok, oszczędzasz 17%.",
+                badge: "NAJLEPSZA CENA",
+                highlighted: true
+            )
+            planCard(
+                .monthly,
+                title: "Miesięczny",
+                detail: "Odnawiany co miesiąc. Anulujesz w każdej chwili.",
+                badge: nil,
+                highlighted: false
+            )
+            planCard(
+                .lifetime,
+                title: "Dożywotni",
+                detail: "Jednorazowa płatność, bez odnawiania.",
+                badge: "NA ZAWSZE",
+                highlighted: false
+            )
+        }
+    }
+
+    private func planCard(
+        _ plan: PurchaseManager.Plan,
+        title: String,
+        detail: String,
+        badge: String?,
+        highlighted: Bool
+    ) -> some View {
+        KenneyPanel(accent: highlighted ? .green : .purple) {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(spacing: 8) {
+                    Text(title)
+                        .font(.headline.weight(.black))
+                    Spacer(minLength: 0)
+                    if let badge {
+                        KenneyStatusBadge(text: badge, color: highlighted ? .green : .purple)
+                    }
                 }
 
-                HStack(spacing: 6) {
-                    KenneyStatusBadge(text: "BEZ SUBSKRYPCJI", color: .green)
-                    KenneyStatusBadge(text: "NA ZAWSZE", color: .blue)
+                Text(price(for: plan))
+                    .font(.system(size: 30, weight: .black, design: .rounded))
+
+                Text(detail)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                KenneyPrimaryButton(
+                    title: workingPlan == plan ? "Chwilkę…" : "Wybierz",
+                    icon: "lock.open.fill",
+                    color: highlighted ? .green : .blue
+                ) {
+                    Task { await buy(plan) }
                 }
-                .padding(.top, 4)
+                .disabled(workingPlan != nil || purchases.isLoading)
+                .padding(.top, 2)
             }
-            .frame(maxWidth: .infinity)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 
@@ -108,9 +144,15 @@ struct PaywallView: View {
                 benefitRow(icon: "bag.fill", title: "Większy Ekwipunek",
                            detail: "Plecak bez limitu i ulepszanie przedmiotów do +5")
                 benefitRow(icon: "cart.fill", title: "Pełny Sklep",
-                           detail: "Wszystko powyżej 149 złota kupisz bez blokady PREMIUM")
+                           detail: "Wszystko powyżej 149 złota bez blokady PREMIUM")
                 benefitRow(icon: "shield.lefthalf.filled", title: "Misje bohatera",
-                           detail: "Cała zakładka: questy, klasy, rasy i skrzynie")
+                           detail: "Questy, klasy, rasy i skrzynie")
+                benefitRow(icon: "bell.badge.fill", title: "Przypomnienia",
+                           detail: "Powiadomienia o questach i nawykach")
+                benefitRow(icon: "sparkles", title: "Motyw fantasy",
+                           detail: "Dodatkowa oprawa wizualna aplikacji")
+                benefitRow(icon: "chart.bar.fill", title: "Pełne statystyki",
+                           detail: "Wszystkie wykresy i serie bez ograniczeń")
                 benefitRow(icon: "infinity", title: "Bez limitu pokoi",
                            detail: "Dodawaj dowolną liczbę pomieszczeń")
             }
@@ -143,7 +185,7 @@ struct PaywallView: View {
 
     private var actionButtons: some View {
         VStack(spacing: 12) {
-            if purchases.isFullUnlocked {
+            if purchases.isPremium {
                 HStack(spacing: 8) {
                     Image(systemName: "checkmark.seal.fill")
                         .foregroundStyle(Color.green)
@@ -153,15 +195,6 @@ struct PaywallView: View {
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 12)
                 .background(Color.green.opacity(0.14), in: Capsule())
-            } else {
-                KenneyPrimaryButton(
-                    title: isWorking ? "Chwilkę…" : "Odblokuj wszystko za \(priceText)",
-                    icon: "lock.open.fill",
-                    color: .green
-                ) {
-                    Task { await buy() }
-                }
-                .disabled(isWorking || purchases.isLoading)
             }
 
             Button {
@@ -171,7 +204,7 @@ struct PaywallView: View {
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(.secondary)
             }
-            .disabled(isWorking)
+            .disabled(workingPlan != nil)
 
             Button("Nie teraz") { dismiss() }
                 .font(.footnote)
@@ -181,27 +214,36 @@ struct PaywallView: View {
                 Link("Regulamin", destination: URL(string: "https://jarekzurawski.pl/focusmaster-terms.html")!)
                 Text("·").foregroundStyle(.secondary)
                 Link("Prywatność", destination: URL(string: "https://jarekzurawski.pl/focusmaster-privacy.html")!)
+                Text("·").foregroundStyle(.secondary)
+                Link("EULA", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
             }
             .font(.caption)
         }
     }
 
     private var footer: some View {
-        Text("Płatność jednorazowa. Po zakupie funkcje pozostają odblokowane na zawsze, także po zmianie urządzenia.")
+        Text("Płatność zostanie pobrana z konta Apple ID przy potwierdzeniu zakupu. Subskrypcja odnawia się automatycznie, chyba że zostanie anulowana najpóźniej 24 godziny przed końcem bieżącego okresu. Zarządzać subskrypcją możesz w Ustawieniach konta po zakupie.")
             .font(.caption2)
             .foregroundStyle(.tertiary)
             .multilineTextAlignment(.center)
             .padding(.top, 4)
     }
 
-    private var priceText: String {
-        purchases.fullUnlockProduct?.displayPrice ?? "9,99 zł"
+    private func price(for plan: PurchaseManager.Plan) -> String {
+        if let value = purchases.price(for: plan) {
+            return value
+        }
+        switch plan {
+        case .monthly: return "9,99 zł"
+        case .yearly: return "99,99 zł"
+        case .lifetime: return "199,99 zł"
+        }
     }
 
-    private func buy() async {
-        isWorking = true
-        defer { isWorking = false }
-        let success = await purchases.purchaseFullUnlock()
+    private func buy(_ plan: PurchaseManager.Plan) async {
+        workingPlan = plan
+        defer { workingPlan = nil }
+        let success = await purchases.purchase(plan)
         if success {
             dismiss()
         } else if purchases.lastError != nil {
@@ -210,8 +252,8 @@ struct PaywallView: View {
     }
 
     private func restore() async {
-        isWorking = true
-        defer { isWorking = false }
+        workingPlan = .lifetime
+        defer { workingPlan = nil }
         await purchases.restorePurchases()
         showRestoreInfo = true
     }
