@@ -3,9 +3,11 @@ import Charts
 
 struct StatsTabView: View {
     @ObservedObject var vm: AppViewModel
+    @ObservedObject private var premium = PremiumStore.shared
     @State private var allocTick = 0
-    @AppStorage("stats.page") private var page = 0
     @State private var showWeeklyReport = false
+    @State private var showPaywall = false
+    @AppStorage("stats.page") private var page = 0
     @Environment(\.isPresented) private var isPresented // HUD-bez-naglowkow
 
     private let skillInfo: [(name: String, icon: String, text: String, color: Color)] = [
@@ -46,11 +48,15 @@ struct StatsTabView: View {
                     } else {
                         weekCard
                         weeklyReportButton
-                        ProgressTimelineCard(vm: vm)
-                        historyCard
-                        lifetimeCard
-                        categoryCard
-                        focusSummaryCard
+                        if premium.isPremium {
+                            ProgressTimelineCard(vm: vm)
+                            historyCard
+                            lifetimeCard
+                            categoryCard
+                            focusSummaryCard
+                        } else {
+                            lockedStatsCard
+                        }
                     }
                 }
                 .padding(.top, isPresented ? 12 : hudTopInset)
@@ -62,6 +68,7 @@ struct StatsTabView: View {
             .toolbar(isPresented ? Visibility.automatic : Visibility.hidden, for: .navigationBar)
             .sensoryFeedback(.impact(weight: .medium), trigger: allocTick)
             .sheet(isPresented: $showWeeklyReport) { WeeklyReportView(vm: vm) }
+            .sheet(isPresented: $showPaywall) { PremiumPaywallView() }
         }
     }
 
@@ -74,6 +81,29 @@ struct StatsTabView: View {
         case .willpower:    return .orange
         case .charisma:     return .pink
         }
+    }
+
+    // MARK: - Statystyki za bramką Premium
+    private var lockedStatsCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 8) {
+                Image(systemName: "lock.fill")
+                    .foregroundStyle(.purple)
+                Text("Pełne statystyki")
+                    .font(.headline)
+                Spacer(minLength: 0)
+            }
+            Text("Historia tygodni, całe życie bohatera, zadania wg kategorii i podsumowanie skupienia są dostępne w Premium. Ostatnie 7 dni zostaje bezpłatnie.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            KenneyPrimaryButton(title: "Odblokuj statystyki", icon: "crown.fill", color: .purple, compact: true) {
+                showPaywall = true
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .kenneyCard(accent: .purple)
+        .padding(.horizontal)
     }
 
     // MARK: - Alokacja punktów
