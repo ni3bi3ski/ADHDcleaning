@@ -1,8 +1,8 @@
 import SwiftUI
 
-// MARK: - Odstęp pod HUD i przyciski zakładek (HUD-bez-naglowkow)
+// MARK: - Odstęp pod HUD i przyciski zakładek (HUD tylko na Głównej)
 var hudTopInset: CGFloat {
-    UIDevice.current.userInterfaceIdiom == .pad ? 8 : 64
+    UIDevice.current.userInterfaceIdiom == .pad ? 8 : 8
 }
 
 struct TabTitleHeader<Trailing: View>: View {
