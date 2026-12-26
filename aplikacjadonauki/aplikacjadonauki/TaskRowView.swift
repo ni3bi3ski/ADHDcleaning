@@ -8,92 +8,93 @@ struct TaskRowView: View {
     let difficulty: TaskDifficulty
     let onToggle: () -> Void
 
-    private var tint: Color { category.swiftUIColor }
-
-    private var rarity: (name: String, color: Color, icon: String) {
-        switch difficulty {
-        case .easy:   return ("Zwykłe", .green, "circle.fill")
-        case .medium: return ("Rzadkie", .blue, "diamond.fill")
-        case .hard:   return ("Epickie", .purple, "star.fill")
-        }
+    private var tint: Color {
+        category.swiftUIColor
     }
 
-    private var starCount: Int {
+    private var stars: Int {
         switch difficulty {
-        case .easy:   return 1
+        case .easy: return 1
         case .medium: return 2
-        case .hard:   return 3
+        case .hard: return 3
         }
     }
 
     var body: some View {
         Button {
-            if !isDone { SoundManager.shared.playCoin() }
+            if !isDone {
+                SoundManager.shared.playCoin()
+            }
             onToggle()
         } label: {
-            HStack(spacing: 14) {
-                KenneyCheckbox(isOn: isDone, size: 30)
+            HStack(spacing: FocusSpace.m) {
+                Image(systemName: isDone ? "checkmark.circle.fill" : "circle")
+                    .font(.title2)
+                    .foregroundStyle(isDone ? FocusPalette.success : tint)
+                    .frame(width: 44, height: 44)
 
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: FocusSpace.xs) {
                     Text(title)
-                        .font(.body.weight(isDone ? .regular : .semibold))
-                        .strikethrough(isDone, color: .secondary)
-                        .foregroundStyle(isDone ? AnyShapeStyle(.tertiary) : AnyShapeStyle(.primary))
+                        .font(isDone ? FocusType.body : FocusType.bodyStrong)
+                        .foregroundStyle(isDone ? FocusPalette.textSecondary : FocusPalette.text)
+                        .strikethrough(isDone, color: FocusPalette.textSecondary)
                         .lineLimit(2)
                         .multilineTextAlignment(.leading)
 
-                    HStack(spacing: 6) {
+                    HStack(spacing: FocusSpace.xs) {
                         Image(systemName: category.icon)
                         Text(category.rawValue)
                         Text("·")
-                        KenneyStarRating(count: starCount, size: 10)
-                        Text(rarity.name).foregroundStyle(rarity.color)
+                        Text(String(repeating: "★", count: stars))
+                        Text("·")
+                        Text("+\\(exp) XP")
                     }
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .font(FocusType.meta)
+                    .foregroundStyle(FocusPalette.textSecondary)
                 }
 
-                Spacer(minLength: 8)
+                Spacer(minLength: FocusSpace.s)
 
-                if isDone {
-                    Image("kenneyCheckmark")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 24, height: 24)
-                        .opacity(0.75)
-                } else {
-                    KenneyStatusBadge(text: "+\(exp) XP", color: rarity.color)
+                if !isDone {
+                    Text("+\\(exp)")
+                        .font(FocusType.metaStrong)
+                        .foregroundStyle(tint)
+                        .padding(.horizontal, FocusSpace.s)
+                        .padding(.vertical, FocusSpace.xs)
+                        .background {
+                            Capsule()
+                                .fill(tint.opacity(0.12))
+                        }
                 }
             }
-            .padding(.leading, 16)
-            .padding(.trailing, 14)
-            .padding(.vertical, 12)
-            .frame(minHeight: 66)
-            .background { rowBackground }
+            .padding(.horizontal, FocusSpace.m)
+            .padding(.vertical, FocusSpace.s)
+            .frame(minHeight: 64)
+            .background {
+                RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
+                    .fill(isDone ? FocusPalette.canvas : FocusPalette.surface)
+            }
+            .overlay {
+                RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
+                    .strokeBorder(
+                        isDone ? Color.clear : FocusPalette.border,
+                        lineWidth: 1
+                    )
+            }
             .contentShape(Rectangle())
         }
-        .buttonStyle(KenneyPressStyle())
-        .sensoryFeedback(isDone ? SensoryFeedback.success : SensoryFeedback.impact(weight: .light),
-                         trigger: isDone)
+        .buttonStyle(.plain)
+        .sensoryFeedback(
+            isDone ? .success : .impact(weight: .light),
+            trigger: isDone
+        )
         .animation(.snappy, value: isDone)
-    }
-
-    private var rowBackground: some View {
-        RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
-            .fill(isDone ? Color.green.opacity(0.07) : Color(.secondarySystemGroupedBackground))
-            .overlay(alignment: .leading) {
-                Capsule()
-                    .fill(isDone ? Color.green.opacity(0.5) : rarity.color)
-                    .frame(width: 4)
-                    .padding(.vertical, 12)
-                    .padding(.leading, 6)
-            }
-            .overlay(
-                RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
-                    .strokeBorder(rarity.color.opacity(isDone ? 0 : (difficulty == .hard ? 0.55 : 0.2)),
-                                  lineWidth: difficulty == .hard ? 1.5 : 1)
-            )
-            .shadow(color: isDone ? Color.clear : (difficulty == .hard ? Color.purple.opacity(0.28) : Color.black.opacity(0.06)),
-                    radius: difficulty == .hard ? 12 : 8, x: 0, y: 3)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(
+            "\\(title), \\(category.rawValue), \\(stars) gwiazdki, \\(exp) XP, \\(isDone ? \"ukończone\" : \"do zrobienia\")"
+        )
+        .accessibilityHint(
+            "Podwójne dotknięcie oznacza zadanie jako \\(isDone ? \"nieukończone\" : \"ukończone\")"
+        )
     }
 }
