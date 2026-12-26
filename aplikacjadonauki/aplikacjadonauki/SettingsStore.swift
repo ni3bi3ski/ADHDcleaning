@@ -37,9 +37,9 @@ class SettingsStore: ObservableObject {
 // MARK: - Premium (StoreKit 2)
 
 enum PremiumProduct: String, CaseIterable, Identifiable {
-    case monthly  = "pl.focusmaster.premium.monthly"
-    case yearly   = "pl.focusmaster.premium.yearly"
-    case lifetime = "pl.focusmaster.premium.lifetime"
+    case monthly  = "pl.focusmaster.premium.monthly1"
+    case yearly   = "pl.focusmaster.premium.yearly1"
+    case lifetime = "pl.focusmaster.premium.lifetime1"
 
     var id: String { rawValue }
 
