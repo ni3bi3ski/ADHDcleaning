@@ -9,9 +9,15 @@ struct aplikacjadonaukiApp: App {
         if FirebaseApp.app() == nil {
             FirebaseApp.configure()
         }
+        let d = UserDefaults.standard
+        if !d.bool(forKey: "install.initialized") {
+            d.set(true, forKey: "install.initialized")
+            d.set(false, forKey: "auth.startSkipped")
+            try? Auth.auth().signOut()
+        }
         #if DEBUG
         try? Auth.auth().signOut()
-        UserDefaults.standard.removeObject(forKey: "auth.startSkipped")
+        d.set(false, forKey: "auth.startSkipped")
         #endif
     }
 
