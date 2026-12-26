@@ -1,7 +1,9 @@
 import SwiftUI
+import Combine
 import AuthenticationServices
 import CryptoKit
 import FirebaseAuth
+import UIKit
 
 // MARK: - Nonce
 enum AppleNonce {
@@ -86,10 +88,15 @@ extension AppleSignInCoordinator: ASAuthorizationControllerDelegate {
 
 extension AppleSignInCoordinator: ASAuthorizationControllerPresentationContextProviding {
     func presentationAnchor(for controller: ASAuthorizationController) -> ASPresentationAnchor {
-        let scene = UIApplication.shared.connectedScenes
-            .compactMap { $0 as? UIWindowScene }
-            .first { $0.activationState == .foregroundActive }
-        return scene?.windows.first { $0.isKeyWindow } ?? ASPresentationAnchor()
+        let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+        let scene = scenes.first { $0.activationState == .foregroundActive } ?? scenes.first
+        if let window = scene?.windows.first(where: { $0.isKeyWindow }) ?? scene?.windows.first {
+            return window
+        }
+        if let scene {
+            return UIWindow(windowScene: scene)
+        }
+        return UIWindow(frame: UIScreen.main.bounds)
     }
 }
 
