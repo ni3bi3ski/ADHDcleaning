@@ -70,12 +70,12 @@ struct TaskRowView: View {
                 if !isDone && variant == .standard {
                     Text("+\(exp) XP")
                         .font(FocusType.metaStrong)
-                        .foregroundStyle(tint)
+                        .foregroundStyle(FocusPalette.text)
                         .padding(.horizontal, FocusSpace.s)
                         .padding(.vertical, FocusSpace.xxs)
                         .background {
                             Capsule()
-                                .fill(tint.opacity(0.12))
+                                .fill(tint.opacity(0.22))
                         }
                 }
             }
@@ -83,13 +83,28 @@ struct TaskRowView: View {
             .padding(.vertical, FocusSpace.s)
             .frame(minHeight: variant == .focus ? 72 : 64)
             .background {
-                RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
-                    .fill(isDone ? FocusPalette.canvas : FocusPalette.surface)
+                ZStack {
+                    RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
+                        .fill(isDone ? FocusPalette.canvas : FocusPalette.surface)
+                    if !isDone {
+                        RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
+                            .fill(tint.opacity(0.12))
+                    }
+                }
+            }
+            .overlay(alignment: .leading) {
+                if !isDone {
+                    Capsule()
+                        .fill(tint)
+                        .frame(width: 5)
+                        .padding(.vertical, FocusSpace.m)
+                        .padding(.leading, FocusSpace.xs)
+                }
             }
             .overlay {
                 RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
                     .strokeBorder(
-                        isDone ? Color.clear : FocusPalette.border,
+                        isDone ? Color.clear : tint.opacity(0.35),
                         lineWidth: 1
                     )
             }

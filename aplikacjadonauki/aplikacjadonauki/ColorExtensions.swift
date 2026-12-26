@@ -82,17 +82,18 @@ struct GameHUD: View {
                     .animation(.spring(response: 0.6, dampingFraction: 0.8), value: vm.levelProgress)
                 Text("\(vm.level)")
                     .font(.system(size: 15, weight: .black, design: .rounded))
+                    .foregroundStyle(FocusPalette.text)
                     .contentTransition(.numericText())
             }
             .frame(width: 40, height: 40)
 
             VStack(alignment: .leading, spacing: 4) {
                 hudBar(value: Double(vm.playerHP) / 100,
-                       color: vm.playerHP < 30 ? .red : .green,
+                       color: vm.playerHP < 30 ? Dopamine.candy : Dopamine.rgb(0x16B36B),
                        icon: "heart.fill",
                        text: "\(vm.playerHP)")
                 hudBar(value: vm.isMasterLevel ? 1 : vm.levelProgress,
-                       color: .blue,
+                       color: Dopamine.cobalt,
                        icon: "bolt.fill",
                        text: vm.isMasterLevel ? "MAX" : "\(Int(Double(vm.xpForNextLevel) * vm.levelProgress))/\(vm.xpForNextLevel)")
             }
@@ -116,19 +117,19 @@ struct GameHUD: View {
                 .frame(width: 16)
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
-                    Capsule().fill(Color(.systemFill))
+                    Capsule().fill(Dopamine.ink.opacity(0.16))
                     Capsule()
                         .fill(color.gradient)
                         .frame(width: geo.size.width * CGFloat(max(0, min(1, value))))
                         .animation(.spring(response: 0.5), value: value)
                 }
             }
-            .frame(height: 8)
+            .frame(height: 10)
             Text(verbatim: (icon == "heart.fill" ? "HP " : "XP ") + text)
-                .font(.system(size: 11, weight: .bold))
+                .font(.system(size: 12, weight: .heavy))
                 .monospacedDigit()
-                .foregroundStyle(.secondary)
-                .frame(width: 76, alignment: .trailing)
+                .foregroundStyle(FocusPalette.text)
+                .frame(width: 80, alignment: .trailing)
         }
     }
 
@@ -137,11 +138,12 @@ struct GameHUD: View {
             PixelIconView(kind: icon == "🪙" ? .coin : .flame, size: 16)
             Text(text)
                 .font(.system(size: 13, weight: .heavy, design: .rounded))
+                .foregroundStyle(FocusPalette.text)
                 .contentTransition(.numericText())
         }
         .padding(.horizontal, 9)
         .padding(.vertical, 5)
-        .background(Capsule().fill(color.opacity(0.14)))
+        .background(Capsule().fill(color.opacity(0.35)))
     }
 }
 

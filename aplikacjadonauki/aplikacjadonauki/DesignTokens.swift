@@ -112,11 +112,15 @@ private struct PixelConfetti: View {
 
     var body: some View {
         Canvas { ctx, size in
-            for i in 0..<48 {
+            let w = Double(size.width)
+            let h = Double(size.height)
+            for i in 0..<40 {
                 let a = abs(sin(Double(i) * 12.9898) * 43758.5453).truncatingRemainder(dividingBy: 1)
                 let b = abs(sin(Double(i) * 78.233) * 12345.6789).truncatingRemainder(dividingBy: 1)
-                let x = (a * Double(size.width) / 4).rounded(.down) * 4
-                let y = (b * Double(size.height) / 4).rounded(.down) * 4
+                let leftSide = i % 2 == 0
+                let rawX = leftSide ? a * 0.07 * w : w * (0.93 + a * 0.07)
+                let x = (rawX / 4).rounded(.down) * 4
+                let y = (b * h / 4).rounded(.down) * 4
                 let color = colors[i % colors.count].opacity(dark ? 0.35 : 0.55)
                 if i % 7 == 0 {
                     let u: Double = 4
@@ -128,9 +132,9 @@ private struct PixelConfetti: View {
                 }
             }
             let cloud = Color.white.opacity(dark ? 0.06 : 0.55)
-            for (cx, cy) in [(0.12, 0.09), (0.70, 0.30), (0.25, 0.72)] {
-                let x = Double(size.width) * cx
-                let y = Double(size.height) * cy
+            for (cx, cy) in [(0.06, 0.06), (0.74, 0.04)] {
+                let x = w * cx
+                let y = h * cy
                 ctx.fill(Path(CGRect(x: x + 8, y: y, width: 40, height: 8)), with: .color(cloud))
                 ctx.fill(Path(CGRect(x: x, y: y + 8, width: 64, height: 8)), with: .color(cloud))
                 ctx.fill(Path(CGRect(x: x + 16, y: y - 8, width: 24, height: 8)), with: .color(cloud))

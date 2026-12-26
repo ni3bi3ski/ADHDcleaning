@@ -32,7 +32,7 @@ struct HomeTabView: View {
                     }
                     .padding(.horizontal, FocusSpace.l)
                     .padding(.top, hudTopInset)
-                    .padding(.bottom, 140)
+                    .padding(.bottom, 170)
                     .frame(maxWidth: 640)
                     .frame(maxWidth: .infinity)
                 }
