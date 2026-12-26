@@ -52,6 +52,8 @@ struct ReminderSpec: Codable, Equatable {
 final class ReminderStore: ObservableObject {
     static let shared = ReminderStore()
 
+    static let freeReminderLimit = 3
+
     @Published var specs: [String: ReminderSpec] = [:] {
         didSet {
             if let data = try? JSONEncoder().encode(specs) {
@@ -148,9 +150,19 @@ final class ReminderStore: ObservableObject {
 struct ReminderSettingsView: View {
     @ObservedObject var vm: AppViewModel
     @ObservedObject private var store = ReminderStore.shared
+    @ObservedObject private var premium = PremiumStore.shared
     @Environment(\.dismiss) private var dismiss
+    @State private var showPaywall = false
 
     private let weekdayNames = ["", "Niedziela", "Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek", "Sobota"]
+
+    private var activeCount: Int {
+        vm.tasks.filter { store.specs[$0.id.uuidString] != nil }.count
+    }
+
+    private var limitReached: Bool {
+        !premium.isPremium && activeCount >= ReminderStore.freeReminderLimit
+    }
 
     var body: some View {
         NavigationStack {
@@ -177,12 +189,28 @@ struct ReminderSettingsView: View {
                 } header: {
                     Text("Przypomnienia o questach")
                 } footer: {
-                    Text("Dzienne questy przypominają codziennie, tygodniowe w wybrany dzień tygodnia, a miesięczne w wybrany dzień miesiąca.")
+                    Text(premium.isPremium
+                         ? "Dzienne questy przypominają codziennie, tygodniowe w wybrany dzień tygodnia, a miesięczne w wybrany dzień miesiąca."
+                         : "W darmowej wersji możesz włączyć przypomnienia dla \(ReminderStore.freeReminderLimit) questów. W Premium nie ma limitu.")
+                }
+
+                if !premium.isPremium {
+                    Section {
+                        PremiumUpsellCard(
+                            title: "Przypomnienia: \(activeCount) z \(ReminderStore.freeReminderLimit)",
+                            message: "W Premium ustawisz przypomnienia dla wszystkich questów, bez limitu."
+                        ) {
+                            showPaywall = true
+                        }
+                    }
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
                 }
             }
             .navigationTitle("Przypomnienia")
             .navigationBarTitleDisplayMode(.inline)
             .onChange(of: store.specs) { _, _ in vm.saveToCloud() }
+            .sheet(isPresented: $showPaywall) { PremiumPaywallView() }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Gotowe") { dismiss() }.bold()
@@ -251,6 +279,11 @@ struct ReminderSettingsView: View {
                 Toggle("", isOn: Binding(
                     get: { store.specs[task.id.uuidString] != nil },
                     set: { on in
+                        if on && limitReached {
+                            HapticManager.impact(.soft)
+                            showPaywall = true
+                            return
+                        }
                         store.set(on ? ReminderSpec(minutes: 19 * 60) : nil, for: task)
                     }
                 ))
