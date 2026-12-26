@@ -9,7 +9,6 @@ final class PurchaseManager {
     enum Plan: String, CaseIterable, Identifiable {
         case monthly = "pl.focusmaster.premium.monthly1"
         case yearly = "pl.focusmaster.premium.yearly1"
-        case lifetime = "pl.focusmaster.premium.lifetime1"
 
         var id: String { rawValue }
     }
@@ -20,7 +19,7 @@ final class PurchaseManager {
     private(set) var lastError: String?
 
     var isFullUnlocked: Bool { isPremium }
-    var fullUnlockProduct: Product? { products[.lifetime] }
+    var fullUnlockProduct: Product? { products[.yearly] }
 
     private var updatesTask: Task<Void, Never>?
 
@@ -107,11 +106,6 @@ final class PurchaseManager {
             lastError = "Zakup nie powiódł się: \(error.localizedDescription)"
             return false
         }
-    }
-
-    @discardableResult
-    func purchaseFullUnlock() async -> Bool {
-        await purchase(.lifetime)
     }
 
     func restorePurchases() async {
