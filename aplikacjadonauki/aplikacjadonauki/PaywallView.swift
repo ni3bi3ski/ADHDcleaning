@@ -87,13 +87,6 @@ struct PaywallView: View {
                 badge: nil,
                 highlighted: false
             )
-            planCard(
-                .lifetime,
-                title: "Dożywotni",
-                detail: "Jednorazowa płatność, bez odnawiania.",
-                badge: "NA ZAWSZE",
-                highlighted: false
-            )
         }
     }
 
@@ -236,7 +229,6 @@ struct PaywallView: View {
         switch plan {
         case .monthly: return "9,99 zł"
         case .yearly: return "99,99 zł"
-        case .lifetime: return "199,99 zł"
         }
     }
 
@@ -252,7 +244,7 @@ struct PaywallView: View {
     }
 
     private func restore() async {
-        workingPlan = .lifetime
+        workingPlan = .yearly
         defer { workingPlan = nil }
         await purchases.restorePurchases()
         showRestoreInfo = true
