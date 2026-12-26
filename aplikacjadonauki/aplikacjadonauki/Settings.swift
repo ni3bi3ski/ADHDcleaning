@@ -65,6 +65,8 @@ struct SettingsView: View {
                     Text("Godziny powiadomień i przypomnienia o questach.")
                 }
 
+                NotificationSettingsSection()
+
                 Section {
                     Toggle("Tryb spokojny", isOn: $calm)
                 } header: {
