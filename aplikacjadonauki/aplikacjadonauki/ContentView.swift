@@ -35,7 +35,7 @@ struct ContentView: View {
         .preferredColorScheme(game.theme == .fantasy ? ColorScheme.dark : nil)
         .onAppear { vm.ensureAvatarExtras() }
         .onChange(of: vm.shopItems.count) { _, _ in vm.ensureAvatarExtras() }
-        .modifier(HUDPlacement(vm: vm, accent: settings.colorFor(settings.accentColorName)))
+        .modifier(HUDPlacement(vm: vm, accent: settings.colorFor(settings.accentColorName), isActive: selectedTab == 0))
         .overlay(alignment: .top) {
             GainPopOverlay(experience: vm.experience, gold: vm.gold)
                 .padding(.top, 120)
@@ -139,6 +139,13 @@ struct QuestsView: View {
         let pool = baseTasks.filter { $0.id != nextTask?.id }
         if openOnly { return pool.filter { !$0.isDone } }
         return pool.filter { !$0.isDone } + pool.filter { $0.isDone }
+    }
+
+    private var todayXP: Int {
+        let cal = Calendar.current
+        return vm.dailyStats
+            .filter { cal.isDateInToday($0.date) }
+            .reduce(0) { $0 + $1.expEarned }
     }
 
     var body: some View {
@@ -276,6 +283,15 @@ struct QuestsView: View {
                     .foregroundStyle(Color.orange)
             }
             Spacer(minLength: 0)
+            VStack(alignment: .trailing, spacing: 2) {
+                Text("+\(todayXP)")
+                    .font(.subheadline.weight(.heavy))
+                    .foregroundStyle(.blue)
+                    .contentTransition(.numericText())
+                Text("XP dziś")
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
         }
         .kenneyCard(accent: .orange, padding: 12)
         .padding(.horizontal)
