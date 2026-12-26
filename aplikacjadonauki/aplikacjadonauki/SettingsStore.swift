@@ -69,7 +69,7 @@ enum PremiumProduct: String, CaseIterable, Identifiable {
 
     var fallbackPrice: String {
         switch self {
-        case .monthly:  return "19,99 zł"
+        case .monthly:  return "9,99 zł"
         case .yearly:   return "99,99 zł"
         case .lifetime: return "199,99 zł"
         }
@@ -151,7 +151,7 @@ final class PremiumStore: ObservableObject {
                 if case .verified(let transaction) = verification {
                     await transaction.finish()
                     await refreshEntitlements()
-                    HapticManager.success()
+                    HapticManager.notification(true)
                     SoundManager.shared.playMagic()
                 } else {
                     lastError = "Nie udało się zweryfikować zakupu."
