@@ -4,24 +4,26 @@ struct PenaltyBannerView: View {
     let hpLost: Int
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: FocusSpace.m) {
             Image(systemName: "sunrise.fill")
-                .foregroundColor(.blue)
+                .foregroundStyle(FocusPalette.action)
                 .font(.title2)
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: FocusSpace.xxs) {
                 Text("Nowy dzień, nowy start")
-                    .font(.headline).bold()
-                Text("Wczoraj zabrakło kilku zadań (−\(hpLost) HP). Dziś możesz zacząć od najmniejszego.")
-                    .font(.subheadline)
-                    .foregroundColor(.secondary)
+                    .font(FocusType.section)
+                    .foregroundStyle(FocusPalette.text)
+                Text("Dziś wystarczy jedno małe zadanie. HP wraca z każdym questem. (Wczoraj: −\(hpLost) HP)")
+                    .font(FocusType.meta)
+                    .foregroundStyle(FocusPalette.textSecondary)
             }
-            Spacer()
+            Spacer(minLength: 0)
         }
-        .padding()
-        .background(RoundedRectangle(cornerRadius: 14).fill(Color.blue.opacity(0.1)))
+        .accessibilityElement(children: .combine)
+        .padding(FocusSpace.m)
+        .background(RoundedRectangle(cornerRadius: FocusRadius.control).fill(FocusPalette.action.opacity(0.10)))
         .overlay(
-            RoundedRectangle(cornerRadius: 14)
-                .strokeBorder(Color.blue.opacity(0.25), lineWidth: 1)
+            RoundedRectangle(cornerRadius: FocusRadius.control)
+                .strokeBorder(FocusPalette.action.opacity(0.25), lineWidth: 1)
         )
     }
 }
