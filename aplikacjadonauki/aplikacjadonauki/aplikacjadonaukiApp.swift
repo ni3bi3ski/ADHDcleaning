@@ -5,6 +5,8 @@ import Combine
 
 @main
 struct aplikacjadonaukiApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+
     init() {
         if FirebaseApp.app() == nil {
             FirebaseApp.configure()

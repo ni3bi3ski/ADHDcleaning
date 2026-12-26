@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		5F27B22B30E0737E00B5053E /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 5F27B22A30E0737E00B5053E /* FirebaseMessaging */; };
+		5F27B22D30E0738D00B5053E /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 5F27B22C30E0738D00B5053E /* FirebaseCore */; };
 		5FB89E1630D2F766007717CB /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5F90F35E30D2D747004F513B /* WidgetKit.framework */; };
 		5FB89E1730D2F766007717CB /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C886488D2F4E2F5200DFB910 /* SwiftUI.framework */; };
 		5FB89E2430D2F768007717CB /* PomodoroLiveActivityExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 5FB89E1530D2F766007717CB /* PomodoroLiveActivityExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -96,7 +98,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5F27B22B30E0737E00B5053E /* FirebaseMessaging in Frameworks */,
 				C886487F2F4E202F00DFB910 /* FirebaseAuth in Frameworks */,
+				5F27B22D30E0738D00B5053E /* FirebaseCore in Frameworks */,
 				C88648812F4E202F00DFB910 /* FirebaseFirestore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -179,6 +183,8 @@
 			packageProductDependencies = (
 				C886487E2F4E202F00DFB910 /* FirebaseAuth */,
 				C88648802F4E202F00DFB910 /* FirebaseFirestore */,
+				5F27B22A30E0737E00B5053E /* FirebaseMessaging */,
+				5F27B22C30E0738D00B5053E /* FirebaseCore */,
 			);
 			productName = aplikacjadonauki;
 			productReference = C88648212F4DD2D100DFB910 /* aplikacjadonauki.app */;
@@ -274,7 +280,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = 57NRQ8ZN36;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = PomodoroLiveActivity/Info.plist;
@@ -286,7 +292,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.3;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = pl.jarekzurawski.focusmaster.PomodoroLiveActivity;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -305,7 +311,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = 57NRQ8ZN36;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = PomodoroLiveActivity/Info.plist;
@@ -317,7 +323,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.3;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = pl.jarekzurawski.focusmaster.PomodoroLiveActivity;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -462,7 +468,7 @@
 				CODE_SIGN_ENTITLEMENTS = aplikacjadonauki/FocusMaster.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = 57NRQ8ZN36;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -482,7 +488,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.3;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = pl.jarekzurawski.focusmaster;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -509,7 +515,7 @@
 				CODE_SIGN_ENTITLEMENTS = aplikacjadonauki/FocusMaster.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = 57NRQ8ZN36;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -529,7 +535,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.3;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = pl.jarekzurawski.focusmaster;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -591,6 +597,16 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		5F27B22A30E0737E00B5053E /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C886487D2F4E202F00DFB910 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+		5F27B22C30E0738D00B5053E /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C886487D2F4E202F00DFB910 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
 		C886487E2F4E202F00DFB910 /* FirebaseAuth */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = C886487D2F4E202F00DFB910 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
