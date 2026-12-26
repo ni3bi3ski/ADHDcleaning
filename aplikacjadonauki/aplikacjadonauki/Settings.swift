@@ -3,11 +3,11 @@ import SwiftUI
 struct SettingsView: View {
     @ObservedObject var settings: SettingsStore
     @ObservedObject var vm: AppViewModel
+    @ObservedObject private var premium = PremiumStore.shared
     @Environment(\.dismiss) private var dismiss
     @State private var showResetConfirm = false
     @State private var showReminders = false
     @State private var showPaywall = false
-    @State private var purchases = PurchaseManager.shared
     @AppStorage(Calm.key) private var calm = true
 
     let availableColors: [(name: String, color: Color)] = [
@@ -30,12 +30,12 @@ struct SettingsView: View {
                 Section {
                     Button { showPaywall = true } label: {
                         HStack(spacing: 12) {
-                            Image(systemName: purchases.isFullUnlocked ? "checkmark.seal.fill" : "crown.fill")
-                                .foregroundStyle(purchases.isFullUnlocked ? Color.green : Color.purple)
+                            Image(systemName: premium.isPremium ? "checkmark.seal.fill" : "crown.fill")
+                                .foregroundStyle(premium.isPremium ? Color.green : Color.purple)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("Pełna wersja")
                                     .foregroundStyle(.primary)
-                                Text(purchases.isFullUnlocked ? "Odblokowana" : "Odblokuj wszystkie funkcje")
+                                Text(premium.isPremium ? "Odblokowana" : "Odblokuj wszystkie funkcje")
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                             }
@@ -147,7 +147,7 @@ struct SettingsView: View {
             }
             .navigationTitle("Ustawienia")
             .sheet(isPresented: $showReminders) { ReminderSettingsView(vm: vm) }
-            .sheet(isPresented: $showPaywall) { PaywallView() }
+            .sheet(isPresented: $showPaywall) { PremiumPaywallView() }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
