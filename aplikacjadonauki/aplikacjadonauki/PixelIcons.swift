@@ -304,9 +304,12 @@ struct PixelSkyScene: View {
 struct HUDPlacement: ViewModifier {
     @ObservedObject var vm: AppViewModel
     var accent: Color
+    var isActive: Bool = true
 
     func body(content: Content) -> some View {
-        if UIDevice.current.userInterfaceIdiom == .pad {
+        if !isActive {
+            content
+        } else if UIDevice.current.userInterfaceIdiom == .pad {
             content.safeAreaInset(edge: .bottom, spacing: 0) {
                 GameHUD(vm: vm, accent: accent, atTop: false)
             }
