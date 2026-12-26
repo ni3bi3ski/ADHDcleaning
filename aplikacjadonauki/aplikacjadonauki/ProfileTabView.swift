@@ -60,7 +60,7 @@ struct ProfileTabView: View {
                     accountSection
                 }
                 .padding(.top, hudTopInset)
-                .padding(.bottom, 12)
+                .padding(.bottom, 170)
             }
             .background(KenneyBackground(accent: accent))
             .toolbar(.hidden, for: .navigationBar)

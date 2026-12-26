@@ -47,7 +47,7 @@ struct ShopView: View {
                     }
                 }
                 .padding(.top, isPresented ? 16 : hudTopInset)
-                .padding(.bottom, 40)
+                .padding(.bottom, isPresented ? 40 : 170)
             }
             .background(KenneyBackground(accent: .orange))
             .overlay(alignment: .top) {
@@ -315,7 +315,7 @@ private struct ShopCard: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.title)
                     .font(.subheadline.weight(.bold))
-                    .lineLimit(1)
+                    .lineLimit(2)
                 if !item.description.isEmpty {
                     Text(item.description)
                         .font(.caption)
