@@ -24,7 +24,7 @@ class SettingsStore: ObservableObject {
         case "różowy", "pink":            return .pink
         case "czerwony", "red":           return .red
         case "pomarańczowy", "orange":    return .orange
-        case "żółty", "yellow":           return .yellow
+        case "żółty", "yellow":          return .yellow
         case "zielony", "green":          return .green
         case "miętowy", "mint":           return .mint
         case "turkusowy", "teal":         return .teal
@@ -39,7 +39,6 @@ class SettingsStore: ObservableObject {
 enum PremiumProduct: String, CaseIterable, Identifiable {
     case monthly  = "pl.focusmaster.premium.monthly1"
     case yearly   = "pl.focusmaster.premium.yearly1"
-    case lifetime = "pl.focusmaster.premium.lifetime1"
 
     var id: String { rawValue }
 
@@ -47,7 +46,6 @@ enum PremiumProduct: String, CaseIterable, Identifiable {
         switch self {
         case .monthly:  return "Miesięcznie"
         case .yearly:   return "Rocznie"
-        case .lifetime: return "Dożywotnio"
         }
     }
 
@@ -55,14 +53,12 @@ enum PremiumProduct: String, CaseIterable, Identifiable {
         switch self {
         case .monthly:  return "Elastycznie, bez zobowiązań"
         case .yearly:   return "2 miesiące gratis"
-        case .lifetime: return "Jedna płatność, na zawsze"
         }
     }
 
     var badge: String? {
         switch self {
         case .yearly:   return "Najpopularniejszy"
-        case .lifetime: return "Najlepsza wartość"
         default:        return nil
         }
     }
@@ -71,11 +67,8 @@ enum PremiumProduct: String, CaseIterable, Identifiable {
         switch self {
         case .monthly:  return "9,99 zł"
         case .yearly:   return "99,99 zł"
-        case .lifetime: return "199,99 zł"
         }
     }
-
-    var isSubscription: Bool { self != .lifetime }
 }
 
 @MainActor
@@ -332,7 +325,7 @@ struct PremiumPaywallView: View {
                 VStack(alignment: .trailing, spacing: 1) {
                     Text(store.priceText(for: plan))
                         .font(.subheadline.weight(.heavy))
-                    Text(plan.isSubscription ? "za okres" : "raz")
+                    Text("za okres")
                         .font(.system(size: 9))
                         .foregroundStyle(.secondary)
                 }
@@ -371,12 +364,10 @@ struct PremiumPaywallView: View {
             .buttonStyle(PressableStyle())
             .disabled(store.isLoading)
 
-            if selected.isSubscription {
-                Text("14 dni za darmo, potem \(store.priceText(for: selected)). Anulujesz w każdej chwili w Ustawieniach.")
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
-            }
+            Text("14 dni za darmo, potem \(store.priceText(for: selected)). Anulujesz w każdej chwili w Ustawieniach.")
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
 
             Button("Przywróć zakupy") {
                 Task { await store.restore() }
