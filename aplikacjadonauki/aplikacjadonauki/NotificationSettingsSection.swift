@@ -42,7 +42,27 @@ struct NotificationSettingsSection: View {
                 of: Date()
             ) ?? Date()
         }
-        .task { await manager.refreshStatus() }
+        .task {
+            await manager.refreshStatus()
+            await manager.refreshPending()
+        }
+
+        Section {
+            Button {
+                Task { await manager.sendTestNotification() }
+            } label: {
+                Label("Wyślij testowe powiadomienie (5 s)", systemImage: "bell.badge")
+            }
+
+            if manager.pendingCount > 0 {
+                LabeledContent("Zaplanowane powiadomienia", value: "\(manager.pendingCount)")
+                    .foregroundStyle(.secondary)
+            }
+        } header: {
+            Text("Test")
+        } footer: {
+            Text("Ustaw, wróć do Ustawień i wyjdź z aplikacji na ekran główny. Banner pojawi się po 5 sekundach.")
+        }
     }
 
     private func apply(enabled: Bool) async {
