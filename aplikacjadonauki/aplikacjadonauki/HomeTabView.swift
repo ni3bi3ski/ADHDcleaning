@@ -13,31 +13,26 @@ struct HomeTabView: View {
         FocusAccent.color(for: settings.accentColorName)
     }
 
-    private var todayCount: Int {
-        vm.tasks.filter { $0.frequency == .daily }.count
-    }
-
-    private var doneToday: Int {
-        vm.tasks.filter { $0.frequency == .daily && $0.isDone }.count
-    }
-
     var body: some View {
         NavigationStack {
-            ScrollView(showsIndicators: false) {
-                VStack(spacing: FocusSpace.l) {
-                    statusBar
-                    dayProgress
-                    nowSection
-                    rewardsRow
-                    quickActions
+            ZStack(alignment: .top) {
+                KenneyBackground(accent: accent)
+
+                ScrollView(showsIndicators: false) {
+                    VStack(spacing: FocusSpace.l) {
+                        avatarScene
+                        nowSection
+                        upNextSection
+                        rewardsRow
+                        quickActions
+                    }
+                    .padding(.horizontal, FocusSpace.l)
+                    .padding(.top, FocusSpace.m)
+                    .padding(.bottom, 100)
+                    .frame(maxWidth: 640)
+                    .frame(maxWidth: .infinity)
                 }
-                .padding(.horizontal, FocusSpace.l)
-                .padding(.top, FocusSpace.m)
-                .padding(.bottom, 100)
-                .frame(maxWidth: 640)
-                .frame(maxWidth: .infinity)
             }
-            .background(FocusPalette.canvas.ignoresSafeArea())
             .toolbar(.hidden, for: .navigationBar)
             .sheet(isPresented: $showPomodoro) { PomodoroView(vm: vm) }
             .sheet(isPresented: $showTasks) { TasksTabView(vm: vm) }
@@ -45,51 +40,92 @@ struct HomeTabView: View {
         }
     }
 
-    private var statusBar: some View {
-        HStack(spacing: FocusSpace.m) {
-            Label("\(vm.level)", systemImage: "star.fill")
-                .font(FocusType.metaStrong)
-                .foregroundStyle(accent)
+    // MARK: - Awatar
 
-            FocusProgressBar(progress: vm.levelProgress, tint: accent, height: 6)
-                .frame(maxWidth: 140)
-
-            Spacer(minLength: 0)
-
-            if vm.streak > 0 {
-                Label("\(vm.streak)", systemImage: "flame.fill")
-                    .font(FocusType.metaStrong)
-                    .foregroundStyle(FocusPalette.warning)
-            }
-        }
-        .frame(minHeight: FocusSpace.touch)
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("Poziom \(vm.level), seria \(vm.streak) dni")
+    private var avatarMood: AvatarMood {
+        if vm.playerHP <= 25 { return .sad }
+        if vm.todayTasksCompleted > 0 { return .happy }
+        return .normal
     }
 
-    private var dayProgress: some View {
-        VStack(alignment: .leading, spacing: FocusSpace.xs) {
-            Text("Dziś \(doneToday) z \(todayCount)")
-                .font(FocusType.metaStrong)
-                .foregroundStyle(FocusPalette.textSecondary)
-            FocusProgressBar(
-                progress: Double(doneToday) / Double(max(todayCount, 1)),
-                tint: FocusPalette.success,
-                height: 10
+    private var mascotMessage: String {
+        if vm.playerHP <= 25 { return "Spokojnie. Zrób coś małego, a HP wróci." }
+        if vm.pendingTasks.isEmpty { return "Wszystko zrobione. Jesteś legendą!" }
+        if !vm.hasSpunWheelToday { return "Koło nagród czeka na Ciebie." }
+        if vm.streak >= 3 { return "Seria \(vm.streak) dni. Świetnie Ci idzie!" }
+        return "Jedno małe zadanie. Dasz radę!"
+    }
+
+    private var avatarScene: some View {
+        let shape = RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
+        return ZStack(alignment: .bottom) {
+            LinearGradient(
+                colors: [Color(red: 0.32, green: 0.52, blue: 0.85),
+                         Color(red: 0.68, green: 0.86, blue: 0.96)],
+                startPoint: .top, endPoint: .bottom
             )
+            VStack(spacing: 0) {
+                Spacer()
+                Rectangle()
+                    .fill(Color(red: 0.42, green: 0.75, blue: 0.40))
+                    .frame(height: 6)
+                Rectangle()
+                    .fill(Color(red: 0.30, green: 0.60, blue: 0.35))
+                    .frame(height: 30)
+            }
+            HStack(alignment: .bottom, spacing: FocusSpace.s) {
+                ZStack(alignment: .bottom) {
+                    Ellipse()
+                        .fill(Color.black.opacity(0.22))
+                        .frame(width: 90, height: 12)
+                        .offset(y: -22)
+                    PixelAvatarSprite(equipped: vm.profile.equippedAvatar,
+                                      size: 150,
+                                      animated: true,
+                                      mood: avatarMood)
+                        .offset(y: 6)
+                }
+                .frame(width: 160, height: 190)
+
+                Text(mascotMessage)
+                    .font(FocusType.bodyStrong)
+                    .foregroundStyle(FocusPalette.text)
+                    .multilineTextAlignment(.leading)
+                    .lineLimit(4)
+                    .minimumScaleFactor(0.85)
+                    .padding(FocusSpace.m)
+                    .background {
+                        RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
+                            .fill(FocusPalette.surface.opacity(0.94))
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.bottom, 70)
+            }
+            .padding(.horizontal, FocusSpace.m)
         }
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("Dziś zrobione \(doneToday) z \(todayCount)")
+        .frame(height: 200)
+        .clipShape(shape)
+        .overlay(shape.strokeBorder(accent.opacity(0.25), lineWidth: 1))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Maskotka mówi: \(mascotMessage)")
     }
+
+    // MARK: - Teraz
 
     @ViewBuilder
     private var nowSection: some View {
         if let task = vm.pendingTasks.first {
             VStack(alignment: .leading, spacing: FocusSpace.m) {
-                Text("TERAZ")
-                    .font(FocusType.metaStrong)
-                    .tracking(1.2)
-                    .foregroundStyle(FocusPalette.textSecondary)
+                HStack {
+                    Text("TERAZ")
+                        .font(FocusType.metaStrong)
+                        .tracking(1.2)
+                        .foregroundStyle(FocusPalette.textSecondary)
+                    Spacer(minLength: FocusSpace.s)
+                    Text("Zrobione dziś: \(vm.todayTasksCompleted)")
+                        .font(FocusType.metaStrong)
+                        .foregroundStyle(FocusPalette.textSecondary)
+                }
 
                 Text(task.title)
                     .font(FocusType.taskTitle)
@@ -141,33 +177,43 @@ struct HomeTabView: View {
                 .padding(.top, FocusSpace.xs)
         }
         .frame(maxWidth: .infinity)
-        .accessibilityElement(children: .contain)
     }
 
+    // MARK: - Kolejne questy
+
     @ViewBuilder
-    private var rewardsRow: some View {
-        if !claimables.isEmpty {
-            Button {
-                HapticManager.impact(.light)
-                game.showRewards = true
-            } label: {
-                HStack(spacing: FocusSpace.s) {
-                    Image(systemName: "gift.fill")
-                        .foregroundStyle(accent)
-                    Text("\(claimables.count) do odebrania")
-                        .font(FocusType.bodyStrong)
-                        .foregroundStyle(FocusPalette.text)
-                    Spacer(minLength: 0)
-                    Image(systemName: "chevron.right")
-                        .font(FocusType.meta)
-                        .foregroundStyle(FocusPalette.textSecondary)
+    private var upNextSection: some View {
+        let upcoming = Array(vm.pendingTasks.dropFirst().prefix(2))
+        let more = max(0, vm.pendingTasks.count - 3)
+        if !upcoming.isEmpty {
+            VStack(alignment: .leading, spacing: FocusSpace.s) {
+                Text("Kolejne questy")
+                    .font(FocusType.metaStrong)
+                    .foregroundStyle(FocusPalette.textSecondary)
+                    .padding(.horizontal, FocusSpace.xs)
+
+                ForEach(upcoming, id: \.id) { task in
+                    TaskRowView(
+                        title: task.title,
+                        exp: task.exp,
+                        isDone: task.isDone,
+                        category: task.category,
+                        difficulty: task.difficulty,
+                        variant: .compact,
+                        onToggle: { vm.toggle(task: task) }
+                    )
                 }
-                .frame(minHeight: FocusSpace.touch)
+
+                if more > 0 {
+                    Button("Zobacz wszystkie (+\(more))") { showTasks = true }
+                        .buttonStyle(FocusSecondaryButtonStyle())
+                        .frame(maxWidth: .infinity)
+                }
             }
-            .buttonStyle(FocusSecondaryButtonStyle())
-            .accessibilityLabel("\(claimables.count) nagród do odebrania: \(claimables.joined(separator: ", "))")
         }
     }
+
+    // MARK: - Nagrody
 
     private var claimables: [String] {
         var items: [String] = []
@@ -178,6 +224,41 @@ struct HomeTabView: View {
         return items
     }
 
+    @ViewBuilder
+    private var rewardsRow: some View {
+        let items = claimables
+        if !items.isEmpty {
+            Button {
+                HapticManager.impact(.light)
+                game.showRewards = true
+            } label: {
+                HStack(spacing: FocusSpace.m) {
+                    Image(systemName: "gift.fill")
+                        .font(.title3)
+                        .foregroundStyle(accent)
+                    VStack(alignment: .leading, spacing: FocusSpace.xxs) {
+                        Text("Do odebrania")
+                            .font(FocusType.bodyStrong)
+                            .foregroundStyle(FocusPalette.text)
+                        Text(items.joined(separator: " · "))
+                            .font(FocusType.meta)
+                            .foregroundStyle(FocusPalette.textSecondary)
+                            .lineLimit(2)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right")
+                        .font(FocusType.meta)
+                        .foregroundStyle(FocusPalette.textSecondary)
+                }
+                .frame(maxWidth: .infinity, minHeight: FocusSpace.touch, alignment: .leading)
+            }
+            .buttonStyle(FocusSecondaryButtonStyle())
+            .accessibilityLabel("Do odebrania: \(items.joined(separator: ", "))")
+        }
+    }
+
+    // MARK: - Skróty
+
     private var quickActions: some View {
         HStack(spacing: FocusSpace.m) {
             Button {
@@ -187,6 +268,7 @@ struct HomeTabView: View {
                     pomodoro.running ? mmss(pomodoro.remaining) : "Pomodoro",
                     systemImage: "timer"
                 )
+                .frame(maxWidth: .infinity)
             }
             .buttonStyle(FocusSecondaryButtonStyle())
 
@@ -194,6 +276,7 @@ struct HomeTabView: View {
                 showTasks = true
             } label: {
                 Label("Zadanie", systemImage: "plus")
+                    .frame(maxWidth: .infinity)
             }
             .buttonStyle(FocusSecondaryButtonStyle())
         }
