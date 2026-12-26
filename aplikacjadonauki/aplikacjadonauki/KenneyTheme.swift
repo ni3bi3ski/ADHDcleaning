@@ -8,53 +8,16 @@ enum KenneyTheme {
     static let barCap = EdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 12)
 
     static func shadow(for scheme: ColorScheme) -> Color {
-        scheme == .dark ? Color.black.opacity(0.42) : Color.black.opacity(0.06)
+        scheme == .dark ? Color.black.opacity(0.42) : Color.black.opacity(0.08)
     }
 }
 
-// MARK: - Tło
+// MARK: - Tło (kolorowe, dopamine)
 struct KenneyBackground: View {
     var accent: Color = .blue
 
     var body: some View {
-        ZStack {
-            LinearGradient(
-                colors: [accent.opacity(0.16), Color(.systemGroupedBackground), Color(.systemBackground)],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-            RadialGradient(
-                colors: [accent.opacity(0.20), .clear],
-                center: .topTrailing,
-                startRadius: 20,
-                endRadius: 380
-            )
-            KenneyDotField(color: accent)
-        }
-        .ignoresSafeArea()
-    }
-}
-
-private struct KenneyDotField: View {
-    var color: Color
-
-    var body: some View {
-        Canvas { ctx, size in
-            let step: CGFloat = 26
-            var y: CGFloat = 0
-            while y < size.height {
-                var x: CGFloat = 0
-                while x < size.width {
-                    ctx.fill(
-                        Path(CGRect(x: x, y: y, width: 2, height: 2)),
-                        with: .color(color.opacity(0.10))
-                    )
-                    x += step
-                }
-                y += step
-            }
-        }
-        .allowsHitTesting(false)
+        DopamineBackground(accent: accent)
     }
 }
 
@@ -70,18 +33,18 @@ struct KenneyPanel<Content: View>: View {
             .background {
                 ZStack {
                     RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
-                        .fill(Color(.secondarySystemGroupedBackground))
+                        .fill(Dopamine.cardFill(colorScheme))
                     Image("kenneyPanel")
                         .resizable(capInsets: KenneyTheme.panelCap, resizingMode: .stretch)
                         .opacity(0.14)
                     RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
-                        .fill(accent.opacity(0.05))
+                        .fill(accent.opacity(0.10))
                 }
             }
             .clipShape(RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous))
             .overlay {
                 RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
-                    .strokeBorder(accent.opacity(0.22), lineWidth: 1)
+                    .strokeBorder(accent.opacity(0.35), lineWidth: 1)
             }
             .shadow(color: KenneyTheme.shadow(for: colorScheme), radius: 8, x: 0, y: 3)
     }
@@ -98,18 +61,18 @@ struct KenneyCardModifier: ViewModifier {
             .background {
                 ZStack {
                     RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
-                        .fill(Color(.secondarySystemGroupedBackground))
+                        .fill(Dopamine.cardFill(colorScheme))
                     Image("kenneyPanel")
                         .resizable(capInsets: KenneyTheme.panelCap, resizingMode: .stretch)
                         .opacity(0.12)
                     RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
-                        .fill(accent.opacity(0.05))
+                        .fill(accent.opacity(0.10))
                 }
             }
             .clipShape(RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous))
             .overlay {
                 RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
-                    .strokeBorder(accent.opacity(0.22), lineWidth: 1)
+                    .strokeBorder(accent.opacity(0.35), lineWidth: 1)
             }
             .shadow(color: KenneyTheme.shadow(for: colorScheme), radius: 8, x: 0, y: 3)
     }
@@ -311,11 +274,12 @@ struct KenneyStatusBadge: View {
 // MARK: - Tło kafelka
 struct KenneyTileBackground: View {
     var tint: Color
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .fill(Color(.secondarySystemGroupedBackground))
+                .fill(Dopamine.cardFill(colorScheme))
             Image("kenneyButtonSquare")
                 .resizable(
                     capInsets: EdgeInsets(top: 10, leading: 10, bottom: 10, trailing: 10),
@@ -327,7 +291,7 @@ struct KenneyTileBackground: View {
         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
         .overlay {
             RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .strokeBorder(tint.opacity(0.32), lineWidth: 1)
+                .strokeBorder(tint.opacity(0.4), lineWidth: 1)
         }
     }
 }

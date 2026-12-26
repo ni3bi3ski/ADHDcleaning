@@ -96,14 +96,14 @@ struct HomeTabView: View {
 
                 Text(mascotMessage)
                     .font(FocusType.bodyStrong)
-                    .foregroundStyle(FocusPalette.text)
+                    .foregroundStyle(Dopamine.ink)
                     .multilineTextAlignment(.leading)
                     .lineLimit(4)
                     .minimumScaleFactor(0.85)
                     .padding(FocusSpace.m)
                     .background {
                         RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
-                            .fill(FocusPalette.surface.opacity(0.94))
+                            .fill(Color.white.opacity(0.94))
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.bottom, 40)
@@ -112,7 +112,7 @@ struct HomeTabView: View {
         }
         .frame(height: 140)
         .clipShape(shape)
-        .overlay(shape.strokeBorder(accent.opacity(0.25), lineWidth: 1))
+        .overlay(shape.strokeBorder(Dopamine.ink.opacity(0.18), lineWidth: 1.5))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Maskotka mówi: \(mascotMessage)")
     }
@@ -196,7 +196,7 @@ struct HomeTabView: View {
             VStack(alignment: .leading, spacing: FocusSpace.s) {
                 Text("Kolejne questy")
                     .font(FocusType.metaStrong)
-                    .foregroundStyle(FocusPalette.textSecondary)
+                    .foregroundStyle(FocusPalette.text)
                     .padding(.horizontal, FocusSpace.xs)
 
                 ForEach(upcoming, id: \.id) { task in
@@ -242,24 +242,25 @@ struct HomeTabView: View {
                 HStack(spacing: FocusSpace.m) {
                     Image(systemName: "gift.fill")
                         .font(.title3)
-                        .foregroundStyle(accent)
+                        .foregroundStyle(Dopamine.candy)
                     VStack(alignment: .leading, spacing: FocusSpace.xxs) {
                         Text("Do odebrania")
                             .font(FocusType.bodyStrong)
-                            .foregroundStyle(FocusPalette.text)
+                            .foregroundStyle(Dopamine.ink)
                         Text(items.joined(separator: " · "))
                             .font(FocusType.meta)
-                            .foregroundStyle(FocusPalette.textSecondary)
+                            .foregroundStyle(Dopamine.ink.opacity(0.78))
                             .lineLimit(2)
                     }
                     Spacer(minLength: 0)
                     Image(systemName: "chevron.right")
                         .font(FocusType.meta)
-                        .foregroundStyle(FocusPalette.textSecondary)
+                        .foregroundStyle(Dopamine.ink.opacity(0.78))
                 }
+                .padding(.vertical, FocusSpace.xs)
                 .frame(maxWidth: .infinity, minHeight: FocusSpace.touch, alignment: .leading)
             }
-            .buttonStyle(FocusSecondaryButtonStyle())
+            .buttonStyle(FocusTintedButtonStyle(tint: Dopamine.lemon))
             .accessibilityLabel("Do odebrania: \(items.joined(separator: ", "))")
         }
     }
@@ -284,7 +285,7 @@ struct HomeTabView: View {
                 )
                 .frame(maxWidth: .infinity)
             }
-            .buttonStyle(FocusSecondaryButtonStyle())
+            .buttonStyle(FocusTintedButtonStyle(tint: Dopamine.tangerine))
 
             Button {
                 showTasks = true
@@ -292,7 +293,7 @@ struct HomeTabView: View {
                 Label("Zadanie", systemImage: "plus")
                     .frame(maxWidth: .infinity)
             }
-            .buttonStyle(FocusSecondaryButtonStyle())
+            .buttonStyle(FocusTintedButtonStyle(tint: Dopamine.mint))
 
             Menu {
                 Button { showGoals = true } label: {
@@ -311,7 +312,7 @@ struct HomeTabView: View {
                     .labelStyle(.iconOnly)
                     .frame(width: FocusSpace.touch)
             }
-            .buttonStyle(FocusSecondaryButtonStyle())
+            .buttonStyle(FocusTintedButtonStyle(tint: Dopamine.rgb(0xFF8FBF)))
             .accessibilityLabel("Więcej: cele, nastrój, punkty")
         }
     }

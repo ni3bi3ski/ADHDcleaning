@@ -29,48 +29,164 @@ enum FocusType {
     static let button = Font.system(.headline, design: .rounded).weight(.bold)
 }
 
+// MARK: - Dopamine: paleta, tło i dekoracje
+enum Dopamine {
+    static func rgb(_ hex: UInt32, _ opacity: Double = 1) -> Color {
+        Color(.sRGB,
+              red: Double((hex >> 16) & 0xFF) / 255,
+              green: Double((hex >> 8) & 0xFF) / 255,
+              blue: Double(hex & 0xFF) / 255,
+              opacity: opacity)
+    }
+
+    static let candy = rgb(0xFF4F9A)
+    static let tangerine = rgb(0xFF8A1F)
+    static let lemon = rgb(0xFFE14D)
+    static let cobalt = rgb(0x2F4BFF)
+    static let mint = rgb(0x7FE0B5)
+
+    static let butter = rgb(0xFFE9A8)
+    static let blush = rgb(0xFFC9DE)
+    static let periwinkle = rgb(0xBFD0FF)
+    static let ink = rgb(0x1B1340)
+
+    static func isDark(_ scheme: ColorScheme) -> Bool {
+        scheme == .dark || GameStore.shared.theme == .fantasy
+    }
+
+    static func cardFill(_ scheme: ColorScheme) -> Color {
+        isDark(scheme) ? rgb(0x241A4A) : rgb(0xFFFBF2)
+    }
+}
+
+struct DopamineBackground: View {
+    var accent: Color = Dopamine.cobalt
+
+    @Environment(\.colorScheme) private var scheme
+    @ObservedObject private var game = GameStore.shared
+
+    private var dark: Bool { scheme == .dark || game.theme == .fantasy }
+
+    var body: some View {
+        ZStack {
+            LinearGradient(
+                colors: dark
+                    ? [Dopamine.rgb(0x1B1340), Dopamine.rgb(0x2B1B5E), Dopamine.rgb(0x3A1B52)]
+                    : [Dopamine.butter, Dopamine.blush, Dopamine.periwinkle],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+            GeometryReader { geo in
+                ZStack {
+                    Circle()
+                        .fill(Dopamine.mint.opacity(dark ? 0.18 : 0.55))
+                        .frame(width: 260, height: 260)
+                        .blur(radius: 50)
+                        .position(x: geo.size.width * 0.9, y: 120)
+                    Circle()
+                        .fill(Dopamine.tangerine.opacity(dark ? 0.16 : 0.35))
+                        .frame(width: 300, height: 300)
+                        .blur(radius: 60)
+                        .position(x: 0, y: geo.size.height * 0.55)
+                    Circle()
+                        .fill(Dopamine.candy.opacity(dark ? 0.14 : 0.28))
+                        .frame(width: 280, height: 280)
+                        .blur(radius: 60)
+                        .position(x: geo.size.width * 0.85, y: geo.size.height * 0.9)
+                }
+            }
+            PixelConfetti(dark: dark)
+        }
+        .ignoresSafeArea()
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+
+private struct PixelConfetti: View {
+    var dark: Bool
+
+    private let colors: [Color] = [
+        Dopamine.candy, Dopamine.tangerine, Dopamine.lemon, Dopamine.cobalt, Dopamine.mint
+    ]
+
+    var body: some View {
+        Canvas { ctx, size in
+            for i in 0..<48 {
+                let a = abs(sin(Double(i) * 12.9898) * 43758.5453).truncatingRemainder(dividingBy: 1)
+                let b = abs(sin(Double(i) * 78.233) * 12345.6789).truncatingRemainder(dividingBy: 1)
+                let x = (a * Double(size.width) / 4).rounded(.down) * 4
+                let y = (b * Double(size.height) / 4).rounded(.down) * 4
+                let color = colors[i % colors.count].opacity(dark ? 0.35 : 0.55)
+                if i % 7 == 0 {
+                    let u: Double = 4
+                    ctx.fill(Path(CGRect(x: x, y: y - u, width: u, height: u * 3)), with: .color(color))
+                    ctx.fill(Path(CGRect(x: x - u, y: y, width: u * 3, height: u)), with: .color(color))
+                } else {
+                    let s: Double = i % 4 == 0 ? 8 : 5
+                    ctx.fill(Path(CGRect(x: x, y: y, width: s, height: s)), with: .color(color))
+                }
+            }
+            let cloud = Color.white.opacity(dark ? 0.06 : 0.55)
+            for (cx, cy) in [(0.12, 0.09), (0.70, 0.30), (0.25, 0.72)] {
+                let x = Double(size.width) * cx
+                let y = Double(size.height) * cy
+                ctx.fill(Path(CGRect(x: x + 8, y: y, width: 40, height: 8)), with: .color(cloud))
+                ctx.fill(Path(CGRect(x: x, y: y + 8, width: 64, height: 8)), with: .color(cloud))
+                ctx.fill(Path(CGRect(x: x + 16, y: y - 8, width: 24, height: 8)), with: .color(cloud))
+            }
+        }
+    }
+}
+
 enum FocusPalette {
     static let gold = Color(red: 0.93, green: 0.74, blue: 0.30)
     static let onGold = Color(red: 0.16, green: 0.10, blue: 0.02)
 
     static let canvas = adaptive(
-        light: Color(red: 0.96, green: 0.96, blue: 0.97),
+        light: Dopamine.rgb(0xFFF1DC),
         dark: Color(red: 0.06, green: 0.06, blue: 0.08),
         fantasy: Color(red: 0.05, green: 0.03, blue: 0.10)
     )
 
     static let surface = adaptive(
-        light: .white,
+        light: Dopamine.rgb(0xFFFBF2),
         dark: Color(red: 0.11, green: 0.11, blue: 0.13),
         fantasy: Color(red: 0.10, green: 0.07, blue: 0.16)
     )
 
     static let surfaceRaised = adaptive(
-        light: Color(red: 0.98, green: 0.98, blue: 0.99),
+        light: Dopamine.rgb(0xFFF3E0),
+        dark: Color(red: 0.15, green: 0.15, blue: 0.18),
+        fantasy: Color(red: 0.14, green: 0.10, blue: 0.22)
+    )
+
+    static let heroFill = adaptive(
+        light: Dopamine.rgb(0xFFF0B0),
         dark: Color(red: 0.15, green: 0.15, blue: 0.18),
         fantasy: Color(red: 0.14, green: 0.10, blue: 0.22)
     )
 
     static let text = adaptive(
-        light: .black,
+        light: Dopamine.ink,
         dark: .white,
         fantasy: Color(red: 0.98, green: 0.95, blue: 0.88)
     )
 
     static let textSecondary = adaptive(
-        light: Color(red: 0.32, green: 0.32, blue: 0.36),
+        light: Dopamine.rgb(0x4A4270),
         dark: Color(red: 0.78, green: 0.78, blue: 0.82),
-        fantasy: Color(red: 0.78, green: 0.72, blue: 0.62)
+        fantasy: Color(red: 0.82, green: 0.77, blue: 0.68)
     )
 
     static let border = adaptive(
-        light: Color.black.opacity(0.08),
+        light: Dopamine.ink.opacity(0.14),
         dark: Color.white.opacity(0.10),
         fantasy: gold.opacity(0.34)
     )
 
     static let action = adaptive(
-        light: Color(red: 0.13, green: 0.33, blue: 0.78),
+        light: Dopamine.cobalt,
         dark: Color(red: 0.43, green: 0.62, blue: 1.0),
         fantasy: gold
     )
@@ -82,7 +198,7 @@ enum FocusPalette {
     )
 
     static let success = adaptive(
-        light: Color(red: 0.10, green: 0.55, blue: 0.32),
+        light: Color(red: 0.04, green: 0.48, blue: 0.29),
         dark: Color(red: 0.30, green: 0.82, blue: 0.55),
         fantasy: Color(red: 0.45, green: 0.78, blue: 0.46)
     )
@@ -100,7 +216,7 @@ enum FocusPalette {
     )
 
     static let progressTrack = adaptive(
-        light: Color.black.opacity(0.08),
+        light: Dopamine.ink.opacity(0.10),
         dark: Color.white.opacity(0.12),
         fantasy: Color.white.opacity(0.10)
     )
@@ -127,14 +243,22 @@ struct FocusCardModifier: ViewModifier {
 
     @Environment(\.colorScheme) private var colorScheme
 
+    private var fill: Color {
+        switch emphasis {
+        case .primary: return FocusPalette.heroFill
+        case .quiet:   return FocusPalette.canvas
+        case .standard: return FocusPalette.surface
+        }
+    }
+
     func body(content: Content) -> some View {
         content
             .padding(FocusSpace.l)
             .background {
                 RoundedRectangle(cornerRadius: FocusRadius.card, style: .continuous)
-                    .fill(emphasis == .quiet ? FocusPalette.canvas : FocusPalette.surface)
+                    .fill(fill)
                     .shadow(
-                        color: emphasis == .primary ? accent.opacity(0.20) : Color.black.opacity(0.06),
+                        color: emphasis == .primary ? accent.opacity(0.25) : Color.black.opacity(0.08),
                         radius: emphasis == .primary ? 16 : 8,
                         x: 0,
                         y: emphasis == .primary ? 8 : 3
@@ -143,8 +267,8 @@ struct FocusCardModifier: ViewModifier {
             .overlay {
                 RoundedRectangle(cornerRadius: FocusRadius.card, style: .continuous)
                     .strokeBorder(
-                        emphasis == .primary ? accent.opacity(0.45) : FocusPalette.border,
-                        lineWidth: 1
+                        emphasis == .primary ? accent.opacity(0.55) : FocusPalette.border,
+                        lineWidth: emphasis == .primary ? 1.5 : 1
                     )
             }
     }
@@ -194,6 +318,29 @@ struct FocusSecondaryButtonStyle: ButtonStyle {
                     .strokeBorder(FocusPalette.border, lineWidth: 1)
             }
             .scaleEffect(configuration.isPressed ? 0.98 : 1)
+            .animation(.snappy(duration: 0.16), value: configuration.isPressed)
+    }
+}
+
+/// Kolorowy przycisk drugorzędny: pastelowe tło i zawsze ciemny granatowy tekst (kontrast ponad 4,5:1).
+struct FocusTintedButtonStyle: ButtonStyle {
+    var tint: Color
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(FocusType.metaStrong)
+            .foregroundStyle(Dopamine.ink)
+            .frame(minHeight: 44)
+            .padding(.horizontal, FocusSpace.m)
+            .background {
+                RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
+                    .fill(tint)
+            }
+            .overlay {
+                RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
+                    .strokeBorder(Dopamine.ink.opacity(0.18), lineWidth: 1)
+            }
+            .scaleEffect(configuration.isPressed ? 0.97 : 1)
             .animation(.snappy(duration: 0.16), value: configuration.isPressed)
     }
 }
