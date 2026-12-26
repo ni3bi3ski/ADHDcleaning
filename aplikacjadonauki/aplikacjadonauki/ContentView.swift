@@ -518,6 +518,30 @@ private struct QuestTile: View {
 
     private var tint: Color { task.category.swiftUIColor }
 
+    private var frequencyLabel: String {
+        switch task.frequency {
+        case .daily:   return "Codziennie"
+        case .weekly:  return "Co tydzień"
+        case .monthly: return "Co miesiąc"
+        }
+    }
+
+    private var difficultyLabel: String {
+        switch task.difficulty {
+        case .easy:   return "łatwe"
+        case .medium: return "średnie"
+        case .hard:   return "trudne"
+        }
+    }
+
+    private var difficultyFill: Double {
+        switch task.difficulty {
+        case .easy:   return 0.33
+        case .medium: return 0.66
+        case .hard:   return 1.0
+        }
+    }
+
     var body: some View {
         Button {
             if !task.isDone {
@@ -526,7 +550,7 @@ private struct QuestTile: View {
             onToggle()
         } label: {
             VStack(alignment: .leading, spacing: 8) {
-                HStack {
+                HStack(spacing: 6) {
                     Image(systemName: task.isDone ? "checkmark.circle.fill" : "circle")
                         .font(.title2)
                         .foregroundStyle(task.isDone ? FocusPalette.success : tint)
@@ -540,15 +564,33 @@ private struct QuestTile: View {
                             .background(Capsule().fill(tint.opacity(0.22)))
                     }
                 }
+
                 Text(task.title)
                     .font(.footnote.weight(.bold))
                     .foregroundStyle(task.isDone ? FocusPalette.textSecondary : FocusPalette.text)
                     .strikethrough(task.isDone, color: FocusPalette.textSecondary)
-                    .lineLimit(3)
+                    .lineLimit(2)
                     .multilineTextAlignment(.leading)
-                    .frame(maxWidth: .infinity, minHeight: 48, alignment: .topLeading)
+                    .frame(maxWidth: .infinity, minHeight: 36, alignment: .topLeading)
+
+                HStack(spacing: 4) {
+                    Image(systemName: task.category.icon)
+                        .font(.caption2)
+                    Text(task.category.rawValue)
+                        .lineLimit(1)
+                    Text("·")
+                        .opacity(0.5)
+                    Text(frequencyLabel)
+                        .lineLimit(1)
+                }
+                .font(.caption2.weight(.semibold))
+                .foregroundStyle(FocusPalette.textSecondary)
+
+                KenneyProgressBar(progress: difficultyFill, tint: tint, height: 4)
+                    .opacity(task.isDone ? 0.35 : 1)
             }
             .padding(12)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .background {
                 ZStack {
                     RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
@@ -557,6 +599,17 @@ private struct QuestTile: View {
                         RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
                             .fill(tint.opacity(0.14))
                     }
+                }
+            }
+            .overlay(alignment: .topTrailing) {
+                if !task.isDone {
+                    Text(difficultyLabel)
+                        .font(.system(size: 9, weight: .bold))
+                        .foregroundStyle(tint)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 2)
+                        .background(Capsule().fill(tint.opacity(0.18)))
+                        .padding(8)
                 }
             }
             .overlay {
@@ -569,7 +622,7 @@ private struct QuestTile: View {
         .sensoryFeedback(task.isDone ? .success : .impact(weight: .light), trigger: task.isDone)
         .animation(.snappy, value: task.isDone)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(task.title), \(task.category.rawValue), \(task.exp) XP, \(task.isDone ? "ukończone" : "do zrobienia")")
+        .accessibilityLabel("\(task.title), \(task.category.rawValue), \(task.exp) XP, \(difficultyLabel), \(task.isDone ? "ukończone" : "do zrobienia")")
         .accessibilityHint(task.isDone
             ? "Podwójne dotknięcie oznacza zadanie jako nieukończone"
             : "Podwójne dotknięcie oznacza zadanie jako ukończone")
