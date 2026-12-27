@@ -1062,26 +1062,33 @@ struct AvatarView: View {
     var pets: [Pet] = []
     var jump: CGFloat = 0
     var time: Double? = nil
+    var circular: Bool = true
+    var showsBackground: Bool = true
 
     var body: some View {
         ZStack {
-            LinearGradient(
-                colors: [Color(red: 0.55, green: 0.78, blue: 0.98),
-                         Color(red: 0.78, green: 0.92, blue: 0.80)],
-                startPoint: .top, endPoint: .bottom
-            )
-            Ellipse()
-                .fill(Color.black.opacity(0.18))
-                .frame(width: size * 0.5, height: size * 0.07)
-                .offset(y: size * 0.40)
+            if showsBackground {
+                LinearGradient(
+                    colors: [Color(red: 0.55, green: 0.78, blue: 0.98),
+                             Color(red: 0.78, green: 0.92, blue: 0.80)],
+                    startPoint: .top, endPoint: .bottom
+                )
+                Ellipse()
+                    .fill(Color.black.opacity(0.18))
+                    .frame(width: size * 0.5, height: size * 0.07)
+                    .offset(y: size * 0.40)
+            }
             PixelAvatarSprite(equipped: equipped, size: size * 0.9, animated: true, mood: mood, time: time)
                 .offset(y: jump)
             petLayer
         }
         .frame(width: size, height: size)
-        .clipShape(Circle())
-        .overlay(Circle().strokeBorder(Color.white.opacity(0.5), lineWidth: 2))
-        .shadow(color: .black.opacity(0.15), radius: 8, x: 0, y: 4)
+        .clipShape(RoundedRectangle(cornerRadius: circular ? size / 2 : 0, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: circular ? size / 2 : 0, style: .continuous)
+                .strokeBorder(Color.white.opacity(circular ? 0.5 : 0), lineWidth: 2)
+        )
+        .shadow(color: .black.opacity(circular ? 0.15 : 0), radius: 8, x: 0, y: 4)
     }
 
     @ViewBuilder
@@ -1103,6 +1110,8 @@ struct AvatarView: View {
 struct HeroAvatarView: View {
     @ObservedObject var vm: AppViewModel
     var size: CGFloat = 120
+    var circular: Bool = true
+    var showsBackground: Bool = true
     @State private var happyStart: Double? = nil
 
     private func jumpFraction(_ since: Double?) -> CGFloat {
@@ -1123,7 +1132,9 @@ struct HeroAvatarView: View {
                        mood: mood,
                        pets: vm.profile.pets,
                        jump: happy ? jumpFraction(since) * size : 0,
-                       time: t)
+                       time: t,
+                       circular: circular,
+                       showsBackground: showsBackground)
         }
         .onChange(of: vm.profile.totalTasksCompleted) { old, new in
             if new > old { happyStart = Date().timeIntervalSinceReferenceDate }
