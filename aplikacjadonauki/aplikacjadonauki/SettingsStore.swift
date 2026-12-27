@@ -41,7 +41,7 @@ class SettingsStore: ObservableObject {
 final class PremiumStore: ObservableObject {
     static let shared = PremiumStore()
     static let freeCustomTaskLimit = 10
-    static let productID = "pl.focusmaster.premium.lifetime"
+    static let productID = "pl.jarekzurawski.focusmaster.premium.lifetime"
     static let trialDays = 7
 
     /// Pełny dostęp: zakupione LUB aktywny trial.
