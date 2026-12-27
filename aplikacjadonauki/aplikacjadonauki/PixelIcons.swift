@@ -187,6 +187,7 @@ enum TabIconSprites {
 // MARK: - Animowane pixelowe niebo
 struct PixelSkyScene: View {
     @ObservedObject private var game = GameStore.shared
+    @Environment(\.colorScheme) private var scheme
 
     private static let cloud: [String] = [
         "....####........",
@@ -200,7 +201,7 @@ struct PixelSkyScene: View {
             Canvas { ctx, size in
                 let t = timeline.date.timeIntervalSinceReferenceDate
                 let hour = Calendar.current.component(.hour, from: Date())
-                let night = game.theme == .fantasy || hour >= 20 || hour < 6
+                let night = scheme == .dark || game.theme == .fantasy || hour >= 20 || hour < 6
                 let px: Double = 4
                 let w = Double(size.width)
                 let h = Double(size.height)
