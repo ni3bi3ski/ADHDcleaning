@@ -95,7 +95,7 @@ extension AppleSignInCoordinator: ASAuthorizationControllerPresentationContextPr
         if let scene {
             return UIWindow(windowScene: scene)
         }
-        return ASPresentationAnchor()
+        preconditionFailure("Brak UIWindowScene dla logowania przez Apple")
     }
 }
 

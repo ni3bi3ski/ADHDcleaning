@@ -305,6 +305,8 @@ struct WeekSummaryView: View {
     }
 
     @MainActor
+    @Environment(\.displayScale) private var displayScale
+
     private func renderCard() -> UIImage? {
         let card = ShareCard(snapshot: snapshot, name: vm.profile.name)
             .frame(width: 390)
@@ -312,7 +314,7 @@ struct WeekSummaryView: View {
             .background(Color(UIColor.systemBackground))
 
         let renderer = ImageRenderer(content: card)
-        renderer.scale = UIScreen.main.scale
+        renderer.scale = displayScale
         return renderer.uiImage
     }
 }
