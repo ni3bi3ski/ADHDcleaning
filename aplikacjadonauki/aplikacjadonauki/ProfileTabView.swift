@@ -579,7 +579,7 @@ struct RoomsView: View {
                     Button("Gotowe") { dismiss() }.bold()
                 }
             }
-            .sheet(isPresented: $showPaywall) { PaywallView() }
+            .sheet(isPresented: $showPaywall) { PremiumPaywallView() }
         }
     }
 

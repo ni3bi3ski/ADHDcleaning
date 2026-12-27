@@ -11,7 +11,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate, MessagingDelegate {
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
         if FirebaseApp.app() == nil {
-            FirebaseApp.configure()
+            // FirebaseApp.configure() — konfiguracja w aplikacjadonaukiApp.init()
         }
         UNUserNotificationCenter.current().delegate = self
         Messaging.messaging().delegate = self

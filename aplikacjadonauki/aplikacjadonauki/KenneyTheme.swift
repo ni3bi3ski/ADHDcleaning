@@ -94,6 +94,13 @@ enum KenneyButtonColor {
         case .blue:  return "kenneyButtonBlue"
         }
     }
+
+    var tint: Color {
+        switch self {
+        case .green: return Color(red: 0.30, green: 0.72, blue: 0.44)
+        case .blue:  return Color(red: 0.29, green: 0.56, blue: 0.89)
+        }
+    }
 }
 
 struct KenneyPressStyle: ButtonStyle {
@@ -132,6 +139,7 @@ struct KenneyPrimaryButton: View {
             .background {
                 Image(color.imageName)
                     .resizable(capInsets: KenneyTheme.barCap, resizingMode: .stretch)
+                    .colorMultiply(color.tint)
             }
             .clipShape(Capsule())
             .opacity(isEnabled ? 1 : 0.45)

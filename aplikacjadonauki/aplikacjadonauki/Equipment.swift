@@ -274,7 +274,7 @@ struct EquipmentView: View {
                     Button("Zamknij") { dismiss() }
                 }
             }
-            .sheet(isPresented: $showPaywall) { PaywallView() }
+            .sheet(isPresented: $showPaywall) { PremiumPaywallView() }
         }
     }
 

@@ -94,7 +94,7 @@ struct ShopView: View {
                     }
                 }
             }
-            .sheet(isPresented: $showPaywall) { PaywallView() }
+            .sheet(isPresented: $showPaywall) { PremiumPaywallView() }
             .sheet(isPresented: $showAddItem) { AddShopItemView(vm: vm) }
             .sensoryFeedback(.success, trigger: purchaseTick)
             .alert("Sklep", isPresented: Binding(

@@ -862,7 +862,7 @@ final class AppViewModel: ObservableObject {
             DispatchQueue.main.async {
                 self.experience += unlocked.xpReward
                 self.newlyUnlockedAchievement = unlocked
-                enqueueBanner(.achievement)
+                self.enqueueBanner(.achievement)
                 self.scheduleAchievementNotification(achievement: unlocked)
             }
         }

@@ -2,6 +2,7 @@ import Foundation
 import Combine
 import SwiftUI
 import StoreKit
+import Security
 
 class SettingsStore: ObservableObject {
     @Published var accentColorName: String {
@@ -34,59 +35,73 @@ class SettingsStore: ObservableObject {
     }
 }
 
-// MARK: - Premium (StoreKit 2)
-
-enum PremiumProduct: String, CaseIterable, Identifiable {
-    case monthly  = "pl.focusmaster.premium.monthly1"
-    case yearly   = "pl.focusmaster.premium.yearly1"
-
-    var id: String { rawValue }
-
-    var title: String {
-        switch self {
-        case .monthly:  return "Miesięcznie"
-        case .yearly:   return "Rocznie"
-        }
-    }
-
-    var subtitle: String {
-        switch self {
-        case .monthly:  return "Elastycznie, bez zobowiązań"
-        case .yearly:   return "2 miesiące gratis"
-        }
-    }
-
-    var badge: String? {
-        switch self {
-        case .yearly:   return "Najpopularniejszy"
-        default:        return nil
-        }
-    }
-
-    var fallbackPrice: String {
-        switch self {
-        case .monthly:  return "9,99 zł"
-        case .yearly:   return "99,99 zł"
-        }
-    }
-}
+// MARK: - Premium (StoreKit 2 — jednorazowy zakup + trial 7 dni)
 
 @MainActor
 final class PremiumStore: ObservableObject {
     static let shared = PremiumStore()
-
     static let freeCustomTaskLimit = 10
+    static let productID = "pl.focusmaster.premium.lifetime"
+    static let trialDays = 7
 
+    /// Pełny dostęp: zakupione LUB aktywny trial.
     @Published private(set) var isPremium: Bool
-    @Published private(set) var products: [Product] = []
+    @Published private(set) var product: Product?
     @Published private(set) var isLoading = false
     @Published var lastError: String?
 
     private var updatesTask: Task<Void, Never>?
-    private let cacheKey = "premium.unlocked"
+    private let purchasedKey = "premium.purchased"
 
     private init() {
-        isPremium = UserDefaults.standard.bool(forKey: cacheKey)
+        let purchased = UserDefaults.standard.bool(forKey: purchasedKey)
+        isPremium = purchased || PremiumStore.trialActive()
+        if PremiumStore.trialStart() == nil {
+            PremiumStore.writeTrialStart(Date())
+        }
+    }
+
+    static func trialStart() -> Date? {
+        let q: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrAccount as String: "fm.trialStart",
+            kSecReturnData as String: true
+        ]
+        var item: CFTypeRef?
+        guard SecItemCopyMatching(q as CFDictionary, &item) == errSecSuccess,
+              let data = item as? Data else { return nil }
+        return try? JSONDecoder().decode(Date.self, from: data)
+    }
+
+    static func writeTrialStart(_ date: Date) {
+        guard let data = try? JSONEncoder().encode(date) else { return }
+        let q: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrAccount as String: "fm.trialStart",
+            kSecValueData as String: data
+        ]
+        SecItemDelete(q as CFDictionary)
+        SecItemAdd(q as CFDictionary, nil)
+    }
+
+    static func trialActive() -> Bool {
+        guard trialDays > 0 else { return false }
+        guard let start = trialStart() else { return true }
+        let end = Calendar.current.date(byAdding: .day, value: trialDays, to: start) ?? start
+        return end.timeIntervalSinceNow > 0
+    }
+
+    var trialDaysLeft: Int {
+        guard let start = PremiumStore.trialStart() else { return PremiumStore.trialDays }
+        let end = Calendar.current.date(byAdding: .day, value: PremiumStore.trialDays, to: start) ?? start
+        return max(0, Int(ceil(end.timeIntervalSinceNow / 86400)))
+    }
+
+    func refreshAccess() {
+        let purchased = UserDefaults.standard.bool(forKey: purchasedKey)
+        let active = purchased || PremiumStore.trialActive()
+        if isPremium != active { isPremium = active }
+        print("DEBUG refreshAccess: purchased=\(purchased) active=\(active) isPremium=\(isPremium)")
     }
 
     func start() {
@@ -102,47 +117,39 @@ final class PremiumStore: ObservableObject {
         }
         Task {
             await refreshEntitlements()
-            await loadProducts()
+            await loadProduct()
         }
     }
 
-    func loadProducts() async {
+    func loadProduct() async {
         isLoading = true
         defer { isLoading = false }
         do {
-            let ids = PremiumProduct.allCases.map(\.rawValue)
-            products = try await Product.products(for: ids)
-                .sorted { lhs, rhs in
-                    let order = PremiumProduct.allCases.map(\.rawValue)
-                    return (order.firstIndex(of: lhs.id) ?? 0) < (order.firstIndex(of: rhs.id) ?? 0)
-                }
-            lastError = products.isEmpty ? "Nie udało się pobrać oferty. Sprawdź połączenie z internetem." : nil
+            product = try await Product.products(for: [Self.productID]).first
+            lastError = product == nil ? "Produkt chwilowo niedostępny." : nil
         } catch {
             lastError = "Nie udało się pobrać oferty. Spróbuj ponownie później."
         }
     }
 
-    func product(for kind: PremiumProduct) -> Product? {
-        products.first { $0.id == kind.rawValue }
-    }
+    var priceText: String { product?.displayPrice ?? "24,99 zł" }
 
-    func priceText(for kind: PremiumProduct) -> String {
-        product(for: kind)?.displayPrice ?? kind.fallbackPrice
-    }
-
-    func purchase(_ kind: PremiumProduct) async {
-        guard let product = product(for: kind) else {
-            lastError = "Ten plan jest chwilowo niedostępny."
+    func purchase() async {
+        guard let product else {
+            lastError = "Produkt chwilowo niedostępny."
             return
         }
         isLoading = true
         defer { isLoading = false }
         do {
+            print("DEBUG purchase start, product = \(product.id)")
             let result = try await product.purchase()
+            print("DEBUG purchase result = \(result)")
             switch result {
             case .success(let verification):
                 if case .verified(let transaction) = verification {
                     await transaction.finish()
+                    UserDefaults.standard.set(true, forKey: purchasedKey)
                     await refreshEntitlements()
                     HapticManager.notification(true)
                     SoundManager.shared.playMagic()
@@ -174,23 +181,17 @@ final class PremiumStore: ObservableObject {
     }
 
     func refreshEntitlements() async {
-        var active = false
+        var purchased = false
         for await entitlement in Transaction.currentEntitlements {
             if case .verified(let transaction) = entitlement,
                transaction.revocationDate == nil,
-               PremiumProduct(rawValue: transaction.productID) != nil {
-                active = true
+               transaction.productID == Self.productID {
+                purchased = true
             }
         }
-        setPremium(active)
+        if purchased { UserDefaults.standard.set(true, forKey: purchasedKey) }
+        refreshAccess()
     }
-
-    private func setPremium(_ value: Bool) {
-        if isPremium != value { isPremium = value }
-        UserDefaults.standard.set(value, forKey: cacheKey)
-    }
-
-    // MARK: Limity
 
     func canAddCustomTask(currentCount: Int) -> Bool {
         isPremium || currentCount < Self.freeCustomTaskLimit
@@ -202,16 +203,6 @@ final class PremiumStore: ObservableObject {
 struct PremiumPaywallView: View {
     @ObservedObject private var store = PremiumStore.shared
     @Environment(\.dismiss) private var dismiss
-    @State private var selected: PremiumProduct = .yearly
-
-    private let benefits: [(String, String, String)] = [
-        ("infinity", "Bez limitu własnych zadań", "Dodawaj tyle questów, ile potrzebujesz w swoim domu"),
-        ("bell.badge.fill", "Więcej przypomnień", "Kilka godzin przypomnień dla jednego zadania"),
-        ("paintpalette.fill", "Wszystkie motywy i fonty", "Także tryb fantasy i pozostałe kolory"),
-        ("chart.line.uptrend.xyaxis", "Pełne statystyki", "Cała historia, wzorce i najlepsze godziny"),
-        ("icloud.fill", "Kopia w iCloud", "Zadania i postęp bezpieczne na wszystkich urządzeniach"),
-        ("sparkles", "Ekskluzywne przedmioty", "Dodatkowe boosty i ozdoby w Sklepie")
-    ]
 
     var body: some View {
         NavigationStack {
@@ -219,23 +210,23 @@ struct PremiumPaywallView: View {
                 VStack(spacing: 18) {
                     header
                     benefitsList
-                    plansSection
-                    purchaseSection
-                    legalSection
+                    if store.isPremium {
+                        Label("Premium aktywne", systemImage: "checkmark.seal.fill")
+                            .font(.headline)
+                            .foregroundStyle(.green)
+                            .padding(.top, 8)
+                    } else {
+                        purchaseSection
+                    }
                 }
-                .padding(.horizontal, 16)
-                .padding(.top, 8)
-                .padding(.bottom, 24)
+                    .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 24)
             }
             .background(KenneyBackground(accent: .orange))
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        dismiss()
-                    } label: {
+                    Button { dismiss() } label: {
                         Image(systemName: "xmark.circle.fill")
-                            .font(.title3)
-                            .foregroundStyle(.secondary)
+                            .font(.title3).foregroundStyle(.secondary)
                     }
                     .accessibilityLabel("Zamknij")
                 }
@@ -245,157 +236,69 @@ struct PremiumPaywallView: View {
 
     private var header: some View {
         VStack(spacing: 8) {
-            Text("👑")
-                .font(.system(size: 44))
-            Text("FocusMaster Premium")
-                .font(.title2.weight(.heavy))
-            Text("Więcej spokoju, mniej scrollowania. Wszystko, co pomaga utrzymać porządek w gorszy dzień.")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
+            Text("👑").font(.system(size: 44))
+            Text("FocusMaster Premium").font(.title2.weight(.heavy))
+            Text("Kup raz, korzystaj bez limitu — na zawsze.")
+                .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
         }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 8)
+        .frame(maxWidth: .infinity).padding(.vertical, 8)
     }
 
     private var benefitsList: some View {
         VStack(spacing: 10) {
-            ForEach(benefits, id: \.0) { item in
-                HStack(alignment: .top, spacing: 12) {
-                    Image(systemName: item.0)
-                        .font(.subheadline.weight(.bold))
-                        .foregroundStyle(.orange)
-                        .frame(width: 24)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(item.1)
-                            .font(.subheadline.weight(.semibold))
-                        Text(item.2)
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
-                    }
-                    Spacer(minLength: 0)
-                }
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
-                .background(RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .fill(Color.orange.opacity(0.08)))
-            }
+            benefit("infinity", "Bez limitu własnych zadań", "Dodawaj tyle questów, ile potrzebujesz")
+            benefit("palette", "Wszystkie motywy i fonty", "Także tryb fantasy i pozostałe kolory")
+            benefit("chart.line.uptrend.xyaxis", "Pełne statystyki", "Cała historia, wzorce i najlepsze godziny")
+            benefit("icloud.fill", "Kopia w iCloud", "Postęp bezpieczny na wszystkich urządzeniach")
         }
     }
 
-    private var plansSection: some View {
-        VStack(spacing: 10) {
-            ForEach(PremiumProduct.allCases) { plan in
-                planRow(plan)
+    private func benefit(_ icon: String, _ title: String, _ subtitle: String) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: icon).font(.subheadline.weight(.bold))
+                .foregroundStyle(.orange).frame(width: 24)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.subheadline.weight(.semibold))
+                Text(subtitle).font(.caption2).foregroundStyle(.secondary)
             }
+            Spacer(minLength: 0)
         }
-    }
-
-    private func planRow(_ plan: PremiumProduct) -> some View {
-        let isSelected = selected == plan
-        return Button {
-            withAnimation(.snappy) { selected = plan }
-            HapticManager.impact(.light)
-        } label: {
-            HStack(spacing: 12) {
-                Image(systemName: isSelected ? "largecircle.fill.circle" : "circle")
-                    .font(.title3)
-                    .foregroundStyle(isSelected ? Color.orange : Color.secondary)
-
-                VStack(alignment: .leading, spacing: 2) {
-                    HStack(spacing: 6) {
-                        Text(plan.title)
-                            .font(.subheadline.weight(.bold))
-                        if let badge = plan.badge {
-                            Text(badge)
-                                .font(.system(size: 9, weight: .bold))
-                                .foregroundStyle(.white)
-                                .padding(.horizontal, 6)
-                                .padding(.vertical, 2)
-                                .background(Capsule().fill(Color.orange))
-                        }
-                    }
-                    Text(plan.subtitle)
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-                }
-
-                Spacer(minLength: 0)
-
-                VStack(alignment: .trailing, spacing: 1) {
-                    Text(store.priceText(for: plan))
-                        .font(.subheadline.weight(.heavy))
-                    Text("za okres")
-                        .font(.system(size: 9))
-                        .foregroundStyle(.secondary)
-                }
-            }
-            .padding(12)
-            .background {
-                RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
-                    .fill(isSelected ? Color.orange.opacity(0.12) : FocusPalette.surface)
-            }
-            .overlay {
-                RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
-                    .strokeBorder(isSelected ? Color.orange : Color.clear, lineWidth: 2)
-            }
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(PressableStyle())
-        .accessibilityLabel("\(plan.title), \(store.priceText(for: plan))")
+        .padding(.horizontal, 12).padding(.vertical, 8)
+        .background(RoundedRectangle(cornerRadius: 12, style: .continuous)
+            .fill(Color.orange.opacity(0.08)))
     }
 
     private var purchaseSection: some View {
         VStack(spacing: 10) {
+            if !store.isPremium && store.trialDaysLeft > 0 {
+                Text("Trial: pozostało \(store.trialDaysLeft) dni")
+                    .font(.subheadline.weight(.semibold)).foregroundStyle(.orange)
+            }
             Button {
-                Task { await store.purchase(selected) }
+                Task { await store.purchase() }
             } label: {
                 HStack(spacing: 8) {
                     Image(systemName: "crown.fill")
-                    Text(store.isLoading ? "Chwilka..." : "Kontynuuj")
+                    Text(store.isLoading ? "Chwilka..." : "Kup Premium — \(store.priceText)")
                         .font(.headline)
                 }
                 .foregroundStyle(.white)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 14)
+                .frame(maxWidth: .infinity).padding(.vertical, 14)
                 .background(RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
                     .fill(Color.orange))
             }
             .buttonStyle(PressableStyle())
             .disabled(store.isLoading)
 
-            Text("14 dni za darmo, potem \(store.priceText(for: selected)). Anulujesz w każdej chwili w Ustawieniach.")
-                .font(.caption2)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
+            Text("Jednorazowa płatność \(store.priceText). Bez odnawiania.")
+                .font(.caption2).foregroundStyle(.secondary).multilineTextAlignment(.center)
 
-            Button("Przywróć zakupy") {
-                Task { await store.restore() }
-            }
-            .font(.caption.weight(.semibold))
-            .foregroundStyle(.secondary)
+            Button("Przywróć zakup") { Task { await store.restore() } }
+                .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
 
             if let error = store.lastError {
-                Text(error)
-                    .font(.caption2)
-                    .foregroundStyle(.red)
-                    .multilineTextAlignment(.center)
+                Text(error).font(.caption2).foregroundStyle(.red).multilineTextAlignment(.center)
             }
-        }
-        .padding(.top, 4)
-    }
-
-    private var legalSection: some View {
-        VStack(spacing: 6) {
-            Text("Subskrypcja odnawia się automatycznie, jeśli nie wyłączysz jej najpóźniej 24 godziny przed końcem okresu. Płatność zostanie pobrana z Twojego konta App Store.")
-                .font(.system(size: 10))
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-            HStack(spacing: 14) {
-                Link("Regulamin", destination: URL(string: "https://jarekzurawski.pl/focusmaster-terms.html")!)
-                Link("Prywatność", destination: URL(string: "https://jarekzurawski.pl/focusmaster-privacy.html")!)
-            }
-            .font(.system(size: 10, weight: .semibold))
         }
         .padding(.top, 4)
     }
@@ -412,27 +315,19 @@ struct PremiumUpsellCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
-                Image(systemName: "crown.fill")
-                    .foregroundStyle(accent)
-                Text(title)
-                    .font(.subheadline.weight(.bold))
+                Image(systemName: "crown.fill").foregroundStyle(accent)
+                Text(title).font(.subheadline.weight(.bold))
                 Spacer(minLength: 0)
                 Text("Premium")
-                    .font(.system(size: 9, weight: .bold))
-                    .foregroundStyle(accent)
-                    .padding(.horizontal, 6)
-                    .padding(.vertical, 2)
+                    .font(.system(size: 9, weight: .bold)).foregroundStyle(accent)
+                    .padding(.horizontal, 6).padding(.vertical, 2)
                     .background(Capsule().fill(accent.opacity(0.15)))
             }
-            Text(message)
-                .font(.caption2)
-                .foregroundStyle(.secondary)
+            Text(message).font(.caption2).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             Button(action: action) {
-                Text("Zobacz, co zyskasz")
-                    .font(.caption.weight(.bold))
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 8)
+                Text("Zobacz, co zyskasz").font(.caption.weight(.bold))
+                    .frame(maxWidth: .infinity).padding(.vertical, 8)
                     .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(accent.opacity(0.15)))
                     .foregroundStyle(accent)
             }

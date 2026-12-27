@@ -153,7 +153,7 @@ struct HeroMissionsCard: View {
         Group {
             if PurchaseManager.shared.isFullUnlocked { content } else { lockedCard }
         }
-        .sheet(isPresented: $showPaywall) { PaywallView() }
+        .sheet(isPresented: $showPaywall) { PremiumPaywallView() }
     }
 
     private var lockedCard: some View {

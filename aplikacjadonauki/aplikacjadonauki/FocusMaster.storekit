@@ -1,0 +1,27 @@
+{
+  "identifier": "611C9DF9-FA92-423E-9AA6-86D35CEA46E3",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "24.99",
+      "familyShareable": false,
+      "internalID": "59BD1CBF-4850-4416-81B1-0FACF0711A16",
+      "localizations": [
+        {
+          "description": "Odblokowuje pełną wersję FocusMaster na zawsze.",
+          "displayName": "FocusMaster Premium",
+          "locale": "pl_PL"
+        }
+      ],
+      "productID": "pl.focusmaster.premium.lifetime",
+      "referenceName": "FocusMaster Premium",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {},
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}
