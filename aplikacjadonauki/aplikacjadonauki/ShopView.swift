@@ -6,7 +6,7 @@ struct ShopView: View {
     @Environment(\.isPresented) private var isPresented
     @State private var showAddItem = false
     @State private var selectedCategory: ShopCategory? = nil
-    @State private var affordableOnly = true
+    @State private var affordableOnly = false
     @State private var pending: ShopItem? = nil
     @State private var toast: String? = nil
     @State private var purchaseTick = 0
@@ -21,6 +21,10 @@ struct ShopView: View {
         !item.isPurchased
             && item.cost <= vm.gold
             && !(item.isPremiumOnly && !premiumUnlocked)
+    }
+
+    private var affordableCount: Int {
+        vm.shopItems.filter { canBuyNow($0) }.count
     }
 
     private var picks: [ShopItem] {
@@ -107,14 +111,11 @@ struct ShopView: View {
         }
     }
 
-    // MARK: - Domyślna kategoria (pierwsza, w której coś kupisz)
+    // MARK: - Domyślna kategoria (wszystkie kategorie)
     private func pickInitialCategory() {
         guard !didPickCategory else { return }
         didPickCategory = true
-        let affordable = ShopCategory.allCases.first { cat in
-            vm.shopItems.contains { $0.category == cat && !$0.isPurchased && $0.cost <= vm.gold }
-        }
-        selectedCategory = affordable ?? .reward
+        selectedCategory = nil
     }
 
     // MARK: - Akcje
@@ -276,7 +277,7 @@ struct ShopView: View {
     private var categoryFilter: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                FilterChip(label: "Stać mnie", icon: "checkmark.seal.fill", color: .green,
+                FilterChip(label: "Stać mnie: \(affordableCount)", icon: "checkmark.seal.fill", color: .green,
                            isSelected: affordableOnly) {
                     withAnimation(.snappy) { affordableOnly.toggle() }
                 }

@@ -24,13 +24,12 @@ struct HomeTabView: View {
 
                 ScrollView(showsIndicators: false) {
                     VStack(spacing: FocusSpace.l) {
-                        StoryEntryCard(vm: vm)
-
-                        avatarScene
                         nowSection
                         quickActions
-                        rewardsRow
                         upNextSection
+                        rewardsRow
+                        avatarScene
+                        StoryEntryCard(vm: vm)
                     }
                     .padding(.horizontal, FocusSpace.l)
                     .padding(.top, hudTopInset + 56)
@@ -45,7 +44,15 @@ struct HomeTabView: View {
             .sheet(isPresented: $showGoals) { GoalsView(vm: vm, accent: accent) }
             .sheet(isPresented: $showMood) { moodSheet }
             .sheet(isPresented: $showStats) { StatsTabView(vm: vm) }
-            .onAppear { pomodoro.vm = vm }
+            .onAppear {
+                pomodoro.vm = vm
+                FirstTaskMetrics.markLaunch()
+            }
+            .onChange(of: vm.todayTasksCompleted) { _, completed in
+                if completed > 0 {
+                    FirstTaskMetrics.markFirstTaskCompleted()
+                }
+            }
         }
     }
 
@@ -123,7 +130,7 @@ struct HomeTabView: View {
 
     @ViewBuilder
     private var nowSection: some View {
-        if let task = vm.pendingTasks.first {
+        if let task = vm.recommendedTask {
             VStack(alignment: .leading, spacing: FocusSpace.m) {
                 HStack {
                     Text("TERAZ")
