@@ -11,7 +11,7 @@ struct StatCardView: View {
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             Text(value)
-                .font(FocusType.screenTitle)
+                .font(.title).bold()
                 .foregroundStyle(color)
         }
         .frame(maxWidth: .infinity)

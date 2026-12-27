@@ -19,10 +19,10 @@ struct AchievementBannerView: View {
 
             VStack(alignment: .leading, spacing: 2) {
                 Text("Nowe osiągnięcie!")
-                    .font(FocusType.metaStrong)
+                    .font(.caption).bold()
                     .foregroundStyle(.white.opacity(0.85))
                 Text(achievement.title)
-                    .font(FocusType.section)
+                    .font(.headline).bold()
                     .foregroundStyle(.white)
             }
 
@@ -51,7 +51,7 @@ struct ChallengeCompletedBannerView: View {
                 .foregroundStyle(.white)
             VStack(alignment: .leading, spacing: 2) {
                 Text("Wyzwanie ukończone!")
-                    .font(FocusType.section)
+                    .font(.headline).bold()
                     .foregroundStyle(.white)
                 Text("Świetna robota! Wyzwanie tygodnia zaliczone.")
                     .font(.caption)

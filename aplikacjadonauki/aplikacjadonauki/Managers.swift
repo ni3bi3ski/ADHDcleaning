@@ -366,7 +366,7 @@ struct BoostBadgeView: View {
                 .font(.caption2)
                 .foregroundStyle(.orange)
             Text(key)
-                .font(FocusType.metaStrong)
+                .font(.caption2).bold()
                 .foregroundStyle(.orange)
             Text(timeLeft)
                 .font(.caption2)
