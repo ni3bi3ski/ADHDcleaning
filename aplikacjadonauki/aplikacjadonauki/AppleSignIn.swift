@@ -150,7 +150,7 @@ struct AppleSignInButton: View {
             } label: {
                 HStack(spacing: 8) {
                     Image(systemName: "apple.logo")
-                        .font(.system(size: 17, weight: .medium))
+                        .font(Font.system(.body).weight(.medium))
                     Text("Kontynuuj z Apple")
                         .font(.headline)
                 }

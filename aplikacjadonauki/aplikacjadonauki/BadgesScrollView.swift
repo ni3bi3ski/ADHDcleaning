@@ -32,7 +32,7 @@ private struct BadgePillView: View {
     var body: some View {
         HStack(spacing: 6) {
             Image(systemName: badgeStyle.icon)
-                .font(.caption).bold()
+                .font(FocusType.metaStrong)
                 .foregroundStyle(
                     LinearGradient(
                         colors: badgeStyle.colors,
@@ -41,7 +41,7 @@ private struct BadgePillView: View {
                     )
                 )
             Text(medal)
-                .font(.caption).bold()
+                .font(FocusType.metaStrong)
                 .foregroundStyle(.primary)
         }
         .padding(.horizontal, 12)

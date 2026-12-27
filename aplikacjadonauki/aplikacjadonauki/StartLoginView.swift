@@ -89,7 +89,7 @@ struct StartLoginView: View {
             } label: {
                 HStack(spacing: 8) {
                     Image(systemName: "apple.logo")
-                        .font(.system(size: 17, weight: .medium))
+                        .font(Font.system(.body).weight(.medium))
                     Text("Kontynuuj z Apple")
                         .font(.headline)
                 }
@@ -166,7 +166,7 @@ struct StartLoginView: View {
     private func field<Content: View>(icon: String, @ViewBuilder content: () -> Content) -> some View {
         HStack(spacing: 12) {
             Image(systemName: icon)
-                .font(.system(size: 15, weight: .semibold))
+                .font(Font.system(.subheadline).weight(.semibold))
                 .foregroundStyle(FocusPalette.goldTitle.opacity(0.85))
                 .frame(width: 22)
             content()

@@ -114,7 +114,7 @@ struct ShopView: View {
             HStack(alignment: .firstTextBaseline, spacing: FocusSpace.s) {
                 PixelGlyphIconView(emoji: "coin", size: 22)
                 Text("\(vm.gold)")
-                    .font(.system(size: 30, weight: .heavy, design: .rounded))
+                    .font(Font.system(.title, design: .rounded).weight(.heavy))
                     .foregroundStyle(FocusPalette.text)
                     .contentTransition(.numericText())
                     .animation(.snappy, value: vm.gold)

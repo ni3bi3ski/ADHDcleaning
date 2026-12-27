@@ -165,7 +165,7 @@ struct AccountAuthView: View {
     private func field<Content: View>(icon: String, @ViewBuilder content: () -> Content) -> some View {
         HStack(spacing: 12) {
             Image(systemName: icon)
-                .font(.system(size: 15, weight: .semibold))
+                .font(Font.system(.subheadline).weight(.semibold))
                 .foregroundStyle(.purple.opacity(0.8))
                 .frame(width: 22)
             content()

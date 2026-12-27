@@ -15,7 +15,18 @@ struct HeaderCardView: View {
     @State private var glowPulse: Bool = false
 
     private var cardColors: [Color] {
-        FocusPalette.levelGradient(level)
+        isMasterLevel ? LevelPalette.master : levelGradient
+    }
+
+    private var levelGradient: [Color] {
+        switch level {
+        case 1...2: return LevelPalette.novice
+        case 3...4: return LevelPalette.apprentice
+        case 5...6: return LevelPalette.adept
+        case 7...8: return LevelPalette.expert
+        case 9:     return LevelPalette.master
+        default:    return LevelPalette.legend
+        }
     }
 
     private var streakWord: String {
@@ -32,7 +43,7 @@ struct HeaderCardView: View {
     var body: some View {
         ZStack(alignment: .bottomLeading) {
             // — Gradient tło
-            RoundedRectangle(cornerRadius: 22)
+            RoundedRectangle(cornerRadius: FocusRadius.card)
                 .fill(LinearGradient(colors: cardColors, startPoint: .topLeading, endPoint: .bottomTrailing))
                 .frame(maxWidth: .infinity)
 
@@ -54,7 +65,7 @@ struct HeaderCardView: View {
             .clipped()
 
             // — Treść
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: FocusSpace.l) {
                 // Górny wiersz: level badge + XP + stats
                 HStack(alignment: .top) {
                     // Level badge
@@ -68,7 +79,7 @@ struct HeaderCardView: View {
                                     Text("").font(.title2)
                                 } else {
                                     Text("\(level)")
-                                        .font(.system(size: 22, weight: .black, design: .rounded))
+                                        .font(Font.system(.title2, design: .rounded).weight(.black))
                                         .foregroundStyle(.white)
                                 }
                             }
@@ -91,13 +102,13 @@ struct HeaderCardView: View {
                     VStack(alignment: .trailing, spacing: 6) {
                         HStack(spacing: 4) {
                             Image(systemName: "bolt.fill")
-                                .font(.caption).bold()
+                                .font(FocusType.metaStrong)
                                 .foregroundStyle(.white.opacity(0.85))
                             Text("\(experience) XP")
                                 .font(.subheadline).bold()
                                 .foregroundStyle(.white)
                         }
-                        .padding(.horizontal, 12).padding(.vertical, 6)
+                        .padding(.horizontal, FocusSpace.m).padding(.vertical, 6)
                         .background(.ultraThinMaterial)
                         .clipShape(Capsule())
 
@@ -107,9 +118,9 @@ struct HeaderCardView: View {
                                     Image(systemName: "chart.bar.fill")
                                     Text("Statystyki")
                                 }
-                                .font(.caption).bold()
+                                .font(FocusType.metaStrong)
                                 .foregroundStyle(.white)
-                                .padding(.horizontal, 12).padding(.vertical, 6)
+                                .padding(.horizontal, FocusSpace.m).padding(.vertical, 6)
                                 .background(.ultraThinMaterial)
                                 .clipShape(Capsule())
                             }
@@ -143,7 +154,7 @@ struct HeaderCardView: View {
                     Spacer()
                     if streak >= 7 {
                         Text("W ogniu!")
-                            .font(.caption).bold()
+                            .font(FocusType.metaStrong)
                             .foregroundStyle(.orange)
                             .padding(.horizontal, 10).padding(.vertical, 4)
                             .background(.ultraThinMaterial)
@@ -152,7 +163,7 @@ struct HeaderCardView: View {
                 }
                 .padding(.horizontal, 14).padding(.vertical, 10)
                 .background(Color.white.opacity(0.10))
-                .clipShape(RoundedRectangle(cornerRadius: 14))
+                .clipShape(RoundedRectangle(cornerRadius: FocusRadius.control))
 
                 // XP Progress bar
                 VStack(spacing: 6) {
@@ -188,14 +199,14 @@ struct HeaderCardView: View {
                             .foregroundStyle(.white.opacity(0.70))
                         Spacer()
                         Text(isMasterLevel ? "100%" : "\(Int(levelProgress * 100))%")
-                            .font(.caption2).bold()
+                            .font(FocusType.metaStrong)
                             .foregroundStyle(.white)
                     }
                 }
             }
-            .padding(20)
+            .padding(FocusSpace.l)
         }
-        .clipShape(RoundedRectangle(cornerRadius: 22))
+        .clipShape(RoundedRectangle(cornerRadius: FocusRadius.card))
         .shadow(color: cardColors[0].opacity(0.45), radius: 20, x: 0, y: 8)
         .onAppear {
             withAnimation(.spring(response: 0.8, dampingFraction: 0.75).delay(0.2)) {

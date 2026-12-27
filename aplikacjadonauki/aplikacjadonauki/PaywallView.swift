@@ -58,7 +58,7 @@ struct PaywallView: View {
             }
 
             Text("PEŁNA WERSJA")
-                .font(.system(size: 24, weight: .black, design: .rounded))
+                .font(Font.system(.title2, design: .rounded).weight(.black))
                 .tracking(2)
 
             Text(trial.isTrialActive
@@ -109,7 +109,7 @@ struct PaywallView: View {
                 }
 
                 Text(price(for: plan))
-                    .font(.system(size: 30, weight: .black, design: .rounded))
+                    .font(Font.system(.title, design: .rounded).weight(.black))
 
                 Text(detail)
                     .font(.caption)
@@ -159,7 +159,7 @@ struct PaywallView: View {
                     .fill(Color.orange.opacity(0.16))
                     .frame(width: 34, height: 34)
                 Image(systemName: icon)
-                    .font(.system(size: 15, weight: .bold))
+                    .font(Font.system(.subheadline).weight(.bold))
                     .foregroundStyle(Color.orange)
             }
 

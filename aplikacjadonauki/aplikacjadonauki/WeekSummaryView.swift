@@ -369,7 +369,7 @@ private struct ShareCard: View {
     private func metric(_ value: String, _ label: String) -> some View {
         VStack(spacing: 2) {
             Text(value)
-                .font(.system(size: 24, weight: .heavy, design: .rounded))
+                .font(Font.system(.title2, design: .rounded).weight(.heavy))
             Text(label)
                 .font(.caption2)
                 .foregroundStyle(.secondary)

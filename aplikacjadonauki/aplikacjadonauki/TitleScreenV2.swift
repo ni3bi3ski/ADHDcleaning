@@ -116,7 +116,7 @@ struct TitleScreenV2: View {
                         .minimumScaleFactor(0.7)
 
                     Text(isMaster ? "Mistrz Czystości" : "Focus Master")
-                        .font(.system(size: 30, weight: .black, design: .rounded))
+                        .font(Font.system(.title, design: .rounded).weight(.black))
                         .foregroundStyle(
                             LinearGradient(colors: [FocusPalette.goldTitleLight, FocusPalette.goldTitle],
                                            startPoint: .top, endPoint: .bottom)

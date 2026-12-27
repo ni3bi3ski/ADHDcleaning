@@ -26,6 +26,7 @@ enum FocusType {
     static let meta = Font.caption
     static let metaStrong = Font.caption.weight(.semibold)
     static let number = Font.system(.title2, design: .rounded).weight(.bold).monospacedDigit()
+    static let heroNumber = Font.system(size: 54, weight: .heavy, design: .rounded).monospacedDigit()
     static let button = Font.system(.headline, design: .rounded).weight(.bold)
 }
 
@@ -347,4 +348,14 @@ struct FocusTintedButtonStyle: ButtonStyle {
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
             .animation(.snappy(duration: 0.16), value: configuration.isPressed)
     }
+}
+
+// MARK: - Gradienty poziomów
+enum LevelPalette {
+    static let novice     = [Dopamine.cobalt, Dopamine.mint]
+    static let apprentice = [Dopamine.mint, Dopamine.mint.opacity(0.7)]
+    static let adept      = [Dopamine.candy, Dopamine.cobalt]
+    static let expert     = [Dopamine.tangerine, Dopamine.lemon]
+    static let master     = [Dopamine.candy, Dopamine.tangerine]
+    static let legend     = [Dopamine.lemon, Dopamine.tangerine]
 }

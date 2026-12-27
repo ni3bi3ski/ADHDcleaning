@@ -31,6 +31,51 @@ struct TaskRowView: View {
         isDone ? "ukończone" : "do zrobienia"
     }
 
+    private var rowHeight: CGFloat {
+        variant == .focus ? 72 : 64
+    }
+
+    private var borderColor: Color {
+        isDone ? Color.clear : tint.opacity(0.35)
+    }
+
+    private var rowFill: Color {
+        isDone ? FocusPalette.canvas : FocusPalette.surface
+    }
+
+    private var iconName: String {
+        isDone ? "checkmark.circle.fill" : "circle"
+    }
+
+    private var iconFont: Font {
+        variant == .focus ? .title : .title2
+    }
+
+    private var iconColor: Color {
+        isDone ? FocusPalette.success : tint
+    }
+
+    private var titleFont: Font {
+        variant == .focus ? FocusType.taskTitle : FocusType.bodyStrong
+    }
+
+    private var titleColor: Color {
+        isDone ? FocusPalette.textSecondary : FocusPalette.text
+    }
+
+    private var titleLines: Int {
+        variant == .compact ? 1 : 2
+    }
+
+    private var accessibilityText: String {
+        let name = title
+        let cat = category.rawValue
+        let diff = difficultyText
+        let points = exp
+        let state = stateText
+        return name + ", " + cat + ", trudność " + diff + ", " + String(points) + " XP, " + state
+    }
+
     private var hintText: String {
         isDone
             ? "Podwójne dotknięcie oznacza zadanie jako nieukończone"
@@ -45,17 +90,17 @@ struct TaskRowView: View {
             onToggle()
         } label: {
             HStack(spacing: FocusSpace.m) {
-                Image(systemName: isDone ? "checkmark.circle.fill" : "circle")
-                    .font(variant == .focus ? .title : .title2)
-                    .foregroundStyle(isDone ? FocusPalette.success : tint)
+                Image(systemName: iconName)
+                    .font(iconFont)
+                    .foregroundStyle(iconColor)
                     .frame(width: FocusSpace.touch, height: FocusSpace.touch)
 
                 VStack(alignment: .leading, spacing: FocusSpace.xxs) {
                     Text(title)
-                        .font(variant == .focus ? FocusType.taskTitle : FocusType.bodyStrong)
-                        .foregroundStyle(isDone ? FocusPalette.textSecondary : FocusPalette.text)
+                        .font(titleFont)
+                        .foregroundStyle(titleColor)
                         .strikethrough(isDone, color: FocusPalette.textSecondary)
-                        .lineLimit(variant == .compact ? 1 : 2)
+                        .lineLimit(titleLines)
                         .multilineTextAlignment(.leading)
 
                     if variant != .compact {
@@ -81,11 +126,11 @@ struct TaskRowView: View {
             }
             .padding(.horizontal, FocusSpace.m)
             .padding(.vertical, FocusSpace.s)
-            .frame(minHeight: variant == .focus ? 72 : 64)
+            .frame(minHeight: rowHeight)
             .background {
                 ZStack {
                     RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
-                        .fill(isDone ? FocusPalette.canvas : FocusPalette.surface)
+                        .fill(rowFill)
                     if !isDone {
                         RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
                             .fill(tint.opacity(0.12))
@@ -104,7 +149,7 @@ struct TaskRowView: View {
             .overlay {
                 RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
                     .strokeBorder(
-                        isDone ? Color.clear : tint.opacity(0.35),
+                        borderColor,
                         lineWidth: 1
                     )
             }
@@ -117,7 +162,7 @@ struct TaskRowView: View {
         )
         .animation(.snappy, value: isDone)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(title), \(category.rawValue), trudność \(difficultyText), \(exp) XP, \(stateText)")
+        .accessibilityLabel(accessibilityText)
         .accessibilityHint(hintText)
     }
 }

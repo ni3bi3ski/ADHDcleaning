@@ -96,21 +96,17 @@ struct HomeTabView: View {
                 .frame(width: 110, height: 130)
 
                 Text(mascotMessage)
-                    .font(FocusType.bodyStrong)
-                    .foregroundStyle(Dopamine.ink)
-                    .multilineTextAlignment(.leading)
-                    .lineLimit(4)
-                    .minimumScaleFactor(0.85)
-                    .padding(FocusSpace.m)
-                    .background {
-                        RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
-                            .fill(FocusPalette.surface)
-                    }
-                    .overlay {
-                        RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
-                            .strokeBorder(Dopamine.ink.opacity(0.10), lineWidth: 1)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                .font(FocusType.bodyStrong)
+                .foregroundStyle(Dopamine.ink)
+                .multilineTextAlignment(.leading)
+                .lineLimit(4)
+                .minimumScaleFactor(0.85)
+                .padding(FocusSpace.m)
+                .background {
+                    RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
+                        .fill(Color.white.opacity(0.94))
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.bottom, 40)
             }
             .padding(.horizontal, FocusSpace.m)

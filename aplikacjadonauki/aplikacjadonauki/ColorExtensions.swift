@@ -81,7 +81,7 @@ struct GameHUD: View {
                     .rotationEffect(.degrees(-90))
                     .animation(.spring(response: 0.6, dampingFraction: 0.8), value: vm.levelProgress)
                 Text("\(vm.level)")
-                    .font(.system(size: 15, weight: .black, design: .rounded))
+                    .font(Font.system(.subheadline, design: .rounded).weight(.black))
                     .foregroundStyle(FocusPalette.text)
                     .contentTransition(.numericText())
             }
@@ -182,7 +182,7 @@ struct TitleScreenView: View {
 
                 VStack(spacing: 4) {
                     Text("MISTRZ")
-                        .font(.system(size: 22, weight: .heavy, design: .rounded))
+                        .font(Font.system(.title2, design: .rounded).weight(.heavy))
                         .tracking(8)
                         .foregroundStyle(Color.white.opacity(0.85))
                     Text("CZYSTOŚCI")

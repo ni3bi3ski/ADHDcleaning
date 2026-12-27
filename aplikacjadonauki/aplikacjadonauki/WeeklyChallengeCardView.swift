@@ -50,7 +50,7 @@ struct WeeklyChallengeCardView: View {
                 }
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Wyzwanie tygodnia")
-                        .font(.caption).bold()
+                        .font(FocusType.metaStrong)
                         .foregroundStyle(.secondary)
                     Text(challenge.description)
                         .font(.headline)
@@ -60,14 +60,14 @@ struct WeeklyChallengeCardView: View {
                 Spacer()
                 if challenge.isCompleted {
                     Label("Ukończone!", systemImage: "checkmark.seal.fill")
-                        .font(.caption).bold()
+                        .font(FocusType.metaStrong)
                         .foregroundStyle(.green)
                         .padding(.horizontal, 10).padding(.vertical, 5)
                         .background(Capsule().fill(Color.green.opacity(0.13)))
                 } else {
                     VStack(alignment: .trailing, spacing: 4) {
                         Text(bonusXPText)
-                            .font(.caption).bold()
+                            .font(FocusType.metaStrong)
                             .foregroundStyle(categoryColor)
                             .padding(.horizontal, 9).padding(.vertical, 4)
                             .background(Capsule().fill(categoryColor.opacity(0.12)))
@@ -75,7 +75,7 @@ struct WeeklyChallengeCardView: View {
                             PixelGlyphIconView(emoji: difficulty.icon, size: 14)
                             Text(difficulty.rawValue)
                         }
-                        .font(.caption2).bold()
+                        .font(FocusType.metaStrong)
                         .foregroundStyle(difficultyColor)
                         .padding(.horizontal, 8).padding(.vertical, 3)
                         .background(Capsule().fill(difficultyColor.opacity(0.10)))
@@ -89,14 +89,14 @@ struct WeeklyChallengeCardView: View {
             HStack(spacing: 8) {
                 HStack(spacing: 3) {
                     Image(systemName: "dollarsign.circle.fill").font(.caption2).foregroundStyle(.yellow)
-                    Text("+\(challenge.bonusGold) gold").font(.caption2).bold().foregroundStyle(.secondary)
+                    Text("+\(challenge.bonusGold) gold").font(FocusType.metaStrong).foregroundStyle(.secondary)
                 }
                 .padding(.horizontal, 8).padding(.vertical, 4)
                 .background(Capsule().fill(Color.yellow.opacity(0.10)))
 
                 HStack(spacing: 3) {
                     Image(systemName: "bolt.fill").font(.caption2).foregroundStyle(categoryColor)
-                    Text(bonusXPText).font(.caption2).bold().foregroundStyle(.secondary)
+                    Text(bonusXPText).font(FocusType.metaStrong).foregroundStyle(.secondary)
                 }
                 .padding(.horizontal, 8).padding(.vertical, 4)
                 .background(Capsule().fill(categoryColor.opacity(0.08)))
@@ -107,7 +107,7 @@ struct WeeklyChallengeCardView: View {
                     HStack(spacing: 3) {
                         Image(systemName: "clock.fill").font(.caption2).foregroundStyle(urgencyColor)
                         Text(daysLeft == 0 ? "Dziś koniec!" : "\(daysLeft) \(daysLeft == 1 ? "dzień" : "dni")")
-                            .font(.caption2).bold()
+                            .font(FocusType.metaStrong)
                             .foregroundStyle(urgencyColor)
                     }
                     .padding(.horizontal, 8).padding(.vertical, 4)
@@ -144,10 +144,10 @@ struct WeeklyChallengeCardView: View {
                     let remaining = challenge.targetCount - challenge.currentCount
                     if remaining > 0 && !challenge.isCompleted {
                         Text("Jeszcze \(remaining) \(remaining == 1 ? "zadanie" : "zadań")")
-                            .font(.caption2).bold()
+                            .font(FocusType.metaStrong)
                             .foregroundStyle(daysLeft <= 1 ? .red : categoryColor)
                     } else if challenge.isCompleted {
-                        Text("Cel osiągnięty!").font(.caption2).bold().foregroundStyle(.green)
+                        Text("Cel osiągnięty!").font(FocusType.metaStrong).foregroundStyle(.green)
                     }
                 }
             }
