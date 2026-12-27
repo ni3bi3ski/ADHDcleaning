@@ -8,7 +8,7 @@ struct WeeklyResetBannerView: View {
                 .foregroundStyle(.white)
             VStack(alignment: .leading, spacing: 2) {
                 Text("Nowy tydzień!")
-                    .font(.headline).bold()
+                    .font(FocusType.section)
                     .foregroundStyle(.white)
                 Text("Zadania zresetowane — czas na nowe XP!")
                     .font(.caption)
