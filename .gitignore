@@ -11,3 +11,4 @@ xcuserdata/
 aplikacjadonauki/aplikacjadonauki/GoogleService-Info.plist
 aplikacjadonauki/FocusMaster.xcarchive/
 aplikacjadonauki/build/
+*.bak

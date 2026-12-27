@@ -6,7 +6,7 @@ struct ShopView: View {
     @Environment(\.isPresented) private var isPresented
     @State private var showAddItem = false
     @State private var selectedCategory: ShopCategory? = nil
-    @State private var affordableOnly = true
+    @State private var affordableOnly = false
     @State private var pending: ShopItem? = nil
     @State private var shopError: String? = nil
     @State private var toast: String? = nil
@@ -126,10 +126,7 @@ struct ShopView: View {
     private func pickInitialCategory() {
         guard !didPickCategory else { return }
         didPickCategory = true
-        let affordable = ShopCategory.allCases.first { cat in
-            vm.shopItems.contains { $0.category == cat && !$0.isPurchased && $0.cost <= vm.gold }
-        }
-        selectedCategory = affordable ?? .reward
+        selectedCategory = nil
     }
 
     private func tap(_ item: ShopItem) {
@@ -149,10 +146,9 @@ struct ShopView: View {
     }
 
     private func purchase(_ item: ShopItem) {
-        vm.buyItem(item)
-        let bought = vm.shopItems.first(where: { $0.id == item.id })?.isPurchased == true
+        let bought = vm.buyItem(item)
         guard bought else {
-            shopError = "Nie udało się kupić: \(item.title). Sprawdź, czy masz dość złota."
+            shopError = vm.lastShopError ?? "Nie udało się kupić: \(item.title)."
             return
         }
         purchaseTick += 1
@@ -486,7 +482,7 @@ private struct ShopRow: View {
                 Text("\(item.cost)")
             }
             .font(.footnote.weight(.heavy))
-            .foregroundStyle(Color.white)
+            .foregroundStyle(Color.black.opacity(0.85))
             .padding(.horizontal, 10).padding(.vertical, 6)
             .background(Capsule().fill(Color.orange))
         }

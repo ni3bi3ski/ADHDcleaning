@@ -63,7 +63,7 @@ struct ContentView: View {
         .onChange(of: vm.shopItems.count) { _, _ in vm.ensureAvatarExtras() }
         .modifier(HUDPlacement(vm: vm, accent: settings.colorFor(settings.accentColorName), isActive: selectedTab == 0))
         .overlay(alignment: .top) {
-            if !vm.showLevelUpBanner && !vm.showAchievementBanner {
+            if !vm.showLevelUpBanner && vm.activeBanner == nil {
                 GainPopOverlay(experience: vm.experience, gold: vm.gold)
                     .padding(.top, 120)
                     .transition(.opacity)
@@ -72,19 +72,21 @@ struct ContentView: View {
         .sensoryFeedback(.selection, trigger: selectedTab)
         .overlay(alignment: .top) {
             VStack(spacing: 8) {
-                if vm.showAchievementBanner, let ach = vm.newlyUnlockedAchievement,
-                   !vm.showLevelUpBanner {
-                    AchievementBannerView(achievement: ach)
-                        .transition(.move(edge: .top).combined(with: .opacity))
-                }
-                if vm.showChallengeCompletedBanner, !vm.showLevelUpBanner {
+                switch vm.activeBanner {
+                case .achievement:
+                    if let ach = vm.newlyUnlockedAchievement {
+                        AchievementBannerView(achievement: ach)
+                            .transition(.move(edge: .top).combined(with: .opacity))
+                    }
+                case .challengeCompleted:
                     ChallengeCompletedBannerView()
                         .transition(.move(edge: .top).combined(with: .opacity))
+                case .none:
+                    EmptyView()
                 }
             }
             .padding(.top, 8)
-            .animation(.spring(response: 0.4, dampingFraction: 0.8), value: vm.showAchievementBanner)
-            .animation(.spring(response: 0.4, dampingFraction: 0.8), value: vm.showChallengeCompletedBanner)
+            .animation(.spring(response: 0.4, dampingFraction: 0.8), value: vm.activeBanner)
         }
         .overlay {
             if vm.showLevelUpBanner {

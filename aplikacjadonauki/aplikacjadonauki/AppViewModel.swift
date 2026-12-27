@@ -61,6 +61,28 @@ final class AppViewModel: ObservableObject {
     @Published var showLevelUpBanner: Bool          = false
     @Published var levelUpValue: Int                = 0
     @Published var newlyUnlockedAchievement: Achievement? = nil
+
+    // MARK: - Kolejka bannerow (Etap 2)
+    enum BannerEvent: Equatable { case achievement, challengeCompleted }
+    @Published var bannerQueue: [BannerEvent] = []
+    @Published var activeBanner: BannerEvent? = nil
+
+    func enqueueBanner(_ event: BannerEvent) {
+        if activeBanner != event && !bannerQueue.contains(event) {
+            bannerQueue.append(event)
+        }
+        presentNextBannerIfNeeded()
+    }
+
+    func presentNextBannerIfNeeded() {
+        guard activeBanner == nil, !bannerQueue.isEmpty else { return }
+        let next = bannerQueue.removeFirst()
+        withAnimation { activeBanner = next }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+            withAnimation { self.activeBanner = nil }
+            self.presentNextBannerIfNeeded()
+        }
+    }
     @Published var showAchievementBanner: Bool      = false
     @Published var showChallengeCompletedBanner: Bool = false
     @Published var showDailyPenaltyBanner: Bool     = false
@@ -720,10 +742,7 @@ final class AppViewModel: ObservableObject {
                 experience += bonusXP
                 gold       += challenge.bonusGold
                 profile.challengesCompleted += 1
-                withAnimation { showChallengeCompletedBanner = true }
-                DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
-                    withAnimation { self.showChallengeCompletedBanner = false }
-                }
+                enqueueBanner(.challengeCompleted)
                 checkAchievements()
             }
         }
@@ -734,7 +753,6 @@ final class AppViewModel: ObservableObject {
 
     @discardableResult
     func buyItem(_ item: ShopItem) -> Bool {
-        let isPet = item.category == .pet
         let premiumTitles = ["Feniks", "Smok", "FocusMaster", "Złoty Eliksir"]
         if !PurchaseManager.shared.isFullUnlocked,
            premiumTitles.contains(where: { item.title.contains($0) }) {
@@ -844,10 +862,7 @@ final class AppViewModel: ObservableObject {
             DispatchQueue.main.async {
                 self.experience += unlocked.xpReward
                 self.newlyUnlockedAchievement = unlocked
-                withAnimation { self.showAchievementBanner = true }
-                DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
-                    withAnimation { self.showAchievementBanner = false }
-                }
+                enqueueBanner(.achievement)
                 self.scheduleAchievementNotification(achievement: unlocked)
             }
         }

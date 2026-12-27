@@ -28,10 +28,14 @@ struct HomeTabView: View {
                 VStack(spacing: FocusSpace.m) {
                     GameHUD(vm: vm, accent: accent, atTop: true)
                         .padding(.bottom, FocusSpace.xs)
-                    heroSection
-                    currentTaskCard
+                    if vm.pendingTasks.isEmpty {
+                        emptyState
+                    } else {
+                        currentTaskCard
+                    }
                     upNextList
                     quickActions
+                    heroSection
                     Spacer(minLength: 0)
                 }
                 .padding(.horizontal, FocusSpace.l)
@@ -165,89 +169,10 @@ struct HomeTabView: View {
         .opacity(appeared ? 1 : 0)
     }
 
-    private var standingAvatar: some View {
-        ZStack(alignment: .bottom) {
-            VStack(spacing: 0) {
-                Rectangle()
-                    .fill(Color(red: 0.42, green: 0.75, blue: 0.40))
-                    .frame(height: 6)
-                Rectangle()
-                    .fill(Color(red: 0.30, green: 0.60, blue: 0.35))
-                    .frame(height: 14)
-            }
-            .frame(width: 170)
-
-            Ellipse()
-                .fill(Color.black.opacity(0.22))
-                .frame(width: 70, height: 9)
-                .offset(y: -16)
-
-            PixelAvatarSprite(equipped: vm.profile.equippedAvatar,
-                              size: 120,
-                              animated: true,
-                              mood: avatarMood)
-                .offset(y: (bob ? -4 : 2) - 12)
-        }
-        .frame(height: 150)
-        .accessibilityHidden(true)
-    }
-
     @ViewBuilder
-    private var taskBlock: some View {
-        if let task = vm.pendingTasks.first {
-            let done = vm.todayTasksCompleted
-            let total = done + vm.pendingTasks.count
-            VStack(spacing: FocusSpace.s) {
-                Text("TERAZ")
-                    .font(FocusType.metaStrong)
-                    .tracking(2)
-                    .foregroundStyle(Color.white.opacity(0.85))
-                    .sceneShadow()
-
-                Text(task.title)
-                    .font(FocusType.display)
-                    .foregroundStyle(.white)
-                    .multilineTextAlignment(.center)
-                    .lineLimit(3)
-                    .minimumScaleFactor(0.7)
-                    .sceneShadow()
-
-                Label("\(task.category.rawValue) · \(task.exp) XP",
-                      systemImage: task.category.icon)
-                    .font(FocusType.bodyStrong)
-                    .foregroundStyle(Color.white.opacity(0.92))
-                    .sceneShadow()
-
-                progressBar(done: done, total: total)
-
-                HStack(spacing: FocusSpace.s) {
-                    Button {
-                        HapticManager.notification(true)
-                        SoundManager.shared.playTick()
-                        vm.toggle(task: task)
-                    } label: {
-                        Label("Zrobione", systemImage: "checkmark")
-                    }
-                    .buttonStyle(ScenePillStyle(fill: Dopamine.lemon))
-                    .accessibilityHint("Oznacza zadanie jako ukończone")
-
-                    Button {
-                        showPomodoro = true
-                    } label: {
-                        Label(pomodoro.running ? mmss(pomodoro.remaining) : "Start",
-                              systemImage: "timer")
-                    }
-                    .buttonStyle(ScenePillStyle(fill: Color.white.opacity(0.92)))
-                    .accessibilityLabel(pomodoro.running ? "Pomodoro trwa" : "Uruchom Pomodoro")
-                }
-                .padding(.top, FocusSpace.xs)
-            }
-        }
-    }
-
     private func progressBar(done: Int, total: Int) -> some View {
         let ratio = total > 0 ? CGFloat(done) / CGFloat(total) : 0
-        return VStack(spacing: FocusSpace.xxs) {
+        VStack(spacing: FocusSpace.xxs) {
             Capsule()
                 .fill(Color.white.opacity(0.3))
                 .frame(width: 220, height: 8)
@@ -292,7 +217,7 @@ struct HomeTabView: View {
 
     @ViewBuilder
     private var currentTaskCard: some View {
-        if let task = vm.pendingTasks.first {
+        if let task = vm.recommendedTask {
             HStack(spacing: FocusSpace.m) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("TERAZ")
@@ -316,7 +241,7 @@ struct HomeTabView: View {
                     Image(systemName: "checkmark")
                         .font(FocusType.bodyStrong)
                         .foregroundStyle(FocusPalette.text)
-                        .frame(width: 38, height: 38)
+                        .frame(width: 44, height: 44)
                         .background(Circle().fill(Dopamine.lemon))
                 }
                 .buttonStyle(.plain)
@@ -394,40 +319,6 @@ struct HomeTabView: View {
         return items
     }
 
-    @ViewBuilder
-    private var rewardsRow: some View {
-        let items = claimables
-        if !items.isEmpty {
-            Button {
-                HapticManager.impact(.light)
-                game.showRewards = true
-            } label: {
-                HStack(spacing: FocusSpace.m) {
-                    Image(systemName: "gift.fill")
-                        .font(.title3)
-                        .foregroundStyle(Dopamine.candy)
-                    VStack(alignment: .leading, spacing: FocusSpace.xxs) {
-                        Text("Do odebrania")
-                            .font(FocusType.bodyStrong)
-                            .foregroundStyle(Dopamine.ink)
-                        Text(items.joined(separator: " · "))
-                            .font(FocusType.meta)
-                            .foregroundStyle(Dopamine.ink.opacity(0.78))
-                            .lineLimit(2)
-                    }
-                    Spacer(minLength: 0)
-                    Image(systemName: "chevron.right")
-                        .font(FocusType.meta)
-                        .foregroundStyle(Dopamine.ink.opacity(0.78))
-                }
-                .padding(.vertical, FocusSpace.xs)
-                .frame(maxWidth: .infinity, minHeight: FocusSpace.touch, alignment: .leading)
-            }
-            .buttonStyle(FocusTintedButtonStyle(tint: Dopamine.lemon))
-            .accessibilityLabel("Do odebrania: \(items.joined(separator: ", "))")
-        }
-    }
-
     // MARK: - Skróty
 
     private var goalsProgress: String {
@@ -481,48 +372,6 @@ struct HomeTabView: View {
     }
 
     // MARK: - Stopka
-
-    private var footerBar: some View {
-        HStack(spacing: FocusSpace.l) {
-            Button { showTasks = true } label: {
-                Label("Dodaj", systemImage: "plus")
-            }
-
-            if let reward = claimables.first {
-                Button {
-                    HapticManager.impact(.light)
-                    game.showRewards = true
-                } label: {
-                    Label("Odbierz", systemImage: "gift.fill")
-                }
-                .accessibilityLabel("Odbierz nagrodę: \(reward)")
-            }
-
-            Menu {
-                Button { showGoals = true } label: {
-                    Label("Cele \(goalsProgress)", systemImage: "target")
-                }
-                Button { showMood = true } label: {
-                    Label("Nastrój", systemImage: "face.smiling")
-                }
-                if vm.profile.pointsToAllocate > 0 {
-                    Button { showStats = true } label: {
-                        Label("Rozdaj punkty (\(vm.profile.pointsToAllocate))",
-                              systemImage: "plus.circle")
-                    }
-                }
-            } label: {
-                Label("Więcej", systemImage: "ellipsis")
-            }
-            .accessibilityLabel("Więcej: cele, nastrój, punkty")
-        }
-        .buttonStyle(.plain)
-        .font(FocusType.bodyStrong)
-        .foregroundStyle(.white)
-        .sceneShadow()
-        .frame(maxWidth: .infinity)
-        .padding(.top, FocusSpace.s)
-    }
 
     private var moodSheet: some View {
         VStack(spacing: FocusSpace.l) {

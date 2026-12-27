@@ -68,8 +68,8 @@ struct GameLayer: ViewModifier {
                 game.addChest(.wooden)
                 game.showToast("🎁 Znalazłeś drewnianą skrzynię!")
             }
-            .onChange(of: vm.showAchievementBanner) { _, isOn in
-                guard isOn else { return }
+            .onChange(of: vm.activeBanner) { _, banner in
+                guard banner == .achievement else { return }
                 GameAudio.shared.play(.achievement)
                 let big = (vm.newlyUnlockedAchievement?.xpReward ?? 0) >= 100
                 game.addChest(big ? .golden : .silver)
