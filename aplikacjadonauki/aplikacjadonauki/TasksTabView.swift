@@ -467,6 +467,78 @@ struct TasksTabView: View {
         }
     }
 
+    // MARK: - Cofnięcie odhaczenia
+
+    private func toggleWithUndo(_ task: CleaningTask) {
+        let wasDone = task.isDone
+        vm.toggle(task: task)
+
+        guard !wasDone else { return }
+
+        HapticManager.notification(true)
+        undoWork?.cancel()
+
+        withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
+            undoTask = task
+        }
+
+        let work = DispatchWorkItem {
+            withAnimation(.easeInOut(duration: 0.2)) { undoTask = nil }
+        }
+        undoWork = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 5, execute: work)
+    }
+
+    private func undoCheck() {
+        guard let task = undoTask else { return }
+        undoWork?.cancel()
+        vm.toggle(task: task)
+        HapticManager.impact(.medium)
+        withAnimation(.easeInOut(duration: 0.2)) { undoTask = nil }
+    }
+
+    @ViewBuilder
+    private var undoBar: some View {
+        if let task = undoTask {
+            HStack(spacing: FocusSpace.m) {
+                Image(systemName: "checkmark.circle.fill")
+                    .foregroundStyle(FocusPalette.success)
+
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("Zrobione")
+                        .font(FocusType.meta)
+                        .foregroundStyle(FocusPalette.textSecondary)
+                    Text(task.title)
+                        .font(FocusType.metaStrong)
+                        .foregroundStyle(FocusPalette.text)
+                        .lineLimit(1)
+                }
+
+                Spacer(minLength: FocusSpace.s)
+
+                Button("Cofnij") { undoCheck() }
+                    .font(FocusType.metaStrong)
+                    .foregroundStyle(FocusPalette.action)
+                    .frame(minWidth: 64, minHeight: 44)
+            }
+            .padding(.horizontal, FocusSpace.m)
+            .padding(.vertical, FocusSpace.xs)
+            .background {
+                RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
+                    .fill(.regularMaterial)
+            }
+            .overlay {
+                RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
+                    .strokeBorder(FocusPalette.border, lineWidth: 1)
+            }
+            .padding(.horizontal, FocusSpace.l)
+            .padding(.bottom, 96)
+            .transition(.move(edge: .bottom).combined(with: .opacity))
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("Odhaczono \(task.title). Cofnij, jeśli to pomyłka")
+        }
+    }
+
     private func sectionHeader(frequency: TaskFrequency, done: Int, total: Int) -> some View {
         let title: String = {
             switch frequency {

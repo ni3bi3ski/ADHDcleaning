@@ -305,8 +305,6 @@ struct WeekSummaryView: View {
     }
 
     @MainActor
-    @Environment(\.displayScale) private var displayScale
-
     private func renderCard() -> UIImage? {
         let card = ShareCard(snapshot: snapshot, name: vm.profile.name)
             .frame(width: 390)
@@ -314,7 +312,7 @@ struct WeekSummaryView: View {
             .background(Color(UIColor.systemBackground))
 
         let renderer = ImageRenderer(content: card)
-        renderer.scale = displayScale
+        renderer.scale = UIScreen.main.scale
         return renderer.uiImage
     }
 }
@@ -371,7 +369,7 @@ private struct ShareCard: View {
     private func metric(_ value: String, _ label: String) -> some View {
         VStack(spacing: 2) {
             Text(value)
-                .font(Font.system(.title2, design: .rounded).weight(.heavy))
+                .font(.system(size: 24, weight: .heavy, design: .rounded))
             Text(label)
                 .font(.caption2)
                 .foregroundStyle(.secondary)
