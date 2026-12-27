@@ -231,7 +231,7 @@ struct StatsTabView: View {
             HStack {
                 Image(systemName: "plus.circle.fill")
                     .font(.title3)
-                    .foregroundColor(.yellow)
+                    .foregroundStyle(.yellow)
                 Text("\(vm.profile.pointsToAllocate) pkt do rozdania!")
                     .font(.headline)
                 Spacer()
@@ -282,7 +282,7 @@ struct StatsTabView: View {
                 Spacer()
                 Text("\(activity.filter { $0 }.count)/7")
                     .font(.subheadline.weight(.bold))
-                    .foregroundColor(.purple)
+                    .foregroundStyle(.purple)
             }
             HStack(spacing: 6) {
                 ForEach(0..<7, id: \.self) { i in
@@ -308,7 +308,7 @@ struct StatsTabView: View {
             }
             if vm.profile.consecutiveDailyDays > 0 {
                 HStack(spacing: 4) {
-                    Image(systemName: "bolt.fill").foregroundColor(.orange).font(.caption)
+                    Image(systemName: "bolt.fill").foregroundStyle(.orange).font(.caption)
                     Text("Seria dzienna: \(vm.profile.consecutiveDailyDays) dni")
                         .font(.caption).foregroundStyle(.secondary)
                     Spacer()
@@ -348,7 +348,7 @@ struct StatsTabView: View {
                             Spacer()
                             Text(value >= 10 ? "MAX" : "\(value)")
                                 .font(.headline.weight(.heavy))
-                                .foregroundColor(c)
+                                .foregroundStyle(c)
                                 .contentTransition(.numericText())
                         }
                         Text(stat.description)
@@ -380,13 +380,13 @@ struct StatsTabView: View {
                             .background(RoundedRectangle(cornerRadius: 12, style: .continuous)
                                 .fill(isSelected ? Color.blue.opacity(0.15) : Color(.systemFill)))
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(cls.rawValue).font(.subheadline.weight(.bold)).foregroundColor(.primary)
+                            Text(cls.rawValue).font(.subheadline.weight(.bold)).foregroundStyle(.primary)
                             Text(cls.description).font(.caption).foregroundStyle(.secondary)
                         }
                         Spacer()
                         Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                             .font(.title3)
-                            .foregroundColor(isSelected ? .blue : Color(.tertiaryLabel))
+                            .foregroundStyle(isSelected ? .blue : Color(.tertiaryLabel))
                     }
                     .padding(10)
                     .background(
@@ -432,7 +432,7 @@ struct StatsTabView: View {
                     }
                     Spacer()
                     if owned {
-                        Image(systemName: "checkmark.seal.fill").foregroundColor(.green)
+                        Image(systemName: "checkmark.seal.fill").foregroundStyle(.green)
                     } else {
                         Text("W sklepie")
                             .font(.caption2.weight(.semibold))
@@ -506,7 +506,7 @@ struct StatsTabView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Raport tygodnia")
                         .font(.subheadline.weight(.bold))
-                        .foregroundColor(.primary)
+                        .foregroundStyle(.primary)
                     Text("Podsumowanie ostatnich dni")
                         .font(.caption)
                         .foregroundStyle(.secondary)
@@ -566,7 +566,7 @@ struct StatsTabView: View {
                 ForEach(items.filter { $0.1 > 0 }, id: \.0) { cat, count in
                     HStack(spacing: 10) {
                         Image(systemName: cat.icon)
-                            .font(.caption).foregroundColor(cat.swiftUIColor)
+                            .font(.caption).foregroundStyle(cat.swiftUIColor)
                             .frame(width: 20)
                         Text(cat.rawValue)
                             .font(.caption.bold())

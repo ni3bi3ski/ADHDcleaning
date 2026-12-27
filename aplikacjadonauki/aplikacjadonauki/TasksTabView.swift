@@ -470,7 +470,7 @@ struct TasksTabView: View {
         var body: some View {
             HStack(spacing: 12) {
                 Image(systemName: reward.icon)
-                    .font(.title2).foregroundColor(.purple)
+                    .font(.title2).foregroundStyle(.purple)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Nagroda z koła!").font(.subheadline).bold()
                     Text(reward.rawValue).font(.caption).foregroundStyle(.secondary)
@@ -541,9 +541,9 @@ struct TasksTabView: View {
                                                difficulty: difficulty, frequency: frequency).exp
                         let gld = xp / 3
                         HStack {
-                            Label("\(xp) XP", systemImage: "bolt.fill").foregroundColor(.blue)
+                            Label("\(xp) XP", systemImage: "bolt.fill").foregroundStyle(.blue)
                             Spacer()
-                            Label("\(gld) Gold", systemImage: "dollarsign.circle.fill").foregroundColor(.yellow)
+                            Label("\(gld) Gold", systemImage: "dollarsign.circle.fill").foregroundStyle(.yellow)
                         }
                     } header: {
                         Text("Nagroda za wykonanie")

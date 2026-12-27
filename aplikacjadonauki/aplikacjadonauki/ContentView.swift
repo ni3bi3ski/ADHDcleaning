@@ -311,7 +311,7 @@ struct QuestsView: View {
                 if vm.chaosModeActive {
                     Label("Chaos", systemImage: "flame.fill")
                         .font(.caption.weight(.bold))
-                        .foregroundColor(.red)
+                        .foregroundStyle(.red)
                         .padding(.horizontal, 8).padding(.vertical, 3)
                         .background(Capsule().fill(Color.red.opacity(0.12)))
                 }
@@ -511,11 +511,11 @@ struct QuestsView: View {
                     VStack(alignment: .leading, spacing: 10) {
                         HStack {
                             Image(systemName: group.1)
-                                .foregroundColor(group.2)
+                                .foregroundStyle(group.2)
                                 .font(.caption.bold())
                             Text(group.0)
                                 .font(.subheadline).bold()
-                                .foregroundColor(group.2)
+                                .foregroundStyle(group.2)
                             Spacer()
                             KenneyStatusBadge(text: "\(all.filter { $0.isDone }.count)/\(all.count)", color: group.2)
                         }

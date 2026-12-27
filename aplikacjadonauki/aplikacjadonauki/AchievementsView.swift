@@ -116,7 +116,7 @@ struct AchievementsView: View {
                     .foregroundStyle(.secondary)
                 Label("+\(earnedXP) XP zdobyte", systemImage: "bolt.fill")
                     .font(.caption.weight(.bold))
-                    .foregroundColor(.blue)
+                    .foregroundStyle(.blue)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 4)
                     .background(Capsule().fill(Color.blue.opacity(0.12)))
@@ -166,7 +166,7 @@ struct AchievementCell: View {
             VStack(spacing: 4) {
                 Text(achievement.title)
                     .font(.subheadline.weight(.bold))
-                    .foregroundColor(achievement.isUnlocked ? .primary : .secondary)
+                    .foregroundStyle(achievement.isUnlocked ? .primary : .secondary)
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
                 Text(achievement.description)
@@ -183,7 +183,7 @@ struct AchievementCell: View {
                 VStack(spacing: 2) {
                     Text("+\(achievement.xpReward) XP")
                         .font(.caption.weight(.heavy))
-                        .foregroundColor(tint)
+                        .foregroundStyle(tint)
                     if let date = achievement.unlockedDate {
                         Text(date.formatted(date: .abbreviated, time: .omitted))
                             .font(.caption2)

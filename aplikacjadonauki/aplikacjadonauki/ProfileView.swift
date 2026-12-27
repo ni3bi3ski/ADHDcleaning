@@ -24,7 +24,7 @@ struct ClassPickerView: View {
                             VStack(alignment: .leading, spacing: 3) {
                                 Text(playerClass.rawValue)
                                     .font(.subheadline).bold()
-                                    .foregroundColor(.primary)
+                                    .foregroundStyle(.primary)
                                 Text(playerClass.description)
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
@@ -32,7 +32,7 @@ struct ClassPickerView: View {
                             Spacer()
                             if vm.profile.playerClass == playerClass {
                                 Image(systemName: "checkmark.circle.fill")
-                                    .foregroundColor(.blue)
+                                    .foregroundStyle(.blue)
                                     .font(.title3)
                             }
                         }
@@ -122,11 +122,11 @@ struct TitlePickerView: View {
                     } label: {
                         HStack {
                             Text(title).font(.subheadline).bold()
-                                .foregroundColor(.primary)
+                                .foregroundStyle(.primary)
                             Spacer()
                             if vm.profile.displayTitle == title {
                                 Image(systemName: "checkmark.circle.fill")
-                                    .foregroundColor(.blue)
+                                    .foregroundStyle(.blue)
                             }
                         }
                     }
@@ -191,7 +191,7 @@ struct StatPill: View {
 
     var body: some View {
         VStack(spacing: 3) {
-            Image(systemName: icon).foregroundColor(color).font(.caption)
+            Image(systemName: icon).foregroundStyle(color).font(.caption)
             Text(value).font(.subheadline).bold()
             Text(label).font(.caption2).foregroundStyle(.secondary)
         }
@@ -209,7 +209,7 @@ struct LifetimeStatCard: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            Image(systemName: icon).foregroundColor(color).font(.title3)
+            Image(systemName: icon).foregroundStyle(color).font(.title3)
             VStack(alignment: .leading, spacing: 2) {
                 Text(value).font(.subheadline).bold()
                 Text(label).font(.caption2).foregroundStyle(.secondary)

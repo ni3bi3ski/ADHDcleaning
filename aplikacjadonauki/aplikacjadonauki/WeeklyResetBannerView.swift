@@ -5,14 +5,14 @@ struct WeeklyResetBannerView: View {
         HStack(spacing: 12) {
             Image(systemName: "arrow.triangle.2.circlepath")
                 .font(.title2)
-                .foregroundColor(.white)
+                .foregroundStyle(.white)
             VStack(alignment: .leading, spacing: 2) {
                 Text("Nowy tydzień!")
                     .font(.headline).bold()
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
                 Text("Zadania zresetowane — czas na nowe XP!")
                     .font(.caption)
-                    .foregroundColor(.white.opacity(0.85))
+                    .foregroundStyle(.white.opacity(0.85))
             }
             Spacer()
         }

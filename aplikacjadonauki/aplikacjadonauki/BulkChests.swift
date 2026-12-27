@@ -72,7 +72,7 @@ struct OpenAllChestsCard: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Otwórz wszystkie skrzynie")
                             .font(.subheadline.weight(.heavy))
-                            .foregroundColor(.primary)
+                            .foregroundStyle(.primary)
                         Text(countsLine)
                             .font(.caption)
                             .foregroundStyle(.secondary)

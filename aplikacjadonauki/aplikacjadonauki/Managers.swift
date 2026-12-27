@@ -364,13 +364,13 @@ struct BoostBadgeView: View {
         HStack(spacing: 4) {
             Image(systemName: "bolt.fill")
                 .font(.caption2)
-                .foregroundColor(.orange)
+                .foregroundStyle(.orange)
             Text(key)
                 .font(.caption2).bold()
-                .foregroundColor(.orange)
+                .foregroundStyle(.orange)
             Text(timeLeft)
                 .font(.caption2)
-                .foregroundColor(.secondary)
+                .foregroundStyle(.secondary)
         }
         .padding(.horizontal, 10).padding(.vertical, 5)
         .background(Capsule().fill(Color.orange.opacity(0.10)))

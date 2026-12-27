@@ -9,7 +9,7 @@ struct LevelUpBannerView: View {
     var body: some View {
         HStack(spacing: 12) {
             Image(systemName: "star.fill")
-                .foregroundColor(.yellow).font(.title2)
+                .foregroundStyle(.yellow).font(.title2)
             VStack(alignment: .leading, spacing: 2) {
                 Text("LEVEL UP!").font(.headline).bold()
                 Text("Osiągnąłeś poziom \(level)!")

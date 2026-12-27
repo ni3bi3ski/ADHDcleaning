@@ -194,7 +194,7 @@ struct QuestBreakdownView: View {
                         HStack {
                             Text("\(validSteps.count) questów")
                             Spacer()
-                            Label("\(xp * validSteps.count) XP razem", systemImage: "bolt.fill").foregroundColor(.blue)
+                            Label("\(xp * validSteps.count) XP razem", systemImage: "bolt.fill").foregroundStyle(.blue)
                         }
                     } header: {
                         Text("Nagroda za wszystkie kroki")

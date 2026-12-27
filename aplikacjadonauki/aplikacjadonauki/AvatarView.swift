@@ -1312,7 +1312,7 @@ struct AvatarDressingRoomView: View {
                     .font(.caption2.weight(.semibold))
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
-                    .foregroundColor(owned ? .primary : .secondary)
+                    .foregroundStyle(owned ? .primary : .secondary)
                 if !owned, let label = lockLabel(item) {
                     Text(label)
                         .font(.caption2.weight(.bold))

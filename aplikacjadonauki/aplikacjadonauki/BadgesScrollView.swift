@@ -42,7 +42,7 @@ private struct BadgePillView: View {
                 )
             Text(medal)
                 .font(.caption).bold()
-                .foregroundColor(.primary)
+                .foregroundStyle(.primary)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 7)

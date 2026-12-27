@@ -14,16 +14,16 @@ struct AchievementBannerView: View {
                     .frame(width: 44, height: 44)
                 Image(systemName: achievement.icon)
                     .font(.body).bold()
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
             }
 
             VStack(alignment: .leading, spacing: 2) {
                 Text("Nowe osiągnięcie!")
                     .font(.caption).bold()
-                    .foregroundColor(.white.opacity(0.85))
+                    .foregroundStyle(.white.opacity(0.85))
                 Text(achievement.title)
                     .font(.headline).bold()
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
             }
 
             Spacer()
@@ -48,14 +48,14 @@ struct ChallengeCompletedBannerView: View {
         HStack(spacing: 12) {
             Image(systemName: "bolt.fill")
                 .font(.title2)
-                .foregroundColor(.white)
+                .foregroundStyle(.white)
             VStack(alignment: .leading, spacing: 2) {
                 Text("Wyzwanie ukończone!")
                     .font(.headline).bold()
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
                 Text("Świetna robota! Wyzwanie tygodnia zaliczone.")
                     .font(.caption)
-                    .foregroundColor(.white.opacity(0.85))
+                    .foregroundStyle(.white.opacity(0.85))
             }
             Spacer()
         }
