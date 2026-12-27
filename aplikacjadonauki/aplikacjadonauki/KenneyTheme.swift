@@ -64,7 +64,7 @@ struct KenneyCardModifier: ViewModifier {
                         .fill(Dopamine.cardFill(colorScheme))
                     Image("kenneyPanel")
                         .resizable(capInsets: KenneyTheme.panelCap, resizingMode: .stretch)
-                        .opacity(0.12)
+                        .opacity(0.85)
                     RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
                         .fill(accent.opacity(0.10))
                 }
