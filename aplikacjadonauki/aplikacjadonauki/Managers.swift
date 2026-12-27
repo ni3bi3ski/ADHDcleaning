@@ -318,7 +318,7 @@ final class GameAudio: @unchecked Sendable {
 
 // MARK: - WidgetBridge (snapshot dla widżetu na ekran blokady)
 enum WidgetBridge {
-    static var groupID: String { "group." + (Bundle.main.bundleIdentifier ?? "app") }
+    static var groupID: String { "group.pl.jarekzurawski.focusmaster" }
 
     struct Snapshot: Codable {
         var name: String

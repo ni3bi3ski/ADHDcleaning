@@ -14,9 +14,17 @@
 		5FB89E2430D2F768007717CB /* PomodoroLiveActivityExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 5FB89E1530D2F766007717CB /* PomodoroLiveActivityExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		C886487F2F4E202F00DFB910 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = C886487E2F4E202F00DFB910 /* FirebaseAuth */; };
 		C88648812F4E202F00DFB910 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = C88648802F4E202F00DFB910 /* FirebaseFirestore */; };
+		13A914119D9AD370C586179F /* HomeHeroWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E3E68D95E037D6B0A1BF226 /* HomeHeroWidget.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		5F27B2DD30E098CB00B5053E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C88648192F4DD2D100DFB910 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5FB89E1430D2F766007717CB;
+			remoteInfo = PomodoroLiveActivityExtension;
+		};
 		5FB89E2230D2F768007717CB /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = C88648192F4DD2D100DFB910 /* Project object */;
@@ -46,6 +54,7 @@
 		5FC1749E30DDA89200604CF6 /* Configuration.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; name = Configuration.storekit; path = ../Configuration.storekit; sourceTree = "<group>"; };
 		C88648212F4DD2D100DFB910 /* aplikacjadonauki.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = aplikacjadonauki.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C886488D2F4E2F5200DFB910 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		4E3E68D95E037D6B0A1BF226 /* HomeHeroWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeHeroWidget.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -175,6 +184,7 @@
 			);
 			dependencies = (
 				5FB89E2330D2F768007717CB /* PBXTargetDependency */,
+				5F27B2DE30E098CB00B5053E /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				C88648232F4DD2D100DFB910 /* aplikacjadonauki */,
@@ -266,6 +276,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		5F27B2DE30E098CB00B5053E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5FB89E1430D2F766007717CB /* PomodoroLiveActivityExtension */;
+			targetProxy = 5F27B2DD30E098CB00B5053E /* PBXContainerItemProxy */;
+		};
 		5FB89E2330D2F768007717CB /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 5FB89E1430D2F766007717CB /* PomodoroLiveActivityExtension */;

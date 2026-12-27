@@ -47,6 +47,7 @@ struct ProfileTabView: View {
     @State private var showTitlePicker  = false
     @State private var showCharacterSheet = false
     @State private var showRooms          = false
+    @State private var showWeekSummary    = false
 
     private var accent: Color { settings.colorFor(settings.accentColorName) }
 
@@ -84,6 +85,7 @@ struct ProfileTabView: View {
             .sheet(isPresented: $showTitlePicker)  { TitlePickerView(vm: vm) }
             .sheet(isPresented: $showCharacterSheet) { CharacterSheetView(vm: vm) }
             .sheet(isPresented: $showRooms) { RoomsView(vm: vm) }
+            .sheet(isPresented: $showWeekSummary) { WeekSummaryView(vm: vm) }
             .sensoryFeedback(.selection, trigger: vm.currentMood)
         }
     }
@@ -338,6 +340,11 @@ struct ProfileTabView: View {
                 characterRow(icon: "house.fill", color: .green, title: "Pokoje",
                              subtitle: roomsSubtitle) {
                     showRooms = true
+                }
+                Divider().padding(.leading, 62)
+                characterRow(icon: "chart.bar.fill", color: .purple, title: "Twój tydzień",
+                             subtitle: "Podsumowanie i udostępnianie") {
+                    showWeekSummary = true
                 }
             }
             .padding(.vertical, FocusSpace.xs)

@@ -3,6 +3,7 @@ import Charts
 
 struct StatsTabView: View {
     @ObservedObject var vm: AppViewModel
+    @State private var showWeekSummary = false
     @ObservedObject private var premium = PremiumStore.shared
     @State private var allocTick = 0
     @State private var showWeeklyReport = false
@@ -42,6 +43,53 @@ struct StatsTabView: View {
                     }
                     VStack(spacing: 18) {
                         weekCard
+
+                        Button {
+                            HapticManager.impact(.light)
+                            showWeekSummary = true
+                        } label: {
+                            HStack(spacing: FocusSpace.m) {
+                                Image(systemName: "chart.bar.doc.horizontal.fill")
+                                    .font(.title3)
+                                    .foregroundStyle(Color.white)
+                                    .frame(width: 40, height: 40)
+                                    .background(Circle().fill(Color.purple.gradient))
+
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text("Twój tydzień")
+                                        .font(FocusType.bodyStrong)
+                                        .foregroundStyle(FocusPalette.text)
+                                    Text("Podsumowanie siedmiu dni i karta do udostępnienia")
+                                        .font(FocusType.meta)
+                                        .foregroundStyle(FocusPalette.textSecondary)
+                                        .lineLimit(2)
+                                        .multilineTextAlignment(.leading)
+                                }
+
+                                Spacer(minLength: FocusSpace.s)
+
+                                Image(systemName: "chevron.right")
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(.tertiary)
+                            }
+                            .padding(FocusSpace.m)
+                            .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
+                            .background {
+                                RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
+                                    .fill(FocusPalette.surface)
+                            }
+                            .overlay {
+                                RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
+                                    .strokeBorder(Color.purple.opacity(0.25), lineWidth: 1)
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .padding(.horizontal, FocusSpace.l)
+                        .accessibilityHint("Otwiera podsumowanie ostatnich siedmiu dni")
+                        .sheet(isPresented: $showWeekSummary) {
+                            WeekSummaryView(vm: vm)
+                        }
                         weeklyReportButton
                         if premium.isPremium {
                             ProgressTimelineCard(vm: vm)
@@ -242,8 +290,9 @@ struct StatsTabView: View {
                     VStack(spacing: 5) {
                         ZStack {
                             Circle()
-                                .fill(active ? AnyShapeStyle(Color.purple.gradient) : AnyShapeStyle(Color(.systemFill)))
+                                .fill(active ? Color.purple : Color(.systemFill))
                                 .frame(width: 34, height: 34)
+                                .opacity(active ? 1 : 0.9)
                             if active {
                                 Image(systemName: "checkmark")
                                     .font(.system(size: 13, weight: .heavy))
@@ -310,7 +359,6 @@ struct StatsTabView: View {
                             .tint(c)
                     }
                 }
-                .animation(.snappy, value: value)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -401,6 +449,7 @@ struct StatsTabView: View {
 
     // MARK: - Historia tygodni
     private var historyCard: some View {
+        let recent = Array(vm.weekHistory.prefix(3))
         let weeks = Array(vm.weekHistory.prefix(8).reversed())
         return VStack(alignment: .leading, spacing: 12) {
             Label("Historia tygodni", systemImage: "chart.bar.fill")
@@ -418,9 +467,11 @@ struct StatsTabView: View {
                     .foregroundStyle(Color.purple.gradient)
                     .cornerRadius(6)
                 }
+                .chartLegend(.hidden)
+                .chartYAxis(.hidden)
                 .frame(height: 150)
 
-                ForEach(vm.weekHistory.prefix(3)) { week in
+                ForEach(recent) { week in
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Tydzień \(week.weekNumber)")
@@ -520,18 +571,9 @@ struct StatsTabView: View {
                         Text(cat.rawValue)
                             .font(.caption.bold())
                             .frame(width: 80, alignment: .leading)
-                        GeometryReader { geo in
-                            RoundedRectangle(cornerRadius: 4)
-                                .fill(cat.swiftUIColor.opacity(0.2))
-                                .frame(height: 14)
-                                .overlay(alignment: .leading) {
-                                    RoundedRectangle(cornerRadius: 4)
-                                        .fill(cat.swiftUIColor)
-                                        .frame(width: geo.size.width * (Double(count) / Double(max(maxVal, 1))),
-                                               height: 14)
-                                }
-                        }
-                        .frame(height: 14)
+                        ProgressView(value: Double(count), total: Double(max(maxVal, 1)))
+                            .tint(cat.swiftUIColor)
+                            .frame(height: 14)
                         Text("\(count)")
                             .font(.caption.bold())
                             .foregroundStyle(.secondary)

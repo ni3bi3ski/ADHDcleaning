@@ -831,11 +831,12 @@ struct PixelAvatarSprite: View {
     var mood: AvatarMood = .normal
     var time: Double? = nil
     @Environment(\.avatarRace) private var race
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         if let time {
             sprite(t: time, animate: true)
-        } else if animated {
+        } else if animated && !reduceMotion {
             TimelineView(.animation(minimumInterval: 0.2)) { timeline in
                 sprite(t: timeline.date.timeIntervalSinceReferenceDate, animate: true)
             }

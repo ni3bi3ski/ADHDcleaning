@@ -50,6 +50,7 @@ struct FantasyFontSection: View {
 struct ConfettiBurst: View {
     let trigger: Int
     @State private var phase = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private struct Piece {
         let angle: Double
@@ -70,7 +71,8 @@ struct ConfettiBurst: View {
 
     var body: some View {
         ZStack {
-            ForEach(pieces.indices, id: \.self) { i in
+            if !reduceMotion {
+                ForEach(pieces.indices, id: \.self) { i in
                 let p = pieces[i]
                 RoundedRectangle(cornerRadius: 2)
                     .fill(p.color)
@@ -79,10 +81,12 @@ struct ConfettiBurst: View {
                     .offset(x: phase == 2 ? CGFloat(cos(p.angle)) * p.distance : 0,
                             y: phase == 2 ? CGFloat(sin(p.angle)) * p.distance + 50 : 0)
                     .opacity(phase == 1 ? 1 : 0)
+                }
             }
         }
         .allowsHitTesting(false)
         .onChange(of: trigger) { _, _ in
+            guard !reduceMotion else { return }
             var t = Transaction()
             t.disablesAnimations = true
             withTransaction(t) { phase = 1 }

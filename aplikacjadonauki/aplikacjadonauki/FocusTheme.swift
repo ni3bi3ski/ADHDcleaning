@@ -79,3 +79,32 @@ extension FocusPalette {
         Color(red: 0.11, green: 0.10, blue: 0.14)
     ]
 }
+
+// MARK: - Gradienty poziomów
+extension FocusPalette {
+    static let masterGoldDeep = Color(red: 0.55, green: 0.35, blue: 0.0)
+    static let masterGoldLight = Color(red: 0.80, green: 0.55, blue: 0.0)
+
+    static func levelGradient(_ level: Int) -> [Color] {
+        if level >= 10 { return [masterGoldDeep, masterGoldLight] }
+        switch level {
+        case 1...2:
+            return [Color(red: 0.18, green: 0.48, blue: 0.90),
+                    Color(red: 0.10, green: 0.72, blue: 0.85)]
+        case 3...4:
+            return [Color(red: 0.30, green: 0.70, blue: 0.40),
+                    Color(red: 0.10, green: 0.85, blue: 0.65)]
+        case 5...6:
+            return [Color(red: 0.60, green: 0.20, blue: 0.90),
+                    Color(red: 0.30, green: 0.50, blue: 1.00)]
+        case 7...8:
+            return [Color(red: 0.90, green: 0.35, blue: 0.20),
+                    Color(red: 1.00, green: 0.65, blue: 0.10)]
+        case 9:
+            return [Color(red: 0.85, green: 0.10, blue: 0.50),
+                    Color(red: 0.95, green: 0.40, blue: 0.10)]
+        default:
+            return [.yellow, .orange]
+        }
+    }
+}

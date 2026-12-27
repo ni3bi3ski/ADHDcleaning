@@ -4,6 +4,8 @@ import WidgetKit
 @main
 struct PomodoroLiveActivityBundle: WidgetBundle {
     var body: some Widget {
+    HomeHeroWidget()
         PomodoroLiveActivityLiveActivity()
+        HeroLockWidget()
     }
 }

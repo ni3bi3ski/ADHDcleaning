@@ -90,8 +90,21 @@ struct SettingsView: View {
 
     private var personalizacjaSection: some View {
         Section {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Motyw")
+                    .font(.subheadline.weight(.semibold))
+
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: FocusSpace.s),
+                                    GridItem(.flexible(), spacing: FocusSpace.s)],
+                          spacing: FocusSpace.s) {
+                    ForEach(AppTheme.allCases) { theme in
+                        themeCard(theme)
+                    }
+                }
+            }
+
             VStack(alignment: .leading, spacing: 8) {
-                Text("Kolor akcentu")
+                Text("Własny kolor akcentu")
                     .font(.subheadline.weight(.semibold))
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 12) {
@@ -134,6 +147,59 @@ struct SettingsView: View {
 
     private var dzwiekSection: some View {
         SoundSettingsSection()
+    }
+
+    private func themeCard(_ theme: AppTheme) -> some View {
+        let selected = SettingsStore.storedTheme == theme
+
+        return Button {
+            settings.apply(theme)
+            calm = theme.calmByDefault
+            HapticManager.selection()
+        } label: {
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(spacing: 6) {
+                    Image(systemName: theme.icon)
+                        .font(.footnote.weight(.bold))
+                        .foregroundStyle(theme.tint)
+                    Text(theme.title)
+                        .font(FocusType.metaStrong)
+                        .foregroundStyle(FocusPalette.text)
+                    Spacer(minLength: 0)
+                    if selected {
+                        Image(systemName: "checkmark.circle.fill")
+                            .font(.footnote)
+                            .foregroundStyle(theme.tint)
+                    }
+                }
+
+                Text(theme.subtitle)
+                    .font(.system(size: 10))
+                    .foregroundStyle(FocusPalette.textSecondary)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                Capsule()
+                    .fill(theme.gradient)
+                    .frame(height: 6)
+            }
+            .padding(FocusSpace.m)
+            .frame(maxWidth: .infinity, minHeight: 92, alignment: .topLeading)
+            .background {
+                RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
+                    .fill(selected ? theme.tint.opacity(0.12) : FocusPalette.surface)
+            }
+            .overlay {
+                RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
+                    .strokeBorder(selected ? theme.tint.opacity(0.5) : FocusPalette.border,
+                                  lineWidth: selected ? 1.5 : 1)
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(selected ? [.isSelected] : [])
+        .accessibilityHint("Ustawia akcent \(theme.accentName)")
     }
 
     // MARK: - Przypomnienia
