@@ -259,6 +259,7 @@ struct StoryView: View {
 // MARK: - Wejście do fabuły z ekranu głównego
 struct StoryEntryCard: View {
     @ObservedObject var vm: AppViewModel
+    var plain = false
     @ObservedObject private var store = StoryStore.shared
     @ObservedObject private var progress = RPGProgress.shared
     @State private var showStory = false
@@ -277,7 +278,72 @@ struct StoryEntryCard: View {
         }
     }
 
+    private var chapterTitle: String {
+        if let chapter = nextChapter { return chapter.title }
+        if lockedNext != nil { return "Następny rozdział zamknięty" }
+        return "Wszystkie rozdziały przeczytane"
+    }
+
+    private var chapterSubtitle: String {
+        if nextChapter != nil {
+            return "Nowy rozdział czeka · \(store.readCount)/\(StoryArc.chapters.count)"
+        }
+        if let locked = lockedNext { return locked.requirement }
+        return "Dom jest czysty. Kurz wróci."
+    }
+
+    private var plainBody: some View {
+        Button {
+            HapticManager.impact(.light)
+            showStory = true
+        } label: {
+            HStack(spacing: FocusSpace.m) {
+                Image(systemName: "book.fill")
+                    .font(.title3)
+                    .foregroundStyle(Dopamine.lemon)
+                    .frame(width: 32)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("KRONIKA DOMU")
+                        .font(FocusType.metaStrong)
+                        .tracking(1.4)
+                        .foregroundStyle(Color.white.opacity(0.85))
+                    Text(chapterTitle)
+                        .font(FocusType.bodyStrong)
+                        .foregroundStyle(.white)
+                        .lineLimit(1)
+                    Text(chapterSubtitle)
+                        .font(FocusType.meta)
+                        .foregroundStyle(nextChapter != nil ? Dopamine.lemon : Color.white.opacity(0.85))
+                        .lineLimit(1)
+                }
+
+                Spacer(minLength: 0)
+
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(Color.white.opacity(0.85))
+            }
+            .shadow(color: Color.black.opacity(0.45), radius: 3, x: 0, y: 1)
+            .frame(maxWidth: .infinity, minHeight: FocusSpace.touch, alignment: .leading)
+            .padding(.top, FocusSpace.s)
+            .overlay(alignment: .top) {
+                Rectangle()
+                    .fill(Color.white.opacity(0.25))
+                    .frame(height: 1)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Kronika domu: \(chapterTitle)")
+        .sheet(isPresented: $showStory) { StoryView(vm: vm) }
+    }
+
     var body: some View {
+        if plain { plainBody } else { cardBody }
+    }
+
+    private var cardBody: some View {
         Button {
             HapticManager.impact(.light)
             showStory = true

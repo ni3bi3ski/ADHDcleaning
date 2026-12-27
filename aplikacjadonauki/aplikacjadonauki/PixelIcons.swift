@@ -314,9 +314,7 @@ struct HUDPlacement: ViewModifier {
                 GameHUD(vm: vm, accent: accent, atTop: false)
             }
         } else {
-            content.safeAreaInset(edge: .top, spacing: 0) {
-                GameHUD(vm: vm, accent: accent, atTop: true)
-            }
+            content
         }
     }
 }

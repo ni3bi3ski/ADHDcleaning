@@ -38,7 +38,12 @@ struct TasksTabView: View {
                 .padding(.top, UIDevice.current.userInterfaceIdiom == .pad ? 8 : 64)
                 .padding(.bottom, 100)
             }
-            .background(KenneyBackground(accent: .orange))
+            .background(
+                LinearGradient(colors: [Color(red: 0.31, green: 0.50, blue: 0.85),
+                                        Color(red: 0.42, green: 0.65, blue: 0.89)],
+                               startPoint: .top, endPoint: .bottom)
+                    .ignoresSafeArea()
+            )
             .overlay(alignment: .top) {
                 ConfettiBurst(trigger: vm.todayTasksCompleted)
                     .padding(.top, 140)
@@ -67,12 +72,16 @@ struct TasksTabView: View {
     // MARK: - Pasek akcji: menu ⋯ i dodawanie
     private var questsHeader: some View {
         HStack(spacing: 12) {
+            Text("Questy")
+                .font(.system(size: 34, weight: .heavy, design: .rounded))
+                .foregroundStyle(.white)
+                .shadow(color: .black.opacity(0.25), radius: 2, y: 1)
             if vm.chaosModeActive {
                 Label("Chaos", systemImage: "flame.fill")
-                    .font(.caption.weight(.bold))
-                    .foregroundStyle(FocusPalette.danger)
+                    .font(.system(size: 13, weight: .bold, design: .rounded))
+                    .foregroundStyle(.white)
                     .padding(.horizontal, 10).padding(.vertical, 5)
-                    .background(Capsule().fill(Color.red.opacity(0.12)))
+                    .background(Capsule().fill(FocusPalette.danger))
             }
             Spacer()
             Menu {
@@ -101,18 +110,23 @@ struct TasksTabView: View {
                     }
                 }
             } label: {
-                Image(systemName: "ellipsis.circle.fill")
-                    .font(.system(size: 34))
-                    .foregroundStyle(FocusPalette.textSecondary)
+                Image(systemName: "ellipsis")
+                    .font(.system(size: 20, weight: .bold))
+                    .foregroundStyle(.white)
                     .frame(width: 44, height: 44)
             }
             .accessibilityLabel("Więcej")
             Button {
                 showAddTask = true
             } label: {
-                Image(systemName: "plus.circle.fill")
-                    .font(.system(size: 34))
-                    .foregroundStyle(FocusPalette.action)
+                HStack(spacing: 6) {
+                    Image(systemName: "plus").font(.system(size: 15, weight: .heavy))
+                    Text("Dodaj").font(.system(size: 16, weight: .bold, design: .rounded))
+                }
+                .foregroundStyle(Dopamine.ink)
+                .padding(.horizontal, 16)
+                .frame(minHeight: 44)
+                .background(Capsule().fill(Dopamine.lemon))
             }
             .buttonStyle(PressableStyle())
             .accessibilityLabel("Dodaj zadanie")
@@ -126,21 +140,22 @@ struct TasksTabView: View {
         if !badDayActive, selectedFilter == nil,
            let next = vm.tasks.first(where: { !$0.isDone && $0.frequency == .daily && $0.difficulty == .easy })
                     ?? vm.tasks.first(where: { !$0.isDone && $0.frequency == .daily }) {
-            VStack(alignment: .leading, spacing: 8) {
-                Label("Zacznij od tego", systemImage: "sparkles")
-                    .font(.caption.weight(.bold))
-                    .foregroundStyle(Color.orange)
-                    .padding(.horizontal, 4)
-                TaskRowView(
+            VStack(alignment: .leading, spacing: 0) {
+                Text("ZACZNIJ OD TEGO")
+                    .font(.system(size: 13, weight: .heavy, design: .rounded))
+                    .tracking(1.5)
+                    .foregroundStyle(Dopamine.lemon)
+                    .shadow(color: Color.black.opacity(0.25), radius: 2, y: 1)
+                PlainQuestRow(
                     title: next.title,
                     exp: next.exp,
                     isDone: next.isDone,
                     category: next.category,
                     difficulty: next.difficulty,
-                    onToggle: { vm.toggle(task: next) }
+                    onToggle: { toggleWithUndo(next) }
                 )
             }
-            .padding(.horizontal)
+            .padding(.horizontal, 20)
         }
     }
 
@@ -152,15 +167,16 @@ struct TasksTabView: View {
                 Text(event.emoji).font(.title2)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(event.name)
-                        .font(.subheadline).bold()
+                        .font(.system(size: 16, weight: .bold, design: .rounded))
                     Text("Pierwszy quest dnia: +25 złota, +25 XP i szansa na przedmiot · jeszcze \(SeasonalEvents.daysLeft(event)) dni")
-                        .font(.caption2).foregroundStyle(.secondary)
+                        .font(.system(size: 13, weight: .medium, design: .rounded))
+                        .foregroundStyle(.white.opacity(0.85))
                 }
                 Spacer()
             }
-            .padding(.horizontal, 16).padding(.vertical, 10)
-            .background(RoundedRectangle(cornerRadius: 14).fill(Color.green.opacity(0.12)))
-            .padding(.horizontal)
+            .foregroundStyle(.white)
+            .shadow(color: .black.opacity(0.25), radius: 2, y: 1)
+            .padding(.horizontal, 20)
         }
     }
 
@@ -171,12 +187,12 @@ struct TasksTabView: View {
             HStack(spacing: 10) {
                 Image(systemName: "bed.double.fill")
                     .font(.title2)
-                    .foregroundStyle(.indigo)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Zły dzień: tryb minimum")
-                        .font(.subheadline).bold()
+                        .font(.system(size: 16, weight: .bold, design: .rounded))
                     Text("Widzisz tylko 3 najłatwiejsze zadania. Dziś nie ma kar, a seria jest bezpieczna.")
-                        .font(.caption2).foregroundStyle(.secondary)
+                        .font(.system(size: 13, weight: .medium, design: .rounded))
+                        .foregroundStyle(.white.opacity(0.85))
                 }
                 Spacer()
                 Button("Cofnij") {
@@ -184,13 +200,13 @@ struct TasksTabView: View {
                     withAnimation { badDayActive = false }
                     HapticManager.impact(.soft)
                 }
-                .font(.caption.weight(.bold))
-                .buttonStyle(.bordered)
-                .controlSize(.small)
+                .font(.system(size: 15, weight: .bold, design: .rounded))
+                .foregroundStyle(Dopamine.lemon)
+                .frame(minWidth: 56, minHeight: 44)
             }
-            .padding(.horizontal, 16).padding(.vertical, 12)
-            .background(RoundedRectangle(cornerRadius: 14).fill(Color.indigo.opacity(0.12)))
-            .padding(.horizontal)
+            .foregroundStyle(.white)
+            .shadow(color: .black.opacity(0.25), radius: 2, y: 1)
+            .padding(.horizontal, 20)
         }
     }
 
@@ -206,37 +222,31 @@ struct TasksTabView: View {
             if p >= 0.5 { return "Ponad połowa, jedziesz!" }
             return "Dobrze Ci idzie, tak trzymaj"
         }()
-        return HStack(spacing: 18) {
-            ZStack {
-                Circle().stroke(Color.orange.opacity(0.18), lineWidth: 8)
-                Circle()
-                    .trim(from: 0, to: p)
-                    .stroke(
-                        LinearGradient(colors: [.orange, .yellow],
-                                       startPoint: .topLeading, endPoint: .bottomTrailing),
-                        style: StrokeStyle(lineWidth: 8, lineCap: .round)
-                    )
-                    .rotationEffect(.degrees(-90))
-                Text("\(Int(p * 100))%")
-                    .font(.headline.weight(.heavy))
+        return VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("Misje dnia")
+                    .font(.system(size: 20, weight: .bold, design: .rounded))
+                Spacer()
+                Text("\(done)/\(daily.count)")
+                    .font(.system(size: 20, weight: .heavy, design: .rounded))
                     .contentTransition(.numericText())
             }
-            .frame(width: 56, height: 56)
-
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Misje dnia")
-                    .font(.title3.weight(.bold))
-                Text("\(done) z \(daily.count) zadań dziennych")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                Text(message)
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(Color.orange)
+            GeometryReader { geo in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Color.white.opacity(0.25))
+                    Capsule().fill(Dopamine.lemon)
+                        .frame(width: max(10, geo.size.width * p))
+                        .opacity(p > 0 ? 1 : 0)
+                }
             }
-            Spacer(minLength: 0)
+            .frame(height: 10)
+            Text(message)
+                .font(.system(size: 14, weight: .semibold, design: .rounded))
+                .foregroundStyle(.white.opacity(0.9))
         }
-        .kenneyCard(accent: .orange)
-        .padding(.horizontal)
+        .foregroundStyle(.white)
+        .shadow(color: .black.opacity(0.25), radius: 2, y: 1)
+        .padding(.horizontal, 20)
         .animation(.snappy, value: done)
     }
 
@@ -277,24 +287,37 @@ struct TasksTabView: View {
     // MARK: - Filtry
     private var filterSection: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
-                FilterChip(label: "Wszystkie", icon: "list.bullet", color: .gray,
-                           isSelected: selectedFilter == nil) { selectedFilter = nil }
-                FilterChip(label: "Dzienne", icon: "sun.max.fill", color: .orange,
-                           isSelected: selectedFilter == .daily) { selectedFilter = .daily }
-                FilterChip(label: "Tygodniowe", icon: "calendar.badge.clock", color: .blue,
-                           isSelected: selectedFilter == .weekly) { selectedFilter = .weekly }
-                FilterChip(label: "Miesięczne", icon: "calendar", color: .purple,
-                           isSelected: selectedFilter == .monthly) { selectedFilter = .monthly }
+            HStack(spacing: 22) {
+                filterTab("Wszystkie", nil)
+                filterTab("Dzienne", .daily)
+                filterTab("Tygodniowe", .weekly)
+                filterTab("Miesięczne", .monthly)
             }
-            .padding(.horizontal)
+            .padding(.horizontal, 20)
         }
-        .padding(.horizontal)
+    }
+
+    private func filterTab(_ label: String, _ f: TaskFrequency?) -> some View {
+        let on = selectedFilter == f
+        return Button {
+            withAnimation(.snappy) { selectedFilter = f }
+        } label: {
+            VStack(spacing: 4) {
+                Text(label)
+                    .font(.system(size: 16, weight: .bold, design: .rounded))
+                    .foregroundStyle(.white.opacity(on ? 1 : 0.65))
+                Capsule().fill(Dopamine.lemon)
+                    .frame(height: 3)
+                    .opacity(on ? 1 : 0)
+            }
+            .frame(minHeight: 44)
+        }
+        .buttonStyle(.plain)
     }
 
     // MARK: - Lista zadań
     private var taskListSection: some View {
-        LazyVStack(spacing: FocusSpace.s) {
+        LazyVStack(spacing: 0) {
             if filteredTasks.isEmpty {
                 emptyTasksState
             } else {
@@ -315,7 +338,7 @@ struct TasksTabView: View {
     }
 
     private func taskRow(_ task: CleaningTask) -> some View {
-        TaskRowView(
+        PlainQuestRow(
             title: task.title,
             exp: task.exp,
             isDone: task.isDone,
@@ -323,7 +346,7 @@ struct TasksTabView: View {
             difficulty: task.difficulty,
             onToggle: { toggleWithUndo(task) }
         )
-        .padding(.horizontal)
+        .padding(.horizontal, 20)
         .contextMenu {
             if task.isCustom {
                 Button(role: .destructive) {
@@ -336,32 +359,40 @@ struct TasksTabView: View {
     }
 
     private var emptyTasksState: some View {
-        VStack(spacing: FocusSpace.m) {
+        VStack(spacing: 12) {
             Image(systemName: selectedFilter == nil ? "checkmark.seal.fill" : "line.3.horizontal.decrease.circle")
-                .font(.largeTitle)
-                .foregroundStyle(selectedFilter == nil ? FocusPalette.success : FocusPalette.textSecondary)
+                .font(.system(size: 44))
+                .foregroundStyle(selectedFilter == nil ? Dopamine.lemon : Color.white.opacity(0.8))
 
             Text(selectedFilter == nil ? "Wszystko zrobione" : "Brak zadań w tym filtrze")
-                .font(FocusType.section)
-                .foregroundStyle(FocusPalette.text)
+                .font(.system(size: 22, weight: .bold, design: .rounded))
+                .foregroundStyle(.white)
 
             Text(selectedFilter == nil
                  ? "Odpocznij albo dodaj coś małego na później."
                  : "Zmień filtr albo dodaj nowe zadanie.")
-                .font(FocusType.meta)
-                .foregroundStyle(FocusPalette.textSecondary)
+                .font(.system(size: 15, weight: .medium, design: .rounded))
+                .foregroundStyle(Color.white.opacity(0.85))
                 .multilineTextAlignment(.center)
 
             Button {
                 showAddTask = true
             } label: {
-                Label("Dodaj zadanie", systemImage: "plus.circle.fill")
+                HStack(spacing: 6) {
+                    Image(systemName: "plus").font(.system(size: 15, weight: .heavy))
+                    Text("Dodaj zadanie").font(.system(size: 16, weight: .bold, design: .rounded))
+                }
+                .foregroundStyle(Dopamine.ink)
+                .padding(.horizontal, 20)
+                .frame(minHeight: 48)
+                .background(Capsule().fill(Dopamine.lemon))
             }
-            .buttonStyle(FocusPrimaryButtonStyle())
-            .padding(.top, FocusSpace.xs)
+            .buttonStyle(PressableStyle())
+            .padding(.top, 4)
         }
+        .shadow(color: Color.black.opacity(0.25), radius: 2, y: 1)
         .frame(maxWidth: .infinity)
-        .padding(FocusSpace.xl)
+        .padding(32)
     }
 
     // MARK: - Cofnięcie odhaczenia
@@ -437,30 +468,29 @@ struct TasksTabView: View {
     }
 
     private func sectionHeader(frequency: TaskFrequency, done: Int, total: Int) -> some View {
-        let meta: (title: String, icon: String, color: Color) = {
+        let title: String = {
             switch frequency {
-            case .daily:   return ("Dzienne", "sun.max.fill", .orange)
-            case .weekly:  return ("Tygodniowe", "calendar.badge.clock", .blue)
-            case .monthly: return ("Miesięczne", "calendar", .purple)
+            case .daily:   return "Dzienne"
+            case .weekly:  return "Tygodniowe"
+            case .monthly: return "Miesięczne"
             }
         }()
 
-        return HStack(spacing: FocusSpace.s) {
-            Image(systemName: meta.icon)
-                .foregroundStyle(meta.color)
-                .font(.caption.weight(.bold))
-            Text(meta.title)
-                .font(FocusType.bodyStrong)
-                .foregroundStyle(meta.color)
+        return HStack(alignment: .firstTextBaseline) {
+            Text(title.uppercased())
+                .font(.system(size: 13, weight: .heavy, design: .rounded))
+                .tracking(1.5)
             Spacer()
             Text("\(done)/\(total)")
-                .font(FocusType.metaStrong)
-                .foregroundStyle(FocusPalette.textSecondary)
+                .font(.system(size: 13, weight: .bold, design: .rounded))
         }
-        .padding(.horizontal)
-        .padding(.top, FocusSpace.s)
+        .foregroundStyle(Color.white.opacity(0.8))
+        .shadow(color: Color.black.opacity(0.25), radius: 2, y: 1)
+        .padding(.horizontal, 20)
+        .padding(.top, 18)
+        .padding(.bottom, 2)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(meta.title): \(done) z \(total) zrobione")
+        .accessibilityLabel("\(title): \(done) z \(total) zrobione")
         .accessibilityAddTraits(.isHeader)
     }
 

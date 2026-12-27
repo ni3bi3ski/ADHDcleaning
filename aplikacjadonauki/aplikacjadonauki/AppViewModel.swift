@@ -538,9 +538,11 @@ final class AppViewModel: ObservableObject {
 
     // MARK: - Inventory & Pets
     func buyPet(_ petName: String, icon: String = "🐱") {
+        guard !profile.pets.contains(where: { $0.name == petName }) else { return }
         let pet = Pet(name: petName, level: 1, hp: 50, icon: icon)
         profile.pets.append(pet)
         checkAchievements()
+        saveProfile()
         saveToCloud()
     }
 
@@ -728,17 +730,30 @@ final class AppViewModel: ObservableObject {
     }
 
     // MARK: - Sklep
-    func buyItem(_ item: ShopItem) {
-        if item.category.isPremium && !PurchaseManager.shared.isFullUnlocked { return }
-        guard gold >= item.cost,
-              let idx = shopItems.firstIndex(where: { $0.id == item.id }) else { return }
+    @Published var lastShopError: String?
+
+    @discardableResult
+    func buyItem(_ item: ShopItem) -> Bool {
+        let isPet = item.category == .pet
+        let premiumTitles = ["Feniks", "Smok", "FocusMaster", "Złoty Eliksir"]
+        if !PurchaseManager.shared.isFullUnlocked,
+           premiumTitles.contains(where: { item.title.contains($0) }) {
+            lastShopError = "Ten przedmiot jest dostępny w wersji Premium."
+            return false
+        }
+        guard gold >= item.cost else {
+            lastShopError = "Za mało złota. Potrzebujesz \(item.cost), masz \(gold)."
+            return false
+        }
         gold -= item.cost
-        shopItems[idx].isPurchased = true
+        if let idx = shopItems.firstIndex(where: { $0.id == item.id }) {
+            shopItems[idx].isPurchased = true
+        }
 
         if item.isCustom {
             checkAchievements()
             saveToCloud()
-            return
+            return true
         }
 
         // Pety
@@ -782,6 +797,7 @@ final class AppViewModel: ObservableObject {
 
         checkAchievements()
         saveToCloud()
+        return true
     }
 
     func addCustomShopItem(title: String, icon: String, cost: Int) {

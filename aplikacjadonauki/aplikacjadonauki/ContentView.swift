@@ -150,6 +150,7 @@ struct QuestsView: View {
     @State private var showBreakdown   = false
     @State private var selectedFilter: TaskFrequency? = nil
     @State private var openOnly = true
+    @AppStorage("quests.listCollapsed") private var listCollapsed = false
     @State private var badDayActive = BadDay.isActiveToday
 
     private let columns = [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)]
@@ -205,7 +206,7 @@ struct QuestsView: View {
                     activeBoostsRow
                     premiumFooter
                 }
-                .padding(.top, 8)
+                .padding(.top, hudTopInset)
                 .padding(.bottom, 170)
             }
             .background(KenneyBackground(accent: .orange))
@@ -249,125 +250,82 @@ struct QuestsView: View {
     private var progressHeader: some View {
         let daily = vm.tasks.filter { $0.frequency == .daily }
         let done  = daily.filter { $0.isDone }.count
-        let p     = daily.isEmpty ? 0.0 : Double(done) / Double(daily.count)
-        let message: String = {
-            if daily.isEmpty { return "Dodaj pierwsze zadanie" }
-            if p >= 1 { return "Wszystko zrobione!" }
-            if done == 0 { return "Zacznij od najmniejszego zadania" }
-            if p >= 0.5 { return "Ponad połowa, jedziesz!" }
-            return "Dobrze Ci idzie, tak trzymaj"
-        }()
-        return VStack(spacing: 12) {
-            HStack(spacing: 14) {
-                ZStack {
-                    Circle().stroke(Color.orange.opacity(0.18), lineWidth: 6)
-                    Circle()
-                        .trim(from: 0, to: p)
-                        .stroke(
-                            LinearGradient(colors: [.orange, .yellow],
-                                           startPoint: .topLeading, endPoint: .bottomTrailing),
-                            style: StrokeStyle(lineWidth: 6, lineCap: .round)
-                        )
-                        .rotationEffect(.degrees(-90))
-                    Text("\(Int(p * 100))%")
-                        .font(.caption.weight(.heavy))
-                        .contentTransition(.numericText())
-                }
-                .frame(width: 44, height: 44)
-
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Misje dnia: \(done) z \(daily.count)")
-                        .font(.headline)
-                    Text(message)
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(Color.orange)
-                }
-                Spacer(minLength: 0)
-                VStack(alignment: .trailing, spacing: 2) {
-                    Text("+\(todayXP)")
-                        .font(.subheadline.weight(.heavy))
-                        .foregroundStyle(.blue)
-                        .contentTransition(.numericText())
-                    Text("XP dziś")
-                        .font(.caption2.weight(.semibold))
-                        .foregroundStyle(.secondary)
-                }
-            }
-
-            Divider()
-
-            HStack(spacing: 10) {
-                Button {
-                    openAddTask()
-                } label: {
-                    Label("Dodaj zadanie", systemImage: "plus.circle.fill")
-                        .font(.caption.weight(.bold))
-                }
-                .buttonStyle(.bordered)
-                .controlSize(.small)
-                .tint(.blue)
-                .accessibilityLabel("Dodaj zadanie")
-
+        let open  = vm.tasks.filter { !$0.isDone }.count
+        return VStack(spacing: 14) {
+            HStack(spacing: 12) {
                 if vm.chaosModeActive {
                     Label("Chaos", systemImage: "flame.fill")
                         .font(.caption.weight(.bold))
-                        .foregroundStyle(.red)
-                        .padding(.horizontal, 8).padding(.vertical, 3)
+                        .foregroundStyle(FocusPalette.danger)
+                        .padding(.horizontal, 10).padding(.vertical, 5)
                         .background(Capsule().fill(Color.red.opacity(0.12)))
                 }
+                Spacer()
+            }
 
-                Spacer(minLength: 0)
-
-                Menu {
-                    Button { showRandomQuest = true } label: {
-                        Label("Losuj quest", systemImage: "dice")
-                    }
-                    Button { showBreakdown = true } label: {
-                        Label("Podziel quest", systemImage: "wand.and.stars")
-                    }
-                    Divider()
-                    Button {
-                        HapticManager.impact(vm.chaosModeActive ? .soft : .heavy)
-                        vm.toggleChaosMode()
-                    } label: {
-                        Label(vm.chaosModeActive ? "Wyłącz Chaos Mode" : "Chaos Mode",
-                              systemImage: vm.chaosModeActive ? "xmark.circle" : "bolt.fill")
-                    }
-                    if !badDayActive && BadDay.isAvailable {
-                        Button {
-                            if BadDay.activate() {
-                                withAnimation { badDayActive = true }
-                                HapticManager.impact(.soft)
-                            }
-                        } label: {
-                            Label("Zły dzień (raz w tygodniu)", systemImage: "bed.double.fill")
-                        }
-                    }
+            HStack(spacing: FocusSpace.s) {
+                questStat(value: "\(done)/\(daily.count)", label: "Dziś",
+                          icon: "checkmark.circle.fill", tint: FocusPalette.success)
+                questStat(value: "+\(todayXP)", label: "XP dziś",
+                          icon: "bolt.fill", tint: FocusPalette.action)
+                Button {
+                    HapticManager.impact(.light)
+                    withAnimation(.snappy) { openOnly.toggle() }
                 } label: {
-                    Label("Więcej", systemImage: "ellipsis.circle.fill")
-                        .font(.caption.weight(.bold))
+                    questStat(value: "\(openOnly ? open : vm.tasks.count)",
+                              label: openOnly ? "Do zrobienia" : "Z zrobionymi",
+                              icon: openOnly ? "circle.dashed" : "list.bullet",
+                              tint: FocusPalette.warning,
+                              highlighted: openOnly)
                 }
-                .buttonStyle(.bordered)
-                .controlSize(.small)
-                .tint(.secondary)
-                .accessibilityLabel("Więcej opcji")
+                .buttonStyle(.plain)
+                .accessibilityHint("Przełącza między otwartymi a wszystkimi zadaniami")
+            }
+            .animation(.snappy, value: done)
+        }
+        .padding(.horizontal, 16)
+    }
+
+    private func questStat(value: String, label: String, icon: String, tint: Color, highlighted: Bool = false) -> some View {
+        VStack(spacing: 4) {
+            Image(systemName: icon)
+                .font(.caption.weight(.bold))
+                .foregroundStyle(tint)
+            Text(value)
+                .font(FocusType.number)
+                .foregroundStyle(FocusPalette.text)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .contentTransition(.numericText())
+            Text(label)
+                .font(FocusType.meta)
+                .foregroundStyle(FocusPalette.textSecondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, FocusSpace.s)
+        .tileCard(tint: tint)
+        .overlay {
+            if highlighted {
+                RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
+                    .strokeBorder(tint, lineWidth: 2)
             }
         }
-        .kenneyCard(accent: .orange, padding: 12)
-        .padding(.horizontal)
-        .animation(.snappy, value: done)
     }
 
     // MARK: Zacznij od tego
     @ViewBuilder
     private var nextQuestSection: some View {
         if let next = nextTask {
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: 0) {
                 Label("Zacznij od tego", systemImage: "sparkles")
-                    .font(.caption.weight(.bold))
+                    .font(.headline)
                     .foregroundStyle(Color.orange)
-                    .padding(.horizontal, 4)
-                TaskRowView(
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 12)
+                Divider().padding(.leading, 16)
+                CardQuestRow(
                     title: next.title,
                     exp: next.exp,
                     isDone: next.isDone,
@@ -375,8 +333,10 @@ struct QuestsView: View {
                     difficulty: next.difficulty,
                     onToggle: { vm.toggle(task: next) }
                 )
+                .padding(.horizontal, 8)
             }
-            .padding(.horizontal)
+            .questCard(tint: .orange)
+            .padding(.horizontal, 16)
         }
     }
 
@@ -407,9 +367,11 @@ struct QuestsView: View {
                     .foregroundStyle(.indigo)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Zły dzień: tryb minimum")
-                        .font(.subheadline).bold()
+                        .font(.headline)
+                        .foregroundStyle(FocusPalette.text)
                     Text("Widzisz tylko 3 najłatwiejsze zadania. Dziś nie ma kar, a seria jest bezpieczna.")
-                        .font(.caption2).foregroundStyle(.secondary)
+                        .font(.caption)
+                        .foregroundStyle(FocusPalette.textSecondary)
                 }
                 Spacer()
                 Button("Cofnij") {
@@ -417,13 +379,13 @@ struct QuestsView: View {
                     withAnimation { badDayActive = false }
                     HapticManager.impact(.soft)
                 }
-                .font(.caption.weight(.bold))
-                .buttonStyle(.bordered)
-                .controlSize(.small)
+                .font(.subheadline.weight(.bold))
+                .foregroundStyle(FocusPalette.action)
+                .frame(minWidth: 56, minHeight: 44)
             }
-            .padding(.horizontal, 16).padding(.vertical, 12)
-            .background(RoundedRectangle(cornerRadius: 14).fill(Color.indigo.opacity(0.12)))
-            .padding(.horizontal)
+            .padding(.horizontal, 16).padding(.vertical, 8)
+            .questCard(tint: .indigo)
+            .padding(.horizontal, 16)
         }
     }
 
@@ -435,15 +397,17 @@ struct QuestsView: View {
                 Text(event.emoji).font(.title2)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(event.name)
-                        .font(.subheadline).bold()
+                        .font(.headline)
+                        .foregroundStyle(FocusPalette.text)
                     Text("Pierwszy quest dnia: +25 złota, +25 XP i szansa na przedmiot · jeszcze \(SeasonalEvents.daysLeft(event)) dni")
-                        .font(.caption2).foregroundStyle(.secondary)
+                        .font(.caption)
+                        .foregroundStyle(FocusPalette.textSecondary)
                 }
                 Spacer()
             }
-            .padding(.horizontal, 16).padding(.vertical, 10)
-            .background(RoundedRectangle(cornerRadius: 14).fill(Color.green.opacity(0.12)))
-            .padding(.horizontal)
+            .padding(.horizontal, 16).padding(.vertical, 12)
+            .questCard(tint: .green)
+            .padding(.horizontal, 16)
         }
     }
 
@@ -465,36 +429,88 @@ struct QuestsView: View {
 
     // MARK: Filtry
     private var filterSection: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
-                FilterChip(label: "Do zrobienia", icon: "circle.dashed", color: .green,
-                           isSelected: openOnly) {
-                    withAnimation(.snappy) { openOnly.toggle() }
-                }
-                FilterChip(label: "Wszystkie", icon: "list.bullet", color: .gray,
-                           isSelected: selectedFilter == nil) {
-                    withAnimation(.snappy) { selectedFilter = nil }
-                }
-                FilterChip(label: "Dzienne", icon: "sun.max.fill", color: .orange,
-                           isSelected: selectedFilter == .daily) {
-                    withAnimation(.snappy) { selectedFilter = .daily }
-                }
-                FilterChip(label: "Tygodniowe", icon: "calendar.badge.clock", color: .blue,
-                           isSelected: selectedFilter == .weekly) {
-                    withAnimation(.snappy) { selectedFilter = .weekly }
-                }
-                FilterChip(label: "Miesięczne", icon: "calendar", color: .purple,
-                           isSelected: selectedFilter == .monthly) {
-                    withAnimation(.snappy) { selectedFilter = .monthly }
+        HStack(spacing: 4) {
+            freqSegment("Wszystkie", on: selectedFilter == nil) { pickFilter(nil) }
+            freqSegment("Dzienne", on: selectedFilter == .daily) { pickFilter(.daily) }
+            freqSegment("Tygodniowe", on: selectedFilter == .weekly) { pickFilter(.weekly) }
+            freqSegment("Miesięczne", on: selectedFilter == .monthly) { pickFilter(.monthly) }
+        }
+        .padding(4)
+        .background {
+            RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
+                .fill(FocusPalette.surface)
+        }
+        .overlay {
+            RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
+                .strokeBorder(FocusPalette.border, lineWidth: 1)
+        }
+        .padding(.horizontal, 16)
+    }
+
+    private func pickFilter(_ f: TaskFrequency?) {
+        if selectedFilter == f {
+            listCollapsed.toggle()
+        } else {
+            selectedFilter = f
+            listCollapsed = false
+        }
+    }
+
+    private func freqSegment(_ label: String, on: Bool, action: @escaping () -> Void) -> some View {
+        Button {
+            HapticManager.impact(.light)
+            withAnimation(.snappy) { action() }
+        } label: {
+            HStack(spacing: 4) {
+                Text(label)
+                    .font(.footnote.weight(.semibold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+                if on {
+                    Image(systemName: listCollapsed ? "chevron.down" : "chevron.up")
+                        .font(.system(size: 9, weight: .heavy))
                 }
             }
-            .padding(.horizontal, 16)
+            .foregroundStyle(on ? Color.white : FocusPalette.text)
+            .frame(maxWidth: .infinity, minHeight: 36)
+                .background {
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        .fill(on ? FocusPalette.action : Color.clear)
+                }
         }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(on ? .isSelected : [])
+        .accessibilityHint(on ? (listCollapsed ? "Dotknij ponownie, aby rozwinąć listę" : "Dotknij ponownie, aby zwinąć listę") : "")
+    }
+
+    private func questTab(_ label: String, on: Bool, action: @escaping () -> Void) -> some View {
+        Button {
+            withAnimation(.snappy) { action() }
+        } label: {
+            VStack(spacing: 4) {
+                Text(label)
+                    .font(.system(size: 16, weight: .bold, design: .rounded))
+                    .foregroundStyle(Color.white.opacity(on ? 1 : 0.65))
+                Capsule().fill(Dopamine.lemon)
+                    .frame(height: 3)
+                    .opacity(on ? 1 : 0)
+            }
+            .frame(minHeight: 44)
+        }
+        .buttonStyle(.plain)
     }
 
     // MARK: Siatka zadań
     @ViewBuilder
     private var taskGridSection: some View {
+        if !listCollapsed {
+            taskCards
+                .transition(.opacity.combined(with: .move(edge: .top)))
+        }
+    }
+
+    @ViewBuilder
+    private var taskCards: some View {
         let tasks = visibleTasks
         if tasks.isEmpty {
             if nextTask == nil { emptyState }
@@ -508,43 +524,47 @@ struct QuestsView: View {
                 let items = tasks.filter { $0.frequency == group.3 }
                 if !items.isEmpty {
                     let all = baseTasks.filter { $0.frequency == group.3 }
-                    VStack(alignment: .leading, spacing: 10) {
+                    VStack(alignment: .leading, spacing: 0) {
                         HStack {
                             Image(systemName: group.1)
                                 .foregroundStyle(group.2)
                                 .font(.caption.bold())
                             Text(group.0)
-                                .font(.subheadline).bold()
+                                .font(.headline)
                                 .foregroundStyle(group.2)
                             Spacer()
-                            KenneyStatusBadge(text: "\(all.filter { $0.isDone }.count)/\(all.count)", color: group.2)
+                            Text("\(all.filter { $0.isDone }.count)/\(all.count)")
+                                .font(.subheadline.weight(.bold))
+                                .foregroundStyle(group.2)
                         }
                         .padding(.horizontal, 16)
+                        .padding(.vertical, 12)
+                        .accessibilityAddTraits(.isHeader)
 
-                        LazyVStack(spacing: FocusSpace.s) {
-                            ForEach(items) { task in
-                                TaskRowView(
-                                    title: task.title,
-                                    exp: task.exp,
-                                    isDone: task.isDone,
-                                    category: task.category,
-                                    difficulty: task.difficulty,
-                                    variant: .compact,
-                                    onToggle: { vm.toggle(task: task) }
-                                )
-                                .contextMenu {
-                                    if task.isCustom {
-                                        Button(role: .destructive) {
-                                            vm.deleteTask(at: IndexSet(integer: 0), in: [task])
-                                        } label: {
-                                            Label("Usuń zadanie", systemImage: "trash")
-                                        }
+                        ForEach(items) { task in
+                            Divider().padding(.leading, 16)
+                            CardQuestRow(
+                                title: task.title,
+                                exp: task.exp,
+                                isDone: task.isDone,
+                                category: task.category,
+                                difficulty: task.difficulty,
+                                onToggle: { vm.toggle(task: task) }
+                            )
+                            .padding(.horizontal, 8)
+                            .contextMenu {
+                                if task.isCustom {
+                                    Button(role: .destructive) {
+                                        vm.deleteTask(at: IndexSet(integer: 0), in: [task])
+                                    } label: {
+                                        Label("Usuń zadanie", systemImage: "trash")
                                     }
                                 }
                             }
                         }
-                        .padding(.horizontal, 16)
                     }
+                    .questCard(tint: group.2)
+                    .padding(.horizontal, 16)
                 }
             }
         }
@@ -577,12 +597,12 @@ struct QuestsView: View {
     // MARK: Pusty stan
     private var emptyState: some View {
         VStack(spacing: 12) {
-            Image("kenneyCheckmark")
-                .resizable()
-                .scaledToFit()
-                .frame(width: 48, height: 48)
+            Image(systemName: "checkmark.seal.fill")
+                .font(.system(size: 44))
+                .foregroundStyle(FocusPalette.success)
             Text(baseTasks.isEmpty ? "Brak zadań w tej kategorii" : "Wszystko zrobione!")
-                .font(.headline)
+                .font(.system(size: 18, weight: .bold, design: .rounded))
+                .foregroundStyle(FocusPalette.text)
             if openOnly && !baseTasks.isEmpty {
                 KenneyPrimaryButton(title: "Pokaż zrobione", color: .blue, compact: true) {
                     withAnimation(.snappy) { openOnly = false }
@@ -594,8 +614,9 @@ struct QuestsView: View {
             }
         }
         .frame(maxWidth: .infinity)
-        .kenneyCard(accent: .orange)
-        .padding(.horizontal)
+        .padding(.vertical, 28)
+        .questCard(tint: .green)
+        .padding(.horizontal, 16)
     }
 }
 
@@ -772,5 +793,26 @@ private struct QuestTile: View {
         .accessibilityHint(task.isDone
             ? "Podwójne dotknięcie oznacza zadanie jako nieukończone"
             : "Podwójne dotknięcie oznacza zadanie jako ukończone")
+    }
+}
+
+
+// MARK: - Styl kart zakładki Questy
+
+private extension View {
+    func questCard(tint: Color = .gray) -> some View {
+        self.kenneyCard(accent: tint, padding: 0)
+    }
+
+    func tileCard(tint: Color = .gray) -> some View {
+        self
+            .background {
+                RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
+                    .fill(FocusPalette.surface)
+            }
+            .overlay {
+                RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
+                    .strokeBorder(FocusPalette.border, lineWidth: 1)
+            }
     }
 }
