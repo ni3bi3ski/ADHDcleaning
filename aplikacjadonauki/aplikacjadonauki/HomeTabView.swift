@@ -24,6 +24,8 @@ struct HomeTabView: View {
 
                 ScrollView(showsIndicators: false) {
                     VStack(spacing: FocusSpace.l) {
+                        StoryEntryCard(vm: vm)
+
                         avatarScene
                         nowSection
                         quickActions

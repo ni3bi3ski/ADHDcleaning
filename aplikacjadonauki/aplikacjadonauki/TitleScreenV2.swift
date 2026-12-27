@@ -9,22 +9,19 @@ struct TitleScreenV2: View {
 
     @State private var appeared = false
 
-    private let gold = Color(red: 0.86, green: 0.71, blue: 0.26)
-    private let goldLight = Color(red: 0.97, green: 0.88, blue: 0.58)
 
     private var isMaster: Bool { level >= 10 }
 
     var body: some View {
         ZStack {
             LinearGradient(
-                colors: [Color(red: 0.05, green: 0.05, blue: 0.07),
-                         Color(red: 0.11, green: 0.10, blue: 0.14)],
+                colors: FocusPalette.titleBackdrop,
                 startPoint: .top, endPoint: .bottom
             )
             .ignoresSafeArea()
 
             RadialGradient(
-                colors: [gold.opacity(0.20), .clear],
+                colors: [FocusPalette.goldTitle.opacity(0.20), .clear],
                 center: .top, startRadius: 20, endRadius: 420
             )
             .ignoresSafeArea()
@@ -106,10 +103,10 @@ struct TitleScreenV2: View {
                 Image(systemName: isMaster ? "trophy.fill" : "sparkles")
                     .font(.system(size: 54, weight: .bold))
                     .foregroundStyle(
-                        LinearGradient(colors: [goldLight, gold],
+                        LinearGradient(colors: [FocusPalette.goldTitleLight, FocusPalette.goldTitle],
                                        startPoint: .top, endPoint: .bottom)
                     )
-                    .shadow(color: gold.opacity(0.45), radius: 10)
+                    .shadow(color: FocusPalette.goldTitle.opacity(0.45), radius: 10)
 
                 VStack(spacing: 4) {
                     Text("Witaj, \(name)")
@@ -121,7 +118,7 @@ struct TitleScreenV2: View {
                     Text(isMaster ? "Mistrz Czystości" : "Focus Master")
                         .font(.system(size: 30, weight: .black, design: .rounded))
                         .foregroundStyle(
-                            LinearGradient(colors: [goldLight, gold],
+                            LinearGradient(colors: [FocusPalette.goldTitleLight, FocusPalette.goldTitle],
                                            startPoint: .top, endPoint: .bottom)
                         )
                         .multilineTextAlignment(.center)
@@ -146,7 +143,7 @@ struct TitleScreenV2: View {
     private func chip(icon: String, text: String) -> some View {
         HStack(spacing: 6) {
             Image(systemName: icon)
-                .foregroundStyle(gold)
+                .foregroundStyle(FocusPalette.goldTitle)
             Text(text)
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(Color.white.opacity(0.9))

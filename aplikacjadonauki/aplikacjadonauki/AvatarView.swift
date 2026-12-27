@@ -523,6 +523,10 @@ private func pixelColor(_ name: String) -> Color {
     case "blond":  return pc(0.95, 0.80, 0.40)
     case "ginger": return pc(0.82, 0.38, 0.14)
     case "silver": return pc(0.78, 0.80, 0.86)
+    case "neonPink": return pc(0.96, 0.45, 0.70)
+    case "violet":   return pc(0.60, 0.38, 0.85)
+    case "aqua":     return pc(0.20, 0.72, 0.72)
+    case "crimson":  return pc(0.78, 0.14, 0.20)
     case "tan":    return pc(0.93, 0.74, 0.52)
     default:       return Color.appColor(named: name)
     }
@@ -860,6 +864,10 @@ struct PixelAvatarSprite: View {
         if name.contains("Kucyk")     { return PixelSprites.hairPony }
         if name.contains("Irokez")    { return PixelSprites.hairMohawk }
         if name.contains("Kok")       { return PixelSprites.hairBun }
+        if name.contains("Afro")      { return PixelSprites.hairAfro }
+        if name.contains("Bob")       { return PixelSprites.hairBob }
+        if name.contains("Warkocz")   { return PixelSprites.hairBraid }
+        if name.contains("Loki")      { return PixelSprites.hairCurly }
         return PixelSprites.hairShort
     }
 
@@ -1459,3 +1467,80 @@ extension AvatarItem {
 
 // MARK: - ID przedmiotów sklepowych awatara (alias dla zgodności wstecznej)
 typealias AvatarShopItems = AvatarShopIDs
+
+
+// MARK: - Dodatkowe fryzury
+extension PixelSprites {
+    static let hairAfro: [String] = [
+        ".....hhhhhh.....",
+        "...hhhHHHHhhh...",
+        "..hhhhhhhhhhhh..",
+        "..hhhhhhhhhhhh..",
+        "..hhhh....hhhh..",
+        "..hh........hh..",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+    ]
+    static let hairBob: [String] = [
+        "................",
+        ".....HHHHHH.....",
+        "....hhhhhhhh....",
+        "...hhhhhhhhhh...",
+        "...hhh....hhh...",
+        "...hh......hh...",
+        "...hh......hh...",
+        "...hh......hh...",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+    ]
+    static let hairBraid: [String] = [
+        "................",
+        ".....HHHHHH.....",
+        "....hhhhhhhh....",
+        "...hhhhhhhhh....",
+        "..hhhh....hh....",
+        ".hh.............",
+        ".hh.............",
+        "..h.............",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+    ]
+    static let hairCurly: [String] = [
+        "....h.hh.hh.h...",
+        "...hhHhhHhhh....",
+        "...hhhhhhhhhh...",
+        "...hhhhhhhhhh...",
+        "...hhh....hhh...",
+        "...h........h...",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+    ]
+}

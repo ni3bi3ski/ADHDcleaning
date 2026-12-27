@@ -256,6 +256,7 @@ final class AppViewModel: ObservableObject {
             tasks[idx].awardedGold = gold - goldBefore
             recordDailyStat(exp: finalExp)
             updateProfile(for: tasks[idx])
+            RPGProgress.shared.registerCompletion(category: tasks[idx].category)
             updateChallenge(for: tasks[idx])
             updateComboState()
 
@@ -280,6 +281,7 @@ final class AppViewModel: ObservableObject {
             tasks[idx].awardedExp  = nil
             tasks[idx].awardedGold = nil
             profile.decrement(category: tasks[idx].category)
+            RPGProgress.shared.unregisterCompletion(category: tasks[idx].category)
             profile.totalGoldEarned = max(0, profile.totalGoldEarned - tasks[idx].gold)
             for stat in tasks[idx].category.statType {
                 profile.stats[stat, default: 1] = max(1, profile.stats[stat, default: 1] - 1)
@@ -345,6 +347,12 @@ final class AppViewModel: ObservableObject {
         if gear.xp > 0 { exp = Int(Double(exp) * (1 + gear.xp)) }
         if gear.gold > 0 { gold = Int(Double(gold) * (1 + gear.gold)) }
 
+        let rpgXP = RPGProgress.shared.xpMultiplier(for: task.category, streak: streak)
+        let rpgGold = RPGProgress.shared.goldMultiplier(for: task.category)
+        exp = Int(Double(exp) * rpgXP)
+        gold = Int(Double(gold) * rpgGold)
+        if rpgXP > 1.0 || rpgGold > 1.0 { RPGProgress.shared.pendingFury = false }
+
         return (exp, gold)
     }
 
@@ -357,7 +365,8 @@ final class AppViewModel: ObservableObject {
         default:       base = 5
         }
         let reduced = max(1, base - profile.stats[.willpower, default: 1] / 5)
-        return hasIronWill ? max(1, reduced / 2) : reduced
+        let withWill = hasIronWill ? max(1, reduced / 2) : reduced
+        return max(1, Int((Double(withWill) * RPGProgress.shared.hpPenaltyMultiplier).rounded()))
     }
 
     // MARK: - Combo State
@@ -670,6 +679,16 @@ final class AppViewModel: ObservableObject {
         profile.equippedAvatar[.hair] = AvatarItem(name: hair, layer: .hair, symbol: "comb.fill", colorName: hairColor)
         profile.stats[playerClass.bonusStat, default: 1] += 1
         profile.stats[race.bonusStat, default: 1] += 1
+        saveProfile()
+        saveToCloud()
+    }
+
+    /// Zmiana wyglądu po utworzeniu postaci. Imię, rasa i klasa pozostają zablokowane.
+    func updateAppearance(skin: String, hair: String, hairColor: String) {
+        profile.equippedAvatar[.body] = AvatarItem(name: "Ciało", layer: .body,
+                                                   symbol: "person.fill", colorName: skin)
+        profile.equippedAvatar[.hair] = AvatarItem(name: hair, layer: .hair,
+                                                   symbol: "comb.fill", colorName: hairColor)
         saveProfile()
         saveToCloud()
     }

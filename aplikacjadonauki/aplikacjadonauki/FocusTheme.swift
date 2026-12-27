@@ -71,4 +71,11 @@ struct FocusMotion {
 
 extension FocusPalette {
     static let textSecondaryFantasyLift = Color(red: 0.86, green: 0.82, blue: 0.74)
+
+    static let goldTitle = Color(red: 0.86, green: 0.71, blue: 0.26)
+    static let goldTitleLight = Color(red: 0.97, green: 0.88, blue: 0.58)
+    static let titleBackdrop: [Color] = [
+        Color(red: 0.05, green: 0.05, blue: 0.07),
+        Color(red: 0.11, green: 0.10, blue: 0.14)
+    ]
 }

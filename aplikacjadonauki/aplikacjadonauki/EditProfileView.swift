@@ -6,6 +6,7 @@ struct EditProfileView: View {
 
     @State private var name  = ""
     @State private var emoji = ""
+    @State private var showAppearance = false
 
     private let avatarOptions = ["🧹", "🧙", "🦸", "🐱", "🐶", "🦊", "🐉", "🤖", "👾", "🌟"]
 
@@ -46,6 +47,15 @@ struct EditProfileView: View {
                     }
                     .padding(.vertical, 4)
                 }
+                if vm.profile.characterCreated == true {
+                    Section("Wygląd") {
+                        Button {
+                            showAppearance = true
+                        } label: {
+                            Label("Zmień fryzurę i kolory", systemImage: "paintpalette.fill")
+                        }
+                    }
+                }
                 Section("Tytuł") {
                     Picker("Wybierz tytuł", selection: Binding(
                         get: { vm.profile.selectedTitle ?? vm.profile.earnedTitle },
@@ -57,6 +67,7 @@ struct EditProfileView: View {
                     }
                 }
             }
+            .sheet(isPresented: $showAppearance) { AppearanceEditorView(vm: vm) }
             .navigationTitle("Edytuj profil")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

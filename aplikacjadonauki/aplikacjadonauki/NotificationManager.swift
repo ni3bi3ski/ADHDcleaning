@@ -11,7 +11,6 @@ final class NotificationManager: ObservableObject {
     @Published var pendingCount = 0
 
     private let center = UNUserNotificationCenter.current()
-    private let reminderID = "daily.quest"
 
     func refreshStatus() async {
         let settings = await center.notificationSettings()
@@ -45,11 +44,6 @@ final class NotificationManager: ObservableObject {
         guard settings.authorizationStatus == .notDetermined else { return }
         UserDefaults.standard.set(true, forKey: key)
         _ = await requestPermission()
-    }
-
-    func cancelDailyReminder() {
-        center.removePendingNotificationRequests(withIdentifiers: [reminderID])
-        Task { await refreshPending() }
     }
 
     #if DEBUG

@@ -2,45 +2,52 @@ import SwiftUI
 
 struct NotificationSettingsSection: View {
     @ObservedObject private var manager = NotificationManager.shared
+    @ObservedObject private var store = ReminderStore.shared
 
-    @AppStorage("notify.daily.enabled") private var enabled = false
-    @AppStorage("notify.daily.hour") private var hour = 9
-    @AppStorage("notify.daily.minute") private var minute = 0
-
-    @State private var time = Date()
+    private let dailyID = "daily-tasks-adhd"
 
     var body: some View {
         Section {
-            Toggle("Codzienne przypomnienie o queście", isOn: $enabled)
-                .onChange(of: enabled) { _, newValue in
-                    Task { await apply(enabled: newValue) }
+            Toggle("Codzienne przypomnienie o queście", isOn: Binding(
+                get: { GeneralReminders.enabled(dailyID) },
+                set: { on in
+                    GeneralReminders.setEnabled(dailyID, on)
+                    if on {
+                        Task {
+                            let granted = await manager.requestPermission()
+                            if granted {
+                                store.scheduleDailyGeneral()
+                            } else {
+                                GeneralReminders.setEnabled(dailyID, false)
+                            }
+                        }
+                    } else {
+                        store.scheduleDailyGeneral()
+                    }
                 }
+            ))
 
-            if enabled {
-                DatePicker(
-                    "Godzina",
-                    selection: $time,
-                    displayedComponents: .hourAndMinute
-                )
-                .onChange(of: time) { _, newValue in
-                    let comps = Calendar.current.dateComponents([.hour, .minute], from: newValue)
-                    hour = comps.hour ?? 9
-                    minute = comps.minute ?? 0
-                    manager.scheduleDailyReminder(hour: hour, minute: minute)
-                }
+            if GeneralReminders.enabled(dailyID) {
+                DatePicker("Godzina", selection: Binding(
+                    get: {
+                        Calendar.current.date(
+                            bySettingHour: GeneralReminders.hour(dailyID),
+                            minute: GeneralReminders.minute(dailyID),
+                            second: 0,
+                            of: Date()
+                        ) ?? Date()
+                    },
+                    set: { newValue in
+                        let comps = Calendar.current.dateComponents([.hour, .minute], from: newValue)
+                        GeneralReminders.setMinutes(dailyID, (comps.hour ?? 9) * 60 + (comps.minute ?? 0))
+                        store.scheduleDailyGeneral()
+                    }
+                ), displayedComponents: .hourAndMinute)
             }
         } header: {
             Text("Codzienne przypomnienie")
         } footer: {
-            Text("Jedno krótkie powiadomienie dziennie o Twoim queście. Niezależne od przypomnień o zadaniach powyżej.")
-        }
-        .onAppear {
-            time = Calendar.current.date(
-                bySettingHour: hour,
-                minute: minute,
-                second: 0,
-                of: Date()
-            ) ?? Date()
+            Text("Jedno krótkie powiadomienie dziennie o Twoim queście.")
         }
         .task {
             await manager.refreshStatus()
@@ -57,7 +64,6 @@ struct NotificationSettingsSection: View {
 
             if manager.pendingCount > 0 {
                 LabeledContent("Zaplanowane powiadomienia", value: "\(manager.pendingCount)")
-                    .foregroundStyle(.secondary)
             }
         } header: {
             Text("Test")
@@ -65,18 +71,5 @@ struct NotificationSettingsSection: View {
             Text("Ustaw, wróć do Ustawień i wyjdź z aplikacji na ekran główny. Banner pojawi się po 5 sekundach.")
         }
         #endif
-    }
-
-    private func apply(enabled: Bool) async {
-        guard enabled else {
-            manager.cancelDailyReminder()
-            return
-        }
-        let granted = await manager.requestPermission()
-        if granted {
-            manager.scheduleDailyReminder(hour: hour, minute: minute)
-        } else {
-            self.enabled = false
-        }
     }
 }

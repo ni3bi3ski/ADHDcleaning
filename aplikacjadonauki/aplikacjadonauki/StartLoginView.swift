@@ -17,7 +17,6 @@ struct StartLoginView: View {
 
     private enum Field { case email, password }
 
-    private let gold = Color(red: 0.86, green: 0.71, blue: 0.26)
 
     private var emailValid: Bool {
         let t = email.trimmingCharacters(in: .whitespaces)
@@ -31,13 +30,12 @@ struct StartLoginView: View {
     var body: some View {
         ZStack {
             LinearGradient(
-                colors: [Color(red: 0.05, green: 0.05, blue: 0.07),
-                         Color(red: 0.11, green: 0.10, blue: 0.14)],
+                colors: FocusPalette.titleBackdrop,
                 startPoint: .top, endPoint: .bottom
             )
             .ignoresSafeArea()
 
-            RadialGradient(colors: [gold.opacity(0.18), .clear],
+            RadialGradient(colors: [FocusPalette.goldTitle.opacity(0.18), .clear],
                            center: .top, startRadius: 20, endRadius: 420)
                 .ignoresSafeArea()
 
@@ -65,13 +63,13 @@ struct StartLoginView: View {
         VStack(spacing: 12) {
             Image(systemName: "sparkles")
                 .font(.system(size: 52, weight: .bold))
-                .foregroundStyle(LinearGradient(colors: [gold.opacity(0.95), gold],
+                .foregroundStyle(LinearGradient(colors: [FocusPalette.goldTitle.opacity(0.95), FocusPalette.goldTitle],
                                                 startPoint: .top, endPoint: .bottom))
-                .shadow(color: gold.opacity(0.4), radius: 12)
+                .shadow(color: FocusPalette.goldTitle.opacity(0.4), radius: 12)
 
             Text("Focus Master")
                 .font(.system(size: 34, weight: .black, design: .rounded))
-                .foregroundStyle(LinearGradient(colors: [Color(red: 0.97, green: 0.88, blue: 0.58), gold],
+                .foregroundStyle(LinearGradient(colors: [FocusPalette.goldTitleLight, FocusPalette.goldTitle],
                                                 startPoint: .top, endPoint: .bottom))
 
             Text(signUp
@@ -169,7 +167,7 @@ struct StartLoginView: View {
         HStack(spacing: 12) {
             Image(systemName: icon)
                 .font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(gold.opacity(0.85))
+                .foregroundStyle(FocusPalette.goldTitle.opacity(0.85))
                 .frame(width: 22)
             content()
         }
@@ -198,7 +196,7 @@ struct StartLoginView: View {
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 15)
-            .background(canSubmit ? gold : gold.opacity(0.3))
+            .background(canSubmit ? FocusPalette.goldTitle : FocusPalette.goldTitle.opacity(0.3))
             .foregroundStyle(Color.black.opacity(0.85))
             .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         }
@@ -218,7 +216,7 @@ struct StartLoginView: View {
             }
         }
         .font(.footnote.weight(.semibold))
-        .foregroundStyle(gold.opacity(0.9))
+        .foregroundStyle(FocusPalette.goldTitle.opacity(0.9))
     }
 
     private var skipButton: some View {
