@@ -28,8 +28,7 @@ struct HomeTabView: View {
 
                         avatarScene
                         nowSection
-                        quickActions
-                        rewardsRow
+                        actionStrip
                         upNextSection
                     }
                     .padding(.horizontal, FocusSpace.l)
@@ -105,7 +104,11 @@ struct HomeTabView: View {
                     .padding(FocusSpace.m)
                     .background {
                         RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
-                            .fill(Color.white.opacity(0.94))
+                            .fill(FocusPalette.surface)
+                    }
+                    .overlay {
+                        RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
+                            .strokeBorder(Dopamine.ink.opacity(0.10), lineWidth: 1)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.bottom, 40)
@@ -316,6 +319,57 @@ struct HomeTabView: View {
             }
             .buttonStyle(FocusTintedButtonStyle(tint: Dopamine.rgb(0xFF8FBF)))
             .accessibilityLabel("Więcej: cele, nastrój, punkty")
+        }
+    }
+
+    // MARK: - Pasek akcji (jedno miejsce zamiast dwóch kart)
+
+    private var actionStrip: some View {
+        HStack(spacing: FocusSpace.s) {
+            if let reward = claimables.first {
+                Button {
+                    HapticManager.impact(.light)
+                    game.showRewards = true
+                } label: {
+                    Label("Odbierz", systemImage: "gift.fill")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(FocusTintedButtonStyle(tint: Dopamine.lemon))
+                .accessibilityLabel("Odbierz nagrodę: \(reward)")
+            }
+
+            Button {
+                showPomodoro = true
+            } label: {
+                Label(pomodoro.running ? mmss(pomodoro.remaining) : "Pomodoro",
+                      systemImage: "timer")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(FocusTintedButtonStyle(tint: Dopamine.tangerine))
+            .accessibilityLabel(pomodoro.running ? "Pomodoro trwa" : "Uruchom Pomodoro")
+
+            Menu {
+                Button { showTasks = true } label: {
+                    Label("Dodaj zadanie", systemImage: "plus")
+                }
+                Button { showGoals = true } label: {
+                    Label("Cele \(goalsProgress)", systemImage: "target")
+                }
+                Button { showMood = true } label: {
+                    Label("Nastrój", systemImage: "face.smiling")
+                }
+                if vm.profile.pointsToAllocate > 0 {
+                    Button { showStats = true } label: {
+                        Label("Rozdaj punkty (\(vm.profile.pointsToAllocate))",
+                              systemImage: "plus.circle")
+                    }
+                }
+            } label: {
+                Image(systemName: "ellipsis")
+                    .frame(width: FocusSpace.touch, height: FocusSpace.touch)
+            }
+            .buttonStyle(FocusTintedButtonStyle(tint: Dopamine.rgb(0xFF8FBF)))
+            .accessibilityLabel("Więcej: zadanie, cele, nastrój")
         }
     }
 

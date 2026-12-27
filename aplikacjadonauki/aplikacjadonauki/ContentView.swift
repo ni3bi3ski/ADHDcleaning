@@ -63,17 +63,21 @@ struct ContentView: View {
         .onChange(of: vm.shopItems.count) { _, _ in vm.ensureAvatarExtras() }
         .modifier(HUDPlacement(vm: vm, accent: settings.colorFor(settings.accentColorName), isActive: selectedTab == 0))
         .overlay(alignment: .top) {
-            GainPopOverlay(experience: vm.experience, gold: vm.gold)
-                .padding(.top, 120)
+            if !vm.showLevelUpBanner && !vm.showAchievementBanner {
+                GainPopOverlay(experience: vm.experience, gold: vm.gold)
+                    .padding(.top, 120)
+                    .transition(.opacity)
+            }
         }
         .sensoryFeedback(.selection, trigger: selectedTab)
         .overlay(alignment: .top) {
             VStack(spacing: 8) {
-                if vm.showAchievementBanner, let ach = vm.newlyUnlockedAchievement {
+                if vm.showAchievementBanner, let ach = vm.newlyUnlockedAchievement,
+                   !vm.showLevelUpBanner {
                     AchievementBannerView(achievement: ach)
                         .transition(.move(edge: .top).combined(with: .opacity))
                 }
-                if vm.showChallengeCompletedBanner {
+                if vm.showChallengeCompletedBanner, !vm.showLevelUpBanner {
                     ChallengeCompletedBannerView()
                         .transition(.move(edge: .top).combined(with: .opacity))
                 }
@@ -195,10 +199,10 @@ struct QuestsView: View {
                     nextQuestSection
                     bannersSection
                     badDayBanner
-                    seasonSection
-                    activeBoostsRow
                     filterSection
                     taskGridSection
+                    seasonSection
+                    activeBoostsRow
                     premiumFooter
                 }
                 .padding(.top, 8)
@@ -517,18 +521,26 @@ struct QuestsView: View {
                         }
                         .padding(.horizontal, 16)
 
-                        LazyVGrid(columns: columns, spacing: 10) {
+                        LazyVStack(spacing: FocusSpace.s) {
                             ForEach(items) { task in
-                                QuestTile(task: task) { vm.toggle(task: task) }
-                                    .contextMenu {
-                                        if task.isCustom {
-                                            Button(role: .destructive) {
-                                                vm.deleteTask(at: IndexSet(integer: 0), in: [task])
-                                            } label: {
-                                                Label("Usuń zadanie", systemImage: "trash")
-                                            }
+                                TaskRowView(
+                                    title: task.title,
+                                    exp: task.exp,
+                                    isDone: task.isDone,
+                                    category: task.category,
+                                    difficulty: task.difficulty,
+                                    variant: .compact,
+                                    onToggle: { vm.toggle(task: task) }
+                                )
+                                .contextMenu {
+                                    if task.isCustom {
+                                        Button(role: .destructive) {
+                                            vm.deleteTask(at: IndexSet(integer: 0), in: [task])
+                                        } label: {
+                                            Label("Usuń zadanie", systemImage: "trash")
                                         }
                                     }
+                                }
                             }
                         }
                         .padding(.horizontal, 16)

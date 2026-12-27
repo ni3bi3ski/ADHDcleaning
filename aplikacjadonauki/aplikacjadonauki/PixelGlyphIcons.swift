@@ -145,19 +145,19 @@ enum PixelGlyphMap {
         case "tomato": return .tomato
         case "target": return .target
         case "smile", "happy", "cry": return .smile
-        case "sparkle", "brain", "hand", "eye", "skull", "frown", "neutral": return .sparkle
+        case "sparkle": return .sparkle
         case "\u{1F9D9}", "\u{1F9DD}", "\u{1F9DC}", "\u{271D}\u{FE0F}", "\u{271D}": return .sparkle
         case "\u{1F9D1}", "\u{26CF}\u{FE0F}", "\u{26CF}", "\u{1FA93}": return .smile
         case "🧹", "🧽", "🧴", "🪣", "🧺", "🛁", "🪄", "🧼": return .broom
-        case "🛡️", "🛡": return .shield
-        case "🗡️", "🗡", "⚔️", "⚔", "🔨", "🏹", "🪶": return .sword
+        case "🛡️": return .shield
+        case "🗡️", "⚔️", "🔨", "🏹", "🪶": return .sword
         case "📿", "🧿", "💍", "⏳", "🏅": return .amulet
         case "🪙", "💰", "💵": return .coin
         case "🎁": return .gift
         case "📦": return .chest
         case "🔥": return .flame
-        case "⚡", "⚡️": return .bolt
-        case "❤️", "❤": return .heart
+        case "⚡️": return .bolt
+        case "❤️": return .heart
         case "🎒": return .bag
         case "🍅": return .tomato
         case "🎯": return .target
@@ -167,14 +167,13 @@ enum PixelGlyphMap {
         case "hand": return .hand
         case "✋": return .hand
         case "eye": return .eye
-        case "👁️", "👁": return .eye
+        case "👁️": return .eye
         case "skull": return .skull
         case "💀": return .skull
         case "frown": return .frown
         case "😕": return .frown
         case "neutral": return .neutral
         case "😐": return .neutral
-        case "happy", "cry": return .smile
         case "😄", "😭": return .smile
         default: return nil
         }

@@ -67,7 +67,7 @@ struct TasksTabView: View {
             if vm.chaosModeActive {
                 Label("Chaos", systemImage: "flame.fill")
                     .font(.caption.weight(.bold))
-                    .foregroundColor(.red)
+                    .foregroundStyle(FocusPalette.danger)
                     .padding(.horizontal, 10).padding(.vertical, 5)
                     .background(Capsule().fill(Color.red.opacity(0.12)))
             }
@@ -100,7 +100,7 @@ struct TasksTabView: View {
             } label: {
                 Image(systemName: "ellipsis.circle.fill")
                     .font(.system(size: 34))
-                    .foregroundColor(.secondary)
+                    .foregroundStyle(FocusPalette.textSecondary)
                     .frame(width: 44, height: 44)
             }
             .accessibilityLabel("Więcej")
@@ -109,7 +109,7 @@ struct TasksTabView: View {
             } label: {
                 Image(systemName: "plus.circle.fill")
                     .font(.system(size: 34))
-                    .foregroundColor(.blue)
+                    .foregroundStyle(FocusPalette.action)
             }
             .buttonStyle(PressableStyle())
             .accessibilityLabel("Dodaj zadanie")
@@ -291,106 +291,18 @@ struct TasksTabView: View {
 
     // MARK: - Lista zadań
     private var taskListSection: some View {
-        LazyVStack(spacing: 10) {
+        LazyVStack(spacing: FocusSpace.s) {
             if filteredTasks.isEmpty {
-                VStack(spacing: 14) {
-                    Image("kenneyCheckmark")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 52, height: 52)
-                    Text("Wszystko zrobione!")
-                        .font(.title3).bold()
-                    Text("Brak zadań w tej kategorii")
-                        .font(.subheadline).foregroundStyle(.secondary)
-                    Button {
-                        showAddTask = true
-                    } label: {
-                        Label("Dodaj zadanie", systemImage: "plus.circle.fill")
-                            .font(.subheadline).bold()
-                            .padding(.horizontal, 20).padding(.vertical, 10)
-                            .background(Capsule().fill(Color.blue))
-                            .foregroundColor(.white)
-                    }
-                    .buttonStyle(PressableStyle())
-                }
-                .frame(maxWidth: .infinity)
-                .padding(40)
+                emptyTasksState
             } else {
-                let dailyTasks   = filteredTasks.filter { $0.frequency == .daily }
-                let weeklyTasks  = filteredTasks.filter { $0.frequency == .weekly }
-                let monthlyTasks = filteredTasks.filter { $0.frequency == .monthly }
-
-                if !dailyTasks.isEmpty {
-                    sectionHeader(title: "Dzienne", icon: "sun.max.fill", color: .orange,
-                                  done: dailyTasks.filter { $0.isDone }.count, total: dailyTasks.count)
-                    ForEach(dailyTasks) { task in
-                        TaskRowView(
-                            title: task.title,
-                            exp: task.exp,
-                            isDone: task.isDone,
-                            category: task.category,
-                            difficulty: task.difficulty,
-                            onToggle: { vm.toggle(task: task) }
-                        )
-                        .padding(.horizontal)
-                        .contextMenu {
-                            if task.isCustom {
-                                Button(role: .destructive) {
-                                    vm.deleteTask(at: IndexSet(integer: 0), in: [task])
-                                } label: {
-                                    Label("Usuń zadanie", systemImage: "trash")
-                                }
-                            }
-                        }
-                    }
-                }
-
-                if !weeklyTasks.isEmpty {
-                    sectionHeader(title: "Tygodniowe", icon: "calendar.badge.clock", color: .blue,
-                                  done: weeklyTasks.filter { $0.isDone }.count, total: weeklyTasks.count)
-                    ForEach(weeklyTasks) { task in
-                        TaskRowView(
-                            title: task.title,
-                            exp: task.exp,
-                            isDone: task.isDone,
-                            category: task.category,
-                            difficulty: task.difficulty,
-                            onToggle: { vm.toggle(task: task) }
-                        )
-                        .padding(.horizontal)
-                        .contextMenu {
-                            if task.isCustom {
-                                Button(role: .destructive) {
-                                    vm.deleteTask(at: IndexSet(integer: 0), in: [task])
-                                } label: {
-                                    Label("Usuń zadanie", systemImage: "trash")
-                                }
-                            }
-                        }
-                    }
-                }
-
-                if !monthlyTasks.isEmpty {
-                    sectionHeader(title: "Miesięczne", icon: "calendar", color: .purple,
-                                  done: monthlyTasks.filter { $0.isDone }.count, total: monthlyTasks.count)
-                    ForEach(monthlyTasks) { task in
-                        TaskRowView(
-                            title: task.title,
-                            exp: task.exp,
-                            isDone: task.isDone,
-                            category: task.category,
-                            difficulty: task.difficulty,
-                            onToggle: { vm.toggle(task: task) }
-                        )
-                        .padding(.horizontal)
-                        .contextMenu {
-                            if task.isCustom {
-                                Button(role: .destructive) {
-                                    vm.deleteTask(at: IndexSet(integer: 0), in: [task])
-                                } label: {
-                                    Label("Usuń zadanie", systemImage: "trash")
-                                }
-                            }
+                ForEach([TaskFrequency.daily, .weekly, .monthly], id: \.self) { freq in
+                    let items = filteredTasks.filter { $0.frequency == freq }
+                    if !items.isEmpty {
+                        sectionHeader(frequency: freq,
+                                      done: items.filter { $0.isDone }.count,
+                                      total: items.count)
+                        ForEach(items) { task in
+                            taskRow(task)
                         }
                     }
                 }
@@ -399,19 +311,82 @@ struct TasksTabView: View {
         .padding(.bottom, 24)
     }
 
-    private func sectionHeader(title: String, icon: String, color: Color, done: Int, total: Int) -> some View {
-        HStack {
-            Image(systemName: icon)
-                .foregroundColor(color)
-                .font(.caption.bold())
-            Text(title)
-                .font(.subheadline).bold()
-                .foregroundColor(color)
-            Spacer()
-            KenneyStatusBadge(text: "\(done)/\(total)", color: color)
+    private func taskRow(_ task: CleaningTask) -> some View {
+        TaskRowView(
+            title: task.title,
+            exp: task.exp,
+            isDone: task.isDone,
+            category: task.category,
+            difficulty: task.difficulty,
+            onToggle: { vm.toggle(task: task) }
+        )
+        .padding(.horizontal)
+        .contextMenu {
+            if task.isCustom {
+                Button(role: .destructive) {
+                    vm.deleteTask(at: IndexSet(integer: 0), in: [task])
+                } label: {
+                    Label("Usuń zadanie", systemImage: "trash")
+                }
+            }
         }
-        .padding(.horizontal, 16)
-        .padding(.top, 8)
+    }
+
+    private var emptyTasksState: some View {
+        VStack(spacing: FocusSpace.m) {
+            Image(systemName: selectedFilter == nil ? "checkmark.seal.fill" : "line.3.horizontal.decrease.circle")
+                .font(.largeTitle)
+                .foregroundStyle(selectedFilter == nil ? FocusPalette.success : FocusPalette.textSecondary)
+
+            Text(selectedFilter == nil ? "Wszystko zrobione" : "Brak zadań w tym filtrze")
+                .font(FocusType.section)
+                .foregroundStyle(FocusPalette.text)
+
+            Text(selectedFilter == nil
+                 ? "Odpocznij albo dodaj coś małego na później."
+                 : "Zmień filtr albo dodaj nowe zadanie.")
+                .font(FocusType.meta)
+                .foregroundStyle(FocusPalette.textSecondary)
+                .multilineTextAlignment(.center)
+
+            Button {
+                showAddTask = true
+            } label: {
+                Label("Dodaj zadanie", systemImage: "plus.circle.fill")
+            }
+            .buttonStyle(FocusPrimaryButtonStyle())
+            .padding(.top, FocusSpace.xs)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(FocusSpace.xl)
+    }
+
+    private func sectionHeader(frequency: TaskFrequency, done: Int, total: Int) -> some View {
+        let meta: (title: String, icon: String, color: Color) = {
+            switch frequency {
+            case .daily:   return ("Dzienne", "sun.max.fill", .orange)
+            case .weekly:  return ("Tygodniowe", "calendar.badge.clock", .blue)
+            case .monthly: return ("Miesięczne", "calendar", .purple)
+            }
+        }()
+
+        return HStack(spacing: FocusSpace.s) {
+            Image(systemName: meta.icon)
+                .foregroundStyle(meta.color)
+                .font(.caption.weight(.bold))
+            Text(meta.title)
+                .font(FocusType.bodyStrong)
+                .foregroundStyle(meta.color)
+            Spacer()
+            Text("\(done)/\(total)")
+                .font(FocusType.metaStrong)
+                .foregroundStyle(FocusPalette.textSecondary)
+        }
+        .padding(.horizontal)
+        .padding(.top, FocusSpace.s)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(meta.title): \(done) z \(total) zrobione")
+        .accessibilityAddTraits(.isHeader)
     }
 
     // MARK: - Wheel Reward Banner

@@ -232,27 +232,41 @@ struct EquipmentView: View {
     @ObservedObject var vm: AppViewModel
     @ObservedObject private var store = EquipmentStore.shared
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     @State private var showPaywall = false
+    @State private var filterSlot: EquipSlot? = nil
+    @State private var onlyAffinity = false
 
     private var cls: PlayerClass { vm.profile.playerClass }
+
+    private var backpackItems: [EquipmentItem] {
+        var items = store.owned
+        if let slot = filterSlot { items = items.filter { $0.slot == slot } }
+        if onlyAffinity { items = items.filter { $0.classAffinity == cls } }
+        return items.sorted { lhs, rhs in
+            if lhs.rarity.rawValue != rhs.rarity.rawValue {
+                return lhs.rarity.rawValue > rhs.rarity.rawValue
+            }
+            return lhs.name < rhs.name
+        }
+    }
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 16) {
-                    summaryCard
+                VStack(spacing: FocusSpace.l) {
+                    bonusCard
                     if !PurchaseManager.shared.isFullUnlocked { lockedCard }
-                    VStack(spacing: 10) {
-                        ForEach(EquipSlot.allCases) { slot in slotRow(slot) }
-                    }
-                    slotsCard
+                    equippedSection
+                    capacityCard
                     EquipmentCleanupCard(vm: vm, store: store)
-                    backpack
+                    backpackSection
                 }
-                .padding()
+                .padding(.horizontal, FocusSpace.l)
+                .padding(.vertical, FocusSpace.l)
             }
             .background(KenneyBackground(accent: .orange))
-            .sheet(isPresented: $showPaywall) { PaywallView() }
             .navigationTitle("Ekwipunek")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -260,177 +274,385 @@ struct EquipmentView: View {
                     Button("Zamknij") { dismiss() }
                 }
             }
+            .sheet(isPresented: $showPaywall) { PaywallView() }
         }
     }
 
-    private var slotsCard: some View {
-        let used = vm.profile.inventory.count
-        let limit = vm.inventorySlotsLimit
-        let isFull = !vm.canAddInventoryItem
-        return VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 8) {
-                Image(systemName: isFull ? "exclamationmark.triangle.fill" : "bag.badge.plus")
-                Text(limit == Int.max ? "Sloty: \(used) / bez limitu" : "Sloty: \(used) / \(limit)")
-                    .font(.subheadline.weight(.bold))
-                Spacer()
+    // MARK: - Bonusy
+
+    private var bonusCard: some View {
+        let b = store.bonuses(for: cls)
+        let xp = Int((b.xp * 100).rounded())
+        let gold = Int((b.gold * 100).rounded())
+
+        return VStack(alignment: .leading, spacing: FocusSpace.s) {
+            Text("Bonusy z ekwipunku")
+                .font(FocusType.section)
+                .foregroundStyle(FocusPalette.text)
+
+            HStack(spacing: FocusSpace.l) {
+                bonusPill(icon: "star.fill", value: "+\(xp)%", label: "XP", tint: .purple)
+                bonusPill(icon: "dollarsign.circle.fill", value: "+\(gold)%", label: "Gold", tint: .orange)
             }
-            if isFull {
-                Text("Ekwipunek pełny. Nowe przedmioty nie zmieszczą się.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                KenneyPrimaryButton(title: "Odblokuj pełną wersję", color: .blue) {
-                    showPaywall = true
+
+            Text("Przedmioty dla klasy \(cls.rawValue) dają o 50% więcej.")
+                .font(FocusType.meta)
+                .foregroundStyle(FocusPalette.textSecondary)
+        }
+        .padding(FocusSpace.l)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background {
+            RoundedRectangle(cornerRadius: FocusRadius.card, style: .continuous)
+                .fill(FocusPalette.surface)
+        }
+        .overlay {
+            RoundedRectangle(cornerRadius: FocusRadius.card, style: .continuous)
+                .strokeBorder(FocusPalette.border, lineWidth: 1)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Bonusy: plus \(xp) procent XP i plus \(gold) procent złota")
+    }
+
+    private func bonusPill(icon: String, value: String, label: String, tint: Color) -> some View {
+        HStack(spacing: FocusSpace.s) {
+            Image(systemName: icon)
+                .font(.subheadline.weight(.bold))
+                .foregroundStyle(tint)
+            VStack(alignment: .leading, spacing: 0) {
+                Text(value)
+                    .font(.title3.weight(.heavy))
+                    .foregroundStyle(FocusPalette.text)
+                Text(label)
+                    .font(FocusType.meta)
+                    .foregroundStyle(FocusPalette.textSecondary)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.vertical, FocusSpace.s)
+        .padding(.horizontal, FocusSpace.m)
+        .background {
+            RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
+                .fill(tint.opacity(0.10))
+        }
+    }
+
+    // MARK: - Założone
+
+    private var equippedSection: some View {
+        VStack(alignment: .leading, spacing: FocusSpace.s) {
+            Text("Założone")
+                .font(FocusType.section)
+                .foregroundStyle(FocusPalette.text)
+                .padding(.horizontal, FocusSpace.xs)
+
+            LazyVStack(spacing: FocusSpace.s) {
+                ForEach(EquipSlot.allCases) { slot in
+                    slotRow(slot)
                 }
             }
         }
-        .kenneyCard(accent: .orange, padding: 12)
-    }
-
-    private var summaryCard: some View {
-        let b = store.bonuses(for: cls)
-        return HStack(spacing: 16) {
-            Image(systemName: "bag").font(.largeTitle)
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Bonusy z ekwipunku").font(.headline)
-                Text("+\(Int((b.xp * 100).rounded()))% XP · +\(Int((b.gold * 100).rounded()))% Gold")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                Text("Przedmioty pasujące do klasy \(cls.rawValue) mają o 50% większy bonus.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-            Spacer()
-        }
-        .kenneyCard(accent: .orange, padding: 14)
     }
 
     private func slotRow(_ slot: EquipSlot) -> some View {
         let item = store.equippedItem(slot)
-        return HStack(spacing: 12) {
+
+        return HStack(spacing: FocusSpace.m) {
             Text(item?.icon ?? slot.icon)
                 .font(.title2)
                 .frame(width: 46, height: 46)
                 .background {
-                Image("kenneyButtonSquare")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 46, height: 46)
-                    .opacity(0.90)
-                    .colorMultiply(item?.rarity.color ?? .gray)
-            }
-            VStack(alignment: .leading, spacing: 2) {
-                Text(slot.title).font(.caption).foregroundStyle(.secondary)
-                if let item {
-                    Text(item.name).font(.subheadline.weight(.bold))
-                    HStack(spacing: 6) {
-                        KenneyStatusBadge(text: item.rarity.title.uppercased(), color: item.rarity.color)
-                        Text(item.bonusText(for: cls))
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(.secondary)
-                            .lineLimit(1)
-                    }
-                } else {
-                    Text("Puste").font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
-                }
-            }
-            Spacer()
-            if item != nil {
-                KenneyPrimaryButton(title: "Zdejmij", color: .blue, compact: true) {
-                    store.unequip(slot, vm: vm)
-                }
-            }
-        }
-        .kenneyCard(accent: .orange, padding: 10)
-    }
-
-    private var backpack: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("Plecak (\(store.owned.count)/\(vm.equipmentSlotsLimit == Int.max ? "∞" : "\(vm.equipmentSlotsLimit)"))").font(.headline)
-            if store.owned.isEmpty {
-                VStack(spacing: 10) {
-                    Image("kenneyCross")
+                    Image("kenneyButtonSquare")
                         .resizable()
                         .scaledToFit()
-                        .frame(width: 38, height: 38)
-                    Text("Pusto. Przedmioty wypadają ze skrzyń, bossów, trudnych questów i serii Pomodoro.")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.center)
+                        .opacity(0.9)
+                        .colorMultiply(item?.rarity.color ?? .gray)
                 }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 18)
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text(slot.title.uppercased())
+                    .font(FocusType.meta)
+                    .foregroundStyle(FocusPalette.textSecondary)
+                if let item {
+                    Text(item.name + (item.level > 0 ? " +\(item.level)" : ""))
+                        .font(FocusType.bodyStrong)
+                        .foregroundStyle(FocusPalette.text)
+                        .lineLimit(1)
+                    HStack(spacing: 6) {
+                        Text(item.rarity.title)
+                            .font(FocusType.metaStrong)
+                            .foregroundStyle(item.rarity.color)
+                        Text(item.bonusText(for: cls))
+                            .font(FocusType.meta)
+                            .foregroundStyle(FocusPalette.textSecondary)
+                    }
+                } else {
+                    Text("Puste")
+                        .font(FocusType.body)
+                        .foregroundStyle(FocusPalette.textSecondary)
+                }
             }
-            ForEach(store.owned.sorted { $0.rarity.rawValue > $1.rarity.rawValue }) { item in
-                HStack(spacing: 12) {
-                    Text(item.icon)
-                        .font(.title3)
-                        .frame(width: 40, height: 40)
-                        .background {
-                        Image("kenneyButtonSquare")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 40, height: 40)
-                            .opacity(0.90)
-                            .colorMultiply(item.rarity.color)
-                    }
-                        .overlay(LegendaryGlow(active: item.rarity == .legendary))
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(item.name + (item.level > 0 ? " +\(item.level)" : "")).font(.subheadline.weight(.semibold))
-                        KenneyStatusBadge(text: item.rarity.title.uppercased(), color: item.rarity.color)
-                        Text("\(item.slot.title) · \(item.bonusText(for: cls))" + (item.classAffinity == cls ? " ⭐" : ""))
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                            .lineLimit(2)
-                    }
-                    Spacer()
-                    let isOn = store.equipped[item.slot.rawValue] == item.id
-                    HStack(spacing: 8) {
-                        KenneyPrimaryButton(title: isOn ? "Założone" : "Załóż",
-                                            color: isOn ? .blue : .green,
-                                            compact: true) {
-                            store.equip(item, vm: vm)
-                        }
-                        .disabled(isOn)
-                        Menu {
-                            if let cost = store.upgradeCost(item) {
-                                Button {
-                                    store.upgrade(item, vm: vm)
-                                } label: {
-                                    Label("Ulepsz za \(cost) złota", systemImage: "arrow.up.circle")
-                                }
-                                .disabled(vm.gold < cost)
-                            }
-                            Button(role: .destructive) {
-                                store.sell(item, vm: vm)
-                            } label: {
-                                Label("Sprzedaj za \(item.rarity.sellValue) złota", systemImage: "banknote")
-                            }
-                        } label: {
-                            Image(systemName: "ellipsis.circle")
-                                .font(.title3)
-                                .frame(width: 44, height: 44)
-                        }
-                    }
+
+            Spacer(minLength: FocusSpace.s)
+
+            if item != nil {
+                Button("Zdejmij") {
+                    store.unequip(slot, vm: vm)
+                    HapticManager.impact(.light)
                 }
-                .kenneyCard(accent: .orange, padding: 10)
+                .buttonStyle(FocusSecondaryButtonStyle())
             }
         }
+        .padding(FocusSpace.m)
+        .background {
+            RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
+                .fill(FocusPalette.surface)
+        }
+        .overlay {
+            RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
+                .strokeBorder((item?.rarity.color ?? FocusPalette.border).opacity(0.35), lineWidth: 1)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(item == nil
+                            ? "\(slot.title), puste"
+                            : "\(slot.title): \(item!.name), \(item!.bonusText(for: cls))")
+    }
+
+    // MARK: - Miejsce
+
+    private var capacityCard: some View {
+        let used = store.owned.count
+        let limit = vm.equipmentSlotsLimit
+        let isFull = !vm.canAddEquipmentItem
+
+        return HStack(spacing: FocusSpace.m) {
+            Image(systemName: isFull ? "exclamationmark.triangle.fill" : "bag")
+                .font(.body.weight(.semibold))
+                .foregroundStyle(isFull ? FocusPalette.danger : FocusPalette.textSecondary)
+                .frame(width: 34, height: 34)
+                .background {
+                Circle()
+                    .fill((isFull ? FocusPalette.danger : FocusPalette.textSecondary).opacity(0.12))
+            }
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(limit == Int.max ? "Plecak: \(used), bez limitu" : "Plecak: \(used) z \(limit)")
+                    .font(FocusType.bodyStrong)
+                    .foregroundStyle(FocusPalette.text)
+                Text(isFull ? "Brak miejsca. Nowe znaleziska przepadną."
+                            : "Miejsce na jeszcze \(limit == Int.max ? 0 : limit - used) przedmiotów.")
+                    .font(FocusType.meta)
+                    .foregroundStyle(FocusPalette.textSecondary)
+            }
+
+            Spacer(minLength: 0)
+        }
+        .padding(FocusSpace.m)
+        .background {
+            RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
+                .fill(FocusPalette.surface)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    // MARK: - Plecak
+
+    private var backpackSection: some View {
+        VStack(alignment: .leading, spacing: FocusSpace.s) {
+            HStack {
+                Text("Plecak")
+                    .font(FocusType.section)
+                    .foregroundStyle(FocusPalette.text)
+                Spacer()
+                Text("\(backpackItems.count)")
+                    .font(FocusType.metaStrong)
+                    .foregroundStyle(FocusPalette.textSecondary)
+            }
+            .padding(.horizontal, FocusSpace.xs)
+
+            filterRow
+
+            if store.owned.isEmpty {
+                emptyBackpack
+            } else if backpackItems.isEmpty {
+                Text("Nic nie pasuje do filtra.")
+                    .font(FocusType.meta)
+                    .foregroundStyle(FocusPalette.textSecondary)
+                    .frame(maxWidth: .infinity)
+                    .padding(FocusSpace.l)
+            } else {
+                LazyVStack(spacing: FocusSpace.s) {
+                    ForEach(backpackItems) { item in
+                        backpackRow(item)
+                    }
+                }
+            }
+        }
+    }
+
+    private var filterRow: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: FocusSpace.s) {
+                FilterChip(label: "Wszystko", icon: "square.grid.2x2.fill", color: .gray,
+                           isSelected: filterSlot == nil) {
+                    withAnimation(.snappy) { filterSlot = nil }
+                }
+                ForEach(EquipSlot.allCases) { slot in
+                    FilterChip(label: slot.title, icon: "circle.fill", color: slot == .weapon ? .red
+                               : (slot == .armor ? .blue : .purple),
+                               isSelected: filterSlot == slot) {
+                        withAnimation(.snappy) { filterSlot = slot }
+                    }
+                }
+                FilterChip(label: "Dla mojej klasy", icon: "star.fill", color: .yellow,
+                           isSelected: onlyAffinity) {
+                    withAnimation(.snappy) { onlyAffinity.toggle() }
+                }
+            }
+            .padding(.vertical, 2)
+        }
+    }
+
+    private var emptyBackpack: some View {
+        VStack(spacing: FocusSpace.s) {
+            Image(systemName: "shippingbox")
+                .font(.largeTitle)
+                .foregroundStyle(FocusPalette.textSecondary)
+            Text("Plecak jest pusty")
+                .font(FocusType.section)
+                .foregroundStyle(FocusPalette.text)
+            Text("Przedmioty wypadają ze skrzyń, bossów, trudnych questów i serii Pomodoro.")
+                .font(FocusType.meta)
+                .foregroundStyle(FocusPalette.textSecondary)
+                .multilineTextAlignment(.center)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(FocusSpace.l)
+        .background {
+            RoundedRectangle(cornerRadius: FocusRadius.card, style: .continuous)
+                .fill(FocusPalette.surface)
+        }
+    }
+
+    private func backpackRow(_ item: EquipmentItem) -> some View {
+        let isOn = store.equipped[item.slot.rawValue] == item.id
+        let upgradeCost = store.upgradeCost(item)
+        let canUpgrade = upgradeCost.map { vm.gold >= $0 } ?? false
+
+        return HStack(spacing: FocusSpace.m) {
+            Text(item.icon)
+                .font(.title3)
+                .frame(width: 44, height: 44)
+                .background {
+                    Image("kenneyButtonSquare")
+                        .resizable()
+                        .scaledToFit()
+                        .opacity(0.9)
+                        .colorMultiply(item.rarity.color)
+                }
+                .overlay {
+                    if item.rarity == .legendary && !reduceMotion {
+                        LegendaryGlow(active: true)
+                    }
+                }
+
+            VStack(alignment: .leading, spacing: 3) {
+                HStack(spacing: 5) {
+                    Text(item.name + (item.level > 0 ? " +\(item.level)" : ""))
+                        .font(FocusType.bodyStrong)
+                        .foregroundStyle(FocusPalette.text)
+                        .lineLimit(1)
+                    if item.classAffinity == cls {
+                        Image(systemName: "star.fill")
+                            .font(.system(size: 9))
+                            .foregroundStyle(.yellow)
+                            .accessibilityLabel("Dla Twojej klasy")
+                    }
+                }
+                HStack(spacing: 6) {
+                    Text(item.rarity.title)
+                        .font(FocusType.metaStrong)
+                        .foregroundStyle(item.rarity.color)
+                    Text(item.bonusText(for: cls))
+                        .font(FocusType.meta)
+                        .foregroundStyle(FocusPalette.textSecondary)
+                }
+            }
+
+            Spacer(minLength: FocusSpace.s)
+
+            if isOn {
+                Text("Założone")
+                    .font(FocusType.metaStrong)
+                    .foregroundStyle(FocusPalette.success)
+                    .padding(.horizontal, FocusSpace.s)
+                    .padding(.vertical, 6)
+                    .background(Capsule().fill(FocusPalette.success.opacity(0.14)))
+            } else {
+                Button("Załóż") {
+                    store.equip(item, vm: vm)
+                    HapticManager.impact(.medium)
+                    SoundManager.shared.playTick()
+                }
+                .buttonStyle(FocusTintedButtonStyle(tint: Dopamine.mint))
+            }
+
+            Menu {
+                if let cost = upgradeCost {
+                    Button {
+                        store.upgrade(item, vm: vm)
+                    } label: {
+                        Label("Ulepsz za \(cost) złota", systemImage: "arrow.up.circle")
+                    }
+                    .disabled(!canUpgrade)
+                } else if PurchaseManager.shared.isFullUnlocked && item.level >= EquipmentStore.maxUpgrade {
+                    Text("Maksymalny poziom")
+                }
+                Button(role: .destructive) {
+                    store.sell(item, vm: vm)
+                } label: {
+                    Label("Sprzedaj za \(item.rarity.sellValue) złota", systemImage: "banknote")
+                }
+            } label: {
+                Image(systemName: "ellipsis")
+                    .font(.body.weight(.bold))
+                    .foregroundStyle(FocusPalette.textSecondary)
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+            }
+            .accessibilityLabel("Więcej opcji dla \(item.name)")
+        }
+        .padding(FocusSpace.m)
+        .frame(minHeight: 64)
+        .background {
+            RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
+                .fill(FocusPalette.surface)
+        }
+        .overlay {
+            RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
+                .strokeBorder(item.rarity.color.opacity(0.28), lineWidth: 1)
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("\(item.name), \(item.rarity.title), \(item.bonusText(for: cls))")
     }
 
     private var lockedCard: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: FocusSpace.s) {
             Label("Większy plecak i ulepszanie", systemImage: "lock.fill")
-                .font(.headline)
-            Text("Darmowo mieszczą się \(AppViewModel.freeEquipmentSlots) przedmioty. W pełnej wersji plecak jest bez limitu, a przedmioty ulepszysz do +5.")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-            KenneyPrimaryButton(title: "Odblokuj pełną wersję", color: .blue) {
-                showPaywall = true
-            }
+                .font(FocusType.bodyStrong)
+                .foregroundStyle(FocusPalette.text)
+            Text("Darmowo mieszczą się \(AppViewModel.freeEquipmentSlots) przedmioty. W pełnej wersji plecak jest bez limitu, a przedmioty ulepszysz do +\(EquipmentStore.maxUpgrade).")
+                .font(FocusType.meta)
+                .foregroundStyle(FocusPalette.textSecondary)
+            Button("Odblokuj pełną wersję") { showPaywall = true }
+                .buttonStyle(FocusPrimaryButtonStyle())
         }
-        .kenneyCard(accent: .orange, padding: 14)
+        .padding(FocusSpace.l)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background {
+            RoundedRectangle(cornerRadius: FocusRadius.card, style: .continuous)
+                .fill(FocusPalette.surface)
+        }
     }
-
 }
 
 // MARK: - Porządki w ekwipunku (złomowanie i łączenie duplikatów)
@@ -600,8 +822,10 @@ struct LegendaryGlow: View {
     let active: Bool
     @State private var pulse = false
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     var body: some View {
-        if active {
+        if active && !reduceMotion {
             Circle()
                 .strokeBorder(Color.orange, lineWidth: 2)
                 .opacity(pulse ? 0.25 : 0.9)

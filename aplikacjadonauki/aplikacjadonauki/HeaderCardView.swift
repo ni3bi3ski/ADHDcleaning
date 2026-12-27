@@ -15,20 +15,7 @@ struct HeaderCardView: View {
     @State private var glowPulse: Bool = false
 
     private var cardColors: [Color] {
-        isMasterLevel
-            ? [Color(red: 0.55, green: 0.35, blue: 0.0), Color(red: 0.8, green: 0.55, blue: 0.0)]
-            : levelGradient
-    }
-
-    private var levelGradient: [Color] {
-        switch level {
-        case 1...2: return [Color(red: 0.18, green: 0.48, blue: 0.90), Color(red: 0.10, green: 0.72, blue: 0.85)]
-        case 3...4: return [Color(red: 0.30, green: 0.70, blue: 0.40), Color(red: 0.10, green: 0.85, blue: 0.65)]
-        case 5...6: return [Color(red: 0.60, green: 0.20, blue: 0.90), Color(red: 0.30, green: 0.50, blue: 1.00)]
-        case 7...8: return [Color(red: 0.90, green: 0.35, blue: 0.20), Color(red: 1.00, green: 0.65, blue: 0.10)]
-        case 9:     return [Color(red: 0.85, green: 0.10, blue: 0.50), Color(red: 0.95, green: 0.40, blue: 0.10)]
-        default:    return [.yellow, .orange]
-        }
+        FocusPalette.levelGradient(level)
     }
 
     private var streakWord: String {
@@ -82,18 +69,18 @@ struct HeaderCardView: View {
                                 } else {
                                     Text("\(level)")
                                         .font(.system(size: 22, weight: .black, design: .rounded))
-                                        .foregroundColor(.white)
+                                        .foregroundStyle(.white)
                                 }
                             }
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(isMasterLevel ? "Mistrz Czystości" : "Poziom \(level)")
                                     .font(.title3).bold()
-                                    .foregroundColor(.white)
+                                    .foregroundStyle(.white)
                                 Text(isMasterLevel
                                      ? "Poziom MAX — Legenda!"
                                      : "Jeszcze \(xpRemaining) XP do awansu")
                                     .font(.caption)
-                                    .foregroundColor(.white.opacity(0.75))
+                                    .foregroundStyle(.white.opacity(0.75))
                             }
                         }
                     }
@@ -105,10 +92,10 @@ struct HeaderCardView: View {
                         HStack(spacing: 4) {
                             Image(systemName: "bolt.fill")
                                 .font(.caption).bold()
-                                .foregroundColor(.white.opacity(0.85))
+                                .foregroundStyle(.white.opacity(0.85))
                             Text("\(experience) XP")
                                 .font(.subheadline).bold()
-                                .foregroundColor(.white)
+                                .foregroundStyle(.white)
                         }
                         .padding(.horizontal, 12).padding(.vertical, 6)
                         .background(.ultraThinMaterial)
@@ -121,7 +108,7 @@ struct HeaderCardView: View {
                                     Text("Statystyki")
                                 }
                                 .font(.caption).bold()
-                                .foregroundColor(.white)
+                                .foregroundStyle(.white)
                                 .padding(.horizontal, 12).padding(.vertical, 6)
                                 .background(.ultraThinMaterial)
                                 .clipShape(Capsule())
@@ -138,26 +125,26 @@ struct HeaderCardView: View {
                     VStack(alignment: .leading, spacing: 1) {
                         Text("Seria \(streak) \(streakWord) z rzędu")
                             .font(.subheadline).bold()
-                            .foregroundColor(.white)
+                            .foregroundStyle(.white)
                         if streak >= 7 {
                             Text("Absolutny ogień! Tak trzymaj ")
                                 .font(.caption2)
-                                .foregroundColor(.white.opacity(0.75))
+                                .foregroundStyle(.white.opacity(0.75))
                         } else if streak >= 3 {
                             Text("Budujesz momentum!")
                                 .font(.caption2)
-                                .foregroundColor(.white.opacity(0.75))
+                                .foregroundStyle(.white.opacity(0.75))
                         } else if streak == 0 {
                             Text("Zacznij dzisiaj — pierwszy krok!")
                                 .font(.caption2)
-                                .foregroundColor(.white.opacity(0.75))
+                                .foregroundStyle(.white.opacity(0.75))
                         }
                     }
                     Spacer()
                     if streak >= 7 {
                         Text("W ogniu!")
                             .font(.caption).bold()
-                            .foregroundColor(.orange)
+                            .foregroundStyle(.orange)
                             .padding(.horizontal, 10).padding(.vertical, 4)
                             .background(.ultraThinMaterial)
                             .clipShape(Capsule())
@@ -198,11 +185,11 @@ struct HeaderCardView: View {
                     HStack {
                         Text(isMasterLevel ? "Poziom MAX " : "Postęp do poziomu \(level + 1)")
                             .font(.caption2)
-                            .foregroundColor(.white.opacity(0.70))
+                            .foregroundStyle(.white.opacity(0.70))
                         Spacer()
                         Text(isMasterLevel ? "100%" : "\(Int(levelProgress * 100))%")
                             .font(.caption2).bold()
-                            .foregroundColor(.white)
+                            .foregroundStyle(.white)
                     }
                 }
             }

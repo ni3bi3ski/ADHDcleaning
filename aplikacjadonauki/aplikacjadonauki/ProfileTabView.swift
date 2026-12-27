@@ -53,10 +53,21 @@ struct ProfileTabView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 18) {
+                VStack(spacing: FocusSpace.l) {
+                    TabTitleHeader(title: "Profil") {
+                        Button { showSettings = true } label: {
+                            Image(systemName: "gearshape.fill")
+                                .font(.title3)
+                                .foregroundStyle(FocusPalette.textSecondary)
+                                .frame(width: FocusSpace.touch, height: FocusSpace.touch)
+                        }
+                        .accessibilityLabel("Ustawienia")
+                    }
+
                     heroCard
+                    statsRow
+                    collectionSection
                     characterSection
-                    achievementsPreview
                     accountSection
                 }
                 .padding(.top, hudTopInset)
@@ -77,7 +88,8 @@ struct ProfileTabView: View {
         }
     }
 
-    // MARK: - Hero
+    // MARK: - Pierścień i XP
+
     private var ringStyle: AnyShapeStyle {
         if vm.isMasterLevel {
             return AnyShapeStyle(AngularGradient(
@@ -92,7 +104,7 @@ struct ProfileTabView: View {
     }
 
     private var heroCard: some View {
-        VStack(spacing: 14) {
+        VStack(spacing: FocusSpace.m) {
             ZStack(alignment: .bottom) {
                 ZStack {
                     PulseRing(color: accent)
@@ -102,170 +114,304 @@ struct ProfileTabView: View {
                         .frame(width: 120, height: 120)
                     HeroAvatarView(vm: vm, size: 96)
                 }
-                Text(vm.isMasterLevel ? "MAX" : "LVL \(vm.level)")
-                    .font(.caption.weight(.heavy))
+                Text(vm.isMasterLevel ? "MAX" : "POZIOM \(vm.level)")
+                    .font(FocusType.metaStrong)
                     .foregroundStyle(Color.white)
-                    .padding(.horizontal, 12)
+                    .padding(.horizontal, FocusSpace.m)
                     .padding(.vertical, 4)
                     .background(Capsule().fill(accent.gradient))
-                    .shadow(color: accent.opacity(0.4), radius: 6, x: 0, y: 3)
                     .offset(y: 12)
             }
-            .padding(.bottom, 10)
+            .padding(.bottom, FocusSpace.s)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(vm.profile.name), poziom \(vm.level)")
 
             Text(vm.profile.name)
                 .font(.title.weight(.bold))
+                .foregroundStyle(FocusPalette.text)
 
-            HStack(spacing: 8) {
+            HStack(spacing: FocusSpace.s) {
                 Button { showTitlePicker = true } label: {
                     HStack(spacing: 5) {
                         Text(vm.profile.displayTitle)
-                            .font(.footnote.weight(.semibold))
-                        Image(systemName: "chevron.down").font(.caption2.weight(.bold))
+                            .font(FocusType.metaStrong)
+                        Image(systemName: "chevron.down")
+                            .font(.system(size: 9, weight: .bold))
                     }
-                    .foregroundColor(accent)
-                    .padding(.horizontal, 12)
+                    .foregroundStyle(accent)
+                    .padding(.horizontal, FocusSpace.m)
                     .padding(.vertical, 6)
                     .background(Capsule().fill(accent.opacity(0.13)))
                 }
                 .buttonStyle(PressableStyle())
+                .accessibilityHint("Zmienia tytuł bohatera")
 
                 Button { showCharacterSheet = true } label: {
-                    Text((vm.profile.race.map { $0.icon + " " + $0.rawValue + " · " } ?? "") + vm.profile.playerClass.icon + " " + vm.profile.playerClass.rawValue)
-                        .font(.footnote.weight(.semibold))
+                    Text(classLine)
+                        .font(FocusType.metaStrong)
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
-                        .foregroundColor(.primary)
-                        .padding(.horizontal, 12)
+                        .foregroundStyle(FocusPalette.text)
+                        .padding(.horizontal, FocusSpace.m)
                         .padding(.vertical, 6)
-                        .background(Capsule().fill(Color(.systemFill)))
+                        .background(Capsule().fill(FocusPalette.progressTrack))
                 }
                 .buttonStyle(PressableStyle())
+                .accessibilityHint("Otwiera kartę bohatera")
             }
 
             if !vm.profile.bio.isEmpty {
                 Text(vm.profile.bio)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .font(FocusType.meta)
+                    .foregroundStyle(FocusPalette.textSecondary)
                     .multilineTextAlignment(.center)
             }
 
+            VStack(spacing: 4) {
+                KenneyProgressBar(progress: vm.isMasterLevel ? 1 : vm.levelProgress,
+                                  tint: accent, height: 8)
+                HStack {
+                    Text(vm.isMasterLevel ? "Maksymalny poziom" : "\(Int(vm.levelProgress * 100))% do poziomu \(vm.level + 1)")
+                        .font(FocusType.meta)
+                        .foregroundStyle(FocusPalette.textSecondary)
+                    Spacer()
+                    if !vm.isMasterLevel {
+                        Text("jeszcze \(xpRemaining) XP")
+                            .font(FocusType.metaStrong)
+                            .foregroundStyle(FocusPalette.textSecondary)
+                    }
+                }
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(vm.isMasterLevel
+                                ? "Maksymalny poziom"
+                                : "Do następnego poziomu brakuje \(xpRemaining) punktów doświadczenia")
         }
         .frame(maxWidth: .infinity)
-        .kenneyCard(accent: Dopamine.tangerine, padding: 16)
-        .padding(.horizontal)
-    }
-
-    // MARK: - Postać
-    private var characterSection: some View {
-        VStack(spacing: 0) {
-            characterRow(icon: "tshirt.fill", color: .teal, title: "Szatnia awatara",
-                         subtitle: "\(vm.profile.equippedAvatar.keys.filter { $0 != .body }.count) elementów ubrania") {
-                showDressingRoom = true
-            }
-            Divider().padding(.leading, 62)
-            characterRow(icon: "crown.fill", color: .purple, title: "Tytuł",
-                         subtitle: vm.profile.displayTitle) {
-                showTitlePicker = true
-            }
-            Divider().padding(.leading, 62)
-            characterRow(icon: "shield.lefthalf.filled", color: .orange, title: "Klasa",
-                         subtitle: (vm.profile.race.map { $0.rawValue + " · " } ?? "") + vm.profile.playerClass.icon + " " + vm.profile.playerClass.rawValue) {
-                showCharacterSheet = true
-            }
-            Divider().padding(.leading, 62)
-            characterRow(icon: "backpack.fill", color: .brown, title: "Ekwipunek",
-                         subtitle: "\(equipment.owned.count) przedmiotów") {
-                showEquipment = true
-            }
-            Divider().padding(.leading, 62)
-            characterRow(icon: "pawprint.fill", color: .pink, title: "Pety",
-                         subtitle: petsSubtitle) {
-                showPets = true
-            }
-            Divider().padding(.leading, 62)
-            characterRow(icon: "house.fill", color: .green, title: "Pokoje",
-                         subtitle: roomsSubtitle) {
-                showRooms = true
-            }
+        .padding(FocusSpace.l)
+        .background {
+            RoundedRectangle(cornerRadius: FocusRadius.card, style: .continuous)
+                .fill(FocusPalette.surface)
         }
-        .padding(.vertical, 4)
-        .background { ProfileSectionBackground() }
-        .padding(.horizontal)
-    }
-
-    private func characterRow(icon: String, color: Color, title: String, subtitle: String,
-                              action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            HStack(spacing: 14) {
-                Image(systemName: icon)
-                    .font(.body)
-                    .foregroundColor(.white)
-                    .frame(width: 34, height: 34)
-                    .background {
-                    Image("kenneyButtonSquare")
-                        .resizable()
-                        .scaledToFit()
-                        .opacity(0.85)
-                        .colorMultiply(color)
-                }
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(title).font(.subheadline.weight(.semibold)).foregroundColor(.primary)
-                    Text(subtitle).font(.caption).foregroundStyle(.secondary)
-                }
-                Spacer()
-                Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
-            }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 10)
-            .contentShape(Rectangle())
+        .overlay {
+            RoundedRectangle(cornerRadius: FocusRadius.card, style: .continuous)
+                .strokeBorder(FocusPalette.border, lineWidth: 1)
         }
-        .buttonStyle(PressableStyle())
+        .padding(.horizontal, FocusSpace.l)
     }
 
-    // MARK: - Osiągnięcia
+    private var classLine: String {
+        (vm.profile.race.map { $0.icon + " " + $0.rawValue + " · " } ?? "")
+            + vm.profile.playerClass.icon + " " + vm.profile.playerClass.rawValue
+    }
+
+    // MARK: - Statystyki
+
+    private var statsRow: some View {
+        HStack(spacing: FocusSpace.s) {
+            statTile(value: "\(vm.unlockedAchievements.count)", label: "osiągnięcia",
+                     icon: "trophy.fill", tint: .yellow)
+            statTile(value: "\(equipment.owned.count)", label: "przedmioty",
+                     icon: "backpack.fill", tint: .brown)
+            statTile(value: "\(vm.profile.pets.count)", label: "pety",
+                     icon: "pawprint.fill", tint: .pink)
+        }
+        .padding(.horizontal, FocusSpace.l)
+    }
+
+    private func statTile(value: String, label: String, icon: String, tint: Color) -> some View {
+        VStack(spacing: 3) {
+            Image(systemName: icon)
+                .font(.footnote.weight(.bold))
+                .foregroundStyle(tint)
+            Text(value)
+                .font(FocusType.section)
+                .foregroundStyle(FocusPalette.text)
+            Text(label)
+                .font(FocusType.meta)
+                .foregroundStyle(FocusPalette.textSecondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, FocusSpace.m)
+        .background {
+            RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
+                .fill(FocusPalette.surface)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(value) \(label)")
+    }
+
+    // MARK: - Kolekcja
+
     private var achievementsPreview: some View {
         let recent = Array(vm.unlockedAchievements
             .sorted { ($0.unlockedDate ?? .distantPast) > ($1.unlockedDate ?? .distantPast) }
             .prefix(5))
         return Button { showAchievements = true } label: {
-            VStack(spacing: 12) {
+            VStack(spacing: FocusSpace.s) {
                 HStack {
                     Label("Osiągnięcia", systemImage: "trophy.fill")
-                        .font(.headline)
-                        .foregroundColor(.primary)
+                        .font(FocusType.bodyStrong)
+                        .foregroundStyle(FocusPalette.text)
                     Spacer()
-                    KenneyStatusBadge(text: "\(vm.unlockedAchievements.count)/\(vm.achievements.count)", color: .yellow)
-                    Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
+                    Text("\(vm.unlockedAchievements.count)/\(vm.achievements.count)")
+                        .font(FocusType.metaStrong)
+                        .foregroundStyle(FocusPalette.textSecondary)
+                    Image(systemName: "chevron.right")
+                        .font(.caption)
+                        .foregroundStyle(.tertiary)
                 }
-                KenneyProgressBar(progress: Double(vm.unlockedAchievements.count) / Double(max(vm.achievements.count, 1)), tint: .yellow, height: 10)
+
+                KenneyProgressBar(progress: Double(vm.unlockedAchievements.count) / Double(max(vm.achievements.count, 1)),
+                                  tint: .yellow, height: 8)
 
                 if recent.isEmpty {
-                    Text("Ukończ zadania, żeby odblokować pierwsze osiągnięcie!")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                    Text("Ukończ zadania, żeby odblokować pierwsze osiągnięcie.")
+                        .font(FocusType.meta)
+                        .foregroundStyle(FocusPalette.textSecondary)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 } else {
-                    HStack(spacing: 10) {
+                    HStack(spacing: FocusSpace.s) {
                         ForEach(recent) { ach in
                             Image(systemName: ach.icon)
-                                .font(.title3)
+                                .font(.footnote.weight(.bold))
                                 .foregroundStyle(Color.white)
-                                .frame(width: 46, height: 46)
+                                .frame(width: 40, height: 40)
                                 .background(Circle().fill(ach.swiftUIColor.gradient))
-                                .shadow(color: ach.swiftUIColor.opacity(0.35), radius: 5, x: 0, y: 3)
+                                .accessibilityLabel(ach.title)
                         }
                         Spacer(minLength: 0)
                     }
                 }
             }
-            .kenneyCard(accent: .yellow)
+            .padding(FocusSpace.l)
+            .background {
+                RoundedRectangle(cornerRadius: FocusRadius.card, style: .continuous)
+                    .fill(FocusPalette.surface)
+            }
+            .overlay {
+                RoundedRectangle(cornerRadius: FocusRadius.card, style: .continuous)
+                    .strokeBorder(FocusPalette.border, lineWidth: 1)
+            }
         }
         .buttonStyle(PressableStyle())
-        .padding(.horizontal)
+        .padding(.horizontal, FocusSpace.l)
     }
 
-    // MARK: - Pety (wiersz w sekcji Postać, szczegóły w arkuszu)
+    private var collectionSection: some View {
+        VStack(alignment: .leading, spacing: FocusSpace.s) {
+            Text("Kolekcja")
+                .font(FocusType.metaStrong)
+                .foregroundStyle(FocusPalette.textSecondary)
+                .padding(.horizontal, FocusSpace.l + FocusSpace.xs)
+            achievementsPreview
+        }
+    }
+
+    // MARK: - Postać
+
+    private var characterSection: some View {
+        VStack(alignment: .leading, spacing: FocusSpace.s) {
+            Text("Postać")
+                .font(FocusType.metaStrong)
+                .foregroundStyle(FocusPalette.textSecondary)
+                .padding(.horizontal, FocusSpace.l + FocusSpace.xs)
+
+            VStack(spacing: 0) {
+                characterRow(icon: "tshirt.fill", color: .teal, title: "Szatnia awatara",
+                             subtitle: "\(vm.profile.equippedAvatar.keys.filter { $0 != .body }.count) elementów ubrania") {
+                    showDressingRoom = true
+                }
+                Divider().padding(.leading, 62)
+                characterRow(icon: "backpack.fill", color: .brown, title: "Ekwipunek",
+                             subtitle: "\(equipment.owned.count) przedmiotów · \(equipment.owned.filter { equipment.equipped.values.contains($0.id) }.count) założone") {
+                    showEquipment = true
+                }
+                Divider().padding(.leading, 62)
+                characterRow(icon: "pawprint.fill", color: .pink, title: "Pety",
+                             subtitle: petsSubtitle) {
+                    showPets = true
+                }
+                Divider().padding(.leading, 62)
+                characterRow(icon: "house.fill", color: .green, title: "Pokoje",
+                             subtitle: roomsSubtitle) {
+                    showRooms = true
+                }
+            }
+            .padding(.vertical, FocusSpace.xs)
+            .background { ProfileSectionBackground() }
+            .padding(.horizontal, FocusSpace.l)
+        }
+    }
+
+    private func characterRow(icon: String, color: Color, title: String, subtitle: String,
+                              action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: FocusSpace.m) {
+                Image(systemName: icon)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(Color.white)
+                    .frame(width: 34, height: 34)
+                    .background {
+                        Image("kenneyButtonSquare")
+                            .resizable()
+                            .scaledToFit()
+                            .opacity(0.85)
+                            .colorMultiply(color)
+                    }
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title)
+                        .font(FocusType.bodyStrong)
+                        .foregroundStyle(FocusPalette.text)
+                    Text(subtitle)
+                        .font(FocusType.meta)
+                        .foregroundStyle(FocusPalette.textSecondary)
+                        .lineLimit(1)
+                }
+
+                Spacer(minLength: FocusSpace.s)
+
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+            }
+            .padding(.horizontal, FocusSpace.m)
+            .frame(minHeight: 56)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(PressableStyle())
+        .accessibilityElement(children: .combine)
+    }
+
+    // MARK: - Konto
+
+    private var accountSection: some View {
+        VStack(alignment: .leading, spacing: FocusSpace.s) {
+            Text("Konto")
+                .font(FocusType.metaStrong)
+                .foregroundStyle(FocusPalette.textSecondary)
+                .padding(.horizontal, FocusSpace.l + FocusSpace.xs)
+
+            VStack(spacing: 0) {
+                characterRow(icon: "pencil", color: accent, title: "Edytuj profil",
+                             subtitle: "Imię, opis, kolor") {
+                    showEditProfile = true
+                }
+                Divider().padding(.leading, 62)
+                characterRow(icon: "gearshape.fill", color: .gray, title: "Ustawienia",
+                             subtitle: "Wygląd, przypomnienia, konto") {
+                    showSettings = true
+                }
+            }
+            .padding(.vertical, FocusSpace.xs)
+            .background { ProfileSectionBackground() }
+            .padding(.horizontal, FocusSpace.l)
+        }
+    }
+
     private var roomsSubtitle: String {
         let rooms = vm.profile.rooms
         if rooms.isEmpty { return "Dodaj pierwsze pomieszczenie" }
@@ -278,26 +424,7 @@ struct ProfileTabView: View {
         if pets.contains(where: { $0.isOnExpedition && $0.expeditionReady }) { return "Wyprawa wróciła, odbierz nagrodę" }
         return "\(pets.count) · karmienie i wyprawy"
     }
-
-    // MARK: - Konto (edycja profilu i ustawienia)
-    private var accountSection: some View {
-        VStack(spacing: 0) {
-            characterRow(icon: "pencil", color: accent, title: "Edytuj profil",
-                         subtitle: "Imię, opis, kolor") {
-                showEditProfile = true
-            }
-            Divider().padding(.leading, 62)
-            characterRow(icon: "gearshape.fill", color: .gray, title: "Ustawienia",
-                         subtitle: "Synchronizacja, dźwięk, motyw") {
-                showSettings = true
-            }
-        }
-        .padding(.vertical, 4)
-        .background { ProfileSectionBackground() }
-        .padding(.horizontal)
-    }
 }
-
 
 // MARK: - Pety (karmienie i wyprawy)
 struct PetsView: View {

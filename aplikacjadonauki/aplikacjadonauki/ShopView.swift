@@ -4,16 +4,16 @@ struct ShopView: View {
     @ObservedObject var vm: AppViewModel
     @Environment(\.dismiss) var dismiss
     @Environment(\.isPresented) private var isPresented
+
     @State private var showAddItem = false
     @State private var selectedCategory: ShopCategory? = nil
-    @State private var affordableOnly = true
+    @State private var affordableOnly = false
     @State private var pending: ShopItem? = nil
     @State private var toast: String? = nil
     @State private var purchaseTick = 0
-    @State private var didPickCategory = false
     @State private var showPaywall = false
-
-    private let columns = [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)]
+    @State private var goldPulse = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var premiumUnlocked: Bool { PurchaseManager.shared.isFullUnlocked }
 
@@ -23,15 +23,16 @@ struct ShopView: View {
             && !(item.isPremiumOnly && !premiumUnlocked)
     }
 
-    private var picks: [ShopItem] {
-        Array(vm.shopItems.filter { canBuyNow($0) }.sorted { $0.cost > $1.cost }.prefix(3))
+    private var totalCount: Int {
+        vm.shopItems.filter { !$0.isPremiumOnly || premiumUnlocked }.count
     }
 
-    private var groupedItems: [(ShopCategory, [ShopItem])] {
-        let pickIDs = Set(picks.map { $0.id })
-        let pool = vm.shopItems.filter { item in
-            !pickIDs.contains(item.id) && (!affordableOnly || canBuyNow(item))
-        }
+    private var ownedCount: Int {
+        vm.shopItems.filter { $0.isPurchased }.count
+    }
+
+    private var visibleGroups: [(ShopCategory, [ShopItem])] {
+        let pool = vm.shopItems.filter { affordableOnly ? canBuyNow($0) : true }
         if let cat = selectedCategory {
             let items = pool.filter { $0.category == cat }
             return items.isEmpty ? [] : [(cat, items)]
@@ -45,20 +46,19 @@ struct ShopView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 22) {
-                    goldCard
-                    if !premiumUnlocked { premiumBanner }
-                    picksSection
-                    categoryFilter
-                    if groupedItems.isEmpty {
+                VStack(spacing: FocusSpace.l) {
+                    goldHeader
+                    categoryChips
+                    if visibleGroups.isEmpty {
                         emptyState
                     } else {
-                        ForEach(groupedItems, id: \.0.rawValue) { group in
+                        ForEach(visibleGroups, id: \.0.rawValue) { group in
                             shopSection(category: group.0, items: group.1)
                         }
                     }
                 }
-                .padding(.top, isPresented ? 16 : hudTopInset)
+                .padding(.horizontal, FocusSpace.l)
+                .padding(.top, isPresented ? FocusSpace.l : hudTopInset)
                 .padding(.bottom, isPresented ? 40 : 170)
             }
             .background(KenneyBackground(accent: .orange))
@@ -82,17 +82,13 @@ struct ShopView: View {
                         Image(systemName: "plus.circle.fill")
                             .font(.title3)
                     }
+                    .accessibilityLabel("Dodaj własną nagrodę")
                 }
             }
             .sheet(isPresented: $showPaywall) { PaywallView() }
-            .sheet(isPresented: $showAddItem) {
-                AddShopItemView(vm: vm)
-            }
+            .sheet(isPresented: $showAddItem) { AddShopItemView(vm: vm) }
             .sensoryFeedback(.success, trigger: purchaseTick)
-            .onAppear {
-                vm.addMissingShopDefaults()
-                pickInitialCategory()
-            }
+            .onAppear { vm.addMissingShopDefaults() }
             .confirmationDialog(
                 pending?.title ?? "",
                 isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } }),
@@ -107,17 +103,239 @@ struct ShopView: View {
         }
     }
 
-    // MARK: - Domyślna kategoria (pierwsza, w której coś kupisz)
-    private func pickInitialCategory() {
-        guard !didPickCategory else { return }
-        didPickCategory = true
-        let affordable = ShopCategory.allCases.first { cat in
-            vm.shopItems.contains { $0.category == cat && !$0.isPurchased && $0.cost <= vm.gold }
+    // MARK: - Złoto i najbliższy cel
+
+    private var goldHeader: some View {
+        let goal = vm.shopItems
+            .filter { !$0.isPurchased && $0.cost > vm.gold && (!$0.isPremiumOnly || premiumUnlocked) }
+            .min(by: { $0.cost < $1.cost })
+
+        return VStack(alignment: .leading, spacing: FocusSpace.s) {
+            HStack(alignment: .firstTextBaseline, spacing: FocusSpace.s) {
+                PixelGlyphIconView(emoji: "coin", size: 22)
+                Text("\(vm.gold)")
+                    .font(.system(size: 30, weight: .heavy, design: .rounded))
+                    .foregroundStyle(FocusPalette.text)
+                    .contentTransition(.numericText())
+                    .animation(.snappy, value: vm.gold)
+                    .scaleEffect(goldPulse ? 1.08 : 1.0)
+                    .animation(.spring(response: 0.28, dampingFraction: 0.5),
+                               value: goldPulse)
+                Text("złota")
+                    .font(FocusType.meta)
+                    .foregroundStyle(FocusPalette.textSecondary)
+                Spacer()
+                Text("\(ownedCount) z \(totalCount)")
+                    .font(FocusType.metaStrong)
+                    .foregroundStyle(FocusPalette.textSecondary)
+            }
+
+            if let goal {
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack {
+                        Text("Najbliższy cel: \(goal.title)")
+                            .font(FocusType.metaStrong)
+                            .foregroundStyle(FocusPalette.text)
+                            .lineLimit(1)
+                        Spacer(minLength: FocusSpace.s)
+                        Text("brakuje \(goal.cost - vm.gold)")
+                            .font(FocusType.meta)
+                            .foregroundStyle(FocusPalette.textSecondary)
+                    }
+                    KenneyProgressBar(
+                        progress: Double(vm.gold) / Double(max(goal.cost, 1)),
+                        tint: .orange,
+                        height: 8
+                    )
+                }
+            }
         }
-        selectedCategory = affordable ?? .reward
+        .padding(FocusSpace.l)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background {
+            RoundedRectangle(cornerRadius: FocusRadius.card, style: .continuous)
+                .fill(FocusPalette.surface)
+        }
+        .overlay {
+            RoundedRectangle(cornerRadius: FocusRadius.card, style: .continuous)
+                .strokeBorder(FocusPalette.border, lineWidth: 1)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Masz \(vm.gold) złota, kupione \(ownedCount) z \(totalCount) przedmiotów")
+    }
+
+    // MARK: - Kategorie
+
+    private var categoryChips: some View {
+        VStack(alignment: .leading, spacing: FocusSpace.s) {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: FocusSpace.s) {
+                    FilterChip(label: "Wszystko", icon: "square.grid.2x2.fill", color: .gray,
+                               isSelected: selectedCategory == nil) {
+                        withAnimation(.snappy) { selectedCategory = nil }
+                    }
+                    ForEach(ShopCategory.allCases, id: \.self) { cat in
+                        FilterChip(label: cat.rawValue, icon: cat.icon, color: cat.swiftUIColor,
+                                   isSelected: selectedCategory == cat) {
+                            withAnimation(.snappy) { selectedCategory = cat }
+                        }
+                    }
+                }
+                .padding(.vertical, 2)
+            }
+
+            Toggle("Tylko mnie stać", isOn: $affordableOnly)
+                .font(FocusType.metaStrong)
+                .tint(FocusPalette.action)
+        }
+    }
+
+    // MARK: - Sekcja kategorii
+
+    private func shopSection(category: ShopCategory, items: [ShopItem]) -> some View {
+        VStack(alignment: .leading, spacing: FocusSpace.s) {
+            HStack(spacing: FocusSpace.s) {
+                Image(systemName: category.icon)
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(Color.white)
+                    .frame(width: 26, height: 26)
+                    .background(Circle().fill(category.swiftUIColor.gradient))
+                Text(category.rawValue)
+                    .font(FocusType.section)
+                    .foregroundStyle(FocusPalette.text)
+                Spacer()
+                Text("\(items.filter { $0.isPurchased }.count)/\(items.count)")
+                    .font(FocusType.metaStrong)
+                    .foregroundStyle(FocusPalette.textSecondary)
+            }
+            .padding(.horizontal, FocusSpace.xs)
+
+            LazyVStack(spacing: FocusSpace.s) {
+                ForEach(items) { item in
+                    row(item)
+                }
+            }
+        }
+    }
+
+    // MARK: - Wiersz przedmiotu
+
+    private func row(_ item: ShopItem) -> some View {
+        let premiumLocked = item.isPremiumOnly && !premiumUnlocked
+        let tooExpensive = !item.isPurchased && vm.gold < item.cost && !premiumLocked
+
+        return Button {
+            tap(item)
+        } label: {
+            HStack(spacing: FocusSpace.m) {
+                Image(systemName: item.icon)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(Color.white)
+                    .frame(width: 44, height: 44)
+                    .background {
+                        Image("kenneyButtonSquare")
+                            .resizable()
+                            .scaledToFit()
+                            .opacity(0.8)
+                            .colorMultiply(item.shopTint)
+                    }
+                    .symbolEffect(.bounce, options: .nonRepeating, value: item.isPurchased)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(item.title)
+                        .font(FocusType.bodyStrong)
+                        .foregroundStyle(FocusPalette.text)
+                        .lineLimit(2)
+                        .multilineTextAlignment(.leading)
+
+                    if !item.description.isEmpty {
+                        Text(item.description)
+                            .font(FocusType.meta)
+                            .foregroundStyle(FocusPalette.textSecondary)
+                            .lineLimit(2)
+                            .multilineTextAlignment(.leading)
+                    }
+                }
+
+                Spacer(minLength: FocusSpace.s)
+
+                statusBadge(item: item, premiumLocked: premiumLocked, tooExpensive: tooExpensive)
+            }
+            .padding(FocusSpace.m)
+            .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
+            .background {
+                RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
+                    .fill(item.isPurchased ? FocusPalette.canvas : FocusPalette.surface)
+            }
+            .overlay {
+                RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
+                    .strokeBorder(item.isPurchased ? FocusPalette.success.opacity(0.35)
+                                                  : item.shopTint.opacity(0.25),
+                                  lineWidth: 1)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(tooExpensive)
+        .opacity(tooExpensive ? 0.65 : 1)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(accessibilityLabel(item: item, premiumLocked: premiumLocked))
+        .accessibilityHint(item.isPurchased ? "Podwójne dotknięcie oznacza nagrodę jako dostępną ponownie"
+                                            : "Podwójne dotknięcie kupuje przedmiot")
+    }
+
+    @ViewBuilder
+    private func statusBadge(item: ShopItem, premiumLocked: Bool, tooExpensive: Bool) -> some View {
+        if item.isPurchased && !item.isReusable {
+            Image(systemName: "checkmark.circle.fill")
+                .font(.title3)
+                .foregroundStyle(FocusPalette.success)
+        } else if item.isPurchased {
+            Label("Użyj", systemImage: "arrow.counterclockwise")
+                .font(FocusType.metaStrong)
+                .foregroundStyle(FocusPalette.success)
+                .padding(.horizontal, FocusSpace.s)
+                .padding(.vertical, 6)
+                .background(Capsule().fill(FocusPalette.success.opacity(0.14)))
+        } else if premiumLocked {
+            Label("PREMIUM", systemImage: "lock.fill")
+                .font(FocusType.meta)
+                .foregroundStyle(.purple)
+                .padding(.horizontal, FocusSpace.s)
+                .padding(.vertical, 6)
+                .background(Capsule().fill(Color.purple.opacity(0.12)))
+        } else {
+            HStack(spacing: 4) {
+                PixelGlyphIconView(emoji: "coin", size: 12)
+                Text("\(item.cost)")
+            }
+            .font(FocusType.metaStrong)
+            .foregroundStyle(tooExpensive ? FocusPalette.textSecondary : Color.white)
+            .padding(.horizontal, FocusSpace.s)
+            .padding(.vertical, 6)
+            .background {
+                if tooExpensive {
+                    Capsule().fill(FocusPalette.progressTrack)
+                } else {
+                    Capsule().fill(FocusPalette.action)
+                }
+            }
+        }
+    }
+
+    private func accessibilityLabel(item: ShopItem, premiumLocked: Bool) -> String {
+        if item.isPurchased {
+            return "\(item.title), kupione"
+        }
+        if premiumLocked {
+            return "\(item.title), dostępne w Premium"
+        }
+        let afford = vm.gold >= item.cost ? "stać Cię" : "brakuje \(item.cost - vm.gold) złota"
+        return "\(item.title), \(item.cost) złota, \(afford)"
     }
 
     // MARK: - Akcje
+
     private func tap(_ item: ShopItem) {
         if item.isPremiumOnly && !premiumUnlocked {
             showPaywall = true
@@ -137,8 +355,17 @@ struct ShopView: View {
     }
 
     private func purchase(_ item: ShopItem) {
+        SoundManager.shared.playCoin()
+        HapticManager.notification(true)
         withAnimation(.snappy) { vm.buyItem(item) }
         purchaseTick += 1
+
+        if !reduceMotion {
+            withAnimation(.spring(response: 0.22, dampingFraction: 0.45)) { goldPulse = true }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.24) {
+                withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) { goldPulse = false }
+            }
+        }
         withAnimation(.spring(response: 0.4, dampingFraction: 0.75)) { toast = item.title }
         DispatchQueue.main.asyncAfter(deadline: .now() + 2.2) {
             if toast == item.title {
@@ -147,213 +374,49 @@ struct ShopView: View {
         }
     }
 
-    // MARK: - Toast
     @ViewBuilder
     private var toastView: some View {
         if let toast {
             Label("Kupiono: \(toast)", systemImage: "checkmark.circle.fill")
-                .font(.subheadline.weight(.bold))
+                .font(FocusType.metaStrong)
                 .foregroundStyle(Color.white)
-                .padding(.horizontal, 16)
-                .padding(.vertical, 10)
-                .background(Capsule().fill(Color.green.gradient))
-                .shadow(color: Color.green.opacity(0.4), radius: 10, x: 0, y: 4)
+                .padding(.horizontal, FocusSpace.l)
+                .padding(.vertical, FocusSpace.s)
+                .background(Capsule().fill(FocusPalette.success.gradient))
                 .padding(.top, isPresented ? 8 : hudTopInset)
                 .transition(.move(edge: .top).combined(with: .opacity))
-        }
-    }
-
-    // MARK: - Gold Card
-    private var goldCard: some View {
-        let goal = vm.shopItems
-            .filter { !$0.isPurchased && $0.cost > vm.gold }
-            .min(by: { $0.cost < $1.cost })
-
-        return VStack(spacing: 14) {
-            HStack(spacing: 14) {
-                ZStack {
-                    Circle()
-                        .fill(LinearGradient(colors: [.yellow, .orange],
-                                             startPoint: .topLeading, endPoint: .bottomTrailing))
-                        .frame(width: 46, height: 46)
-                        .shadow(color: Color.orange.opacity(0.45), radius: 10, x: 0, y: 4)
-                    PixelGlyphIconView(emoji: "coin", size: 22)
-                }
-                VStack(alignment: .leading, spacing: 0) {
-                    Text("Twoje złoto")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                    Text("\(vm.gold)")
-                        .font(.system(size: 30, weight: .heavy, design: .rounded))
-                        .contentTransition(.numericText())
-                        .animation(.snappy, value: vm.gold)
-                }
-                Spacer()
-                Button { showAddItem = true } label: {
-                    Label("Dodaj", systemImage: "plus.circle.fill")
-                        .font(.caption.weight(.bold))
-                }
-                .buttonStyle(.bordered)
-                .controlSize(.small)
-                .tint(.orange)
-                .accessibilityLabel("Dodaj nagrodę")
-            }
-
-            if let goal {
-                VStack(alignment: .leading, spacing: 6) {
-                    HStack {
-                        Text("Najbliższy cel: \(goal.title)")
-                            .font(.caption.weight(.semibold))
-                            .lineLimit(1)
-                        Spacer()
-                        HStack(spacing: 4) {
-                            Text("brakuje \(goal.cost - vm.gold)")
-                            PixelGlyphIconView(emoji: "coin", size: 12)
-                        }
-                        .font(.caption.weight(.bold))
-                        .foregroundStyle(Color.orange)
-                    }
-                    KenneyProgressBar(progress: Double(vm.gold) / Double(max(goal.cost, 1)), tint: .orange, height: 10)
-                }
-            }
-        }
-        .kenneyCard(accent: .orange)
-        .padding(.horizontal)
-    }
-
-    // MARK: - Pasek premium
-    private var premiumBanner: some View {
-        HStack(alignment: .top, spacing: 12) {
-            Image(systemName: "lock.fill")
-                .font(.subheadline.weight(.bold))
-                .foregroundStyle(Color.purple)
-                .frame(width: 34, height: 34)
-                .background(Circle().fill(Color.purple.opacity(0.14)))
-            VStack(alignment: .leading, spacing: 3) {
-                Text("Kilka przedmiotów jest w pełnej wersji")
-                    .font(.subheadline.weight(.bold))
-                Text("Smocze jajo, Zlota zbroja, Krysztalowa kula i Peleryna bohatera maja plakietke PREMIUM.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-            Spacer(minLength: 8)
-            Button("Odblokuj") { showPaywall = true }
-                .font(.caption.weight(.bold))
-                .foregroundStyle(Color.white)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 7)
-                .background(Capsule().fill(Color.purple))
-        }
-        .kenneyCard(accent: .purple, padding: 12)
-        .padding(.horizontal)
-    }
-
-    // MARK: - Dla Ciebie teraz
-    @ViewBuilder
-    private var picksSection: some View {
-        let items = picks
-        if !items.isEmpty {
-            VStack(alignment: .leading, spacing: 10) {
-                HStack(spacing: 8) {
-                    Image(systemName: "sparkles")
-                        .foregroundStyle(Color.orange)
-                    Text("Dla Ciebie teraz")
-                        .font(.headline)
-                    Spacer()
-                }
-                .padding(.horizontal, 16)
-                VStack(spacing: 8) {
-                    ForEach(items) { item in
-                        ShopCard(item: item, gold: vm.gold, premiumLocked: false) { tap(item) }
-                    }
-                }
-                .padding(.horizontal, 16)
-            }
-        }
-    }
-
-    // MARK: - Filtry (Stać mnie, kategorie, Wszystkie)
-    private var categoryFilter: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
-                FilterChip(label: "Stać mnie", icon: "checkmark.seal.fill", color: .green,
-                           isSelected: affordableOnly) {
-                    withAnimation(.snappy) { affordableOnly.toggle() }
-                }
-                ForEach(ShopCategory.allCases, id: \.self) { cat in
-                    FilterChip(label: cat.rawValue, icon: cat.icon, color: cat.swiftUIColor,
-                               isSelected: selectedCategory == cat) {
-                        withAnimation(.snappy) { selectedCategory = cat }
-                    }
-                }
-                FilterChip(label: "Wszystkie", icon: "square.grid.2x2.fill", color: .gray,
-                           isSelected: selectedCategory == nil) {
-                    withAnimation(.snappy) { selectedCategory = nil }
-                }
-            }
-            .padding(.horizontal, 16)
+                .accessibilityAddTraits(.isStaticText)
         }
     }
 
     // MARK: - Pusty stan
+
     private var emptyState: some View {
-        VStack(spacing: 12) {
-            Text("Nic więcej na teraz")
-                .font(.headline)
-            Text("Zbieraj złoto albo pokaż wszystkie przedmioty.")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
+        VStack(spacing: FocusSpace.s) {
+            Image(systemName: "bag")
+                .font(.largeTitle)
+                .foregroundStyle(FocusPalette.textSecondary)
+            Text(affordableOnly ? "Nic Cię teraz nie stać" : "Brak przedmiotów")
+                .font(FocusType.section)
+                .foregroundStyle(FocusPalette.text)
+            Text(affordableOnly
+                 ? "Wyłącz filtr, żeby zobaczyć, na co jeszcze zbierasz."
+                 : "Dodaj własną nagrodę plusem w prawym górnym rogu.")
+                .font(FocusType.meta)
+                .foregroundStyle(FocusPalette.textSecondary)
                 .multilineTextAlignment(.center)
-            if affordableOnly || selectedCategory != nil {
-                KenneyPrimaryButton(title: "Pokaż wszystko", color: .blue, compact: true) {
-                    withAnimation(.snappy) {
-                        affordableOnly = false
-                        selectedCategory = nil
-                    }
+            if affordableOnly {
+                Button("Pokaż wszystkie") {
+                    withAnimation(.snappy) { affordableOnly = false }
                 }
+                .buttonStyle(FocusSecondaryButtonStyle())
             }
         }
         .frame(maxWidth: .infinity)
-        .kenneyCard(accent: .orange)
-        .padding(.horizontal)
-    }
-
-    // MARK: - Kolejnosc: do kupienia, za drogie, kupione
-    private func sortedForDisplay(_ items: [ShopItem]) -> [ShopItem] {
-        func rank(_ i: ShopItem) -> Int {
-            if i.isPurchased && !i.isReusable { return 2 }
-            return (vm.gold >= i.cost || i.isPurchased) ? 0 : 1
-        }
-        return items.enumerated()
-            .sorted { a, b in
-                rank(a.element) != rank(b.element) ? rank(a.element) < rank(b.element) : a.offset < b.offset
-            }
-            .map { $0.element }
-    }
-
-    // MARK: - Shop Section (siatka)
-    private func shopSection(category: ShopCategory, items: [ShopItem]) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 10) {
-                Image(systemName: category.icon)
-                    .font(.caption.weight(.bold))
-                    .foregroundStyle(Color.white)
-                    .frame(width: 28, height: 28)
-                    .background(Circle().fill(category.swiftUIColor.gradient))
-                Text(category.rawValue)
-                    .font(.headline)
-                Spacer()
-                KenneyStatusBadge(text: "\(items.filter { $0.isPurchased }.count)/\(items.count)", color: category.swiftUIColor)
-            }
-            .padding(.horizontal, 16)
-
-            LazyVGrid(columns: columns, spacing: 10) {
-                ForEach(sortedForDisplay(items)) { item in
-                    ShopTile(item: item, gold: vm.gold,
-                             premiumLocked: item.isPremiumOnly && !premiumUnlocked) { tap(item) }
-                }
-            }
-            .padding(.horizontal, 16)
+        .padding(FocusSpace.l)
+        .background {
+            RoundedRectangle(cornerRadius: FocusRadius.card, style: .continuous)
+                .fill(FocusPalette.surface)
         }
     }
 }

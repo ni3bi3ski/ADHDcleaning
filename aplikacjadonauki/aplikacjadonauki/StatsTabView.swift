@@ -22,14 +22,8 @@ struct StatsTabView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 18) {
-                    Picker("Widok", selection: $page) {
-                        Text(vm.profile.pointsToAllocate > 0 ? "Postać •" : "Postać").tag(0)
-                        Text("Postęp").tag(1)
-                    }
-                    .pickerStyle(.segmented)
-                    .padding(.horizontal)
-
                     if page == 0 {
+                        quickStatsCard
                         HeaderCardView(
                             level: vm.level,
                             streak: vm.streak,
@@ -45,7 +39,8 @@ struct StatsTabView: View {
                         statsGrid
                         skillsSection
                         if vm.profile.characterCreated != true { classSection }
-                    } else {
+                    }
+                    VStack(spacing: 18) {
                         weekCard
                         weeklyReportButton
                         if premium.isPremium {
@@ -70,6 +65,70 @@ struct StatsTabView: View {
             .sheet(isPresented: $showWeeklyReport) { WeeklyReportView(vm: vm) }
             .sheet(isPresented: $showPaywall) { PremiumPaywallView() }
         }
+    }
+
+    // MARK: - Trzy liczby na start
+
+    private var todayXP: Int {
+        let cal = Calendar.current
+        return vm.dailyStats
+            .filter { cal.isDateInToday($0.date) }
+            .reduce(0) { $0 + $1.expEarned }
+    }
+
+    private var quickStatsCard: some View {
+        HStack(spacing: FocusSpace.s) {
+            quickStat(
+                value: "\(vm.todayTasksCompleted)/\(max(vm.todayTotalTasks, vm.todayTasksCompleted))",
+                label: "Zadania dziś",
+                icon: "checkmark.circle.fill",
+                tint: FocusPalette.success
+            )
+            quickStat(
+                value: "+\(todayXP)",
+                label: "XP dziś",
+                icon: "bolt.fill",
+                tint: FocusPalette.action
+            )
+            quickStat(
+                value: "\(vm.streak)",
+                label: vm.streak == 1 ? "Tydzień serii" : "Tygodnie serii",
+                icon: "flame.fill",
+                tint: FocusPalette.warning
+            )
+        }
+        .padding(.horizontal)
+        .accessibilityElement(children: .contain)
+    }
+
+    private func quickStat(value: String, label: String, icon: String, tint: Color) -> some View {
+        VStack(spacing: 4) {
+            Image(systemName: icon)
+                .font(.caption.weight(.bold))
+                .foregroundStyle(tint)
+            Text(value)
+                .font(FocusType.number)
+                .foregroundStyle(FocusPalette.text)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+            Text(label)
+                .font(FocusType.meta)
+                .foregroundStyle(FocusPalette.textSecondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, FocusSpace.m)
+        .background {
+            RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
+                .fill(FocusPalette.surface)
+        }
+        .overlay {
+            RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
+                .strokeBorder(FocusPalette.border, lineWidth: 1)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(label): \(value)")
     }
 
     private func color(for stat: PlayerStat) -> Color {

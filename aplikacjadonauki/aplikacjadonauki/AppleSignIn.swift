@@ -95,7 +95,7 @@ extension AppleSignInCoordinator: ASAuthorizationControllerPresentationContextPr
         if let scene {
             return UIWindow(windowScene: scene)
         }
-        return UIWindow(frame: UIScreen.main.bounds)
+        return ASPresentationAnchor()
     }
 }
 

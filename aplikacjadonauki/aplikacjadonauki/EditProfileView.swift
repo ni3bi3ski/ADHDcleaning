@@ -67,7 +67,7 @@ struct EditProfileView: View {
                     }
                 }
             }
-            .sheet(isPresented: $showAppearance) { AppearanceEditorView(vm: vm) }
+            .sheet(isPresented: $showAppearance) { AvatarDressingRoomView(vm: vm) }
             .navigationTitle("Edytuj profil")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
