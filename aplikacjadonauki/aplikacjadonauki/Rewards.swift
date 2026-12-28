@@ -19,10 +19,10 @@ struct RewardsCard: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(game.canClaimToday ? "Nagroda dnia czeka!" : "Nagrody i skrzynie")
                         .font(.subheadline.weight(.bold))
-                        .foregroundStyle(Color.primary)
+                        .foregroundStyle(FocusPalette.text)
                     Text("Drewniane \(game.chestCount(.wooden)) · Srebrne \(game.chestCount(.silver)) · Złote \(game.chestCount(.golden))")
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(FocusPalette.textSecondary)
                 }
                 Spacer()
                 if game.canClaimToday {
@@ -103,7 +103,7 @@ struct RewardsCenterView: View {
                 Spacer()
                 Text("Dzień \(min(7, game.canClaimToday ? game.effectiveClaimed + 1 : game.claimedCount))/7")
                     .font(.caption.weight(.bold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(FocusPalette.textSecondary)
             }
 
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 10) {
@@ -132,7 +132,7 @@ struct RewardsCenterView: View {
             } else {
                 Text("Dzisiejsza nagroda odebrana. Wróć jutro po kolejną!")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(FocusPalette.textSecondary)
                     .frame(maxWidth: .infinity)
             }
         }
@@ -146,12 +146,12 @@ struct RewardsCenterView: View {
         return VStack(spacing: 4) {
             Text("Dzień \(index + 1)")
                 .font(.caption2.weight(.bold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(FocusPalette.textSecondary)
             ZStack {
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .fill(isNext ? Color.orange.opacity(0.18) : Color(.systemFill))
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .strokeBorder(isNext ? Color.orange : Color.clear, lineWidth: 2)
+                RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
+                    .fill(isNext ? Color.orange.opacity(0.18) : FocusPalette.surfaceRaised)
+                RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
+                    .strokeBorder(isNext ? Color.orange : FocusPalette.border, lineWidth: isNext ? 2 : 1)
                 rewardIcon(reward)
                     .opacity(claimed ? 0.35 : 1)
                 if claimed {
@@ -188,7 +188,7 @@ struct RewardsCenterView: View {
                 Spacer()
                 Text(vm.hasSpunWheelToday ? "Obrócone dziś" : "Raz na dzień")
                     .font(.caption.weight(.bold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(FocusPalette.textSecondary)
             }
             Button {
                 HapticManager.impact(.rigid)
@@ -218,7 +218,7 @@ struct RewardsCenterView: View {
                 .font(.headline)
             Text("Skrzynie dostajesz za awanse, osiągnięcia i czasem za ukończone questy.")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(FocusPalette.textSecondary)
 
             ForEach(ChestTier.allCases) { tier in
                 HStack(spacing: 14) {
@@ -228,7 +228,7 @@ struct RewardsCenterView: View {
                         Text(tier.title).font(.subheadline.weight(.bold))
                         Text("Posiadasz: \(game.chestCount(tier))")
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(FocusPalette.textSecondary)
                     }
                     Spacer()
                     Button {
