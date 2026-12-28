@@ -57,13 +57,16 @@ final class AppViewModel: ObservableObject {
     }
 
     // MARK: - Bannery
-    @Published var showWeeklyResetBanner: Bool      = false
+    var showWeeklyResetBanner: Bool {
+        get { activeBanner == .weeklyReset }
+        set { if newValue { enqueueBanner(.weeklyReset) } }
+    }
     @Published var showLevelUpBanner: Bool          = false
     @Published var levelUpValue: Int                = 0
     @Published var newlyUnlockedAchievement: Achievement? = nil
 
     // MARK: - Kolejka bannerow (Etap 2)
-    enum BannerEvent: Equatable { case achievement, challengeCompleted }
+    enum BannerEvent: Equatable { case achievement, challengeCompleted, dailyPenalty, weeklyReset }
     @Published var bannerQueue: [BannerEvent] = []
     @Published var activeBanner: BannerEvent? = nil
 
@@ -78,14 +81,15 @@ final class AppViewModel: ObservableObject {
         guard activeBanner == nil, !bannerQueue.isEmpty else { return }
         let next = bannerQueue.removeFirst()
         withAnimation { activeBanner = next }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 4) {
             withAnimation { self.activeBanner = nil }
             self.presentNextBannerIfNeeded()
         }
     }
-    @Published var showAchievementBanner: Bool      = false
-    @Published var showChallengeCompletedBanner: Bool = false
-    @Published var showDailyPenaltyBanner: Bool     = false
+    var showDailyPenaltyBanner: Bool {
+        get { activeBanner == .dailyPenalty }
+        set { if newValue { enqueueBanner(.dailyPenalty) } }
+    }
     @Published var dailyPenaltyAmount: Int          = 0
 
     // MARK: - Daily Wheel

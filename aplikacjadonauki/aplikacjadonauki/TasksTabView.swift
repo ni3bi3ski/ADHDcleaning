@@ -28,7 +28,6 @@ struct TasksTabView: View {
                     questsHeader
                     progressHeader
                     nextQuestSection
-                    bannersSection
                     badDayBanner
                     seasonSection
                     activeBoostsRow
@@ -137,9 +136,7 @@ struct TasksTabView: View {
     // MARK: - Zacznij od tego
     @ViewBuilder
     private var nextQuestSection: some View {
-        if !badDayActive, selectedFilter == nil,
-           let next = vm.tasks.first(where: { !$0.isDone && $0.frequency == .daily && $0.difficulty == .easy })
-                    ?? vm.tasks.first(where: { !$0.isDone && $0.frequency == .daily }) {
+        if !badDayActive, selectedFilter == nil, let next = vm.recommendedTask {
             VStack(alignment: .leading, spacing: 0) {
                 Text("ZACZNIJ OD TEGO")
                     .font(.system(size: 13, weight: .heavy, design: .rounded))
@@ -248,24 +245,6 @@ struct TasksTabView: View {
         .shadow(color: .black.opacity(0.25), radius: 2, y: 1)
         .padding(.horizontal, 20)
         .animation(.snappy, value: done)
-    }
-
-    // MARK: - Bannery
-    @ViewBuilder
-    private var bannersSection: some View {
-        if vm.showDailyPenaltyBanner {
-            PenaltyBannerView(hpLost: vm.dailyPenaltyAmount)
-                .padding(.horizontal, 16).padding(.top, 8)
-                .transition(AnyTransition.move(edge: .top).combined(with: .opacity))
-                .animation(.easeInOut, value: vm.showDailyPenaltyBanner)
-        }
-        if vm.showWeeklyResetBanner {
-            WeeklyResetBannerView()
-                .padding(.horizontal, 16).padding(.top, 8)
-                .transition(AnyTransition.move(edge: .top).combined(with: .opacity))
-                .animation(.easeInOut, value: vm.showWeeklyResetBanner)
-        }
-        // Level-up, osiągnięcia i wyzwania pokazuje ContentView
     }
 
     // MARK: - Aktywne Boosty

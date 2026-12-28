@@ -81,6 +81,14 @@ struct ContentView: View {
                 case .challengeCompleted:
                     ChallengeCompletedBannerView()
                         .transition(.move(edge: .top).combined(with: .opacity))
+                case .dailyPenalty:
+                    PenaltyBannerView(hpLost: vm.dailyPenaltyAmount)
+                        .padding(.horizontal, 16)
+                        .transition(.move(edge: .top).combined(with: .opacity))
+                case .weeklyReset:
+                    WeeklyResetBannerView()
+                        .padding(.horizontal, 16)
+                        .transition(.move(edge: .top).combined(with: .opacity))
                 case .none:
                     EmptyView()
                 }
@@ -169,8 +177,7 @@ struct QuestsView: View {
 
     private var nextTask: CleaningTask? {
         guard !badDayActive, selectedFilter == nil else { return nil }
-        return vm.tasks.first(where: { !$0.isDone && $0.frequency == .daily && $0.difficulty == .easy })
-            ?? vm.tasks.first(where: { !$0.isDone && $0.frequency == .daily })
+        return vm.recommendedTask
     }
 
     private var visibleTasks: [CleaningTask] {
@@ -200,7 +207,6 @@ struct QuestsView: View {
                 VStack(spacing: 14) {
                     progressHeader
                     nextQuestSection
-                    bannersSection
                     badDayBanner
                     filterSection
                     taskGridSection
@@ -339,23 +345,6 @@ struct QuestsView: View {
             }
             .questCard(tint: .orange)
             .padding(.horizontal, 16)
-        }
-    }
-
-    // MARK: Bannery
-    @ViewBuilder
-    private var bannersSection: some View {
-        if vm.showDailyPenaltyBanner {
-            PenaltyBannerView(hpLost: vm.dailyPenaltyAmount)
-                .padding(.horizontal, 16)
-                .transition(AnyTransition.move(edge: .top).combined(with: .opacity))
-                .animation(.easeInOut, value: vm.showDailyPenaltyBanner)
-        }
-        if vm.showWeeklyResetBanner {
-            WeeklyResetBannerView()
-                .padding(.horizontal, 16)
-                .transition(AnyTransition.move(edge: .top).combined(with: .opacity))
-                .animation(.easeInOut, value: vm.showWeeklyResetBanner)
         }
     }
 
