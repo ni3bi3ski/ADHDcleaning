@@ -80,7 +80,7 @@ struct StatsTabView: View {
                             }
                             .overlay {
                                 RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
-                                    .strokeBorder(Color.purple.opacity(0.25), lineWidth: 1)
+                                    .strokeBorder(FocusPalette.border, lineWidth: 1)
                             }
                             .contentShape(Rectangle())
                         }
@@ -202,7 +202,7 @@ struct StatsTabView: View {
             }
             Text("Historia tygodni, całe życie bohatera, zadania wg kategorii i podsumowanie skupienia są dostępne w Premium. Ostatnie 7 dni zostaje bezpłatnie.")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(FocusPalette.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
             Button {
                 showPaywall = true
@@ -288,7 +288,7 @@ struct StatsTabView: View {
                     VStack(spacing: 5) {
                         ZStack {
                             Circle()
-                                .fill(active ? Color.purple : Color(.systemFill))
+                                .fill(active ? Color.purple : FocusPalette.surfaceRaised)
                                 .frame(width: 34, height: 34)
                                 .opacity(active ? 1 : 0.9)
                             if active {
@@ -299,7 +299,7 @@ struct StatsTabView: View {
                         }
                         Text(dayLabel(for: i))
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(FocusPalette.textSecondary)
                     }
                     .frame(maxWidth: .infinity)
                 }
@@ -308,10 +308,10 @@ struct StatsTabView: View {
                 HStack(spacing: 4) {
                     Image(systemName: "bolt.fill").foregroundStyle(.orange).font(.caption)
                     Text("Seria dzienna: \(vm.profile.consecutiveDailyDays) dni")
-                        .font(.caption).foregroundStyle(.secondary)
+                        .font(.caption).foregroundStyle(FocusPalette.textSecondary)
                     Spacer()
                     Text("Rekord: \(vm.profile.longestStreak)")
-                        .font(.caption).foregroundStyle(.secondary)
+                        .font(.caption).foregroundStyle(FocusPalette.textSecondary)
                 }
             }
         }
@@ -351,7 +351,7 @@ struct StatsTabView: View {
                         }
                         Text(stat.description)
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(FocusPalette.textSecondary)
                             .fixedSize(horizontal: false, vertical: true)
                         ProgressView(value: Double(min(value, 10)), total: 10)
                             .tint(c)
@@ -406,19 +406,19 @@ struct StatsTabView: View {
                 Spacer()
                 Text("\(skillInfo.filter { vm.profile.skills.contains($0.name) }.count)/\(skillInfo.count)")
                     .font(.caption.weight(.bold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(FocusPalette.textSecondary)
             }
             ForEach(skillInfo, id: \.name) { skill in
                 let owned = vm.profile.skills.contains(skill.name)
                 HStack(spacing: 12) {
                     Image(systemName: owned ? skill.icon : "lock.fill")
                         .font(.body.weight(.semibold))
-                        .foregroundStyle(owned ? Color.white : Color.secondary)
+                        .foregroundStyle(owned ? Color.white : FocusPalette.textSecondary)
                         .frame(width: 38, height: 38)
-                        .background(Circle().fill(owned ? AnyShapeStyle(skill.color.gradient) : AnyShapeStyle(Color(.systemFill))))
+                        .background(Circle().fill(owned ? AnyShapeStyle(skill.color.gradient) : AnyShapeStyle(FocusPalette.surfaceRaised)))
                     VStack(alignment: .leading, spacing: 2) {
                         Text(skill.name).font(.subheadline.weight(.bold))
-                        Text(skill.text).font(.caption).foregroundStyle(.secondary)
+                        Text(skill.text).font(.caption).foregroundStyle(FocusPalette.textSecondary)
                     }
                     Spacer()
                     if owned {
@@ -426,7 +426,7 @@ struct StatsTabView: View {
                     } else {
                         Text("W sklepie")
                             .font(.caption2.weight(.semibold))
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(FocusPalette.textSecondary)
                     }
                 }
                 .opacity(owned ? 1 : 0.6)
@@ -447,7 +447,7 @@ struct StatsTabView: View {
             if weeks.isEmpty {
                 Text("Brak historii, graj dalej!")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(FocusPalette.textSecondary)
             } else {
                 Chart(weeks) { week in
                     BarMark(
@@ -468,7 +468,7 @@ struct StatsTabView: View {
                                 .font(.subheadline.weight(.semibold))
                             Text(week.startDate.formatted(date: .abbreviated, time: .omitted))
                                 .font(.caption2)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(FocusPalette.textSecondary)
                         }
                         Spacer()
                         VStack(alignment: .trailing, spacing: 2) {
@@ -476,7 +476,7 @@ struct StatsTabView: View {
                                 .font(.subheadline.weight(.semibold))
                             Text("+\(week.expEarned) XP")
                                 .font(.caption2)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(FocusPalette.textSecondary)
                         }
                     }
                     Divider()
@@ -496,10 +496,10 @@ struct StatsTabView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Raport tygodnia")
                         .font(.subheadline.weight(.bold))
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(FocusPalette.text)
                     Text("Podsumowanie ostatnich dni")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(FocusPalette.textSecondary)
                 }
                 Spacer()
                 Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
@@ -566,7 +566,7 @@ struct StatsTabView: View {
                             .frame(height: 14)
                         Text("\(count)")
                             .font(.caption.bold())
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(FocusPalette.textSecondary)
                             .frame(width: 28, alignment: .trailing)
                     }
                 }
@@ -599,7 +599,7 @@ struct StatsTabView: View {
             }
             Text("Sesje liczą się z Pomodoro (Główna → Narzędzia).")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(FocusPalette.textSecondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .kenneyCard(accent: .teal)
