@@ -23,12 +23,12 @@ final class AppViewModel: ObservableObject {
     }
     @Published var playerHP: Int = 100 {
         didSet {
-            UserDefaults.standard.set(playerHP, forKey: "playerHP")
             if playerHP <= 0 {
                 playerHP = profile.pets.contains(where: { $0.name.contains("Feniks") }) ? 50 : 100
                 streak = 0
                 gold = max(0, gold - 50)
             }
+            UserDefaults.standard.set(playerHP, forKey: "playerHP")
         }
     }
     @Published var dailyStats: [DailyStats] = [] {
@@ -121,11 +121,9 @@ final class AppViewModel: ObservableObject {
     @Published var showExpeditionRewardBanner: Bool     = false
 
     // MARK: - XP Thresholds
-    private static let xpThresholds: [Int] = {
-        var t: [Int] = [0]
-        for lvl in 1...9 { t.append(t.last! + lvl * 100) }
-        return t
-    }()
+    private static let xpThresholds: [Int] = [
+        0, 400, 850, 1350, 1900, 2500, 3150, 3850, 4600, 5400, 6250, 7150, 8100, 9100, 10150, 11250, 12400, 13600, 14850, 16150, 17500, 18900, 20350, 21850, 23400, 25000, 26650, 28350, 30100, 31900
+    ]
 
     // MARK: - Computed
     var level: Int {
@@ -136,13 +134,17 @@ final class AppViewModel: ObservableObject {
         return 1
     }
 
-    var isMasterLevel: Bool  { level >= 10 }
-    var xpForNextLevel: Int  { isMasterLevel ? 0 : level * 100 }
+    var isMasterLevel: Bool  { level >= 30 }
+    var xpForNextLevel: Int {
+        guard !isMasterLevel else { return 0 }
+        let t = AppViewModel.xpThresholds
+        return t[level] - t[level - 1]
+    }
     var levelProgress: Double {
         guard !isMasterLevel else { return 1.0 }
         let t = AppViewModel.xpThresholds
         let base   = t[level - 1]
-        let needed = level * 100
+        let needed = t[level] - base
         return min(1.0, Double(experience - base) / Double(needed))
     }
 
@@ -208,7 +210,7 @@ final class AppViewModel: ObservableObject {
         streak      = UserDefaults.standard.integer(forKey: "streak")
         gold        = UserDefaults.standard.integer(forKey: "gold")
         playerHP    = UserDefaults.standard.integer(forKey: "playerHP")
-        if playerHP == 0 { playerHP = 100 }
+        if playerHP <= 0 { playerHP = 100 }
         lastResetDate  = UserDefaults.standard.object(forKey: "lastResetDate")  as? Date ?? Date()
         lastDailyReset = UserDefaults.standard.object(forKey: "lastDailyReset") as? Date ?? Date()
         loadDailyStats()
@@ -624,12 +626,7 @@ final class AppViewModel: ObservableObject {
             if canAddInventoryItem {
                 let item = InventoryItem(name: "Skarb \(pet.name)", icon: "gift.fill",
                                          description: "Rzadkie znalezisko z wyprawy 🗺️")
-                if canAddInventoryItem {
                 profile.inventory.append(item)
-            } else {
-                gold += 100
-                rewardDescription = "Ekwipunek pełny — +100 złota"
-            }
                 rewardDescription = "Rzadki przedmiot: \(item.name)! 🎁"
             } else {
                 let bonus = 100

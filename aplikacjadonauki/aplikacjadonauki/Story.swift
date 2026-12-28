@@ -19,7 +19,7 @@ struct StoryChapter: Identifiable {
         case 4: return completions(.bathroom) >= 5
         case 5: return level >= 5
         case 6: return completions(.living) + completions(.bedroom) >= 12
-        case 7: return level >= 10
+        case 7: return level >= 30
         default: return false
         }
     }

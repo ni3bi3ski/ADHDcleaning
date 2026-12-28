@@ -261,7 +261,7 @@ struct HomeTabView: View {
                                 .foregroundStyle(FocusPalette.textSecondary)
                         }
                         .padding(.horizontal, FocusSpace.m)
-                        .frame(minHeight: 40)
+                        .frame(minHeight: 44)
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
@@ -278,7 +278,7 @@ struct HomeTabView: View {
                         .font(FocusType.metaStrong)
                         .foregroundStyle(accent)
                         .padding(.horizontal, FocusSpace.m)
-                        .frame(minHeight: 36)
+                        .frame(minHeight: 44)
                 }
             }
             .kenneyCard(accent: .orange, padding: 0)
@@ -573,21 +573,5 @@ private struct PixelStars: View {
 private extension View {
     func sceneShadow() -> some View {
         shadow(color: Color.black.opacity(0.45), radius: 3, x: 0, y: 1)
-    }
-}
-
-private struct ScenePillStyle: ButtonStyle {
-    var fill: Color
-
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(FocusType.button)
-            .foregroundStyle(Dopamine.ink)
-            .frame(maxWidth: .infinity, minHeight: FocusSpace.touch)
-            .padding(.horizontal, 12)
-            .background(Capsule().fill(fill))
-            .shadow(color: Color.black.opacity(0.28), radius: 0, x: 0, y: 4)
-            .offset(y: configuration.isPressed ? 3 : 0)
-            .animation(.spring(response: 0.25, dampingFraction: 0.7), value: configuration.isPressed)
     }
 }

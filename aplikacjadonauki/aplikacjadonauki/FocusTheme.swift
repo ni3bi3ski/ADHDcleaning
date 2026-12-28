@@ -86,7 +86,7 @@ extension FocusPalette {
     static let masterGoldLight = Color(red: 0.80, green: 0.55, blue: 0.0)
 
     static func levelGradient(_ level: Int) -> [Color] {
-        if level >= 10 { return [masterGoldDeep, masterGoldLight] }
+        if level >= 30 { return [masterGoldDeep, masterGoldLight] }
         switch level {
         case 1...2:
             return [Color(red: 0.18, green: 0.48, blue: 0.90),

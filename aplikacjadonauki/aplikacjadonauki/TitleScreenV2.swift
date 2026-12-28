@@ -10,7 +10,7 @@ struct TitleScreenV2: View {
     @State private var appeared = false
 
 
-    private var isMaster: Bool { level >= 10 }
+    private var isMaster: Bool { level >= 30 }
 
     var body: some View {
         ZStack {

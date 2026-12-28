@@ -9,7 +9,7 @@ struct HeaderCardView: View {
     let xpForNextLevel: Int
     var onShowStats: (() -> Void)? = nil
 
-    var isMasterLevel: Bool { level >= 10 }
+    var isMasterLevel: Bool { level >= 30 }
 
     @State private var animatedProgress: Double = 0
     @State private var glowPulse: Bool = false

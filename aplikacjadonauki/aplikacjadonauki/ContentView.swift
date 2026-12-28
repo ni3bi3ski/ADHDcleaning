@@ -464,7 +464,7 @@ struct QuestsView: View {
                 }
             }
             .foregroundStyle(on ? Color.white : FocusPalette.text)
-            .frame(maxWidth: .infinity, minHeight: 36)
+            .frame(maxWidth: .infinity, minHeight: 44)
                 .background {
                     RoundedRectangle(cornerRadius: 10, style: .continuous)
                         .fill(on ? FocusPalette.action : Color.clear)
@@ -473,23 +473,6 @@ struct QuestsView: View {
         .buttonStyle(.plain)
         .accessibilityAddTraits(on ? .isSelected : [])
         .accessibilityHint(on ? (listCollapsed ? "Dotknij ponownie, aby rozwinąć listę" : "Dotknij ponownie, aby zwinąć listę") : "")
-    }
-
-    private func questTab(_ label: String, on: Bool, action: @escaping () -> Void) -> some View {
-        Button {
-            withAnimation(.snappy) { action() }
-        } label: {
-            VStack(spacing: 4) {
-                Text(label)
-                    .font(.system(size: 16, weight: .bold, design: .rounded))
-                    .foregroundStyle(Color.white.opacity(on ? 1 : 0.65))
-                Capsule().fill(Dopamine.lemon)
-                    .frame(height: 3)
-                    .opacity(on ? 1 : 0)
-            }
-            .frame(minHeight: 44)
-        }
-        .buttonStyle(.plain)
     }
 
     // MARK: Siatka zadań
