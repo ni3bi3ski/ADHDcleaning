@@ -105,8 +105,9 @@ struct TaskRow: View {
         .buttonStyle(.plain)
         .animation(.snappy, value: isDone)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(title), \(category.rawValue), trudność \(difficultyText), \(exp) XP, \(isDone ? "ukończone" : "do zrobienia")")
+        .accessibilityLabel("\(title), \(category.rawValue), trudność \(difficultyText), \(exp) XP")
         .accessibilityHint(isDone ? "Oznacza zadanie jako nieukończone" : "Oznacza zadanie jako ukończone")
+        .accessibilityValue(isDone ? "Ukończone" : "Nieukończone")
     }
 }
 

@@ -6,6 +6,7 @@ enum TaskRowVariant {
     case focus
 }
 
+@available(*, deprecated, message: "Użyj TaskRow z DesignSystem.")
 struct TaskRowView: View {
     let title: String
     let exp: Int
