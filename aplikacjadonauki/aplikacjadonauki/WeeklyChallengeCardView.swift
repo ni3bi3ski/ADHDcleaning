@@ -51,10 +51,10 @@ struct WeeklyChallengeCardView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Wyzwanie tygodnia")
                         .font(FocusType.metaStrong)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(FocusPalette.textSecondary)
                     Text(challenge.description)
                         .font(.headline)
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(FocusPalette.text)
                         .lineLimit(2)
                 }
                 Spacer()
@@ -89,14 +89,14 @@ struct WeeklyChallengeCardView: View {
             HStack(spacing: 8) {
                 HStack(spacing: 3) {
                     Image(systemName: "dollarsign.circle.fill").font(.caption2).foregroundStyle(.yellow)
-                    Text("+\(challenge.bonusGold) gold").font(FocusType.metaStrong).foregroundStyle(.secondary)
+                    Text("+\(challenge.bonusGold) gold").font(FocusType.metaStrong).foregroundStyle(FocusPalette.textSecondary)
                 }
                 .padding(.horizontal, 8).padding(.vertical, 4)
                 .background(Capsule().fill(Color.yellow.opacity(0.10)))
 
                 HStack(spacing: 3) {
                     Image(systemName: "bolt.fill").font(.caption2).foregroundStyle(categoryColor)
-                    Text(bonusXPText).font(FocusType.metaStrong).foregroundStyle(.secondary)
+                    Text(bonusXPText).font(FocusType.metaStrong).foregroundStyle(FocusPalette.textSecondary)
                 }
                 .padding(.horizontal, 8).padding(.vertical, 4)
                 .background(Capsule().fill(categoryColor.opacity(0.08)))
@@ -122,7 +122,7 @@ struct WeeklyChallengeCardView: View {
                 GeometryReader { geo in
                     ZStack(alignment: .leading) {
                         RoundedRectangle(cornerRadius: 6)
-                            .fill(Color(.systemFill))
+                            .fill(FocusPalette.surfaceRaised)
                             .frame(height: 8)
                         RoundedRectangle(cornerRadius: 6)
                             .fill(LinearGradient(
@@ -139,7 +139,7 @@ struct WeeklyChallengeCardView: View {
 
                 HStack {
                     Text("\(challenge.currentCount)/\(challenge.targetCount) zadań")
-                        .font(.caption2).foregroundStyle(.secondary)
+                        .font(.caption2).foregroundStyle(FocusPalette.textSecondary)
                     Spacer()
                     let remaining = challenge.targetCount - challenge.currentCount
                     if remaining > 0 && !challenge.isCompleted {
@@ -154,8 +154,8 @@ struct WeeklyChallengeCardView: View {
             .padding(.horizontal, 16).padding(.vertical, 12)
         }
         .background(
-            RoundedRectangle(cornerRadius: 22)
-                .fill(Color(.systemBackground))
+            RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
+                .fill(FocusPalette.surface)
                 .shadow(color: (challenge.isCompleted ? Color.green : categoryColor).opacity(0.14), radius: 14, x: 0, y: 5)
         )
         .overlay(
