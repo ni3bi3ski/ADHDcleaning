@@ -149,9 +149,9 @@ struct RewardsCenterView: View {
                 .foregroundStyle(FocusPalette.textSecondary)
             ZStack {
                 RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
-                    .fill(isNext ? Color.orange.opacity(0.18) : FocusPalette.surfaceRaised)
+                    .fill(isNext ? FocusPalette.gold.opacity(0.18) : FocusPalette.surfaceRaised)
                 RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
-                    .strokeBorder(isNext ? Color.orange : FocusPalette.border, lineWidth: isNext ? 2 : 1)
+                    .strokeBorder(isNext ? FocusPalette.gold : FocusPalette.border, lineWidth: isNext ? 2 : 1)
                 rewardIcon(reward)
                     .opacity(claimed ? 0.35 : 1)
                 if claimed {
