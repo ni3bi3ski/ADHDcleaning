@@ -68,6 +68,8 @@ struct ProfileTabView: View {
                     HeroScene(vm: vm, showsAvatar: false)
                         .frame(maxWidth: 560)
                     heroCard
+                    AttributesCard(vm: vm)
+                        .padding(.horizontal, FocusSpace.l)
                     statsRow
                     collectionSection
                     characterSection

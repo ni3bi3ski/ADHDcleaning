@@ -8,7 +8,7 @@ struct HomeTabView: View {
     @State private var showTasks = false
     @State private var showGoals = false
     @State private var showMood = false
-    @State private var showStats = false
+    @State private var showAttributes = false
     @State private var appeared = false
     @State private var bob = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -49,7 +49,30 @@ struct HomeTabView: View {
             .sheet(isPresented: $showTasks) { TasksTabView(vm: vm) }
             .sheet(isPresented: $showGoals) { GoalsView(vm: vm, accent: accent) }
             .sheet(isPresented: $showMood) { moodSheet }
-            .sheet(isPresented: $showStats) { StatsTabView(vm: vm) }
+            .sheet(isPresented: $showAttributes) {
+                NavigationStack {
+                    ScrollView {
+                        VStack(spacing: FocusSpace.l) {
+                            Text("Masz \(vm.profile.pointsToAllocate) pkt do rozdania.")
+                                .font(FocusType.meta)
+                                .foregroundStyle(FocusPalette.textSecondary)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+
+                            AttributesCard(vm: vm)
+                        }
+                        .padding(FocusSpace.l)
+                    }
+                    .background(KenneyBackground(accent: accent))
+                    .navigationTitle("Rozdaj punkty")
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar {
+                        ToolbarItem(placement: .topBarTrailing) {
+                            Button("Gotowe") { showAttributes = false }.bold()
+                        }
+                    }
+                }
+                .presentationDetents([.medium, .large])
+            }
             .onAppear {
                 pomodoro.vm = vm
                 guard !reduceMotion else { appeared = true; return }
@@ -324,7 +347,7 @@ struct HomeTabView: View {
                     Label("Nastrój", systemImage: "face.smiling")
                 }
                 if vm.profile.pointsToAllocate > 0 {
-                    Button { showStats = true } label: {
+                    Button { showAttributes = true } label: {
                         Label("Rozdaj punkty (\(vm.profile.pointsToAllocate))", systemImage: "plus.circle")
                     }
                 }
