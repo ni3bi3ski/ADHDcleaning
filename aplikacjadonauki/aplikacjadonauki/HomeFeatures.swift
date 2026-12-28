@@ -180,7 +180,7 @@ struct ProgressTimelineCard: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 8)
-        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color(.systemFill)))
+        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(FocusPalette.surfaceRaised))
     }
 }
 

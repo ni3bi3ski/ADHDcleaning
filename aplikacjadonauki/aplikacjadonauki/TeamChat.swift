@@ -383,7 +383,7 @@ struct TeamChatView: View {
                         .padding(.horizontal, 12)
                         .padding(.vertical, 8)
                         .background(RoundedRectangle(cornerRadius: 14, style: .continuous)
-                            .fill(mine ? Color.blue : Color(.secondarySystemBackground)))
+                            .fill(mine ? Color.blue : FocusPalette.surfaceRaised))
                         .foregroundStyle(mine ? Color.white : Color.primary)
                     Text(m.date, style: .time)
                         .font(.caption2)

@@ -48,7 +48,7 @@ private struct BadgePillView: View {
         .padding(.vertical, 7)
         .background(
             Capsule()
-                .fill(Color(.systemBackground))
+                .fill(FocusPalette.surface)
                 .shadow(color: badgeStyle.colors.first?.opacity(0.2) ?? .clear,
                         radius: 4, x: 0, y: 2)
         )

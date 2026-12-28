@@ -103,7 +103,7 @@ struct TutorialOverlay: View {
                 .padding(20)
                 .background(
                     RoundedRectangle(cornerRadius: 24, style: .continuous)
-                        .fill(Color(.systemBackground))
+                        .fill(FocusPalette.canvas)
                 )
                 .padding(.horizontal, 20)
                 .id(index)
