@@ -46,6 +46,10 @@ final class PremiumStore: ObservableObject {
 
     /// Pełny dostęp: zakupione LUB aktywny trial.
     @Published private(set) var isPremium: Bool
+    /// Czy użytkownik kupił Premium (bez triala).
+    @Published private(set) var isPurchased: Bool = false
+    /// Czy trwa darmowy trial.
+    @Published private(set) var isTrialing: Bool = false
     @Published private(set) var product: Product?
     @Published private(set) var isLoading = false
     @Published var lastError: String?
@@ -55,10 +59,12 @@ final class PremiumStore: ObservableObject {
 
     private init() {
         let purchased = UserDefaults.standard.bool(forKey: purchasedKey)
-        isPremium = purchased || PremiumStore.trialActive()
         if PremiumStore.trialStart() == nil {
             PremiumStore.writeTrialStart(Date())
         }
+        isPurchased = purchased
+        isTrialing = PremiumStore.trialActive()
+        isPremium = purchased || isTrialing
     }
 
     static func trialStart() -> Date? {
@@ -86,22 +92,22 @@ final class PremiumStore: ObservableObject {
 
     static func trialActive() -> Bool {
         guard trialDays > 0 else { return false }
-        guard let start = trialStart() else { return true }
+        guard let start = trialStart() else { return false }
         let end = Calendar.current.date(byAdding: .day, value: trialDays, to: start) ?? start
         return end.timeIntervalSinceNow > 0
     }
 
     var trialDaysLeft: Int {
-        guard let start = PremiumStore.trialStart() else { return PremiumStore.trialDays }
+        guard let start = PremiumStore.trialStart() else { return 0 }
         let end = Calendar.current.date(byAdding: .day, value: PremiumStore.trialDays, to: start) ?? start
         return max(0, Int(ceil(end.timeIntervalSinceNow / 86400)))
     }
 
     func refreshAccess() {
         let purchased = UserDefaults.standard.bool(forKey: purchasedKey)
-        let active = purchased || PremiumStore.trialActive()
-        if isPremium != active { isPremium = active }
-        print("DEBUG refreshAccess: purchased=\(purchased) active=\(active) isPremium=\(isPremium)")
+        isPurchased = purchased
+        isTrialing = PremiumStore.trialActive()
+        isPremium = purchased || isTrialing
     }
 
     func start() {
@@ -142,9 +148,7 @@ final class PremiumStore: ObservableObject {
         isLoading = true
         defer { isLoading = false }
         do {
-            print("DEBUG purchase start, product = \(product.id)")
             let result = try await product.purchase()
-            print("DEBUG purchase result = \(result)")
             switch result {
             case .success(let verification):
                 if case .verified(let transaction) = verification {
@@ -174,7 +178,7 @@ final class PremiumStore: ObservableObject {
         do {
             try await AppStore.sync()
             await refreshEntitlements()
-            if !isPremium { lastError = "Nie znaleziono aktywnego zakupu na tym koncie." }
+            if !isPurchased { lastError = "Nie znaleziono aktywnego zakupu na tym koncie." }
         } catch {
             lastError = "Przywracanie zakupów nie powiodło się."
         }
@@ -210,7 +214,7 @@ struct PremiumPaywallView: View {
                 VStack(spacing: 18) {
                     header
                     benefitsList
-                    if store.isPremium {
+                    if store.isPurchased {
                         Label("Premium aktywne", systemImage: "checkmark.seal.fill")
                             .font(.headline)
                             .foregroundStyle(.green)
@@ -270,9 +274,12 @@ struct PremiumPaywallView: View {
 
     private var purchaseSection: some View {
         VStack(spacing: 10) {
-            if !store.isPremium && store.trialDaysLeft > 0 {
+            if store.isTrialing {
                 Text("Trial: pozostało \(store.trialDaysLeft) dni")
                     .font(.subheadline.weight(.semibold)).foregroundStyle(.orange)
+                Text("Po zakończeniu triala funkcje Premium zostaną zablokowane.")
+                    .font(.caption2).foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
             }
             Button {
                 Task { await store.purchase() }
