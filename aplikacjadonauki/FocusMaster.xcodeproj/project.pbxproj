@@ -11,7 +11,7 @@
 		5F27B22D30E0738D00B5053E /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 5F27B22C30E0738D00B5053E /* FirebaseCore */; };
 		5FB89E1630D2F766007717CB /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5F90F35E30D2D747004F513B /* WidgetKit.framework */; };
 		5FB89E1730D2F766007717CB /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C886488D2F4E2F5200DFB910 /* SwiftUI.framework */; };
-		5FB89E2430D2F768007717CB /* PomodoroLiveActivityExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 5FB89E1530D2F766007717CB /* PomodoroLiveActivityExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		5FB89E2430D2F768007717CB /* PomodoroLiveActivityExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 5FB89E1530D2F766007717CB /* PomodoroLiveActivityExtension.appex */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		C886487F2F4E202F00DFB910 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = C886487E2F4E202F00DFB910 /* FirebaseAuth */; };
 		C88648812F4E202F00DFB910 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = C88648802F4E202F00DFB910 /* FirebaseFirestore */; };
 /* End PBXBuildFile section */
@@ -276,11 +276,13 @@
 /* Begin PBXTargetDependency section */
 		5F27B2DE30E098CB00B5053E /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
+			platformFilter = ios;
 			target = 5FB89E1430D2F766007717CB /* PomodoroLiveActivityExtension */;
 			targetProxy = 5F27B2DD30E098CB00B5053E /* PBXContainerItemProxy */;
 		};
 		5FB89E2330D2F768007717CB /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
+			platformFilter = ios;
 			target = 5FB89E1430D2F766007717CB /* PomodoroLiveActivityExtension */;
 			targetProxy = 5FB89E2230D2F768007717CB /* PBXContainerItemProxy */;
 		};
