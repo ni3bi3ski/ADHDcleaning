@@ -12,13 +12,10 @@ struct ShopView: View {
     @State private var toast: String? = nil
     @State private var purchaseTick = 0
     @State private var didPickCategory = false
-    @State private var showPaywall = false
     @AppStorage("shop.page") private var page = 0
 
-    private var premiumUnlocked: Bool { PurchaseManager.shared.isFullUnlocked }
-
     private func canBuyNow(_ item: ShopItem) -> Bool {
-        !item.isPurchased && item.cost <= vm.gold && !(item.isPremiumOnly && !premiumUnlocked)
+        !item.isPurchased && item.cost <= vm.gold
     }
 
     private var picks: [ShopItem] {
@@ -57,7 +54,6 @@ struct ShopView: View {
 
                     if page == 0 {
                         goldCard
-                        if !premiumUnlocked { premiumCard }
                         picksSection
                         categoryFilter
                         if groupedItems.isEmpty {
@@ -94,7 +90,6 @@ struct ShopView: View {
                     }
                 }
             }
-            .sheet(isPresented: $showPaywall) { PremiumPaywallView() }
             .sheet(isPresented: $showAddItem) { AddShopItemView(vm: vm) }
             .sensoryFeedback(.success, trigger: purchaseTick)
             .alert("Sklep", isPresented: Binding(
@@ -130,10 +125,6 @@ struct ShopView: View {
     }
 
     private func tap(_ item: ShopItem) {
-        if item.isPremiumOnly && !premiumUnlocked {
-            showPaywall = true
-            return
-        }
         if item.isPurchased {
             if item.isReusable { withAnimation(.snappy) { vm.resetShopItem(item) } }
             return
@@ -208,36 +199,6 @@ struct ShopView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .kenneyCard(accent: .orange)
-        .padding(.horizontal)
-    }
-
-    // MARK: - Karta Premium (jak lockedStatsCard)
-    private var premiumCard: some View {
-        HStack(spacing: 12) {
-            Image(systemName: "crown.fill")
-                .font(.subheadline.weight(.bold))
-                .foregroundStyle(Color.purple)
-                .frame(width: 34, height: 34)
-                .background(Circle().fill(Color.purple.opacity(0.14)))
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Przedmioty Premium")
-                    .font(.subheadline.weight(.bold))
-                Text("4 najpotężniejsze rzeczy w sklepie")
-                    .font(.caption2)
-                    .foregroundStyle(FocusPalette.textSecondary)
-            }
-            Spacer(minLength: 8)
-            Button { showPaywall = true } label: {
-                Text("Odblokuj")
-                    .font(.caption.weight(.bold))
-                    .foregroundStyle(Color.white)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 7)
-                    .background(Capsule().fill(Color.purple))
-            }
-            .buttonStyle(KenneyPressStyle())
-        }
-        .kenneyCard(accent: .purple, padding: 12)
         .padding(.horizontal)
     }
 
@@ -360,8 +321,7 @@ struct ShopView: View {
                     .foregroundStyle(FocusPalette.textSecondary)
             }
             ForEach(sortedForDisplay(items)) { item in
-                ShopRow(item: item, gold: vm.gold,
-                        premiumLocked: item.isPremiumOnly && !premiumUnlocked) { tap(item) }
+                ShopRow(item: item, gold: vm.gold) { tap(item) }
                 if item.id != sortedForDisplay(items).last?.id { Divider() }
             }
         }
@@ -412,11 +372,10 @@ struct ShopView: View {
 private struct ShopRow: View {
     let item: ShopItem
     let gold: Int
-    var premiumLocked: Bool = false
     let onTap: () -> Void
 
     private var tint: Color { item.shopTint }
-    private var locked: Bool { !item.isPurchased && gold < item.cost && !premiumLocked }
+    private var locked: Bool { !item.isPurchased && gold < item.cost }
 
     var body: some View {
         Button(action: onTap) {
@@ -461,12 +420,6 @@ private struct ShopRow: View {
                 .foregroundStyle(Color.green)
                 .padding(.horizontal, 10).padding(.vertical, 6)
                 .background(Capsule().fill(Color.green.opacity(0.14)))
-        } else if premiumLocked {
-            Label("PREMIUM", systemImage: "lock.fill")
-                .font(.caption2.weight(.heavy))
-                .foregroundStyle(Color.purple)
-                .padding(.horizontal, 10).padding(.vertical, 6)
-                .background(Capsule().fill(Color.purple.opacity(0.12)))
         } else if locked {
             HStack(spacing: 4) {
                 PixelGlyphIconView(emoji: "coin", size: 12)
