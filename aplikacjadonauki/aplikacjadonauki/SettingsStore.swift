@@ -44,8 +44,6 @@ final class PremiumStore: ObservableObject {
     static let productID = "pl.jarekzurawski.focusmaster.premium.lifetime"
     static let trialDays = 7
 
-    /// Pełny dostęp: zakupione LUB aktywny trial.
-    @Published private(set) var isPremium: Bool
     /// Czy użytkownik kupił Premium (bez triala).
     @Published private(set) var isPurchased: Bool = false
     /// Czy trwa darmowy trial.
@@ -53,6 +51,9 @@ final class PremiumStore: ObservableObject {
     @Published private(set) var product: Product?
     @Published private(set) var isLoading = false
     @Published var lastError: String?
+
+    /// Pełny dostęp: zakupione LUB aktywny trial.
+    var isPremium: Bool { isPurchased || isTrialing }
 
     private var updatesTask: Task<Void, Never>?
     private let purchasedKey = "premium.purchased"
@@ -64,7 +65,6 @@ final class PremiumStore: ObservableObject {
         }
         isPurchased = purchased
         isTrialing = PremiumStore.trialActive()
-        isPremium = purchased || isTrialing
     }
 
     static func trialStart() -> Date? {
@@ -91,6 +91,9 @@ final class PremiumStore: ObservableObject {
     }
 
     static func trialActive() -> Bool {
+        #if DEBUG
+        if UserDefaults.standard.bool(forKey: "debug.trialExpired") { return false }
+        #endif
         guard trialDays > 0 else { return false }
         guard let start = trialStart() else { return false }
         let end = Calendar.current.date(byAdding: .day, value: trialDays, to: start) ?? start
@@ -107,7 +110,6 @@ final class PremiumStore: ObservableObject {
         let purchased = UserDefaults.standard.bool(forKey: purchasedKey)
         isPurchased = purchased
         isTrialing = PremiumStore.trialActive()
-        isPremium = purchased || isTrialing
     }
 
     func start() {
@@ -345,5 +347,88 @@ struct PremiumUpsellCard: View {
             .fill(FocusPalette.surface))
         .overlay(RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
             .strokeBorder(accent.opacity(0.3), lineWidth: 1))
+    }
+}
+
+
+// MARK: - Blokada po trialu
+
+struct PremiumLockView: View {
+    @ObservedObject private var store = PremiumStore.shared
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 18) {
+                    VStack(spacing: 8) {
+                        Text("👑").font(.system(size: 52))
+                        Text("Twój trial się skończył")
+                            .font(.title2.weight(.heavy))
+                            .multilineTextAlignment(.center)
+                        Text("Kup Premium, aby dalej korzystać z FocusMaster. Jednorazowa płatność, bez odnawiania.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                    }
+                    .padding(.top, 24)
+
+                    VStack(spacing: 10) {
+                        benefit("infinity", "Bez limitu własnych zadań")
+                        benefit("palette", "Wszystkie motywy i fonty")
+                        benefit("chart.line.uptrend.xyaxis", "Pełne statystyki i historia")
+                        benefit("icloud.fill", "Kopia w iCloud")
+                        benefit("backpack.fill", "Wszystkie sloty ekwipunku i pokoje")
+                    }
+
+                    VStack(spacing: 10) {
+                        Button {
+                            Task { await store.purchase() }
+                        } label: {
+                            HStack(spacing: 8) {
+                                Image(systemName: "crown.fill")
+                                Text(store.isLoading ? "Chwilka..." : "Kup Premium — \(store.priceText)")
+                                    .font(.headline)
+                            }
+                            .foregroundStyle(.white)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 15)
+                            .background(RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
+                                .fill(Color.orange))
+                        }
+                        .buttonStyle(PressableStyle())
+                        .disabled(store.isLoading)
+
+                        Button("Przywróć zakup") { Task { await store.restore() } }
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.secondary)
+
+                        if let error = store.lastError {
+                            Text(error)
+                                .font(.caption)
+                                .foregroundStyle(.red)
+                                .multilineTextAlignment(.center)
+                        }
+                    }
+                    .padding(.top, 8)
+                }
+                .padding(.horizontal, 20)
+                .padding(.bottom, 32)
+            }
+            .background(KenneyBackground(accent: .orange))
+            .interactiveDismissDisabled()
+        }
+    }
+
+    private func benefit(_ icon: String, _ title: String) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: icon)
+                .foregroundStyle(.orange)
+                .frame(width: 24)
+            Text(title).font(.subheadline.weight(.semibold))
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, 12).padding(.vertical, 8)
+        .background(RoundedRectangle(cornerRadius: 12, style: .continuous)
+            .fill(Color.orange.opacity(0.08)))
     }
 }

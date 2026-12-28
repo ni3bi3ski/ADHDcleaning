@@ -9,6 +9,8 @@ struct HomeView: View {
     @State private var showGoals = false
     @State private var showMood = false
     @State private var showStats = false
+    @State private var showPremium = false
+    @ObservedObject private var premium = PremiumStore.shared
 
     @ObservedObject private var game = GameStore.shared
     @ObservedObject private var pomodoro = PomodoroEngine.shared
@@ -35,6 +37,10 @@ struct HomeView: View {
                     quickActions
                     HeroScene(vm: vm)
 
+                    if !premium.isPurchased {
+                        premiumTile
+                    }
+
                     Spacer(minLength: 0)
                 }
                 .padding(.horizontal, FocusSpace.l)
@@ -49,8 +55,45 @@ struct HomeView: View {
             .sheet(isPresented: $showGoals) { GoalsView(vm: vm, accent: accent) }
             .sheet(isPresented: $showMood) { moodSheet }
             .sheet(isPresented: $showStats) { StatsTabView(vm: vm) }
+            .sheet(isPresented: $showPremium) { PremiumPaywallView() }
             .onAppear { pomodoro.vm = vm }
         }
+    }
+
+    private var premiumTile: some View {
+        Button {
+            HapticManager.impact(.light)
+            showPremium = true
+        } label: {
+            HStack(spacing: FocusSpace.m) {
+                Image(systemName: "crown.fill")
+                    .font(.title3)
+                    .foregroundStyle(.white)
+                    .frame(width: 40, height: 40)
+                    .background(Circle().fill(Color.orange.gradient))
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("FocusMaster Premium")
+                        .font(FocusType.bodyStrong)
+                        .foregroundStyle(FocusPalette.text)
+                    Text("Bez limitu zadań, wszystkie motywy i pełne statystyki.")
+                        .font(FocusType.meta)
+                        .foregroundStyle(FocusPalette.textSecondary)
+                        .lineLimit(2)
+                }
+
+                Spacer(minLength: FocusSpace.s)
+
+                Image(systemName: "chevron.right")
+                    .font(FocusType.metaStrong)
+                    .foregroundStyle(FocusPalette.textSecondary)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .kenneyCard(accent: .orange, padding: FocusSpace.m)
+        .accessibilityLabel("FocusMaster Premium. Zobacz ofertę.")
     }
 
     private var emptyState: some View {

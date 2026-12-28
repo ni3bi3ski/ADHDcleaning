@@ -9,7 +9,7 @@ final class AccessGate {
         #if DEBUG
         return true
         #else
-        return PurchaseManager.shared.isFullUnlocked || PremiumStore.trialActive()
+        return PremiumStore.shared.isPremium
         #endif
     }
 

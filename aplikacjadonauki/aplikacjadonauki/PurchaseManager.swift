@@ -18,7 +18,7 @@ final class PurchaseManager {
     private(set) var isLoading = false
     private(set) var lastError: String?
 
-    var isFullUnlocked: Bool { isPremium }
+    var isFullUnlocked: Bool { PremiumStore.shared.isPremium }
     var fullUnlockProduct: Product? { products[.yearly] }
 
     private var updatesTask: Task<Void, Never>?

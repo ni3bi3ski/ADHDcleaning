@@ -50,6 +50,12 @@ struct ContentView: View {
         .tabViewStyle(.sidebarAdaptable)
         .fontDesign(fantasyActive ? (FantasyFont(rawValue: fantasyFont) ?? .standard).design : Font.Design.rounded)
         .preferredColorScheme(fantasyActive ? ColorScheme.dark : nil)
+        .fullScreenCover(isPresented: Binding(
+            get: { !premium.isPremium },
+            set: { _ in }
+        )) {
+            PremiumLockView()
+        }
         .onReceive(NotificationCenter.default.publisher(for: .pushOpenTab)) { note in
             guard let tab = note.object as? String else { return }
             PushRouter.pendingTab = nil
