@@ -43,6 +43,9 @@ final class PremiumStore: ObservableObject {
     static let freeCustomTaskLimit = 10
     static let productID = "pl.jarekzurawski.focusmaster.premium.lifetime"
     static let trialDays = 7
+    /// Triale rozpoczęte przed tą datą startują od nowa (jednorazowo, wersja 1.4).
+    static let trialResetCutoff = ISO8601DateFormatter()
+        .date(from: "2026-12-29T00:00:00+01:00") ?? .distantPast
 
     /// Czy użytkownik kupił Premium (bez triala).
     @Published private(set) var isPurchased: Bool = false
@@ -60,7 +63,11 @@ final class PremiumStore: ObservableObject {
 
     private init() {
         let purchased = UserDefaults.standard.bool(forKey: purchasedKey)
-        if PremiumStore.trialStart() == nil {
+        if let start = PremiumStore.trialStart() {
+            if start < PremiumStore.trialResetCutoff {
+                PremiumStore.writeTrialStart(Date())
+            }
+        } else {
             PremiumStore.writeTrialStart(Date())
         }
         isPurchased = purchased
