@@ -1256,16 +1256,15 @@ struct AvatarDressingRoomView: View {
                             } label: {
                                 VStack(spacing: 6) {
                                     ZStack {
-                                        RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                            .fill(Color(.systemFill))
+                                        KenneyTileBackground(tint: .gray)
                                             .frame(width: 76, height: 76)
                                         Image(systemName: "xmark")
                                             .font(.title2.weight(.bold))
-                                            .foregroundStyle(.secondary)
+                                            .foregroundStyle(FocusPalette.textSecondary)
                                     }
                                     Text("Zdejmij")
                                         .font(.caption2)
-                                        .foregroundStyle(.secondary)
+                                        .foregroundStyle(FocusPalette.textSecondary)
                                 }
                             }
                             .buttonStyle(PressableStyle())

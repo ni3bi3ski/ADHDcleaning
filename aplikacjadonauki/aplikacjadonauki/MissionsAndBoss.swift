@@ -565,7 +565,7 @@ struct MissionsCard: View {
                 }
                 GeometryReader { geo in
                     ZStack(alignment: .leading) {
-                        Capsule().fill(Color(.systemFill))
+                        Capsule().fill(FocusPalette.surfaceRaised)
                         Capsule()
                             .fill(mission.done ? Color.green : accent)
                             .frame(width: geo.size.width * CGFloat(fraction))
@@ -650,7 +650,7 @@ struct BossCard: View {
                         .font(.title3.weight(.heavy))
                     GeometryReader { geo in
                         ZStack(alignment: .leading) {
-                            Capsule().fill(Color(.systemFill))
+                            Capsule().fill(FocusPalette.surfaceRaised)
                             Capsule()
                                 .fill(LinearGradient(colors: [Color.red, Color.orange],
                                                      startPoint: .leading, endPoint: .trailing))

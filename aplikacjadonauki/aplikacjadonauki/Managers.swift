@@ -403,7 +403,7 @@ struct HPBarView: View {
         GeometryReader { geo in
             ZStack(alignment: .leading) {
                 Capsule()
-                    .fill(Color(.systemFill))
+                    .fill(FocusPalette.surfaceRaised)
                 Capsule()
                     .fill(color)
                     .frame(width: geo.size.width * CGFloat(min(hp, maxHP)) / CGFloat(maxHP))
