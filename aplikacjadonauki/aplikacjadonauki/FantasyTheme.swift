@@ -7,6 +7,11 @@ private func gc(_ r: Double, _ g: Double, _ b: Double) -> Color { Color(red: r, 
 
 // MARK: - Motyw fantasy
 struct FantasyBackdrop: View {
+    @AppStorage(Calm.key) private var calm = true
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private var staticOnly: Bool { calm || reduceMotion }
+
     private let stars: [(x: Double, y: Double, s: CGFloat)] = (0..<70).map { i in
         let a = abs(sin(Double(i) * 12.9898) * 43758.5453).truncatingRemainder(dividingBy: 1)
         let b = abs(sin(Double(i) * 78.233) * 12345.6789).truncatingRemainder(dividingBy: 1)
@@ -22,6 +27,7 @@ struct FantasyBackdrop: View {
             GeometryReader { geo in
                 ZStack {
                     Canvas { ctx, size in
+                        guard !staticOnly else { return }
                         for star in stars {
                             let rect = CGRect(x: star.x * Double(size.width), y: star.y * Double(size.height),
                                               width: Double(star.s), height: Double(star.s))
@@ -69,9 +75,15 @@ struct FantasyFrame: View {
 }
 
 struct EmberField: View {
+    @AppStorage(Calm.key) private var calm = true
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private var staticOnly: Bool { calm || reduceMotion }
+
     var body: some View {
-        TimelineView(.animation(minimumInterval: 0.06)) { timeline in
+        TimelineView(.animation(minimumInterval: 0.06, paused: staticOnly)) { timeline in
             Canvas { ctx, size in
+                guard !staticOnly else { return }
                 let t = timeline.date.timeIntervalSinceReferenceDate
                 let w = Double(size.width)
                 let h = Double(size.height)
