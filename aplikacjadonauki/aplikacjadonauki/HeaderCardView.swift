@@ -109,7 +109,7 @@ struct HeaderCardView: View {
                                 .foregroundStyle(.white)
                         }
                         .padding(.horizontal, FocusSpace.m).padding(.vertical, 6)
-                        .background(.ultraThinMaterial)
+                        .background(Color.white.opacity(0.16))
                         .clipShape(Capsule())
 
                         if let action = onShowStats {
@@ -121,7 +121,7 @@ struct HeaderCardView: View {
                                 .font(FocusType.metaStrong)
                                 .foregroundStyle(.white)
                                 .padding(.horizontal, FocusSpace.m).padding(.vertical, 6)
-                                .background(.ultraThinMaterial)
+                                .background(Color.white.opacity(0.16))
                                 .clipShape(Capsule())
                             }
                             .buttonStyle(.plain)
@@ -157,7 +157,7 @@ struct HeaderCardView: View {
                             .font(FocusType.metaStrong)
                             .foregroundStyle(.orange)
                             .padding(.horizontal, 10).padding(.vertical, 4)
-                            .background(.ultraThinMaterial)
+                            .background(Color.white.opacity(0.16))
                             .clipShape(Capsule())
                     }
                 }
