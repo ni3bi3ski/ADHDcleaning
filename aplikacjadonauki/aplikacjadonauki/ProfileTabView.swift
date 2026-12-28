@@ -65,6 +65,8 @@ struct ProfileTabView: View {
                         .accessibilityLabel("Ustawienia")
                     }
 
+                    HeroScene(vm: vm, showsAvatar: false)
+                        .frame(maxWidth: 560)
                     heroCard
                     statsRow
                     collectionSection
