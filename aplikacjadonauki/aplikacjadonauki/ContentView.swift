@@ -82,7 +82,7 @@ struct ContentView: View {
                     ChallengeCompletedBannerView()
                         .transition(.move(edge: .top).combined(with: .opacity))
                 case .dailyPenalty:
-                    PenaltyBannerView(hpLost: vm.dailyPenaltyAmount)
+                    DailyInviteBannerView()
                         .padding(.horizontal, 16)
                         .transition(.move(edge: .top).combined(with: .opacity))
                 case .weeklyReset:
