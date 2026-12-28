@@ -3,6 +3,19 @@ import SwiftUI
 struct AttributesCard: View {
     @ObservedObject var vm: AppViewModel
     @State private var allocTick = 0
+    @State private var showSkills = false
+
+    private let skillInfo: [(name: String, icon: String, text: String, color: Color)] = [
+        ("TurboClean",  "bolt.circle.fill",       "+50% XP za każde zadanie",       .yellow),
+        ("GoldRush",    "dollarsign.circle.fill", "+50% złota za zadanie",          .orange),
+        ("FocusMaster", "brain.head.profile",     "+10 XP za każdą sesję Pomodoro", .teal),
+        ("IronWill",    "shield.lefthalf.filled", "Kary HP zmniejszone o 50%",      .blue),
+        ("LuckyStrike", "sparkles",               "10% szansy na potrójne XP",      .green),
+    ]
+
+    private var ownedSkills: Int {
+        skillInfo.filter { vm.profile.skills.contains($0.name) }.count
+    }
 
     private func color(for stat: PlayerStat) -> Color {
         switch stat {
@@ -74,6 +87,47 @@ struct AttributesCard: View {
                     }
                 }
                 .padding(.vertical, 1)
+            }
+
+            Divider().padding(.vertical, 4)
+
+            DisclosureGroup(isExpanded: $showSkills) {
+                VStack(spacing: 10) {
+                    ForEach(skillInfo, id: \.name) { skill in
+                        let owned = vm.profile.skills.contains(skill.name)
+                        HStack(spacing: 10) {
+                            Image(systemName: owned ? skill.icon : "lock.fill")
+                                .font(.caption.weight(.bold))
+                                .foregroundStyle(owned ? Color.white : FocusPalette.textSecondary)
+                                .frame(width: 30, height: 30)
+                                .background(Circle().fill(
+                                    owned ? AnyShapeStyle(skill.color.gradient)
+                                          : AnyShapeStyle(FocusPalette.surfaceRaised)
+                                ))
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(skill.name).font(.subheadline.weight(.bold))
+                                Text(skill.text)
+                                    .font(.caption2)
+                                    .foregroundStyle(FocusPalette.textSecondary)
+                            }
+                            Spacer(minLength: 4)
+                            Image(systemName: owned ? "checkmark.seal.fill" : "lock.fill")
+                                .font(.caption)
+                                .foregroundStyle(owned ? Color.green : FocusPalette.textSecondary)
+                        }
+                        .opacity(owned ? 1 : 0.65)
+                    }
+                }
+                .padding(.top, 8)
+            } label: {
+                HStack {
+                    Label("Skille", systemImage: "bolt.circle.fill")
+                        .font(.headline)
+                    Spacer()
+                    Text("\(ownedSkills)/\(skillInfo.count)")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(FocusPalette.textSecondary)
+                }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

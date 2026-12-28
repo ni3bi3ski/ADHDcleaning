@@ -9,15 +9,6 @@ struct StatsTabView: View {
     @State private var showWeeklyReport = false
     @State private var showPaywall = false
     @State private var showFullStats = false
-    @State private var showSkills = false
-
-    private let skillInfo: [(name: String, icon: String, text: String, color: Color)] = [
-        ("TurboClean",  "bolt.circle.fill",       "+50% XP za każde zadanie",     .yellow),
-        ("GoldRush",    "dollarsign.circle.fill", "+50% złota za zadanie",        .orange),
-        ("FocusMaster", "brain.head.profile",     "+10 XP za każdą sesję Pomodoro", .teal),
-        ("IronWill",    "shield.lefthalf.filled", "Kary HP zmniejszone o 50%",    .blue),
-        ("LuckyStrike", "sparkles",               "10% szansy na potrójne XP",    .green),
-    ]
 
     private var todayXP: Int {
         let cal = Calendar.current
@@ -26,16 +17,11 @@ struct StatsTabView: View {
             .reduce(0) { $0 + $1.expEarned }
     }
 
-    private var ownedSkills: Int {
-        skillInfo.filter { vm.profile.skills.contains($0.name) }.count
-    }
-
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 16) {
                     overviewCard
-                    skillsCard
                     weekCard
                 }
                 .padding(.top, isPresented ? 12 : hudTopInset)
@@ -128,54 +114,6 @@ struct StatsTabView: View {
             .fill(FocusPalette.surfaceRaised))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(label): \(value)")
-    }
-
-    // MARK: - 3. Skille
-
-    private var skillsCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            DisclosureGroup(isExpanded: $showSkills) {
-                VStack(spacing: 10) {
-                    ForEach(skillInfo, id: \.name) { skill in
-                        let owned = vm.profile.skills.contains(skill.name)
-                        HStack(spacing: 10) {
-                            Image(systemName: owned ? skill.icon : "lock.fill")
-                                .font(.caption.weight(.bold))
-                                .foregroundStyle(owned ? Color.white : FocusPalette.textSecondary)
-                                .frame(width: 30, height: 30)
-                                .background(Circle().fill(
-                                    owned ? AnyShapeStyle(skill.color.gradient)
-                                          : AnyShapeStyle(FocusPalette.surfaceRaised)
-                                ))
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(skill.name).font(.subheadline.weight(.bold))
-                                Text(skill.text)
-                                    .font(.caption2)
-                                    .foregroundStyle(FocusPalette.textSecondary)
-                            }
-                            Spacer(minLength: 4)
-                            Image(systemName: owned ? "checkmark.seal.fill" : "lock.fill")
-                                .font(.caption)
-                                .foregroundStyle(owned ? Color.green : FocusPalette.textSecondary)
-                        }
-                        .opacity(owned ? 1 : 0.65)
-                    }
-                }
-                .padding(.top, 8)
-            } label: {
-                HStack {
-                    Label("Skille", systemImage: "bolt.circle.fill")
-                        .font(.headline)
-                    Spacer()
-                    Text("\(ownedSkills)/\(skillInfo.count)")
-                        .font(.caption.weight(.bold))
-                        .foregroundStyle(FocusPalette.textSecondary)
-                }
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .kenneyCard(accent: .yellow)
-        .padding(.horizontal)
     }
 
     // MARK: - 4. Ostatnie 7 dni
