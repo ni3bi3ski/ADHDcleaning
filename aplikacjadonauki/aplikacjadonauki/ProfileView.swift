@@ -217,7 +217,7 @@ struct LifetimeStatCard: View {
             Spacer()
         }
         .padding(12)
-        .background(RoundedRectangle(cornerRadius: 12).fill(Color(.systemFill)))
+        .background(RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous).fill(FocusPalette.surfaceRaised))
     }
 }
 
