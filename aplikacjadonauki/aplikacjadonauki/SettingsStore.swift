@@ -44,8 +44,6 @@ final class PremiumStore: ObservableObject {
     static let productID = "pl.jarekzurawski.focusmaster.premium.lifetime"
     static let trialDays = 7
 
-    /// Pełny dostęp: zakupione LUB aktywny trial.
-    @Published private(set) var isPremium: Bool
     /// Czy użytkownik kupił Premium (bez triala).
     @Published private(set) var isPurchased: Bool = false
     /// Czy trwa darmowy trial.
@@ -53,6 +51,9 @@ final class PremiumStore: ObservableObject {
     @Published private(set) var product: Product?
     @Published private(set) var isLoading = false
     @Published var lastError: String?
+
+    /// Pełny dostęp: zakupione LUB aktywny trial.
+    var isPremium: Bool { isPurchased || isTrialing }
 
     private var updatesTask: Task<Void, Never>?
     private let purchasedKey = "premium.purchased"
@@ -64,7 +65,6 @@ final class PremiumStore: ObservableObject {
         }
         isPurchased = purchased
         isTrialing = PremiumStore.trialActive()
-        isPremium = purchased || isTrialing
     }
 
     static func trialStart() -> Date? {
@@ -107,7 +107,6 @@ final class PremiumStore: ObservableObject {
         let purchased = UserDefaults.standard.bool(forKey: purchasedKey)
         isPurchased = purchased
         isTrialing = PremiumStore.trialActive()
-        isPremium = purchased || isTrialing
     }
 
     func start() {
