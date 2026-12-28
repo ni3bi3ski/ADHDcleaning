@@ -12,7 +12,7 @@ struct PenaltyBannerView: View {
                 Text("Nowy dzień, nowy start")
                     .font(FocusType.section)
                     .foregroundStyle(FocusPalette.text)
-                Text("Dziś wystarczy jedno małe zadanie. HP wraca z każdym questem. (Wczoraj: −\(hpLost) HP)")
+                Text("Zacznij od 1 minuty. Jedno małe zadanie wystarczy, żeby ruszyć dalej.")
                     .font(FocusType.meta)
                     .foregroundStyle(FocusPalette.textSecondary)
             }

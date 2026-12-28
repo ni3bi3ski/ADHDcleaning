@@ -539,16 +539,12 @@ final class AppViewModel: ObservableObject {
         let notDoneYesterday = tasks.filter { $0.frequency == .daily && !$0.isDone }
         let wasActiveBefore = !dailyStats.isEmpty
         if wasActiveBefore && !notDoneYesterday.isEmpty && !profile.hasSkipPenalty && !BadDay.wasActive(on: lastDailyReset) {
-            let hpPenalty   = min(10, notDoneYesterday.count * hpPenaltyForMissedTask())
-            let goldPenalty = min(10, notDoneYesterday.count * 2)
-            playerHP         -= hpPenalty
-            gold              = max(0, gold - goldPenalty)
+            let hpPenalty = min(10, notDoneYesterday.count * hpPenaltyForMissedTask())
             dailyPenaltyAmount = hpPenalty
             withAnimation { showDailyPenaltyBanner = true }
             DispatchQueue.main.asyncAfter(deadline: .now() + 4) {
                 withAnimation { self.showDailyPenaltyBanner = false }
             }
-            schedulepenaltyNotification(hp: hpPenalty)
         }
 
         for idx in tasks.indices where tasks[idx].frequency == .daily {
