@@ -291,14 +291,14 @@ struct TeamView: View {
                         }
                         Text("Do \(TeamBoss.maxMembers) osób. Boss ma wspólne HP, a nagrodę dostaje każdy, kto zadał choć jeden cios.")
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(FocusPalette.textSecondary)
                     }
                     Section("Obrażenia w tym tygodniu") {
                         ForEach(team.members) { m in
                             HStack {
                                 Text(m.name + (m.isMe ? " (Ty)" : ""))
                                 Spacer()
-                                Text("\(m.damage) ⚔️").foregroundStyle(.secondary)
+                                Text("\(m.damage) ⚔️").foregroundStyle(FocusPalette.textSecondary)
                             }
                         }
                     }
@@ -345,7 +345,7 @@ struct TeamView: View {
                 }
                 if team.busy { ProgressView() }
                 if let m = team.message {
-                    Text(m).font(.footnote).foregroundStyle(.secondary)
+                    Text(m).font(.footnote).foregroundStyle(FocusPalette.textSecondary)
                 }
             }
             .navigationTitle("Drużyna")
