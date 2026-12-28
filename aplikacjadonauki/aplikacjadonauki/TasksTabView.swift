@@ -482,13 +482,13 @@ struct TasksTabView: View {
                     .font(.title2).foregroundStyle(.purple)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Nagroda z koła!").font(.subheadline).bold()
-                    Text(reward.rawValue).font(.caption).foregroundStyle(.secondary)
+                    Text(reward.rawValue).font(.caption).foregroundStyle(FocusPalette.textSecondary)
                 }
                 Spacer()
             }
             .padding()
-            .background(RoundedRectangle(cornerRadius: 14).fill(Color.purple.opacity(0.1)))
-            .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Color.purple.opacity(0.25), lineWidth: 1))
+            .background(RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous).fill(Color.purple.opacity(0.1)))
+            .overlay(RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous).strokeBorder(Color.purple.opacity(0.25), lineWidth: 1))
         }
     }
 
@@ -647,11 +647,11 @@ struct RandomQuestView: View {
                         .multilineTextAlignment(.center)
                     Text("+\(task.exp) XP · +\(task.gold) złota")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(FocusPalette.textSecondary)
                 }
                 .frame(maxWidth: .infinity)
                 .padding(16)
-                .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color(.secondarySystemBackground)))
+                .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(FocusPalette.surface))
                 .padding(.horizontal, 24)
 
                 if timerRunning {
@@ -811,10 +811,10 @@ struct WeeklyReportView: View {
                     .frame(width: 26, height: 26)
             }
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.caption).foregroundStyle(.secondary)
+                Text(title).font(.caption).foregroundStyle(FocusPalette.textSecondary)
                 Text(value).font(.headline)
                 if !note.isEmpty {
-                    Text(note).font(.caption2).foregroundStyle(.secondary)
+                    Text(note).font(.caption2).foregroundStyle(FocusPalette.textSecondary)
                 }
             }
             Spacer()
@@ -827,7 +827,7 @@ struct WeeklyReportView: View {
         return HStack(alignment: .bottom, spacing: 8) {
             ForEach(Array(s.perDay.enumerated()), id: \.offset) { _, d in
                 VStack(spacing: 4) {
-                    Text("\(d.count)").font(.caption2).foregroundStyle(.secondary)
+                    Text("\(d.count)").font(.caption2).foregroundStyle(FocusPalette.textSecondary)
                     RoundedRectangle(cornerRadius: 5)
                         .fill(Color.orange)
                         .frame(height: max(4, CGFloat(d.count) / CGFloat(maxV) * 90))
