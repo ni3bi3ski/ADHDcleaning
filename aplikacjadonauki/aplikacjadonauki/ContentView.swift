@@ -47,6 +47,7 @@ struct ContentView: View {
                 .tag(4)
         }
         .tint(settings.colorFor(settings.accentColorName))
+        .tabViewStyle(.sidebarAdaptable)
         .fontDesign(fantasyActive ? (FantasyFont(rawValue: fantasyFont) ?? .standard).design : Font.Design.rounded)
         .preferredColorScheme(fantasyActive ? ColorScheme.dark : nil)
         .onReceive(NotificationCenter.default.publisher(for: .pushOpenTab)) { note in
