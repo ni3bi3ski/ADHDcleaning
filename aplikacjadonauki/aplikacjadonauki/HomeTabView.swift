@@ -169,28 +169,6 @@ struct HomeTabView: View {
         .opacity(appeared ? 1 : 0)
     }
 
-    @ViewBuilder
-    private func progressBar(done: Int, total: Int) -> some View {
-        let ratio = total > 0 ? CGFloat(done) / CGFloat(total) : 0
-        VStack(spacing: FocusSpace.xxs) {
-            Capsule()
-                .fill(Color.white.opacity(0.3))
-                .frame(width: 220, height: 8)
-                .overlay(alignment: .leading) {
-                    Capsule()
-                        .fill(Dopamine.lemon)
-                        .frame(width: 220 * ratio, height: 8)
-                        .animation(.spring(response: 0.5, dampingFraction: 0.8), value: done)
-                }
-            Text("\(done)/\(total) dziś")
-                .font(FocusType.metaStrong)
-                .foregroundStyle(Color.white.opacity(0.9))
-                .sceneShadow()
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Postęp dnia: \(done) z \(total)")
-    }
-
     private var emptyState: some View {
         VStack(spacing: FocusSpace.s) {
             Image(systemName: "checkmark.seal.fill")
@@ -306,17 +284,6 @@ struct HomeTabView: View {
             .kenneyCard(accent: .orange, padding: 0)
             .opacity(appeared ? 1 : 0)
         }
-    }
-
-    // MARK: - Nagrody
-
-    private var claimables: [String] {
-        var items: [String] = []
-        if game.canClaimToday { items.append("nagroda dnia") }
-        if !vm.hasSpunWheelToday { items.append("koło") }
-        let chests = ChestTier.allCases.reduce(0) { $0 + game.chestCount($1) }
-        if chests > 0 { items.append("skrzynie (\(chests))") }
-        return items
     }
 
     // MARK: - Skróty
