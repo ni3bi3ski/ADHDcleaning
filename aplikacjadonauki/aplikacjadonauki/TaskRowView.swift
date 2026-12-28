@@ -170,11 +170,11 @@ struct TaskRowView: View {
 
 #Preview("Warianty") {
     VStack(spacing: FocusSpace.s) {
-        TaskRowView(title: "Pozmywać naczynia", exp: 25, isDone: false,
+        TaskRow(title: "Pozmywać naczynia", exp: 25, isDone: false,
                     category: .kitchen, difficulty: .medium, onToggle: {})
-        TaskRowView(title: "Odkurzyć salon", exp: 15, isDone: false,
+        TaskRow(title: "Odkurzyć salon", exp: 15, isDone: false,
                     category: .living, difficulty: .easy, variant: .compact, onToggle: {})
-        TaskRowView(title: "Umyć okna", exp: 40, isDone: true,
+        TaskRow(title: "Umyć okna", exp: 40, isDone: true,
                     category: .kitchen, difficulty: .hard, onToggle: {})
     }
     .padding()
