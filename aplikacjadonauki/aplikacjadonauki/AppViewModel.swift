@@ -311,8 +311,15 @@ final class AppViewModel: ObservableObject {
             profile.decrement(category: tasks[idx].category)
             RPGProgress.shared.unregisterCompletion(category: tasks[idx].category)
             profile.totalGoldEarned = max(0, profile.totalGoldEarned - tasks[idx].gold)
-            for stat in tasks[idx].category.statType {
-                profile.stats[stat, default: 1] = max(1, profile.stats[stat, default: 1] - 1)
+            let key = "stat.progress.\(tasks[idx].category.rawValue)"
+            let progress = UserDefaults.standard.integer(forKey: key)
+            if progress > 0 {
+                UserDefaults.standard.set(progress - 1, forKey: key)
+            }
+            if progress > 0 && progress % 10 == 0 {
+                for stat in tasks[idx].category.statType {
+                    profile.stats[stat, default: 1] = max(1, profile.stats[stat, default: 1] - 1)
+                }
             }
             if var ch = weeklyChallenge, !ch.isCompleted, ch.category == tasks[idx].category {
                 ch.currentCount = max(0, ch.currentCount - 1)
@@ -682,8 +689,13 @@ final class AppViewModel: ObservableObject {
     private func updateProfile(for task: CleaningTask) {
         profile.totalGoldEarned     += task.gold
         profile.increment(category: task.category)
-        for stat in task.category.statType {
-            profile.stats[stat, default: 1] += 1
+        let key = "stat.progress.\(task.category.rawValue)"
+        let progress = UserDefaults.standard.integer(forKey: key) + 1
+        UserDefaults.standard.set(progress, forKey: key)
+        if progress % 10 == 0 {
+            for stat in task.category.statType {
+                profile.stats[stat, default: 1] = min(10, profile.stats[stat, default: 1] + 1)
+            }
         }
     }
 

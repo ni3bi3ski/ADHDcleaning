@@ -10,10 +10,10 @@ enum NotifPrefs {
     static var quietOn: Bool { UserDefaults.standard.object(forKey: "quiet.on") as? Bool ?? true }
     static var quietStart: Int { UserDefaults.standard.object(forKey: "quiet.start") as? Int ?? 22 * 60 }
     static var quietEnd: Int { UserDefaults.standard.object(forKey: "quiet.end") as? Int ?? 7 * 60 }
-    static var nagOn: Bool { UserDefaults.standard.object(forKey: "nag.on") as? Bool ?? true }
+    static var nagOn: Bool { UserDefaults.standard.object(forKey: "nag.on") as? Bool ?? false }
     static var teamOn: Bool { UserDefaults.standard.object(forKey: "team.notify") as? Bool ?? true }
     static var urgentOn: Bool { UserDefaults.standard.object(forKey: "ts.on") as? Bool ?? false }
-    static let maxPerDay = 8
+    static let maxPerDay = 3
 
     static func isQuiet(_ date: Date) -> Bool {
         guard quietOn else { return false }
@@ -47,7 +47,7 @@ enum SmartNotifications {
         if id == "game.boss", d.string(forKey: "smart.bossDefeatedWeek") == weekString(now) { return }
         let doneToday = d.string(forKey: "smart.doneDay") == dayString(now)
 
-        for offset in 0...2 {
+        for offset in 0...0 {
             guard let day = cal.date(byAdding: .day, value: offset, to: cal.startOfDay(for: now)),
                   let fire = cal.date(bySettingHour: hour, minute: minute, second: 0, of: day),
                   fire > now.addingTimeInterval(5) else { continue }
@@ -111,7 +111,7 @@ final class NudgePlanner {
 
         for task in vm.tasks where task.frequency == .daily {
             guard let spec = specs[task.id.uuidString] else { continue }
-            for offset in 0...2 {
+            for offset in 0...0 {
                 if offset == 0 && task.isDone { continue }
                 guard let day = cal.date(byAdding: .day, value: offset, to: startToday),
                       let base = cal.date(bySettingHour: spec.minutes / 60, minute: spec.minutes % 60, second: 0, of: day) else { continue }
@@ -140,7 +140,7 @@ final class NudgePlanner {
             if perDay[key, default: 0] >= NotifPrefs.maxPerDay { continue }
             perDay[key, default: 0] += 1
             kept.append(p)
-            if kept.count >= 40 { break }
+            if kept.count >= 12 { break }
         }
 
         let items = kept
@@ -232,7 +232,7 @@ struct NotificationComfortSection: View {
     @AppStorage("quiet.on") private var quietOn = true
     @AppStorage("quiet.start") private var quietStart = 22 * 60
     @AppStorage("quiet.end") private var quietEnd = 7 * 60
-    @AppStorage("nag.on") private var nagOn = true
+    @AppStorage("nag.on") private var nagOn = false
     @AppStorage("team.notify") private var teamOn = true
     @AppStorage("ts.on") private var urgentOn = false
 

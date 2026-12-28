@@ -22,7 +22,10 @@ enum GeneralReminders {
     ]
 
     static func enabled(_ id: String) -> Bool {
-        UserDefaults.standard.object(forKey: "reminders.on.\(id)") as? Bool ?? true
+        if let stored = UserDefaults.standard.object(forKey: "reminders.on.\(id)") as? Bool {
+            return stored
+        }
+        return id == "daily-tasks-adhd" || id == "game.streak"
     }
 
     static func setEnabled(_ id: String, _ on: Bool) {
