@@ -26,7 +26,7 @@ struct ContentView: View {
 
     var body: some View {
         TabView(selection: $selectedTab) {
-            HomeTabView(vm: vm, settings: settings)
+            HomeView(vm: vm, settings: settings)
                 .tabItem { Label { Text("Główna") } icon: { PixelTabIcon.image(.home) } }
                 .tag(0)
 
