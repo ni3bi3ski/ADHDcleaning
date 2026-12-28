@@ -224,7 +224,7 @@ struct ShopView: View {
                     .font(.subheadline.weight(.bold))
                 Text("4 najpotężniejsze rzeczy w sklepie")
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(FocusPalette.textSecondary)
             }
             Spacer(minLength: 8)
             Button { showPaywall = true } label: {
@@ -313,7 +313,7 @@ struct ShopView: View {
             Label("Nic więcej na teraz", systemImage: "checkmark.seal.fill").font(.headline)
             Text("Zbieraj złoto albo pokaż wszystkie przedmioty.")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(FocusPalette.textSecondary)
                 .multilineTextAlignment(.center)
             if affordableOnly || selectedCategory != nil {
                 Button {
@@ -357,7 +357,7 @@ struct ShopView: View {
                 Spacer()
                 Text("\(items.filter { $0.isPurchased }.count)/\(items.count)")
                     .font(.caption.weight(.bold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(FocusPalette.textSecondary)
             }
             ForEach(sortedForDisplay(items)) { item in
                 ShopRow(item: item, gold: vm.gold,
@@ -376,12 +376,12 @@ struct ShopView: View {
             HStack {
                 Label("Twoja kolekcja", systemImage: "backpack.fill").font(.headline)
                 Spacer()
-                Text("\(purchasedItems.count)").font(.caption.weight(.bold)).foregroundStyle(.secondary)
+                Text("\(purchasedItems.count)").font(.caption.weight(.bold)).foregroundStyle(FocusPalette.textSecondary)
             }
             if purchasedItems.isEmpty {
                 Text("Jeszcze nic tu nie ma. Kup pierwszy przedmiot w sklepie!")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(FocusPalette.textSecondary)
                     .padding(.vertical, 6)
             } else {
                 ForEach(purchasedItems) { item in
@@ -393,7 +393,7 @@ struct ShopView: View {
                             .background(Circle().fill(item.shopTint.gradient))
                         VStack(alignment: .leading, spacing: 2) {
                             Text(item.title).font(.subheadline.weight(.bold))
-                            Text(item.category.rawValue).font(.caption2).foregroundStyle(.secondary)
+                            Text(item.category.rawValue).font(.caption2).foregroundStyle(FocusPalette.textSecondary)
                         }
                         Spacer()
                         Image(systemName: "checkmark.seal.fill").foregroundStyle(Color.green)
@@ -433,7 +433,7 @@ private struct ShopRow: View {
                     if !item.description.isEmpty {
                         Text(item.description)
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(FocusPalette.textSecondary)
                             .lineLimit(2)
                     }
                 }
@@ -473,9 +473,10 @@ private struct ShopRow: View {
                 Text("\(item.cost)")
             }
             .font(.footnote.weight(.semibold))
-            .foregroundStyle(.secondary)
+            .foregroundStyle(FocusPalette.textSecondary)
             .padding(.horizontal, 10).padding(.vertical, 6)
-            .background(Capsule().fill(Color(.systemFill)))
+            .background(Capsule().fill(FocusPalette.surfaceRaised))
+            .overlay(Capsule().strokeBorder(FocusPalette.border, lineWidth: 1))
         } else {
             HStack(spacing: 4) {
                 PixelGlyphIconView(emoji: "coin", size: 12)
@@ -560,10 +561,11 @@ struct AddShopItemView: View {
                                 Image(systemName: icon)
                                     .font(.title2)
                                     .frame(width: 44, height: 44)
-                                    .background(RoundedRectangle(cornerRadius: 10)
-                                        .fill(selectedIcon == icon ? Color.yellow.opacity(0.3) : Color(.systemFill)))
-                                    .overlay(RoundedRectangle(cornerRadius: 10)
-                                        .strokeBorder(selectedIcon == icon ? Color.yellow : Color.clear, lineWidth: 2))
+                                    .background(KenneyTileBackground(tint: selectedIcon == icon ? .yellow : .gray))
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: KenneyTheme.corner, style: .continuous)
+                                            .strokeBorder(selectedIcon == icon ? Color.yellow : Color.clear, lineWidth: 2)
+                                    )
                             }
                             .buttonStyle(.plain)
                         }
