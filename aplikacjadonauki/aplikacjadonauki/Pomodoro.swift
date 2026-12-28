@@ -273,8 +273,8 @@ struct PomodoroView: View {
                     }
                 }
                 Text("Dziś: \(engine.todayCount) sesji · 4 sesje pod rząd = srebrna skrzynia")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .font(FocusType.meta)
+                    .foregroundStyle(FocusPalette.textSecondary)
                     .multilineTextAlignment(.center)
 
                 HStack(spacing: 12) {
@@ -296,8 +296,8 @@ struct PomodoroView: View {
                 }
 
                 Text("Za każdą sesję: XP, złoto i cios w bossa. Timer działa także po zamknięciu tego okna.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .font(FocusType.meta)
+                    .foregroundStyle(FocusPalette.textSecondary)
                     .multilineTextAlignment(.center)
                 Spacer()
             }

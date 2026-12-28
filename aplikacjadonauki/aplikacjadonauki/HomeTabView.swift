@@ -26,7 +26,7 @@ struct HomeTabView: View {
                 KenneyBackground(accent: accent)
 
                 VStack(spacing: FocusSpace.m) {
-                    GameHUD(vm: vm, accent: accent, atTop: true)
+                    HUDView(vm: vm, accent: accent, atTop: true)
                         .padding(.bottom, FocusSpace.xs)
                     if vm.pendingTasks.isEmpty {
                         emptyState

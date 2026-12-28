@@ -312,7 +312,7 @@ struct HUDPlacement: ViewModifier {
             content
         } else if UIDevice.current.userInterfaceIdiom == .pad {
             content.safeAreaInset(edge: .bottom, spacing: 0) {
-                GameHUD(vm: vm, accent: accent, atTop: false)
+                HUDView(vm: vm, accent: accent, atTop: false)
             }
         } else {
             content

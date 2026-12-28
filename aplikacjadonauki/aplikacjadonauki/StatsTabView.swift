@@ -259,9 +259,7 @@ struct StatsTabView: View {
                         }
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 12)
-                        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(c.opacity(0.12)))
-                        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
-                            .strokeBorder(c.opacity(0.35), lineWidth: 1))
+                        .background(KenneyTileBackground(tint: c))
                     }
                     .buttonStyle(PressableStyle())
                     .disabled(vm.profile.pointsToAllocate == 0)
@@ -377,11 +375,10 @@ struct StatsTabView: View {
                     HStack(spacing: 12) {
                         PixelOrEmojiView(emoji: cls.icon, size: 26)
                             .frame(width: 44, height: 44)
-                            .background(RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                .fill(isSelected ? Color.blue.opacity(0.15) : Color(.systemFill)))
+                            .background(Circle().fill((isSelected ? Color.blue : Color.gray).opacity(0.18)))
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(cls.rawValue).font(.subheadline.weight(.bold)).foregroundStyle(.primary)
-                            Text(cls.description).font(.caption).foregroundStyle(.secondary)
+                            Text(cls.rawValue).font(FocusType.bodyStrong).foregroundStyle(FocusPalette.text)
+                            Text(cls.description).font(FocusType.meta).foregroundStyle(FocusPalette.textSecondary)
                         }
                         Spacer()
                         Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
@@ -389,14 +386,7 @@ struct StatsTabView: View {
                             .foregroundStyle(isSelected ? .blue : Color(.tertiaryLabel))
                     }
                     .padding(10)
-                    .background(
-                        RoundedRectangle(cornerRadius: 14, style: .continuous)
-                            .fill(isSelected ? Color.blue.opacity(0.08) : Color.clear)
-                    )
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 14, style: .continuous)
-                            .strokeBorder(isSelected ? Color.blue.opacity(0.4) : Color(.separator).opacity(0.4), lineWidth: 1)
-                    )
+                    .background(KenneyTileBackground(tint: isSelected ? .blue : .gray))
                     .animation(.snappy, value: isSelected)
                 }
                 .buttonStyle(PressableStyle())
@@ -618,11 +608,11 @@ struct StatsTabView: View {
 
     private func focusStat(_ title: String, _ value: String) -> some View {
         VStack(spacing: 2) {
-            Text(value).font(.title3.weight(.heavy))
-            Text(title).font(.caption2).foregroundStyle(.secondary)
+            Text(value).font(FocusType.bodyStrong).foregroundStyle(FocusPalette.text)
+            Text(title).font(FocusType.meta).foregroundStyle(FocusPalette.textSecondary)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 8)
-        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color(.systemFill)))
+        .background(KenneyTileBackground(tint: .gray))
     }
 }
