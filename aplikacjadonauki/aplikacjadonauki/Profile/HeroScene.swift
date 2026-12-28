@@ -4,6 +4,8 @@ import SwiftUI
 struct HeroScene: View {
     @ObservedObject var vm: AppViewModel
     var showsAvatar: Bool = true
+    var clipsToCard: Bool = true
+    var sceneHeight: CGFloat = 250
     @State private var appeared = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -60,14 +62,6 @@ struct HeroScene: View {
         }
     }
 
-    private var mascotMessage: String {
-        if vm.playerHP <= 25 { return "Spokojnie. Zrób coś małego, a HP wróci." }
-        if vm.pendingTasks.isEmpty { return "Wszystko zrobione. Jesteś legendą!" }
-        if !vm.hasSpunWheelToday { return "Koło nagród czeka na Ciebie." }
-        if vm.streak >= 3 { return "Seria \(vm.streak) dni. Świetnie Ci idzie!" }
-        return "Jedno małe zadanie. Dasz radę!"
-    }
-
     var body: some View {
         ZStack(alignment: .bottom) {
             LinearGradient(colors: skyColors, startPoint: .top, endPoint: .bottom)
@@ -91,20 +85,10 @@ struct HeroScene: View {
                 }
             }
 
-            VStack(spacing: 0) {
-                Text(mascotMessage)
-                    .font(FocusType.bodyStrong)
-                    .foregroundStyle(.white)
-                    .multilineTextAlignment(.center)
-                    .heroSceneShadow()
-                    .padding(.horizontal, FocusSpace.l)
-                    .padding(.top, FocusSpace.s)
-                Spacer(minLength: 0)
-            }
         }
-        .frame(height: 250)
+        .frame(height: sceneHeight)
         .frame(maxWidth: .infinity)
-        .clipShape(RoundedRectangle(cornerRadius: FocusRadius.card, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: clipsToCard ? FocusRadius.card : 0, style: .continuous))
         .opacity(appeared ? 1 : 0)
         .onAppear {
             guard !reduceMotion else { appeared = true; return }
@@ -112,7 +96,6 @@ struct HeroScene: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Scena bohatera")
-        .accessibilityValue(mascotMessage)
     }
 }
 
