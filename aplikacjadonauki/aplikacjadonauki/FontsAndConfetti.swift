@@ -31,18 +31,10 @@ struct FantasyFontSection: View {
     @AppStorage("fantasy.font") private var choice = FantasyFont.standard.rawValue
 
     var body: some View {
-        Section {
-            Picker("Czcionka", selection: $choice) {
-                ForEach(FantasyFont.allCases) { f in
-                    Text(f.title).tag(f.rawValue)
-                }
+        Picker("Czcionka (motyw Fantasy)", selection: $choice) {
+            ForEach(FantasyFont.allCases) { f in
+                Text(f.title).tag(f.rawValue)
             }
-            Text("Bohater ratuje królestwo przed kurzem")
-                .font(.system(.body, design: (FantasyFont(rawValue: choice) ?? .standard).design))
-        } header: {
-            Text("Czcionka w motywie Fantasy")
-        } footer: {
-            Text("Zmiana działa tylko w motywie Fantasy.")
         }
     }
 }

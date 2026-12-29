@@ -27,6 +27,8 @@ struct SettingsView: View {
                 strefaNiebezpiecznaSection
             }
             .font(.footnote)
+            .environment(\.defaultMinListRowHeight, 36)
+            .listSectionSpacing(.compact)
             .navigationTitle("Ustawienia")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -74,10 +76,10 @@ struct SettingsView: View {
         Section {
             VStack(alignment: .leading, spacing: 10) {
                 Text("Motyw")
-                    .font(.subheadline.weight(.semibold))
+                    .font(.footnote.weight(.semibold))
 
-                LazyVGrid(columns: [GridItem(.flexible(), spacing: FocusSpace.s),
-                                    GridItem(.flexible(), spacing: FocusSpace.s)],
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: FocusSpace.s),
+                                         count: 2),
                           spacing: FocusSpace.s) {
                     ForEach(AppTheme.allCases) { theme in
                         themeCard(theme)
@@ -87,9 +89,9 @@ struct SettingsView: View {
 
             VStack(alignment: .leading, spacing: 8) {
                 Text("Własny kolor akcentu")
-                    .font(.subheadline.weight(.semibold))
+                    .font(.footnote.weight(.semibold))
                 ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 12) {
+                    HStack(spacing: 10) {
                         ForEach(availableColors, id: \.name) { item in
                             Button {
                                 settings.accentColorName = item.name
@@ -97,7 +99,7 @@ struct SettingsView: View {
                                 ZStack {
                                     Circle()
                                         .fill(item.color)
-                                        .frame(width: 36, height: 36)
+                                        .frame(width: 30, height: 30)
                                     if settings.accentColorName == item.name {
                                         Image(systemName: "checkmark")
                                             .font(.caption.bold())
@@ -120,8 +122,6 @@ struct SettingsView: View {
             FantasyFontSection()
         } header: {
             Text("Wygląd")
-        } footer: {
-            Text("Tryb spokojny wyłącza migotanie, pulsowanie i kołysanie maskotki. Krótkie potwierdzenia zostają.")
         }
     }
 
@@ -167,7 +167,7 @@ struct SettingsView: View {
                     .frame(height: 6)
             }
             .padding(FocusSpace.s)
-            .frame(maxWidth: .infinity, minHeight: 76, alignment: .topLeading)
+            .frame(maxWidth: .infinity, minHeight: 64, alignment: .topLeading)
             .background {
                 RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
                     .fill(selected ? theme.tint.opacity(0.12) : FocusPalette.surface)
@@ -204,8 +204,6 @@ struct SettingsView: View {
             NotificationSettingsSection()
         } header: {
             Text("Przypomnienia")
-        } footer: {
-            Text("Godziny ustawisz osobno dla każdego zadania. Powiadomienia wymagają zgody w iOS.")
         }
     }
 
