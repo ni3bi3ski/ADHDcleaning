@@ -24,6 +24,7 @@ struct SettingsView: View {
                 dzwiekSection
                 przypomnieniaSection
                 graSection
+                informacjeSection
                 strefaNiebezpiecznaSection
             }
             .font(.footnote)
@@ -217,6 +218,24 @@ struct SettingsView: View {
         let short = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
         let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"
         return "\(short) (\(build))"
+    }
+
+    // MARK: - Informacje
+
+    private var informacjeSection: some View {
+        Section {
+            Link(destination: URL(string: "https://jarekzurawski.pl/focusmaster-terms.html")!) {
+                Label("Regulamin", systemImage: "doc.text")
+            }
+            Link(destination: URL(string: "https://jarekzurawski.pl/focusmaster-privacy.html")!) {
+                Label("Polityka prywatności", systemImage: "hand.raised")
+            }
+            Link(destination: URL(string: "mailto:kontakt@jarekzurawski.pl?subject=FocusMaster")!) {
+                Label("Kontakt i pomoc", systemImage: "envelope")
+            }
+        } header: {
+            Text("Informacje")
+        }
     }
 
     // MARK: - Strefa niebezpieczna

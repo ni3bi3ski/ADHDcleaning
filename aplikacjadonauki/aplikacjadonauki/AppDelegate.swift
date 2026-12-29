@@ -35,7 +35,9 @@ final class AppDelegate: NSObject, UIApplicationDelegate, MessagingDelegate {
 
     func messaging(_ messaging: Messaging, didReceiveRegistrationToken fcmToken: String?) {
         guard let fcmToken else { return }
+        #if DEBUG
         print("FCM TOKEN:", fcmToken)
+        #endif
         UserDefaults.standard.set(fcmToken, forKey: "push.fcmToken")
 
         if let uid = Auth.auth().currentUser?.uid {
