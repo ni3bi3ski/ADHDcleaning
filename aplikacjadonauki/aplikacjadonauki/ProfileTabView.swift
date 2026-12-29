@@ -46,6 +46,7 @@ struct ProfileTabView: View {
     @State private var showDressingRoom = false
     @State private var showTitlePicker  = false
     @State private var showCharacterSheet = false
+    @State private var showMood = false
 
     private var accent: Color { settings.colorFor(settings.accentColorName) }
 
@@ -57,6 +58,8 @@ struct ProfileTabView: View {
                     profileHeroCard
                         .padding(.horizontal, FocusSpace.l)
                     AttributesCard(vm: vm)
+                        .padding(.horizontal, FocusSpace.l)
+                    moodCard
                         .padding(.horizontal, FocusSpace.l)
                     collectionSection
                 }
@@ -73,6 +76,7 @@ struct ProfileTabView: View {
             .sheet(isPresented: $showDressingRoom) { AvatarDressingRoomView(vm: vm) }
             .sheet(isPresented: $showTitlePicker)  { TitlePickerView(vm: vm) }
             .sheet(isPresented: $showCharacterSheet) { CharacterSheetView(vm: vm) }
+            .sheet(isPresented: $showMood) { moodSheet }
             .sensoryFeedback(.selection, trigger: vm.currentMood)
         }
     }
@@ -229,6 +233,73 @@ struct ProfileTabView: View {
     private var classLine: String {
         (vm.profile.race.map { $0.icon + " " + $0.rawValue + " · " } ?? "")
             + vm.profile.playerClass.icon + " " + vm.profile.playerClass.rawValue
+    }
+
+    // MARK: - Nastrój
+
+    private var moodCard: some View {
+        Button {
+            HapticManager.impact(.light)
+            showMood = true
+        } label: {
+            HStack(spacing: FocusSpace.m) {
+                if let mood = vm.currentMood {
+                    MoodIconView(mood: mood, size: 36)
+                        .frame(width: 40, height: 40)
+                } else {
+                    Image(systemName: "face.smiling")
+                        .font(.title2)
+                        .foregroundStyle(accent)
+                        .frame(width: 40, height: 40)
+                }
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Jak się czujesz?")
+                        .font(FocusType.bodyStrong)
+                        .foregroundStyle(FocusPalette.text)
+                    Text(vm.currentMood?.rawValue ?? "Dotknij, aby zapisać nastrój")
+                        .font(FocusType.meta)
+                        .foregroundStyle(FocusPalette.textSecondary)
+                }
+                Spacer(minLength: FocusSpace.s)
+                Image(systemName: "chevron.right")
+                    .font(FocusType.metaStrong)
+                    .foregroundStyle(FocusPalette.textSecondary)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .kenneyCard(accent: accent, padding: FocusSpace.m)
+        .accessibilityLabel("Nastrój: \(vm.currentMood?.rawValue ?? "nie zapisano")")
+    }
+
+    private var moodSheet: some View {
+        VStack(spacing: FocusSpace.l) {
+            Text("Jak się dziś czujesz?")
+                .font(FocusType.section)
+            HStack(spacing: FocusSpace.s) {
+                ForEach(MoodLevel.allCases) { mood in
+                    Button {
+                        vm.logMood(mood)
+                        showMood = false
+                    } label: {
+                        MoodIconView(mood: mood, size: 44)
+                            .frame(width: 56, height: 56)
+                            .background {
+                                if vm.currentMood == mood {
+                                    Circle().fill(accent.opacity(0.25))
+                                }
+                            }
+                    }
+                    .buttonStyle(PressableStyle())
+                    .accessibilityLabel(mood.rawValue)
+                }
+            }
+        }
+        .padding(20)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(KenneyBackground(accent: accent))
+        .presentationDetents([.height(190)])
     }
 
     // MARK: - Kolekcja

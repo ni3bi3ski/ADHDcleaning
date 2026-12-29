@@ -9,6 +9,9 @@ struct StatsTabView: View {
     @State private var showWeeklyReport = false
     @State private var showPaywall = false
     @State private var showFullStats = false
+    @State private var showGoals = false
+    @ObservedObject private var game = GameStore.shared
+    @ObservedObject private var hero = HeroMissions.shared
 
     private var todayXP: Int {
         let cal = Calendar.current
@@ -21,6 +24,7 @@ struct StatsTabView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 16) {
+                    goalsCard
                     overviewCard
                     weekCard
                 }
@@ -34,7 +38,54 @@ struct StatsTabView: View {
             .sheet(isPresented: $showWeeklyReport) { WeeklyReportView(vm: vm) }
             .sheet(isPresented: $showPaywall) { PremiumPaywallView() }
             .sheet(isPresented: $showFullStats) { fullStatsSheet }
+            .sheet(isPresented: $showGoals) { GoalsView(vm: vm, accent: .purple) }
         }
+    }
+
+    // MARK: - Cele
+
+    private var goalsProgress: String {
+        let daily = game.missionState?.missions ?? []
+        let heroM = hero.state?.missions ?? []
+        let done = daily.filter { $0.done }.count + heroM.filter { $0.done }.count
+        return "\(done)/\(daily.count + heroM.count)"
+    }
+
+    private var goalsCard: some View {
+        Button {
+            HapticManager.impact(.light)
+            showGoals = true
+        } label: {
+            HStack(spacing: FocusSpace.m) {
+                Image(systemName: "target")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: 40, height: 40)
+                    .background(Circle().fill(Color.purple.gradient))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Cele")
+                        .font(FocusType.bodyStrong)
+                        .foregroundStyle(FocusPalette.text)
+                    Text("Misje dnia, misje bohatera, boss i wyzwanie tygodnia")
+                        .font(FocusType.meta)
+                        .foregroundStyle(FocusPalette.textSecondary)
+                        .lineLimit(2)
+                }
+                Spacer(minLength: FocusSpace.s)
+                Text(goalsProgress)
+                    .font(FocusType.metaStrong)
+                    .foregroundStyle(Color.purple)
+                Image(systemName: "chevron.right")
+                    .font(FocusType.metaStrong)
+                    .foregroundStyle(FocusPalette.textSecondary)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .kenneyCard(accent: .purple, padding: FocusSpace.m)
+        .padding(.horizontal)
+        .accessibilityLabel("Cele, ukończone \(goalsProgress)")
     }
 
     // MARK: - 1. Przegląd

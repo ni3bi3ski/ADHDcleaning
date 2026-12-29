@@ -34,7 +34,6 @@ struct HomeView: View {
                     }
 
                     upNextList
-                    quickActions
                     HeroScene(vm: vm)
 
                     if !premium.isPurchased {

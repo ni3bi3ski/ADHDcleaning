@@ -44,6 +44,7 @@ struct ContentView: View {
 
             ProfileTabView(vm: vm, settings: settings)
                 .tabItem { Label { Text("Profil") } icon: { PixelTabIcon.image(.profile) } }
+                .badge(vm.profile.pointsToAllocate)
                 .tag(4)
         }
         .tint(settings.colorFor(settings.accentColorName))
@@ -165,6 +166,8 @@ struct QuestsView: View {
     @State private var showPaywall     = false
     @State private var showRandomQuest = false
     @State private var showBreakdown   = false
+    @State private var showPomodoro    = false
+    @ObservedObject private var pomodoro = PomodoroEngine.shared
     @State private var selectedFilter: TaskFrequency? = nil
     @State private var openOnly = true
     @AppStorage("quests.listCollapsed") private var listCollapsed = false
@@ -242,7 +245,11 @@ struct QuestsView: View {
             .sheet(isPresented: $showBreakdown) {
                 QuestBreakdownView(vm: vm)
             }
+            .sheet(isPresented: $showPomodoro) {
+                PomodoroView(vm: vm)
+            }
             .onAppear {
+                pomodoro.vm = vm
                 vm.checkDailyReset()
                 badDayActive = BadDay.isActiveToday
             }
@@ -259,6 +266,59 @@ struct QuestsView: View {
         } else {
             showAddTask = true
         }
+    }
+
+    // MARK: Przyciski akcji
+    private var questActionButtons: some View {
+        HStack(spacing: FocusSpace.s) {
+            actionTile(icon: "timer",
+                       title: pomodoro.running ? mmss(pomodoro.remaining) : "Pomodoro",
+                       tint: Dopamine.tangerine, highlighted: pomodoro.running,
+                       label: "Pomodoro") { showPomodoro = true }
+            actionTile(icon: "plus", title: "Zadanie", tint: Dopamine.mint,
+                       label: "Dodaj zadanie") { openAddTask() }
+            actionTile(icon: "dice.fill", title: "Losuj", tint: Dopamine.lemon,
+                       label: "Losuj quest") { showRandomQuest = true }
+            actionTile(icon: "list.bullet.indent", title: "Rozbij", tint: Dopamine.rgb(0xFF8FBF),
+                       label: "Rozbij zadanie na kroki") { showBreakdown = true }
+        }
+    }
+
+    private func actionTile(icon: String, title: String, tint: Color,
+                            highlighted: Bool = false, label: String? = nil,
+                            action: @escaping () -> Void) -> some View {
+        Button {
+            HapticManager.impact(.light)
+            action()
+        } label: {
+            VStack(spacing: 4) {
+                Image(systemName: icon)
+                    .font(.body.weight(.bold))
+                    .foregroundStyle(tint)
+                Text(title)
+                    .font(FocusType.metaStrong)
+                    .foregroundStyle(FocusPalette.text)
+                    .monospacedDigit()
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+            }
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .padding(.vertical, FocusSpace.s)
+            .tileCard(tint: tint)
+            .overlay {
+                if highlighted {
+                    RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
+                        .strokeBorder(tint, lineWidth: 2)
+                }
+            }
+        }
+        .buttonStyle(PressableStyle())
+        .accessibilityLabel(label ?? title)
+    }
+
+    private func mmss(_ t: TimeInterval) -> String {
+        let s = Int(t.rounded(.up))
+        return String(format: "%02d:%02d", s / 60, s % 60)
     }
 
     // MARK: Postęp dnia + akcje
@@ -297,6 +357,8 @@ struct QuestsView: View {
                 .accessibilityHint("Przełącza między otwartymi a wszystkimi zadaniami")
             }
             .animation(.snappy, value: done)
+
+            questActionButtons
         }
         .padding(.horizontal, 16)
     }
