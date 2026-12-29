@@ -306,7 +306,7 @@ struct PremiumPaywallView: View {
             if store.isTrialing {
                 Text("Trial: pozostało \(store.trialDaysLeft) dni")
                     .font(.subheadline.weight(.semibold)).foregroundStyle(.orange)
-                Text("Po zakończeniu triala funkcje Premium zostaną zablokowane.")
+                Text("Po zakończeniu triala dalsze korzystanie z aplikacji wymaga zakupu Premium.")
                     .font(.caption2).foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
             }
@@ -332,11 +332,26 @@ struct PremiumPaywallView: View {
             Button("Przywróć zakup") { Task { await store.restore() } }
                 .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
 
+            PremiumLegalLinks()
+
             if let error = store.lastError {
                 Text(error).font(.caption2).foregroundStyle(.red).multilineTextAlignment(.center)
             }
         }
         .padding(.top, 4)
+    }
+}
+
+// MARK: - Linki prawne
+
+struct PremiumLegalLinks: View {
+    var body: some View {
+        HStack(spacing: 14) {
+            Link("Regulamin", destination: URL(string: "https://jarekzurawski.pl/focusmaster-terms.html")!)
+            Link("Polityka prywatności", destination: URL(string: "https://jarekzurawski.pl/focusmaster-privacy.html")!)
+        }
+        .font(.caption2.weight(.semibold))
+        .foregroundStyle(.secondary)
     }
 }
 
@@ -428,6 +443,8 @@ struct PremiumLockView: View {
                         Button("Przywróć zakup") { Task { await store.restore() } }
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(.secondary)
+
+                        PremiumLegalLinks()
 
                         if let error = store.lastError {
                             Text(error)
