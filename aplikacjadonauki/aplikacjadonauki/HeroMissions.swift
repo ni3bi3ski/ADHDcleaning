@@ -112,7 +112,7 @@ final class HeroMissions: ObservableObject {
 
     func evaluate(vm: AppViewModel) {
         guard vm.profile.characterCreated == true else { return }
-        guard PurchaseManager.shared.isFullUnlocked else { return }
+        guard PremiumStore.shared.isPremium else { return }
         refresh(vm: vm)
         guard var s = state else { return }
         var changed = false
@@ -151,7 +151,7 @@ struct HeroMissionsCard: View {
 
     var body: some View {
         Group {
-            if PurchaseManager.shared.isFullUnlocked { content } else { lockedCard }
+            if PremiumStore.shared.isPremium { content } else { lockedCard }
         }
         .sheet(isPresented: $showPaywall) { PremiumPaywallView() }
     }

@@ -89,6 +89,11 @@ struct HeroScene: View {
         .frame(height: sceneHeight)
         .frame(maxWidth: .infinity)
         .clipShape(RoundedRectangle(cornerRadius: clipsToCard ? FocusRadius.card : 0, style: .continuous))
+        .overlay(alignment: .bottomLeading) {
+            ActiveSkillsStrip(vm: vm)
+                .padding(.leading, 8)
+                .padding(.bottom, 28)
+        }
         .opacity(appeared ? 1 : 0)
         .onAppear {
             guard !reduceMotion else { appeared = true; return }
@@ -178,5 +183,63 @@ private struct HeroSceneScenery: View {
 private extension View {
     func heroSceneShadow() -> some View {
         shadow(color: Color.black.opacity(0.45), radius: 3, x: 0, y: 1)
+    }
+}
+
+// MARK: - Aktywne skille na kafelku bohatera
+struct ActiveSkillsStrip: View {
+    @ObservedObject var vm: AppViewModel
+
+    private struct Entry: Identifiable {
+        let id: String
+        let icon: String
+        let left: TimeInterval
+    }
+
+    private static let catalog: [(key: String, icon: String)] = [
+        ("TurboClean", "\u{26A1}"), ("GoldRush", "\u{1F4B0}"), ("FocusMaster", "\u{1F9E0}"),
+        ("IronWill", "\u{1F6E1}"), ("LuckyStrike", "\u{1F340}"),
+    ]
+
+    private func entries(at now: Date) -> [Entry] {
+        Self.catalog.compactMap { item in
+            guard vm.profile.skills.contains(item.key),
+                  let expiry = vm.profile.activeBoosts[item.key], expiry > now else { return nil }
+            return Entry(id: item.key, icon: item.icon, left: expiry.timeIntervalSince(now))
+        }
+    }
+
+    private static func format(_ t: TimeInterval) -> String {
+        let total = max(0, Int(t))
+        let h = total / 3600
+        let m = (total % 3600) / 60
+        return h > 0 ? "\(h) h \(m) min" : "\(max(m, 1)) min"
+    }
+
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 30)) { context in
+            let list = entries(at: context.date)
+            if !list.isEmpty {
+                VStack(alignment: .leading, spacing: 4) {
+                    ForEach(list) { entry in
+                        HStack(spacing: 4) {
+                            Text(entry.icon).font(.caption2)
+                            VStack(alignment: .leading, spacing: 0) {
+                                Text(entry.id)
+                                    .font(.system(size: 10, weight: .bold))
+                                Text(Self.format(entry.left))
+                                    .font(.system(size: 10, weight: .medium).monospacedDigit())
+                            }
+                        }
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 7)
+                        .padding(.vertical, 3)
+                        .background(Capsule().fill(Color.black.opacity(0.35)))
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel("\(entry.id), pozostało \(Self.format(entry.left))")
+                    }
+                }
+            }
+        }
     }
 }

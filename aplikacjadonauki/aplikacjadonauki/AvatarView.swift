@@ -511,6 +511,27 @@ extension PixelSprites {
     ]
 }
 
+extension PixelSprites {
+    static let cape: [String] = [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "....cccccccc....",
+        "...cccccccccc...",
+        "..cccccccccccc..",
+        "..cccccccccccc..",
+        "..cccccccccccc..",
+        "..cccccccccccc..",
+        ".cccccccccccccc.",
+        ".CCCCCCCCCCCCCC.",
+    ]
+}
+
 enum AvatarMood { case normal, happy, sad }
 
 private func pc(_ r: Double, _ g: Double, _ b: Double) -> Color { Color(red: r, green: g, blue: b) }
@@ -831,6 +852,7 @@ struct PixelAvatarSprite: View {
     var mood: AvatarMood = .normal
     var time: Double? = nil
     @Environment(\.avatarRace) private var race
+    @ObservedObject private var cape = HeroCapeState.shared
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -876,6 +898,7 @@ struct PixelAvatarSprite: View {
         let bob: Int = mood == .sad ? 1 : (mood == .happy ? 0 : ((animate && Int(t * 1.8) % 2 == 1) ? 1 : 0))
         let blink = animate && mood == .normal && t.truncatingRemainder(dividingBy: 3.4) < 0.18
         let closedEyes = blink || mood == .happy
+        let hasCape = cape.owned
         let skinColor = skin
         let hairColor: Color = equipped[.hair].map { pixelColor($0.colorName) } ?? pc(0.40, 0.26, 0.14)
         let moodBody: [String] = mood == .happy ? PixelSprites.bodyHappy : (mood == .sad ? PixelSprites.bodySad : PixelSprites.body)
@@ -892,6 +915,11 @@ struct PixelAvatarSprite: View {
                 "p": pc(0.98, 0.62, 0.62),
                 "t": pc(0.45, 0.70, 0.98),
             ]
+            if hasCape {
+                drawPixels(&ctx, rows: PixelSprites.cape,
+                           palette: ["c": pc(0.78, 0.14, 0.20), "C": pixelShade(pc(0.78, 0.14, 0.20), 0.7)],
+                           origin: origin, unit: unit, bob: bob)
+            }
             drawPixels(&ctx, rows: moodBody, palette: bodyPalette, origin: origin, unit: unit, bob: bob)
 
             if let pants = equipped[.pants] {

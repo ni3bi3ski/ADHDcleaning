@@ -51,6 +51,8 @@ final class PremiumStore: ObservableObject {
     @Published private(set) var isPurchased: Bool = false
     /// Czy trwa darmowy trial.
     @Published private(set) var isTrialing: Bool = false
+    /// Czy pierwsze sprawdzenie uprawnień StoreKit już się zakończyło.
+    @Published private(set) var isReady: Bool = false
     @Published private(set) var product: Product?
     @Published private(set) var isLoading = false
     @Published var lastError: String?
@@ -131,6 +133,10 @@ final class PremiumStore: ObservableObject {
             }
         }
         Task {
+            try? await Task.sleep(for: .seconds(4))
+            isReady = true
+        }
+        Task {
             await refreshEntitlements()
             await loadProduct()
         }
@@ -147,7 +153,15 @@ final class PremiumStore: ObservableObject {
         }
     }
 
-    var priceText: String { product?.displayPrice ?? "24,99 zł" }
+    var purchaseButtonTitle: String {
+        if isLoading { return "Chwilka..." }
+        if let product { return "Kup Premium — \(product.displayPrice)" }
+        return "Oferta niedostępna — dotknij, aby ponowić"
+    }
+
+    func buyOrRetry() async {
+        if product == nil { await loadProduct() } else { await purchase() }
+    }
 
     func purchase() async {
         guard let product else {
@@ -202,8 +216,14 @@ final class PremiumStore: ObservableObject {
                 purchased = true
             }
         }
-        if purchased { UserDefaults.standard.set(true, forKey: purchasedKey) }
+        if purchased {
+            UserDefaults.standard.set(true, forKey: purchasedKey)
+        } else if case .verified(let latest)? = await Transaction.latest(for: Self.productID),
+                  latest.revocationDate != nil {
+            UserDefaults.standard.set(false, forKey: purchasedKey)
+        }
         refreshAccess()
+        isReady = true
     }
 
     func canAddCustomTask(currentCount: Int) -> Bool {
@@ -260,7 +280,7 @@ struct PremiumPaywallView: View {
     private var benefitsList: some View {
         VStack(spacing: 10) {
             benefit("infinity", "Bez limitu własnych zadań", "Dodawaj tyle questów, ile potrzebujesz")
-            benefit("palette", "Wszystkie motywy i fonty", "Także tryb fantasy i pozostałe kolory")
+            benefit("paintpalette.fill", "Wszystkie motywy i fonty", "Także tryb fantasy i pozostałe kolory")
             benefit("chart.line.uptrend.xyaxis", "Pełne statystyki", "Cała historia, wzorce i najlepsze godziny")
             benefit("icloud.fill", "Kopia w iCloud", "Postęp bezpieczny na wszystkich urządzeniach")
         }
@@ -291,11 +311,11 @@ struct PremiumPaywallView: View {
                     .multilineTextAlignment(.center)
             }
             Button {
-                Task { await store.purchase() }
+                Task { await store.buyOrRetry() }
             } label: {
                 HStack(spacing: 8) {
                     Image(systemName: "crown.fill")
-                    Text(store.isLoading ? "Chwilka..." : "Kup Premium — \(store.priceText)")
+                    Text(store.purchaseButtonTitle)
                         .font(.headline)
                 }
                 .foregroundStyle(.white)
@@ -306,7 +326,7 @@ struct PremiumPaywallView: View {
             .buttonStyle(PressableStyle())
             .disabled(store.isLoading)
 
-            Text("Jednorazowa płatność \(store.priceText). Bez odnawiania.")
+            Text(store.product.map { "Jednorazowa płatność \($0.displayPrice). Bez odnawiania." } ?? "Jednorazowa płatność, bez odnawiania.")
                 .font(.caption2).foregroundStyle(.secondary).multilineTextAlignment(.center)
 
             Button("Przywróć zakup") { Task { await store.restore() } }
@@ -381,7 +401,7 @@ struct PremiumLockView: View {
 
                     VStack(spacing: 10) {
                         benefit("infinity", "Bez limitu własnych zadań")
-                        benefit("palette", "Wszystkie motywy i fonty")
+                        benefit("paintpalette.fill", "Wszystkie motywy i fonty")
                         benefit("chart.line.uptrend.xyaxis", "Pełne statystyki i historia")
                         benefit("icloud.fill", "Kopia w iCloud")
                         benefit("backpack.fill", "Wszystkie sloty ekwipunku i pokoje")
@@ -389,11 +409,11 @@ struct PremiumLockView: View {
 
                     VStack(spacing: 10) {
                         Button {
-                            Task { await store.purchase() }
+                            Task { await store.buyOrRetry() }
                         } label: {
                             HStack(spacing: 8) {
                                 Image(systemName: "crown.fill")
-                                Text(store.isLoading ? "Chwilka..." : "Kup Premium — \(store.priceText)")
+                                Text(store.purchaseButtonTitle)
                                     .font(.headline)
                             }
                             .foregroundStyle(.white)

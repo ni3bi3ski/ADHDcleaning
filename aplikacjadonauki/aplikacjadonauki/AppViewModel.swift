@@ -47,7 +47,7 @@ final class AppViewModel: ObservableObject {
         didSet { saveAchievements() }
     }
     @Published var shopItems: [ShopItem] = ShopItem.defaults {
-        didSet { saveShopItems() }
+        didSet { saveShopItems(); HeroCapeState.shared.sync(shopItems) }
     }
     @Published var profile: PlayerProfile = PlayerProfile() {
         didSet { saveProfile() }
@@ -156,25 +156,27 @@ final class AppViewModel: ObservableObject {
     var activePets: [Pet]                   { profile.pets }
     var hasSpunWheelToday: Bool             { profile.dailyWheelLastSpin?.isToday ?? false }
 
-    var hasTurboClean:  Bool { profile.skills.contains("TurboClean") }
-    var hasGoldRush:    Bool { profile.skills.contains("GoldRush") }
-    var hasFocusMaster: Bool { profile.skills.contains("FocusMaster") }
-    var hasIronWill:    Bool { profile.skills.contains("IronWill") }
-    var hasLuckyStrike: Bool { profile.skills.contains("LuckyStrike") }
+    var hasTurboClean:  Bool { skillActive("TurboClean") }
+    var hasGoldRush:    Bool { skillActive("GoldRush") }
+    var hasFocusMaster: Bool { skillActive("FocusMaster") }
+    var hasIronWill:    Bool { skillActive("IronWill") }
+    var hasLuckyStrike: Bool { skillActive("LuckyStrike") }
+    var hasGoldenArmor: Bool { shopItems.contains { $0.id == PremiumShopIDs.goldenArmor && $0.isPurchased } }
+    var hasCrystalOrb: Bool { shopItems.contains { $0.id == PremiumShopIDs.crystalOrb && $0.isPurchased } }
 
     // MARK: - Limity wersji darmowej
     static let freeInventorySlots = 8
     var inventorySlotsLimit: Int {
-        PurchaseManager.shared.isFullUnlocked ? Int.max : AppViewModel.freeInventorySlots
+        PremiumStore.shared.isPremium ? Int.max : AppViewModel.freeInventorySlots
     }
     var canAddInventoryItem: Bool { profile.inventory.count < inventorySlotsLimit }
 
     static let freeRoomsLimit = 3
-    var roomsLimit: Int { PurchaseManager.shared.isFullUnlocked ? Int.max : AppViewModel.freeRoomsLimit }
+    var roomsLimit: Int { PremiumStore.shared.isPremium ? Int.max : AppViewModel.freeRoomsLimit }
     var canAddRoom: Bool { profile.rooms.count < roomsLimit }
 
     static let freeEquipmentSlots = 10
-    var equipmentSlotsLimit: Int { PurchaseManager.shared.isFullUnlocked ? Int.max : AppViewModel.freeEquipmentSlots }
+    var equipmentSlotsLimit: Int { PremiumStore.shared.isPremium ? Int.max : AppViewModel.freeEquipmentSlots }
     var canAddEquipmentItem: Bool { EquipmentStore.shared.owned.count < equipmentSlotsLimit }
 
     @discardableResult
@@ -222,6 +224,7 @@ final class AppViewModel: ObservableObject {
         checkWeeklyReset()
         refreshWeeklyChallenge()
         setupDailyResetCheck()
+        expireSkills()
         loadFromCloud()
         requestNotificationPermission()
     }
@@ -255,6 +258,7 @@ final class AppViewModel: ObservableObject {
 
             if hasTurboClean  { finalExp  = Int(Double(finalExp)  * 1.5) }
             if hasGoldRush    { finalGold = Int(Double(finalGold) * 1.5) }
+            if hasCrystalOrb  { finalGold += max(1, finalGold / 10) }
             if equippedItems.contains(where: { $0.name == "Złoty Mop" }) { finalExp = Int(Double(finalExp) * 1.25) }
 
             if hasLuckyStrike && Double.random(in: 0...1) < 0.10 {
@@ -325,7 +329,7 @@ final class AppViewModel: ObservableObject {
                 ch.currentCount = max(0, ch.currentCount - 1)
                 weeklyChallenge = ch
             }
-            if !profile.hasSkipPenalty { playerHP -= 2 }
+            if !profile.hasSkipPenalty { playerHP -= hasGoldenArmor ? 1 : 2 }
             updateComboState()
         }
 
@@ -401,7 +405,8 @@ final class AppViewModel: ObservableObject {
         }
         let reduced = max(1, base - profile.stats[.willpower, default: 1] / 5)
         let withWill = hasIronWill ? max(1, reduced / 2) : reduced
-        return max(1, Int((Double(withWill) * RPGProgress.shared.hpPenaltyMultiplier).rounded()))
+        let armorFactor = hasGoldenArmor ? 0.5 : 1.0
+        return max(1, Int((Double(withWill) * RPGProgress.shared.hpPenaltyMultiplier * armorFactor).rounded()))
     }
 
     // MARK: - Combo State
@@ -541,6 +546,7 @@ final class AppViewModel: ObservableObject {
     }
 
     func checkDailyReset() {
+        expireSkills()
         refreshAchievements()
         let today = Calendar.current.startOfDay(for: Date())
         guard !Calendar.current.isDate(today, inSameDayAs: lastDailyReset) else { return }
@@ -550,6 +556,7 @@ final class AppViewModel: ObservableObject {
         if wasActiveBefore && !notDoneYesterday.isEmpty && !profile.hasSkipPenalty && !BadDay.wasActive(on: lastDailyReset) {
             let hpPenalty = min(10, notDoneYesterday.count * hpPenaltyForMissedTask())
             dailyPenaltyAmount = hpPenalty
+            playerHP -= hpPenalty
             withAnimation { showDailyPenaltyBanner = true }
             DispatchQueue.main.asyncAfter(deadline: .now() + 4) {
                 withAnimation { self.showDailyPenaltyBanner = false }
@@ -666,8 +673,36 @@ final class AppViewModel: ObservableObject {
         saveToCloud()
     }
 
+    static let skillDuration: TimeInterval = 24 * 3600
+    static let skillNames = ["TurboClean", "GoldRush", "FocusMaster", "IronWill", "LuckyStrike"]
+
+    func skillActive(_ name: String) -> Bool {
+        profile.skills.contains(name) && (profile.activeBoosts[name] ?? .distantPast) > Date()
+    }
+
+    /// Skille działają 24 godziny. Po wygaśnięciu znikają i można je kupić ponownie.
+    func expireSkills() {
+        let now = Date()
+        for name in Self.skillNames {
+            if profile.skills.contains(name) {
+                if let expiry = profile.activeBoosts[name] {
+                    guard expiry <= now else { continue }
+                    profile.skills.remove(name)
+                    profile.activeBoosts[name] = nil
+                } else {
+                    profile.activeBoosts[name] = now.addingTimeInterval(Self.skillDuration)
+                    continue
+                }
+            }
+            if let idx = shopItems.firstIndex(where: { $0.category == .skill && $0.title.contains(name) && $0.isPurchased }) {
+                shopItems[idx].isPurchased = false
+            }
+        }
+    }
+
     func unlockSkill(_ skillName: String) {
         profile.skills.insert(skillName)
+        profile.activeBoosts[skillName] = Date().addingTimeInterval(Self.skillDuration)
         checkAchievements()
         saveToCloud()
     }
@@ -763,7 +798,7 @@ final class AppViewModel: ObservableObject {
     @discardableResult
     func buyItem(_ item: ShopItem) -> Bool {
         let premiumTitles = ["Feniks", "Smok", "FocusMaster", "Złoty Eliksir"]
-        if !PurchaseManager.shared.isFullUnlocked,
+        if !PremiumStore.shared.isPremium,
            premiumTitles.contains(where: { item.title.contains($0) }) {
             lastShopError = "Ten przedmiot jest dostępny w wersji Premium."
             return false
@@ -815,6 +850,9 @@ final class AppViewModel: ObservableObject {
             profile.inventory.append(InventoryItem(name: "Zegar Fokusa",    icon: "timer",         description: "+10 XP z każdej sesji"))
         }
 
+        // Przedmioty premium
+        if item.id == PremiumShopIDs.dragonEgg { hatchDragonEgg() }
+
         // Ubrania awatara — automatyczne wyposażenie po zakupie
         if item.category == .avatar {
             if let avatarItem = AvatarItem.allItems.first(where: { $0.shopItemId == item.id }) {
@@ -825,6 +863,16 @@ final class AppViewModel: ObservableObject {
         checkAchievements()
         saveToCloud()
         return true
+    }
+
+    private func hatchDragonEgg() {
+        if let idx = profile.pets.firstIndex(where: { $0.name.contains("Smok") }) {
+            profile.pets[idx].level += 1
+            GameStore.shared.showToast("Twój smok awansował na poziom \(profile.pets[idx].level)!")
+        } else {
+            buyPet("Smok Motywacji", icon: "🐉")
+            GameStore.shared.showToast("Smocze jajo się wykluło!")
+        }
     }
 
     func addCustomShopItem(title: String, icon: String, cost: Int) {

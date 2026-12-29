@@ -257,7 +257,7 @@ struct EquipmentView: View {
             ScrollView {
                 VStack(spacing: FocusSpace.l) {
                     bonusCard
-                    if !PurchaseManager.shared.isFullUnlocked { lockedCard }
+                    if !PremiumStore.shared.isPremium { lockedCard }
                     equippedSection
                     capacityCard
                     EquipmentCleanupCard(vm: vm, store: store)
@@ -604,7 +604,7 @@ struct EquipmentView: View {
                         Label("Ulepsz za \(cost) złota", systemImage: "arrow.up.circle")
                     }
                     .disabled(!canUpgrade)
-                } else if PurchaseManager.shared.isFullUnlocked && item.level >= EquipmentStore.maxUpgrade {
+                } else if PremiumStore.shared.isPremium && item.level >= EquipmentStore.maxUpgrade {
                     Text("Maksymalny poziom")
                 }
                 Button(role: .destructive) {
@@ -789,7 +789,7 @@ extension EquipmentStore {
     static let legendaryPityLimit = 20
 
     func upgradeCost(_ item: EquipmentItem) -> Int? {
-        guard PurchaseManager.shared.isFullUnlocked else { return nil }
+        guard PremiumStore.shared.isPremium else { return nil }
         guard item.level < Self.maxUpgrade else { return nil }
         let base = [100, 250, 500, 900, 1500][item.level]
         let mult = [0.5, 1.0, 1.5, 2.0][item.rarity.rawValue]

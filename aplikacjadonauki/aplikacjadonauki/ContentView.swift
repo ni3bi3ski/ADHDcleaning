@@ -51,7 +51,7 @@ struct ContentView: View {
         .fontDesign(fantasyActive ? (FantasyFont(rawValue: fantasyFont) ?? .standard).design : Font.Design.rounded)
         .preferredColorScheme(fantasyActive ? ColorScheme.dark : nil)
         .fullScreenCover(isPresented: Binding(
-            get: { !premium.isPremium },
+            get: { premium.isReady && !premium.isPremium },
             set: { _ in }
         )) {
             PremiumLockView()

@@ -390,7 +390,8 @@ private struct ShopRow: View {
                         .font(.subheadline.weight(.bold))
                         .lineLimit(2)
                     if !item.description.isEmpty {
-                        Text(item.description)
+                        Text(item.category == .skill && !item.isPremiumOnly
+                             ? item.description + " (działa 24 godz.)" : item.description)
                             .font(.caption2)
                             .foregroundStyle(FocusPalette.textSecondary)
                             .lineLimit(2)
@@ -549,9 +550,17 @@ struct AddShopItemView: View {
 
 extension AppViewModel {
     func addMissingShopDefaults() {
+        expireSkills()
         let have = Set(shopItems.map { $0.id })
         var missing = ShopItem.defaults.filter { !have.contains($0.id) && $0.category != .avatar }
         missing += ShopItem.premiumDefaults.filter { !have.contains($0.id) }
+        for fresh in ShopItem.premiumDefaults {
+            if let i = shopItems.firstIndex(where: { $0.id == fresh.id }),
+               shopItems[i].title != fresh.title || shopItems[i].description != fresh.description {
+                shopItems[i].title = fresh.title
+                shopItems[i].description = fresh.description
+            }
+        }
         if !missing.isEmpty { shopItems.append(contentsOf: missing) }
     }
 }
