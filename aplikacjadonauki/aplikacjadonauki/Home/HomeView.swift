@@ -18,6 +18,15 @@ struct HomeView: View {
 
     private var accent: Color { settings.colorFor(settings.accentColorName) }
 
+    /// Wysokość bezpiecznego obszaru u góry (notch / Dynamic Island).
+    private var safeTopInset: CGFloat {
+        UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .flatMap { $0.windows }
+            .first { $0.isKeyWindow }?
+            .safeAreaInsets.top ?? 0
+    }
+
     var body: some View {
         NavigationStack {
             ZStack(alignment: .top) {
@@ -43,7 +52,7 @@ struct HomeView: View {
                     Spacer(minLength: 0)
                 }
                 .padding(.horizontal, FocusSpace.l)
-                .padding(.top, FocusSpace.xs)
+                .padding(.top, FocusSpace.xs + safeTopInset)
                 .padding(.bottom, 84)
                 .frame(maxWidth: 640)
                 .frame(maxWidth: .infinity)

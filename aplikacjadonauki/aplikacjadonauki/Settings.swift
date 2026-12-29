@@ -24,9 +24,9 @@ struct SettingsView: View {
                 dzwiekSection
                 przypomnieniaSection
                 graSection
-                aplikacjaSection
                 strefaNiebezpiecznaSection
             }
+            .font(.footnote)
             .navigationTitle("Ustawienia")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -51,28 +51,10 @@ struct SettingsView: View {
         }
     }
 
-    // MARK: - Profil i konto
+    // MARK: - Konto
 
     private var profilSection: some View {
         Section {
-            LabeledContent {
-                Text(vm.profile.name)
-            } label: {
-                Label("Gracz", systemImage: "person.fill")
-            }
-
-            LabeledContent {
-                Text("\(vm.level)")
-            } label: {
-                Label("Poziom", systemImage: "bolt.fill")
-            }
-
-            LabeledContent {
-                Text("\(vm.gold) złota")
-            } label: {
-                Label("Portfel", systemImage: "dollarsign.circle.fill")
-            }
-
             NavigationLink {
                 AccountAuthView(vm: vm)
             } label: {
@@ -80,9 +62,9 @@ struct SettingsView: View {
                       systemImage: "person.crop.circle")
             }
         } header: {
-            Text("Profil")
+            Text("Konto")
         } footer: {
-            Text("Konto jest opcjonalne. Po zalogowaniu postępy synchronizują się między urządzeniami.")
+            Text("Opcjonalne. Po zalogowaniu postęp synchronizuje się między urządzeniami.")
         }
     }
 
@@ -139,7 +121,7 @@ struct SettingsView: View {
         } header: {
             Text("Wygląd")
         } footer: {
-            Text("Tryb spokojny wyłącza migoczące gwiazdki, pulsowanie i kołysanie maskotki. Krótkie potwierdzenia, jak konfetti i +XP, zostają.")
+            Text("Tryb spokojny wyłącza migotanie, pulsowanie i kołysanie maskotki. Krótkie potwierdzenia zostają.")
         }
     }
 
@@ -184,8 +166,8 @@ struct SettingsView: View {
                     .fill(theme.gradient)
                     .frame(height: 6)
             }
-            .padding(FocusSpace.m)
-            .frame(maxWidth: .infinity, minHeight: 92, alignment: .topLeading)
+            .padding(FocusSpace.s)
+            .frame(maxWidth: .infinity, minHeight: 76, alignment: .topLeading)
             .background {
                 RoundedRectangle(cornerRadius: FocusRadius.control, style: .continuous)
                     .fill(selected ? theme.tint.opacity(0.12) : FocusPalette.surface)
@@ -223,7 +205,7 @@ struct SettingsView: View {
         } header: {
             Text("Przypomnienia")
         } footer: {
-            Text("Przypomnienia o questach ustawisz osobno dla każdego zadania. Powiadomienia systemowe wymagają zgody w iOS.")
+            Text("Godziny ustawisz osobno dla każdego zadania. Powiadomienia wymagają zgody w iOS.")
         }
     }
 
@@ -231,22 +213,6 @@ struct SettingsView: View {
 
     private var graSection: some View {
         GameSettingsSection()
-    }
-
-    // MARK: - Aplikacja
-
-    private var aplikacjaSection: some View {
-        Section {
-            LabeledContent {
-                Text(versionText)
-            } label: {
-                Label("Wersja", systemImage: "info.circle.fill")
-            }
-        } header: {
-            Text("Aplikacja")
-        } footer: {
-            Text("FocusMaster pomaga zacząć od jednego małego zadania. Jeśli coś nie działa, napisz do nas z ekranu konta.")
-        }
     }
 
     private var versionText: String {
@@ -269,7 +235,7 @@ struct SettingsView: View {
         } header: {
             Text("Strefa niebezpieczna")
         } footer: {
-            Text("Reset usuwa wszystkie zadania, XP i złoto. Nie da się go cofnąć.")
+            Text("Reset usuwa wszystkie zadania, XP i złoto — nie da się go cofnąć. Wersja \(versionText).")
         }
     }
 }
