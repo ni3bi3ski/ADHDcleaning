@@ -562,11 +562,11 @@ extension ShopItem {
         ShopItem(title: "Feniks Odrodzenia 🦅",        icon: "bird.fill",             cost: 500, category: .pet,     description: "Po śmierci HP odradza się do 50 ✨"),
 
         // MARK: Skille
-        ShopItem(title: "TurboClean ⚡",               icon: "bolt.circle.fill",       cost: 200, category: .skill,   description: "+50% XP za każde zadanie ⚡"),
-        ShopItem(title: "GoldRush 💰",                 icon: "dollarsign.circle.fill", cost: 250, category: .skill,   description: "+50% złota za każde zadanie 💰"),
-        ShopItem(title: "FocusMaster 🧠",              icon: "brain.head.profile",     cost: 300, category: .skill,   description: "Focus Timer daje 30 XP zamiast 20 🧠"),
-        ShopItem(title: "IronWill 🛡️",                icon: "shield.lefthalf.filled", cost: 300, category: .skill,   description: "Kary HP zmniejszone o 50% 🛡️"),
-        ShopItem(title: "LuckyStrike 🍀",              icon: "4.circle.fill",          cost: 350, category: .skill,   description: "10% szansy na 3x XP 🍀"),
+        ShopItem(title: "TurboClean ⚡",               icon: "bolt.circle.fill",       cost: 30, category: .skill,   description: "+50% XP za każde zadanie ⚡"),
+        ShopItem(title: "GoldRush 💰",                 icon: "dollarsign.circle.fill", cost: 40, category: .skill,   description: "+50% złota za każde zadanie 💰"),
+        ShopItem(title: "FocusMaster 🧠",              icon: "brain.head.profile",     cost: 45, category: .skill,   description: "Focus Timer daje 30 XP zamiast 20 🧠"),
+        ShopItem(title: "IronWill 🛡️",                icon: "shield.lefthalf.filled", cost: 45, category: .skill,   description: "Kary HP zmniejszone o 50% 🛡️"),
+        ShopItem(title: "LuckyStrike 🍀",              icon: "4.circle.fill",          cost: 50, category: .skill,   description: "10% szansy na 3x XP 🍀"),
 
         // MARK: Przedmioty
         ShopItem(title: "Złoty Mop (+XP) ✨",          icon: "sparkles",              cost: 120, category: .item,    description: "+25% XP — załóż w ekwipunku ✨"),

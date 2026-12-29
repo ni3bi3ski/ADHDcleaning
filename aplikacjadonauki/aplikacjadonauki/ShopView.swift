@@ -561,6 +561,12 @@ extension AppViewModel {
                 shopItems[i].description = fresh.description
             }
         }
+        for fresh in ShopItem.defaults where fresh.category == .skill {
+            if let i = shopItems.firstIndex(where: { $0.id == fresh.id }),
+               shopItems[i].cost != fresh.cost {
+                shopItems[i].cost = fresh.cost
+            }
+        }
         if !missing.isEmpty { shopItems.append(contentsOf: missing) }
     }
 }
