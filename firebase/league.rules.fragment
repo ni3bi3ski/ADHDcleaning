@@ -1,0 +1,32 @@
+// FRAGMENT regul Firestore dla ligi znajomych.
+// NIE wdrazaj tego pliku samodzielnie: dopisz blok do istniejacych regul w konsoli Firebase.
+// Reguly Firestore lacza pasujace 'allow' przez OR, wiec ochrone pola leagueId trzeba
+// dodac do ISTNIEJACEJ reguly dla users/{uid} (patrz README.md).
+
+match /leagues/{leagueId} {
+  function isMember() {
+    return request.auth != null &&
+      request.auth.uid in get(/databases/$(database)/documents/leagues/$(leagueId)).data.memberUids;
+  }
+  allow read: if isMember();
+  allow write: if false;
+
+  match /members/{uid} {
+    allow read: if isMember();
+    allow create, update: if request.auth.uid == uid && isMember()
+      && request.resource.data.nick is string
+      && request.resource.data.nick.size() >= 2
+      && request.resource.data.nick.size() <= 20
+      && request.resource.data.weeklyExp is int
+      && request.resource.data.weeklyExp >= 0
+      && (resource == null
+          || resource.data.weekId != request.resource.data.weekId
+          || (request.resource.data.weeklyExp >= resource.data.weeklyExp
+              && request.resource.data.weeklyExp - resource.data.weeklyExp <= 500));
+    allow delete: if false;
+  }
+}
+
+match /inviteCodes/{code} {
+  allow read, write: if false;
+}
