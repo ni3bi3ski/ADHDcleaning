@@ -1,9 +1,36 @@
 {
   "sourceLanguage": "pl",
   "strings": {
-    "": {},
-    "·": {},
-    "%@": {},
+    "": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ""
+          }
+        }
+      }
+    },
+    "·": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "·"
+          }
+        }
+      }
+    },
+    "%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@"
+          }
+        }
+      }
+    },
     "%@ — %lld zadań": {
       "localizations": {
         "en": {
@@ -16,20 +43,20 @@
     },
     "%@ · %@": {
       "localizations": {
-        "pl": {
+        "en": {
           "stringUnit": {
-            "state": "new",
-            "value": "%1$@ · %2$@"
+            "state": "translated",
+            "value": "%@ · %@"
           }
         }
       }
     },
     "%@ · %lld XP": {
       "localizations": {
-        "pl": {
+        "en": {
           "stringUnit": {
-            "state": "new",
-            "value": "%1$@ · %2$lld XP"
+            "state": "translated",
+            "value": "%@ · %lld XP"
           }
         }
       }
@@ -46,50 +73,50 @@
     },
     "%@ (%lld/%lld)": {
       "localizations": {
-        "pl": {
+        "en": {
           "stringUnit": {
-            "state": "new",
-            "value": "%1$@ (%2$lld/%3$lld)"
+            "state": "translated",
+            "value": "%@ (%lld/%lld)"
           }
         }
       }
     },
     "%@ %@": {
       "localizations": {
-        "pl": {
+        "en": {
           "stringUnit": {
-            "state": "new",
-            "value": "%1$@ %2$@"
+            "state": "translated",
+            "value": "%@ %@"
           }
         }
       }
     },
     "%@ %@ · %@ %@": {
       "localizations": {
-        "pl": {
+        "en": {
           "stringUnit": {
-            "state": "new",
-            "value": "%1$@ %2$@ · %3$@ %4$@"
+            "state": "translated",
+            "value": "%@ %@ · %@ %@"
           }
         }
       }
     },
     "%@, %@, %@": {
       "localizations": {
-        "pl": {
+        "en": {
           "stringUnit": {
-            "state": "new",
-            "value": "%1$@, %2$@, %3$@"
+            "state": "translated",
+            "value": "%@, %@, %@"
           }
         }
       }
     },
     "%@, %@, %lld XP, %@, %@": {
       "localizations": {
-        "pl": {
+        "en": {
           "stringUnit": {
-            "state": "new",
-            "value": "%1$@, %2$@, %3$lld XP, %4$@, %5$@"
+            "state": "translated",
+            "value": "%@, %@, %lld XP, %@, %@"
           }
         }
       }
@@ -106,10 +133,10 @@
     },
     "%@, %lld XP": {
       "localizations": {
-        "pl": {
+        "en": {
           "stringUnit": {
-            "state": "new",
-            "value": "%1$@, %2$lld XP"
+            "state": "translated",
+            "value": "%@, %lld XP"
           }
         }
       }
@@ -136,20 +163,20 @@
     },
     "%@: %@": {
       "localizations": {
-        "pl": {
+        "en": {
           "stringUnit": {
-            "state": "new",
-            "value": "%1$@: %2$@"
+            "state": "translated",
+            "value": "%@: %@"
           }
         }
       }
     },
     "%@: %@, %@": {
       "localizations": {
-        "pl": {
+        "en": {
           "stringUnit": {
-            "state": "new",
-            "value": "%1$@: %2$@, %3$@"
+            "state": "translated",
+            "value": "%@: %@, %@"
           }
         }
       }
@@ -164,19 +191,46 @@
         }
       }
     },
-    "%lld": {},
-    "%lld %@": {
+    "%lld": {
       "localizations": {
-        "pl": {
+        "en": {
           "stringUnit": {
-            "state": "new",
-            "value": "%1$lld %2$@"
+            "state": "translated",
+            "value": "%lld"
           }
         }
       }
     },
-    "%lld ⚔️": {},
-    "%lld Gold": {},
+    "%lld %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld %@"
+          }
+        }
+      }
+    },
+    "%lld ⚔️": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ⚔️"
+          }
+        }
+      }
+    },
+    "%lld Gold": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Gold"
+          }
+        }
+      }
+    },
     "%lld na %lld": {
       "localizations": {
         "en": {
@@ -217,7 +271,16 @@
         }
       }
     },
-    "%lld XP": {},
+    "%lld XP": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld XP"
+          }
+        }
+      }
+    },
     "%lld XP razem": {
       "localizations": {
         "en": {
@@ -260,10 +323,10 @@
     },
     "%lld/%lld": {
       "localizations": {
-        "pl": {
+        "en": {
           "stringUnit": {
-            "state": "new",
-            "value": "%1$lld/%2$lld"
+            "state": "translated",
+            "value": "%lld/%lld"
           }
         }
       }
@@ -278,7 +341,16 @@
         }
       }
     },
-    "%lld/7": {},
+    "%lld/7": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld/7"
+          }
+        }
+      }
+    },
     "%lld/16 znaków": {
       "localizations": {
         "en": {
@@ -289,7 +361,16 @@
         }
       }
     },
-    "%lld%%": {},
+    "%lld%%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
+          }
+        }
+      }
+    },
     "%lld%% do poziomu %lld": {
       "localizations": {
         "en": {
@@ -300,8 +381,26 @@
         }
       }
     },
-    "+%lld gold": {},
-    "+%lld XP": {},
+    "+%lld gold": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld gold"
+          }
+        }
+      }
+    },
+    "+%lld XP": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld XP"
+          }
+        }
+      }
+    },
     "+%lld XP · +%lld złota": {
       "localizations": {
         "en": {
@@ -322,12 +421,66 @@
         }
       }
     },
-    "✓": {},
-    "🏆": {},
-    "👑": {},
-    "💰": {},
-    "🧹": {},
-    "🪙": {},
+    "✓": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "✓"
+          }
+        }
+      }
+    },
+    "🏆": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🏆"
+          }
+        }
+      }
+    },
+    "👑": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "👑"
+          }
+        }
+      }
+    },
+    "💰": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "💰"
+          }
+        }
+      }
+    },
+    "🧹": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🧹"
+          }
+        }
+      }
+    },
+    "🪙": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🪙"
+          }
+        }
+      }
+    },
     "7 dni": {
       "localizations": {
         "en": {
@@ -358,7 +511,16 @@
         }
       }
     },
-    "100%": {},
+    "100%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100%"
+          }
+        }
+      }
+    },
     "Absolutny ogień! Tak trzymaj ": {
       "localizations": {
         "en": {
@@ -410,7 +572,16 @@
         }
       }
     },
-    "Avatar": {},
+    "Avatar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avatar"
+          }
+        }
+      }
+    },
     "Awansowałeś na poziom %lld": {
       "localizations": {
         "en": {
@@ -641,8 +812,26 @@
         }
       }
     },
-    "Chaos": {},
-    "Chaos Mode": {},
+    "Chaos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaos"
+          }
+        }
+      }
+    },
+    "Chaos Mode": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaos Mode"
+          }
+        }
+      }
+    },
     "Cisza nocna": {
       "localizations": {
         "en": {
@@ -1134,7 +1323,16 @@
         }
       }
     },
-    "E-mail": {},
+    "E-mail": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-mail"
+          }
+        }
+      }
+    },
     "Edytuj profil": {
       "localizations": {
         "en": {
@@ -1185,10 +1383,46 @@
         }
       }
     },
-    "Fitness": {},
-    "Focus Master": {},
-    "FocusMaster": {},
-    "FocusMaster Premium": {},
+    "Fitness": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fitness"
+          }
+        }
+      }
+    },
+    "Focus Master": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Focus Master"
+          }
+        }
+      }
+    },
+    "FocusMaster": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FocusMaster"
+          }
+        }
+      }
+    },
+    "FocusMaster Premium": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FocusMaster Premium"
+          }
+        }
+      }
+    },
     "FocusMaster Premium. Zobacz ofertę.": {
       "localizations": {
         "en": {
@@ -1309,8 +1543,26 @@
         }
       }
     },
-    "HP": {},
-    "HP %lld": {},
+    "HP": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HP"
+          }
+        }
+      }
+    },
+    "HP %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HP %lld"
+          }
+        }
+      }
+    },
     "Ikona": {
       "localizations": {
         "en": {
@@ -1541,7 +1793,16 @@
         }
       }
     },
-    "Jeszcze nic nie zdobyłeś, ale to dopiero początek! ": {},
+    "Jeszcze nic nie zdobyłeś, ale to dopiero początek! ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeszcze nic nie zdobyłeś, ale to dopiero początek! "
+          }
+        }
+      }
+    },
     "Jeszcze nic tu nie ma. Kup pierwszy przedmiot w sklepie!": {
       "localizations": {
         "en": {
@@ -1975,7 +2236,16 @@
         }
       }
     },
-    "LEVEL UP!": {},
+    "LEVEL UP!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LEVEL UP!"
+          }
+        }
+      }
+    },
     "Liga": {
       "localizations": {
         "en": {
@@ -2076,7 +2346,16 @@
         }
       }
     },
-    "LVL": {},
+    "LVL": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LVL"
+          }
+        }
+      }
+    },
     "Lvl %lld": {
       "localizations": {
         "en": {
@@ -2147,8 +2426,26 @@
         }
       }
     },
-    "Masz wszystko, jesteś legendą! ": {},
-    "MAX": {},
+    "Masz wszystko, jesteś legendą! ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masz wszystko, jesteś legendą! "
+          }
+        }
+      }
+    },
+    "MAX": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MAX"
+          }
+        }
+      }
+    },
     "Miejsce": {
       "extractionState": "stale",
       "localizations": {
@@ -2842,7 +3139,16 @@
         }
       }
     },
-    "OK": {},
+    "OK": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
     "Opcjonalne. Po zalogowaniu postęp synchronizuje się między urządzeniami.": {
       "localizations": {
         "en": {
@@ -3295,7 +3601,16 @@
         }
       }
     },
-    "Pomodoro": {},
+    "Pomodoro": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomodoro"
+          }
+        }
+      }
+    },
     "Ponaglenia do questów (10 i 30 min po czasie)": {
       "localizations": {
         "en": {
@@ -3698,7 +4013,16 @@
         }
       }
     },
-    "Reset": {},
+    "Reset": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset"
+          }
+        }
+      }
+    },
     "Reset usuwa wszystkie zadania, XP i złoto — nie da się go cofnąć. Wersja %@.": {
       "localizations": {
         "en": {
@@ -4980,13 +5304,22 @@
         }
       }
     },
-    "XP": {},
+    "XP": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "XP"
+          }
+        }
+      }
+    },
     "XP %lld/%lld": {
       "localizations": {
-        "pl": {
+        "en": {
           "stringUnit": {
-            "state": "new",
-            "value": "XP %1$lld/%2$lld"
+            "state": "translated",
+            "value": "XP %lld/%lld"
           }
         }
       }
@@ -5001,7 +5334,16 @@
         }
       }
     },
-    "XP MAX": {},
+    "XP MAX": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "XP MAX"
+          }
+        }
+      }
+    },
     "Za każdą sesję: XP, złoto i cios w bossa. Timer działa także po zamknięciu tego okna.": {
       "localizations": {
         "en": {
