@@ -17,8 +17,8 @@ struct CharacterCreationView: View {
     @State private var showLogin = false
     @State private var confirm = false
 
-    private let hairStyles = ["Krótkie", "Kolczaste", "Długie", "Kucyk", "Irokez", "Kok", "Łysy"]
-    private let hairColors = ["brown", "black", "blond", "ginger", "silver", "white"]
+    private let hairStyles = ["Krótkie", "Kolczaste", "Długie", "Kucyk", "Irokez", "Kok", "Afro", "Bob", "Warkocz", "Loki", "Łysy"]
+    private let hairColors = ["brown", "black", "blond", "ginger", "silver", "white", "neonPink", "violet", "aqua", "crimson"]
     private let stepTitles = ["Imię i rasa", "Klasa", "Wygląd", "Podsumowanie"]
 
     private var cleanName: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
@@ -44,6 +44,10 @@ struct CharacterCreationView: View {
         case "ginger": return Color(red: 0.82, green: 0.38, blue: 0.14)
         case "silver": return Color(red: 0.78, green: 0.80, blue: 0.86)
         case "white":  return Color(red: 0.96, green: 0.96, blue: 0.97)
+        case "neonPink": return Color(red: 0.96, green: 0.45, blue: 0.70)
+        case "violet":   return Color(red: 0.60, green: 0.38, blue: 0.85)
+        case "aqua":     return Color(red: 0.20, green: 0.72, blue: 0.72)
+        case "crimson":  return Color(red: 0.78, green: 0.14, blue: 0.20)
         default:       return Color.gray
         }
     }
@@ -240,12 +244,44 @@ struct CharacterCreationView: View {
                 .font(FocusType.section)
                 .padding(.top, FocusSpace.s)
 
-            HStack(spacing: FocusSpace.m) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 48), spacing: FocusSpace.s)],
+                      spacing: FocusSpace.s) {
                 ForEach(hairColors, id: \.self) { c in
                     swatchButton(swatch(c), label: c, selected: hairColor == c) { hairColor = c }
                 }
             }
+
+            HStack(spacing: FocusSpace.s) {
+                Button { randomizeLook() } label: {
+                    Label("Losuj wygląd", systemImage: "dice.fill")
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .buttonStyle(.bordered)
+                .tint(.yellow)
+
+                Button { resetLook() } label: {
+                    Label("Resetuj", systemImage: "arrow.counterclockwise")
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .buttonStyle(.bordered)
+                .tint(.white)
+            }
+            .padding(.top, FocusSpace.s)
         }
+    }
+
+    private func randomizeLook() {
+        skin = race.skinOptions.randomElement() ?? skin
+        hair = hairStyles.randomElement() ?? hair
+        hairColor = hairColors.randomElement() ?? hairColor
+        HapticManager.impact(.light)
+    }
+
+    private func resetLook() {
+        skin = race.skinOptions[1 % race.skinOptions.count]
+        hair = "Krótkie"
+        hairColor = "brown"
+        HapticManager.impact(.light)
     }
 
     private var summaryStep: some View {
@@ -257,10 +293,11 @@ struct CharacterCreationView: View {
                 .font(.headline)
 
             VStack(alignment: .leading, spacing: FocusSpace.s) {
-                summaryLine("Rasa", race.perk)
-                summaryLine("Klasa", playerClass.description)
+                summaryLine("Rasa", race.realBonusText)
+                summaryLine("Klasa", playerClass.realBonusText)
                 summaryLine("Start", "+1 \(race.bonusStat.rawValue), +1 \(playerClass.bonusStat.rawValue)")
-                summaryLine("Wygląd", "\(hair), \(hairColor)")
+                summaryLine("Moc", race.ability.title + ": " + race.ability.detail)
+                summaryLine("Wygląd", "\(hair), włosy: \(hairColor), skóra: \(skin)")
             }
             .padding(FocusSpace.l)
             .frame(maxWidth: .infinity, alignment: .leading)
