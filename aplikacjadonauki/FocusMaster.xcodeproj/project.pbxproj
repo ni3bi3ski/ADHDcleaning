@@ -56,6 +56,13 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		5F7A76F830E5B2070052003A /* Exceptions for "aplikacjadonauki" folder in "PomodoroLiveActivityExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				LocalizedNames.swift,
+			);
+			target = 5FB89E1430D2F766007717CB /* PomodoroLiveActivityExtension */;
+		};
 		5FB89E2730D2F768007717CB /* Exceptions for "PomodoroLiveActivity" folder in "PomodoroLiveActivityExtension" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -85,6 +92,7 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				5FB89E2A30D2F7B7007717CB /* Exceptions for "aplikacjadonauki" folder in "aplikacjadonauki" target */,
+				5F7A76F830E5B2070052003A /* Exceptions for "aplikacjadonauki" folder in "PomodoroLiveActivityExtension" target */,
 			);
 			path = aplikacjadonauki;
 			sourceTree = "<group>";
