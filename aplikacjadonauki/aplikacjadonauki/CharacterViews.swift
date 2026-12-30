@@ -6,6 +6,8 @@ import UserNotifications
 // MARK: - Kreator postaci
 struct CharacterCreationView: View {
     @ObservedObject var vm: AppViewModel
+    var editing: Bool = false
+    @Environment(\.dismiss) private var dismiss
 
     @State private var step = 0
     @State private var name = ""
@@ -16,10 +18,13 @@ struct CharacterCreationView: View {
     @State private var hairColor = "brown"
     @State private var showLogin = false
     @State private var confirm = false
+    @State private var gender: PlayerGender = .female
 
-    private let hairStyles = ["Krótkie", "Kolczaste", "Długie", "Kucyk", "Irokez", "Kok", "Łysy"]
-    private let hairColors = ["brown", "black", "blond", "ginger", "silver", "white"]
+    private let hairStyles = ["Krótkie", "Kolczaste", "Długie", "Kucyk", "Irokez", "Kok", "Afro", "Bob", "Warkocz", "Loki", "Łysy"]
+    private let hairColors = ["brown", "black", "blond", "ginger", "silver", "white", "neonPink", "violet", "aqua", "crimson"]
     private let stepTitles = ["Imię i rasa", "Klasa", "Wygląd", "Podsumowanie"]
+
+    private var isExisting: Bool { vm.profile.totalTasksCompleted > 0 || vm.experience > 0 }
 
     private var cleanName: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
     private var canContinue: Bool { step > 0 || cleanName.count >= 2 }
@@ -44,6 +49,10 @@ struct CharacterCreationView: View {
         case "ginger": return Color(red: 0.82, green: 0.38, blue: 0.14)
         case "silver": return Color(red: 0.78, green: 0.80, blue: 0.86)
         case "white":  return Color(red: 0.96, green: 0.96, blue: 0.97)
+        case "neonPink": return Color(red: 0.96, green: 0.45, blue: 0.70)
+        case "violet":   return Color(red: 0.60, green: 0.38, blue: 0.85)
+        case "aqua":     return Color(red: 0.20, green: 0.72, blue: 0.72)
+        case "crimson":  return Color(red: 0.78, green: 0.14, blue: 0.20)
         default:       return Color.gray
         }
     }
@@ -65,7 +74,7 @@ struct CharacterCreationView: View {
             VStack(spacing: FocusSpace.m) {
                 progressHeader
 
-                PixelAvatarSprite(equipped: preview, size: 120, animated: true)
+                PixelAvatarHD(equipped: preview, size: 120, animated: true, gender: gender)
                     .frame(width: 130, height: 130)
                     .environment(\.avatarRace, race)
                     .background(Circle().fill(Color.white.opacity(0.08)))
@@ -87,7 +96,28 @@ struct CharacterCreationView: View {
         .onChange(of: race) { _, new in
             if !new.skinOptions.contains(skin) { skin = new.skinOptions[0] }
         }
-        .onAppear { skin = race.skinOptions[1 % race.skinOptions.count] }
+        .onAppear {
+            if isExisting {
+                if cleanName.isEmpty { name = vm.profile.name }
+                playerClass = vm.profile.playerClass
+                if let r = vm.profile.race { race = r }
+                let opts = race.skinOptions
+                if let s = vm.profile.equippedAvatar[.body]?.colorName, opts.contains(s) {
+                    skin = s
+                } else {
+                    skin = opts[1 % opts.count]
+                }
+                if let h = vm.profile.equippedAvatar[.hair] { hair = h.name; hairColor = h.colorName }
+            } else {
+                skin = race.skinOptions[1 % race.skinOptions.count]
+            }
+        }
+        .onAppear {
+            if editing {
+                if name.isEmpty { name = vm.profile.name }
+                gender = vm.profile.gender
+            }
+        }
         .sheet(isPresented: $showLogin) {
             NavigationStack {
                 Form { AccountSyncSection(vm: vm) }
@@ -104,9 +134,19 @@ struct CharacterCreationView: View {
             Button("Tak, tworzę „\(cleanName)”") {
                 SoundManager.shared.playMagic()
                 withAnimation {
-                    vm.createCharacter(name: cleanName, race: race, playerClass: playerClass,
-                                       skin: skin, hair: hair, hairColor: hairColor)
+                    if editing {
+                        vm.updateAppearance(skin: skin, hair: hair, hairColor: hairColor, gender: gender)
+                    } else if isExisting {
+                        vm.finalizeExistingCharacter(name: cleanName, race: race,
+                                                     skin: skin, hair: hair, hairColor: hairColor,
+                                                     gender: gender)
+                    } else {
+                        vm.createCharacter(name: cleanName, race: race, playerClass: playerClass,
+                                           skin: skin, hair: hair, hairColor: hairColor,
+                                           gender: gender)
+                    }
                 }
+                if editing { dismiss() }
             }
             Button("Wróć", role: .cancel) {}
         } message: {
@@ -170,6 +210,17 @@ struct CharacterCreationView: View {
                     .foregroundStyle(cleanName.count < 2 ? Color.orange : Color.white.opacity(0.55))
             }
 
+            Text("Płeć")
+                .font(FocusType.section)
+                .padding(.top, FocusSpace.s)
+
+            Picker("Płeć", selection: $gender) {
+                ForEach(PlayerGender.allCases, id: \.self) { g in
+                    Text(g.label).tag(g)
+                }
+            }
+            .pickerStyle(.segmented)
+
             Text("Rasa")
                 .font(FocusType.section)
                 .padding(.top, FocusSpace.s)
@@ -190,10 +241,20 @@ struct CharacterCreationView: View {
                 .font(FocusType.meta)
                 .foregroundStyle(Color.white.opacity(0.65))
 
-            ForEach(PlayerClass.allCases, id: \.self) { c in
-                optionRow(icon: c.icon, title: c.rawValue,
-                          subtitle: c.description + " · +1 " + c.bonusStat.rawValue,
-                          selected: playerClass == c) { playerClass = c }
+            if isExisting {
+                optionRow(icon: playerClass.icon, title: playerClass.rawValue,
+                          subtitle: playerClass.description + " · klasa zostaje bez zmian",
+                          selected: true) {}
+                Label("Twoja klasa jest już związana z postępem, więc jej nie zmieniasz.",
+                      systemImage: "lock.fill")
+                    .font(FocusType.meta)
+                    .foregroundStyle(Color.orange)
+            } else {
+                ForEach(PlayerClass.allCases, id: \.self) { c in
+                    optionRow(icon: c.icon, title: c.rawValue,
+                              subtitle: c.description + " · +1 " + c.bonusStat.rawValue,
+                              selected: playerClass == c) { playerClass = c }
+                }
             }
         }
     }
@@ -240,12 +301,44 @@ struct CharacterCreationView: View {
                 .font(FocusType.section)
                 .padding(.top, FocusSpace.s)
 
-            HStack(spacing: FocusSpace.m) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 48), spacing: FocusSpace.s)],
+                      spacing: FocusSpace.s) {
                 ForEach(hairColors, id: \.self) { c in
                     swatchButton(swatch(c), label: c, selected: hairColor == c) { hairColor = c }
                 }
             }
+
+            HStack(spacing: FocusSpace.s) {
+                Button { randomizeLook() } label: {
+                    Label("Losuj wygląd", systemImage: "dice.fill")
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .buttonStyle(.bordered)
+                .tint(.yellow)
+
+                Button { resetLook() } label: {
+                    Label("Resetuj", systemImage: "arrow.counterclockwise")
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .buttonStyle(.bordered)
+                .tint(.white)
+            }
+            .padding(.top, FocusSpace.s)
         }
+    }
+
+    private func randomizeLook() {
+        skin = race.skinOptions.randomElement() ?? skin
+        hair = hairStyles.randomElement() ?? hair
+        hairColor = hairColors.randomElement() ?? hairColor
+        HapticManager.impact(.light)
+    }
+
+    private func resetLook() {
+        skin = race.skinOptions[1 % race.skinOptions.count]
+        hair = "Krótkie"
+        hairColor = "brown"
+        HapticManager.impact(.light)
     }
 
     private var summaryStep: some View {
@@ -257,10 +350,13 @@ struct CharacterCreationView: View {
                 .font(.headline)
 
             VStack(alignment: .leading, spacing: FocusSpace.s) {
-                summaryLine("Rasa", race.perk)
-                summaryLine("Klasa", playerClass.description)
-                summaryLine("Start", "+1 \(race.bonusStat.rawValue), +1 \(playerClass.bonusStat.rawValue)")
-                summaryLine("Wygląd", "\(hair), \(hairColor)")
+                summaryLine("Rasa", race.realBonusText)
+                summaryLine("Klasa", playerClass.realBonusText)
+                summaryLine("Start", isExisting
+                            ? "+1 \(race.bonusStat.rawValue)"
+                            : "+1 \(race.bonusStat.rawValue), +1 \(playerClass.bonusStat.rawValue)")
+                summaryLine("Moc", race.ability.title + ": " + race.ability.detail)
+                summaryLine("Wygląd", "\(hair), włosy: \(hairColor), skóra: \(skin)")
             }
             .padding(FocusSpace.l)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -304,7 +400,12 @@ struct CharacterCreationView: View {
                     if step < 3 {
                         withAnimation(.snappy) { step += 1 }
                     } else {
-                        confirm = true
+                        if editing {
+                            vm.updateAppearance(skin: skin, hair: hair, hairColor: hairColor, gender: gender)
+                            dismiss()
+                        } else {
+                            confirm = true
+                        }
                     }
                 } label: {
                     Text(step < 3 ? "Dalej" : "Rozpocznij przygodę")

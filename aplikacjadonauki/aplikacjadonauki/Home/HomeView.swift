@@ -10,11 +10,13 @@ struct HomeView: View {
     @State private var showMood = false
     @State private var showStats = false
     @State private var showPremium = false
+    @State private var showLeague = false
     @ObservedObject private var premium = PremiumStore.shared
 
     @ObservedObject private var game = GameStore.shared
     @ObservedObject private var pomodoro = PomodoroEngine.shared
     @ObservedObject private var hero = HeroMissions.shared
+    @ObservedObject private var league = LeagueManager.shared
 
     private var accent: Color { settings.colorFor(settings.accentColorName) }
 
@@ -43,6 +45,7 @@ struct HomeView: View {
                     }
 
                     upNextList
+                    leagueCard
                     HeroScene(vm: vm)
 
                     if !premium.isPurchased {
@@ -64,8 +67,57 @@ struct HomeView: View {
             .sheet(isPresented: $showMood) { moodSheet }
             .sheet(isPresented: $showStats) { StatsTabView(vm: vm) }
             .sheet(isPresented: $showPremium) { PremiumPaywallView() }
-            .onAppear { pomodoro.vm = vm }
+            .sheet(isPresented: $showLeague) { LeagueView(vm: vm) }
+            .onAppear {
+                pomodoro.vm = vm
+                league.start()
+            }
         }
+    }
+
+    // MARK: - Liga znajomych
+
+    private var leagueCard: some View {
+        Button {
+            HapticManager.impact(.light)
+            showLeague = true
+        } label: {
+            HStack(spacing: FocusSpace.m) {
+                Text("🏆")
+                    .font(.title2)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(league.league?.name ?? "Liga znajomych")
+                        .font(FocusType.bodyStrong)
+                        .foregroundStyle(FocusPalette.text)
+                        .lineLimit(1)
+
+                    Text(leagueSubtitle)
+                        .font(FocusType.meta)
+                        .foregroundStyle(FocusPalette.textSecondary)
+                        .lineLimit(1)
+                }
+
+                Spacer(minLength: FocusSpace.s)
+
+                Image(systemName: "chevron.right")
+                    .font(FocusType.metaStrong)
+                    .foregroundStyle(FocusPalette.textSecondary)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .kenneyCard(accent: Dopamine.lemon, padding: FocusSpace.m)
+        .accessibilityLabel("Liga znajomych. \(leagueSubtitle)")
+    }
+
+    private var leagueSubtitle: String {
+        guard league.league != nil else { return "Zaproś znajomych kodem" }
+        if let rank = league.myRank, let count = league.league.map({ $0.memberUids.count }) {
+            return "Twoje miejsce: \(rank) z \(count) · \(vm.experience) XP"
+        }
+        return "\(vm.experience) XP"
     }
 
     private var premiumTile: some View {
