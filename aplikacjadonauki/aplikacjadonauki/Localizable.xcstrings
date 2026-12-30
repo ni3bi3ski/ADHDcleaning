@@ -671,13 +671,13 @@
     },
     "+%lld XP": {
       "localizations": {
-        "en": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "+%lld XP"
           }
         },
-        "pl": {
+        "en": {
           "stringUnit": {
             "state": "translated",
             "value": "+%lld XP"
@@ -13678,6 +13678,150 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zrobione: %@"
+          }
+        }
+      }
+    },
+    "Seria %lld tyg.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seria %lld tyg."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Streak %lld wks"
+          }
+        }
+      }
+    },
+    "Skarb %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skarb %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treasure %@"
+          }
+        }
+      }
+    },
+    "Klasa: %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klasa: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Class: %@"
+          }
+        }
+      }
+    },
+    "Rasa: %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rasa: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Race: %@"
+          }
+        }
+      }
+    },
+    "Przypomnienia: %lld z %lld": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przypomnienia: %lld z %lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminders: %lld of %lld"
+          }
+        }
+      }
+    },
+    "Własne zadania: %lld z %lld": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Własne zadania: %lld z %lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom tasks: %lld of %lld"
+          }
+        }
+      }
+    },
+    "+%lld złota": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld złota"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld gold"
+          }
+        }
+      }
+    },
+    "+%lld HP": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld HP"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld HP"
+          }
+        }
+      }
+    },
+    "%@ %lld/%lld: %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ %lld/%lld: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ %lld/%lld: %@"
           }
         }
       }
