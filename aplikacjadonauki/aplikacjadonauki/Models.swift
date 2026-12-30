@@ -685,12 +685,18 @@ enum PlayerRace: String, Codable, CaseIterable, Sendable, Identifiable {
     }
 }
 
+enum PlayerGender: String, Codable, Sendable, CaseIterable {
+    case female, male
+    var label: String { self == .female ? "Kobieta" : "Mężczyzna" }
+}
+
 // MARK: - Profil gracza
 struct PlayerProfile: Codable, Sendable {
     var name: String = "Sprzątacz"
     var bio: String = ""
     var avatarEmoji: String = "🧹"
     var selectedTitle: String? = nil
+    var gender: PlayerGender = .female
 
     var totalTasksCompleted: Int  = 0
     var totalGoldEarned: Int      = 0

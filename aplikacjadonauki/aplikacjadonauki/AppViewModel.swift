@@ -736,12 +736,15 @@ final class AppViewModel: ObservableObject {
 
     /// Tworzy bohatera. Imię, rasa i klasa są potem zablokowane.
     func createCharacter(name: String, race: PlayerRace, playerClass: PlayerClass,
-                         skin: String, hair: String, hairColor: String) {
+                         skin: String, hair: String, hairColor: String,
+                         gender: PlayerGender = .female) {
         guard profile.characterCreated != true else { return }
         let clean = name.trimmingCharacters(in: .whitespacesAndNewlines)
         profile.name = clean.isEmpty ? "Sprzątacz" : String(clean.prefix(16))
         profile.race = race
         profile.playerClass = playerClass
+        profile.gender = gender
+        UserDefaults.standard.set(gender.rawValue, forKey: "player.gender")
         profile.characterCreated = true
         profile.equippedAvatar[.body] = AvatarItem(name: "Ciało", layer: .body, symbol: "person.fill", colorName: skin)
         profile.equippedAvatar[.hair] = AvatarItem(name: hair, layer: .hair, symbol: "comb.fill", colorName: hairColor)
@@ -753,12 +756,15 @@ final class AppViewModel: ObservableObject {
 
     /// Dokończenie postaci dla konta sprzed kreatora. Klasa, poziom i postęp zostają bez zmian.
     func finalizeExistingCharacter(name: String, race: PlayerRace,
-                                   skin: String, hair: String, hairColor: String) {
+                                   skin: String, hair: String, hairColor: String,
+                                   gender: PlayerGender = .female) {
         guard profile.characterCreated != true else { return }
         let clean = name.trimmingCharacters(in: .whitespacesAndNewlines)
         if !clean.isEmpty { profile.name = String(clean.prefix(16)) }
         if profile.race != race { profile.stats[race.bonusStat, default: 1] += 1 }
         profile.race = race
+        profile.gender = gender
+        UserDefaults.standard.set(gender.rawValue, forKey: "player.gender")
         profile.characterCreated = true
         profile.equippedAvatar[.body] = AvatarItem(name: "Ciało", layer: .body, symbol: "person.fill", colorName: skin)
         profile.equippedAvatar[.hair] = AvatarItem(name: hair, layer: .hair, symbol: "comb.fill", colorName: hairColor)
@@ -767,7 +773,12 @@ final class AppViewModel: ObservableObject {
     }
 
     /// Zmiana wyglądu po utworzeniu postaci. Imię, rasa i klasa pozostają zablokowane.
-    func updateAppearance(skin: String, hair: String, hairColor: String) {
+    func updateAppearance(skin: String, hair: String, hairColor: String,
+                          gender: PlayerGender? = nil) {
+        if let gender {
+            profile.gender = gender
+            UserDefaults.standard.set(gender.rawValue, forKey: "player.gender")
+        }
         profile.equippedAvatar[.body] = AvatarItem(name: "Ciało", layer: .body,
                                                    symbol: "person.fill", colorName: skin)
         profile.equippedAvatar[.hair] = AvatarItem(name: hair, layer: .hair,
@@ -1258,6 +1269,7 @@ final class AppViewModel: ObservableObject {
         }
     }
     private func saveProfile() {
+        UserDefaults.standard.set(profile.gender.rawValue, forKey: "avatarGender")
         if let d = try? JSONEncoder().encode(profile) {
             UserDefaults.standard.set(d, forKey: "profile")
         }

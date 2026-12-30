@@ -1106,7 +1106,7 @@ struct AvatarView: View {
                     .frame(width: size * 0.5, height: size * 0.07)
                     .offset(y: size * 0.40)
             }
-            PixelAvatarSprite(equipped: equipped, size: size * 0.9, animated: true, mood: mood, time: time)
+            PixelAvatarHD(equipped: equipped, size: size * 0.9, animated: true, mood: mood, time: time)
                 .offset(y: jump)
             petLayer
         }
@@ -1336,7 +1336,7 @@ struct AvatarDressingRoomView: View {
                                 .strokeBorder(selected ? Color.blue : Color(.separator).opacity(0.4),
                                               lineWidth: selected ? 2.5 : 1)
                         )
-                    PixelAvatarSprite(equipped: preview(for: item), size: 64, animated: false)
+                    PixelAvatarHD(equipped: preview(for: item), size: 64, animated: false)
                         .opacity(owned ? 1 : 0.35)
                     if !owned {
                         Image(systemName: "lock.fill")

@@ -6,6 +6,8 @@ import UserNotifications
 // MARK: - Kreator postaci
 struct CharacterCreationView: View {
     @ObservedObject var vm: AppViewModel
+    var editing: Bool = false
+    @Environment(\.dismiss) private var dismiss
 
     @State private var step = 0
     @State private var name = ""
@@ -16,6 +18,7 @@ struct CharacterCreationView: View {
     @State private var hairColor = "brown"
     @State private var showLogin = false
     @State private var confirm = false
+    @State private var gender: PlayerGender = .female
 
     private let hairStyles = ["Krótkie", "Kolczaste", "Długie", "Kucyk", "Irokez", "Kok", "Afro", "Bob", "Warkocz", "Loki", "Łysy"]
     private let hairColors = ["brown", "black", "blond", "ginger", "silver", "white", "neonPink", "violet", "aqua", "crimson"]
@@ -71,7 +74,7 @@ struct CharacterCreationView: View {
             VStack(spacing: FocusSpace.m) {
                 progressHeader
 
-                PixelAvatarSprite(equipped: preview, size: 120, animated: true)
+                PixelAvatarHD(equipped: preview, size: 120, animated: true, gender: gender)
                     .frame(width: 130, height: 130)
                     .environment(\.avatarRace, race)
                     .background(Circle().fill(Color.white.opacity(0.08)))
@@ -109,6 +112,12 @@ struct CharacterCreationView: View {
                 skin = race.skinOptions[1 % race.skinOptions.count]
             }
         }
+        .onAppear {
+            if editing {
+                if name.isEmpty { name = vm.profile.name }
+                gender = vm.profile.gender
+            }
+        }
         .sheet(isPresented: $showLogin) {
             NavigationStack {
                 Form { AccountSyncSection(vm: vm) }
@@ -125,14 +134,19 @@ struct CharacterCreationView: View {
             Button("Tak, tworzę „\(cleanName)”") {
                 SoundManager.shared.playMagic()
                 withAnimation {
-                    if isExisting {
+                    if editing {
+                        vm.updateAppearance(skin: skin, hair: hair, hairColor: hairColor, gender: gender)
+                    } else if isExisting {
                         vm.finalizeExistingCharacter(name: cleanName, race: race,
-                                                     skin: skin, hair: hair, hairColor: hairColor)
+                                                     skin: skin, hair: hair, hairColor: hairColor,
+                                                     gender: gender)
                     } else {
                         vm.createCharacter(name: cleanName, race: race, playerClass: playerClass,
-                                           skin: skin, hair: hair, hairColor: hairColor)
+                                           skin: skin, hair: hair, hairColor: hairColor,
+                                           gender: gender)
                     }
                 }
+                if editing { dismiss() }
             }
             Button("Wróć", role: .cancel) {}
         } message: {
@@ -195,6 +209,17 @@ struct CharacterCreationView: View {
                     .font(FocusType.meta)
                     .foregroundStyle(cleanName.count < 2 ? Color.orange : Color.white.opacity(0.55))
             }
+
+            Text("Płeć")
+                .font(FocusType.section)
+                .padding(.top, FocusSpace.s)
+
+            Picker("Płeć", selection: $gender) {
+                ForEach(PlayerGender.allCases, id: \.self) { g in
+                    Text(g.label).tag(g)
+                }
+            }
+            .pickerStyle(.segmented)
 
             Text("Rasa")
                 .font(FocusType.section)
@@ -375,7 +400,12 @@ struct CharacterCreationView: View {
                     if step < 3 {
                         withAnimation(.snappy) { step += 1 }
                     } else {
-                        confirm = true
+                        if editing {
+                            vm.updateAppearance(skin: skin, hair: hair, hairColor: hairColor, gender: gender)
+                            dismiss()
+                        } else {
+                            confirm = true
+                        }
                     }
                 } label: {
                     Text(step < 3 ? "Dalej" : "Rozpocznij przygodę")
