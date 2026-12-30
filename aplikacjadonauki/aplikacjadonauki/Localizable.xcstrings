@@ -8,12 +8,24 @@
             "state": "translated",
             "value": ""
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ""
+          }
         }
       }
     },
     "·": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "·"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "·"
@@ -28,6 +40,12 @@
             "state": "translated",
             "value": "%@"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@"
+          }
         }
       }
     },
@@ -38,12 +56,24 @@
             "state": "translated",
             "value": "%@ — %lld tasks"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ — %lld zadań"
+          }
         }
       }
     },
     "%@ · %@": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "%@ · %@"
@@ -58,6 +88,12 @@
             "state": "translated",
             "value": "%@ · %lld XP"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %lld XP"
+          }
         }
       }
     },
@@ -68,12 +104,24 @@
             "state": "translated",
             "value": "%@ · level %lld"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · poziom %lld"
+          }
         }
       }
     },
     "%@ (%lld/%lld)": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (%lld/%lld)"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "%@ (%lld/%lld)"
@@ -88,12 +136,24 @@
             "state": "translated",
             "value": "%@ %@"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ %@"
+          }
         }
       }
     },
     "%@ %@ · %@ %@": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ %@ · %@ %@"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "%@ %@ · %@ %@"
@@ -108,12 +168,24 @@
             "state": "translated",
             "value": "%@, %@, %@"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@, %@"
+          }
         }
       }
     },
     "%@, %@, %lld XP, %@, %@": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@, %lld XP, %@, %@"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "%@, %@, %lld XP, %@, %@"
@@ -128,12 +200,24 @@
             "state": "translated",
             "value": "%@, %@, difficulty %@, %lld XP"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@, trudność %@, %lld XP"
+          }
         }
       }
     },
     "%@, %lld XP": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %lld XP"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "%@, %lld XP"
@@ -148,6 +232,12 @@
             "state": "translated",
             "value": "%@, %@ left"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, pozostało %@"
+          }
         }
       }
     },
@@ -158,12 +248,24 @@
             "state": "translated",
             "value": "%@, empty"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, puste"
+          }
         }
       }
     },
     "%@: %@": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: %@"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "%@: %@"
@@ -178,6 +280,12 @@
             "state": "translated",
             "value": "%@: %@, %@"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: %@, %@"
+          }
         }
       }
     },
@@ -188,12 +296,24 @@
             "state": "translated",
             "value": "%@: %lld of %lld done"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: %lld z %lld zrobione"
+          }
         }
       }
     },
     "%lld": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "%lld"
@@ -208,12 +328,24 @@
             "state": "translated",
             "value": "%lld %@"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld %@"
+          }
         }
       }
     },
     "%lld ⚔️": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ⚔️"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "%lld ⚔️"
@@ -228,6 +360,12 @@
             "state": "translated",
             "value": "%lld Gold"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Gold"
+          }
         }
       }
     },
@@ -237,6 +375,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld of %lld"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld na %lld"
           }
         }
       }
@@ -248,6 +392,12 @@
             "state": "translated",
             "value": "%lld pts"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld pkt"
+          }
         }
       }
     },
@@ -257,6 +407,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld percent"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld procent"
           }
         }
       }
@@ -268,12 +424,24 @@
             "state": "translated",
             "value": "%lld quests"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld questów"
+          }
         }
       }
     },
     "%lld XP": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld XP"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "%lld XP"
@@ -288,6 +456,12 @@
             "state": "translated",
             "value": "%lld XP total"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld XP razem"
+          }
         }
       }
     },
@@ -297,6 +471,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld of %lld"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld z %lld"
           }
         }
       }
@@ -308,6 +488,12 @@
             "state": "translated",
             "value": "%lld of %lld spots"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld z %lld miejsc"
+          }
         }
       }
     },
@@ -318,12 +504,24 @@
             "state": "translated",
             "value": "%lld tasks"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld zadań"
+          }
         }
       }
     },
     "%lld/%lld": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld/%lld"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "%lld/%lld"
@@ -338,12 +536,24 @@
             "state": "translated",
             "value": "%lld/%lld tasks"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld/%lld zadań"
+          }
         }
       }
     },
     "%lld/7": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld/7"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "%lld/7"
@@ -358,12 +568,24 @@
             "state": "translated",
             "value": "%lld/16 characters"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld/16 znaków"
+          }
         }
       }
     },
     "%lld%%": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "%lld%%"
@@ -378,12 +600,24 @@
             "state": "translated",
             "value": "%lld%% to level %lld"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%% do poziomu %lld"
+          }
         }
       }
     },
     "+%lld gold": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld gold"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "+%lld gold"
@@ -398,6 +632,12 @@
             "state": "translated",
             "value": "+%lld XP"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld XP"
+          }
         }
       }
     },
@@ -407,6 +647,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "+%lld XP · +%lld gold"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld XP · +%lld złota"
           }
         }
       }
@@ -418,12 +664,24 @@
             "state": "translated",
             "value": "+%lld XP earned"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld XP zdobyte"
+          }
         }
       }
     },
     "✓": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "✓"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "✓"
@@ -438,12 +696,24 @@
             "state": "translated",
             "value": "🏆"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🏆"
+          }
         }
       }
     },
     "👑": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "👑"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "👑"
@@ -458,12 +728,24 @@
             "state": "translated",
             "value": "💰"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "💰"
+          }
         }
       }
     },
     "🧹": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🧹"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "🧹"
@@ -478,6 +760,12 @@
             "state": "translated",
             "value": "🪙"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🪙"
+          }
         }
       }
     },
@@ -487,6 +775,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "7 days"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 dni"
           }
         }
       }
@@ -498,6 +792,12 @@
             "state": "translated",
             "value": "14 days"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "14 dni"
+          }
         }
       }
     },
@@ -508,12 +808,24 @@
             "state": "translated",
             "value": "30 days"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 dni"
+          }
         }
       }
     },
     "100%": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100%"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "100%"
@@ -528,6 +840,12 @@
             "state": "translated",
             "value": "Absolute fire! Keep it up "
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Absolutny ogień! Tak trzymaj "
+          }
         }
       }
     },
@@ -538,6 +856,12 @@
             "state": "translated",
             "value": "or by email"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "albo e-mailem"
+          }
         }
       }
     },
@@ -547,6 +871,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancel"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anuluj"
           }
         }
       }
@@ -559,6 +889,12 @@
             "state": "translated",
             "value": "App"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikacja"
+          }
         }
       }
     },
@@ -569,12 +905,24 @@
             "state": "translated",
             "value": "Attributes"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atrybuty"
+          }
         }
       }
     },
     "Avatar": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avatar"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "Avatar"
@@ -589,6 +937,12 @@
             "state": "translated",
             "value": "You reached level %lld"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Awansowałeś na poziom %lld"
+          }
         }
       }
     },
@@ -598,6 +952,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Without an account, progress stays only on this device."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bez konta postęp zostaje tylko na tym urządzeniu."
           }
         }
       }
@@ -609,6 +969,12 @@
             "state": "translated",
             "value": "Unlimited tasks, all themes and full stats."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bez limitu zadań, wszystkie motywy i pełne statystyki."
+          }
         }
       }
     },
@@ -618,6 +984,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Proficiency increases XP in a category: +2% at 10 tasks, +4% at 30, +6% at 60, +10% at 100."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biegłość zwiększa XP w danej kategorii: +2% przy 10 zadaniach, +4% przy 30, +6% przy 60, +10% przy 100."
           }
         }
       }
@@ -629,6 +1001,12 @@
             "state": "translated",
             "value": "Proficiencies"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biegłości"
+          }
         }
       }
     },
@@ -638,6 +1016,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hero"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bohater"
           }
         }
       }
@@ -649,6 +1033,12 @@
             "state": "translated",
             "value": "Gear bonus: plus %lld percent XP, plus %lld percent gold"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bonus ze sprzętu: plus %lld procent XP, plus %lld procent złota"
+          }
         }
       }
     },
@@ -658,6 +1048,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Equipment bonuses"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bonusy z ekwipunku"
           }
         }
       }
@@ -669,6 +1065,12 @@
             "state": "translated",
             "value": "Bonuses: plus %lld percent XP and plus %lld percent gold"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bonusy: plus %lld procent XP i plus %lld procent złota"
+          }
         }
       }
     },
@@ -678,6 +1080,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Weekly boss"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boss tygodnia"
           }
         }
       }
@@ -689,6 +1097,12 @@
             "state": "translated",
             "value": "No history yet, keep playing!"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak historii, graj dalej!"
+          }
         }
       }
     },
@@ -698,6 +1112,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No space left. New finds will be lost."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak miejsca. Nowe znaleziska przepadną."
           }
         }
       }
@@ -709,6 +1129,12 @@
             "state": "translated",
             "value": "No quests."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak questów."
+          }
         }
       }
     },
@@ -718,6 +1144,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No messages. Write the first one!"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak wiadomości. Napisz pierwszą!"
           }
         }
       }
@@ -729,6 +1161,12 @@
             "state": "translated",
             "value": "No tasks in this category"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak zadań w tej kategorii"
+          }
         }
       }
     },
@@ -738,6 +1176,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No tasks in this filter"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak zadań w tym filtrze"
           }
         }
       }
@@ -749,6 +1193,12 @@
             "state": "translated",
             "value": "%lld short"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "brakuje %lld"
+          }
         }
       }
     },
@@ -758,6 +1208,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You are building momentum!"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Budujesz momentum!"
           }
         }
       }
@@ -769,6 +1225,12 @@
             "state": "translated",
             "value": "Whole hero life"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Całe życie bohatera"
+          }
         }
       }
     },
@@ -778,6 +1240,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Goal reached!"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cel osiągnięty!"
           }
         }
       }
@@ -789,6 +1257,12 @@
             "state": "translated",
             "value": "Goals"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cele"
+          }
         }
       }
     },
@@ -798,6 +1272,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Goals %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cele %@"
           }
         }
       }
@@ -809,12 +1289,24 @@
             "state": "translated",
             "value": "Goals, completed %@"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cele, ukończone %@"
+          }
         }
       }
     },
     "Chaos": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaos"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "Chaos"
@@ -829,6 +1321,12 @@
             "state": "translated",
             "value": "Chaos Mode"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaos Mode"
+          }
         }
       }
     },
@@ -838,6 +1336,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quiet hours"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cisza nocna"
           }
         }
       }
@@ -849,6 +1353,12 @@
             "state": "translated",
             "value": "Quiet hours cover nudges, advance reminders, streaks, the boss and team notifications. An urgent reminder overrides Focus mode if Time Sensitive Notifications are enabled in Xcode."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cisza nocna dotyczy ponagleń, przypomnień z wyprzedzeniem, serii, bossa i powiadomień drużyny. Pilne przypomnienie przebija tryb Skupienia, jeśli w Xcode jest włączona zdolność Time Sensitive Notifications."
+          }
         }
       }
     },
@@ -858,6 +1368,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Daily reminder"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Codzienne przypomnienie"
           }
         }
       }
@@ -869,6 +1385,12 @@
             "state": "translated",
             "value": "Daily quest reminder"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Codzienne przypomnienie o queście"
+          }
         }
       }
     },
@@ -878,6 +1400,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Undo"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cofnij"
           }
         }
       }
@@ -889,6 +1417,12 @@
             "state": "translated",
             "value": "Team chat"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Czat drużyny"
+          }
         }
       }
     },
@@ -898,6 +1432,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Font (Fantasy theme)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Czcionka (motyw Fantasy)"
           }
         }
       }
@@ -909,6 +1449,12 @@
             "state": "translated",
             "value": "Frequency"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Częstotliwość"
+          }
         }
       }
     },
@@ -918,6 +1464,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "CLEANLINESS"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CZYSTOŚCI"
           }
         }
       }
@@ -929,6 +1481,12 @@
             "state": "translated",
             "value": "Next"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dalej"
+          }
         }
       }
     },
@@ -938,6 +1496,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The free version holds %lld items. In the full version the backpack is unlimited and you can upgrade items to +%lld."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Darmowo mieszczą się %lld przedmioty. W pełnej wersji plecak jest bez limitu, a przedmioty ulepszysz do +%lld."
           }
         }
       }
@@ -949,6 +1513,12 @@
             "state": "translated",
             "value": "Self-care"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dbanie o siebie"
+          }
         }
       }
     },
@@ -958,6 +1528,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "For you now"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dla Ciebie teraz"
           }
         }
       }
@@ -969,6 +1545,12 @@
             "state": "translated",
             "value": "For your class"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dla Twojej klasy"
+          }
         }
       }
     },
@@ -978,6 +1560,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "To"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do"
           }
         }
       }
@@ -989,6 +1577,12 @@
             "state": "translated",
             "value": "For up to %lld people. The boss has shared HP, and everyone who lands at least one hit gets the reward."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do %lld osób. Boss ma wspólne HP, a nagrodę dostaje każdy, kto zadał choć jeden cios."
+          }
         }
       }
     },
@@ -998,6 +1592,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "To level %lld"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do poziomu %lld"
           }
         }
       }
@@ -1009,6 +1609,12 @@
             "state": "translated",
             "value": "Add"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dodaj"
+          }
         }
       }
     },
@@ -1018,6 +1624,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Add step"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dodaj krok"
           }
         }
       }
@@ -1029,6 +1641,12 @@
             "state": "translated",
             "value": "Add a point to %@"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dodaj punkt do %@"
+          }
         }
       }
     },
@@ -1039,6 +1657,12 @@
             "state": "translated",
             "value": "Add task"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dodaj zadanie"
+          }
         }
       }
     },
@@ -1048,6 +1672,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Join"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dołącz"
           }
         }
       }
@@ -1060,6 +1690,12 @@
             "state": "translated",
             "value": "Join league"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dołącz do ligi"
+          }
         }
       }
     },
@@ -1069,6 +1705,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Join with code"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dołącz kodem"
           }
         }
       }
@@ -1080,6 +1722,12 @@
             "state": "translated",
             "value": "The house is clean. Dust will return."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dom jest czysty. Kurz wróci."
+          }
         }
       }
     },
@@ -1089,6 +1737,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Experience"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doświadczenie"
           }
         }
       }
@@ -1100,6 +1754,12 @@
             "state": "translated",
             "value": "Tap again to expand the list"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dotknij ponownie, aby rozwinąć listę"
+          }
         }
       }
     },
@@ -1109,6 +1769,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tap again to collapse the list"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dotknij ponownie, aby zwinąć listę"
           }
         }
       }
@@ -1120,6 +1786,12 @@
             "state": "translated",
             "value": "Tap the chest to open it"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dotknij skrzyni, aby ją otworzyć"
+          }
         }
       }
     },
@@ -1129,6 +1801,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "TAP TO START"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DOTKNIJ, ABY ZACZĄĆ"
           }
         }
       }
@@ -1140,6 +1818,12 @@
             "state": "translated",
             "value": "Wooden %lld · Silver %lld · Gold %lld"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drewniane %lld · Srebrne %lld · Złote %lld"
+          }
         }
       }
     },
@@ -1149,6 +1833,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Team"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drużyna"
           }
         }
       }
@@ -1160,6 +1850,12 @@
             "state": "translated",
             "value": "Team +"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drużyna +"
+          }
         }
       }
     },
@@ -1169,6 +1865,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Big quest"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duży quest"
           }
         }
       }
@@ -1180,6 +1882,12 @@
             "state": "translated",
             "value": "Two minutes passed"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dwie minuty minęły"
+          }
         }
       }
     },
@@ -1189,6 +1897,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Two minutes have passed. If you are in the middle, finish. If not — check it off and move on."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dwie minuty minęły. Jeśli jesteś w środku, dokończ. Jeśli nie — odhacz i idź dalej."
           }
         }
       }
@@ -1200,6 +1914,12 @@
             "state": "translated",
             "value": "Thanks for the report"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dziękujemy za zgłoszenie"
+          }
         }
       }
     },
@@ -1209,6 +1929,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Day"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dzień"
           }
         }
       }
@@ -1220,6 +1946,12 @@
             "state": "translated",
             "value": "Day %lld"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dzień %lld"
+          }
         }
       }
     },
@@ -1229,6 +1961,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Day %lld/7"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dzień %lld/7"
           }
         }
       }
@@ -1240,6 +1978,12 @@
             "state": "translated",
             "value": "Daily"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dzienne"
+          }
         }
       }
     },
@@ -1249,6 +1993,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Daily quests remind you every day, weekly quests on a chosen weekday, and monthly quests on a chosen day of the month."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dzienne questy przypominają codziennie, tygodniowe w wybrany dzień tygodnia, a miesięczne w wybrany dzień miesiąca."
           }
         }
       }
@@ -1260,6 +2010,12 @@
             "state": "translated",
             "value": "Today"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dziś"
+          }
         }
       }
     },
@@ -1269,6 +2025,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "That is it for today!"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dziś koniec!"
           }
         }
       }
@@ -1280,6 +2042,12 @@
             "state": "translated",
             "value": "Today: %lld sessions · 4 in a row = silver chest"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dziś: %lld sesji · 4 sesje pod rząd = srebrna skrzynia"
+          }
         }
       }
     },
@@ -1289,6 +2057,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Today's reward claimed. Come back tomorrow for another!"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dzisiejsza nagroda odebrana. Wróć jutro po kolejną!"
           }
         }
       }
@@ -1300,6 +2074,12 @@
             "state": "translated",
             "value": "Sound"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dźwięk"
+          }
         }
       }
     },
@@ -1309,6 +2089,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sound and touch"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dźwięk i dotyk"
           }
         }
       }
@@ -1320,12 +2106,24 @@
             "state": "translated",
             "value": "Sounds respect the phone's mute switch."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dźwięki respektują przełącznik wyciszenia w telefonie."
+          }
         }
       }
     },
     "E-mail": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-mail"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "E-mail"
@@ -1340,6 +2138,12 @@
             "state": "translated",
             "value": "Edit profile"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edytuj profil"
+          }
         }
       }
     },
@@ -1349,6 +2153,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sound effects"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Efekty dźwiękowe"
           }
         }
       }
@@ -1360,6 +2170,12 @@
             "state": "translated",
             "value": "Equipment"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekwipunek"
+          }
         }
       }
     },
@@ -1369,6 +2185,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Filter"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtr"
           }
         }
       }
@@ -1380,12 +2202,24 @@
             "state": "translated",
             "value": "Finances"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finanse"
+          }
         }
       }
     },
     "Fitness": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fitness"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "Fitness"
@@ -1400,12 +2234,24 @@
             "state": "translated",
             "value": "Focus Master"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Focus Master"
+          }
         }
       }
     },
     "FocusMaster": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FocusMaster"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "FocusMaster"
@@ -1420,6 +2266,12 @@
             "state": "translated",
             "value": "FocusMaster Premium"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FocusMaster Premium"
+          }
         }
       }
     },
@@ -1429,6 +2281,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "FocusMaster Premium. See the offer."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FocusMaster Premium. Zobacz ofertę."
           }
         }
       }
@@ -1440,6 +2298,12 @@
             "state": "translated",
             "value": "Focus"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fokus"
+          }
         }
       }
     },
@@ -1449,6 +2313,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hairstyle"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fryzura"
           }
         }
       }
@@ -1460,6 +2330,12 @@
             "state": "translated",
             "value": "Home"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Główna"
+          }
         }
       }
     },
@@ -1469,6 +2345,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Time"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Godzina"
           }
         }
       }
@@ -1480,6 +2362,12 @@
             "state": "translated",
             "value": "Reminder times"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Godziny przypomnień"
+          }
         }
       }
     },
@@ -1489,6 +2377,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "done"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gotowe"
           }
         }
       }
@@ -1500,6 +2394,12 @@
             "state": "translated",
             "value": "Done"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gotowe"
+          }
         }
       }
     },
@@ -1509,6 +2409,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Game"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gra"
           }
         }
       }
@@ -1520,6 +2426,12 @@
             "state": "translated",
             "value": "Password"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hasło"
+          }
         }
       }
     },
@@ -1529,6 +2441,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Password (min. 6 characters)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hasło (min. 6 znaków)"
           }
         }
       }
@@ -1540,12 +2458,24 @@
             "state": "translated",
             "value": "Week history"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historia tygodni"
+          }
         }
       }
     },
     "HP": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HP"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "HP"
@@ -1560,6 +2490,12 @@
             "state": "translated",
             "value": "HP %lld"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HP %lld"
+          }
         }
       }
     },
@@ -1569,6 +2505,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Icon"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikona"
           }
         }
       }
@@ -1580,6 +2522,12 @@
             "state": "translated",
             "value": "Name"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imię"
+          }
         }
       }
     },
@@ -1589,6 +2537,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Name (2–16 characters)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imię (2–16 znaków)"
           }
         }
       }
@@ -1600,6 +2554,12 @@
             "state": "translated",
             "value": "Hero name"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imię bohatera"
+          }
         }
       }
     },
@@ -1609,6 +2569,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Name, race and class will be permanent."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imię, rasa i klasa będą na stałe."
           }
         }
       }
@@ -1620,6 +2586,12 @@
             "state": "translated",
             "value": "Name, race and class are permanent."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imię, rasa i klasa są na stałe."
+          }
         }
       }
     },
@@ -1629,6 +2601,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You will not be able to change your name, race or class later."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imienia, rasy i klasy nie będzie można później zmienić."
           }
         }
       }
@@ -1640,6 +2618,12 @@
             "state": "translated",
             "value": "You cannot change your name, race or class."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imienia, rasy i klasy nie można zmienić."
+          }
         }
       }
     },
@@ -1649,6 +2633,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Information"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informacje"
           }
         }
       }
@@ -1660,6 +2650,12 @@
             "state": "translated",
             "value": "Other task"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inne zadanie"
+          }
         }
       }
     },
@@ -1669,6 +2665,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "What is your name, hero?"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jak masz na imię, bohaterze?"
           }
         }
       }
@@ -1680,6 +2682,12 @@
             "state": "translated",
             "value": "How do you feel?"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jak się czujesz?"
+          }
         }
       }
     },
@@ -1689,6 +2697,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "How do you feel today?"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jak się dziś czujesz?"
           }
         }
       }
@@ -1700,6 +2714,12 @@
             "state": "translated",
             "value": "One short notification a day about your quest. Independent of the reminders set on tasks."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jedno krótkie powiadomienie dziennie o Twoim queście. Niezależne od przypomnień ustawionych przy zadaniach."
+          }
         }
       }
     },
@@ -1709,6 +2729,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "One small task. You can do it!"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jedno małe zadanie. Dasz radę!"
           }
         }
       }
@@ -1720,6 +2746,12 @@
             "state": "translated",
             "value": "One use per day. Resets at midnight."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jedno użycie dziennie. Odnawia się o północy."
+          }
         }
       }
     },
@@ -1729,6 +2761,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "One task"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jedno zadanie"
           }
         }
       }
@@ -1740,6 +2778,12 @@
             "state": "translated",
             "value": "One-time payment %@. No renewal."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jednorazowa płatność %@. Bez odnawiania."
+          }
         }
       }
     },
@@ -1749,6 +2793,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "One-time payment, no renewal."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jednorazowa płatność, bez odnawiania."
           }
         }
       }
@@ -1760,6 +2810,12 @@
             "state": "translated",
             "value": "%lld %@ to go"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeszcze %lld %@"
+          }
         }
       }
     },
@@ -1769,6 +2825,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld XP to go"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "jeszcze %lld XP"
           }
         }
       }
@@ -1780,6 +2842,12 @@
             "state": "translated",
             "value": "%lld XP to level up"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeszcze %lld XP do awansu"
+          }
         }
       }
     },
@@ -1789,6 +2857,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Two minutes to go"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeszcze dwie minuty"
           }
         }
       }
@@ -1800,6 +2874,12 @@
             "state": "translated",
             "value": "You have not earned anything yet, but this is just the beginning! "
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeszcze nic nie zdobyłeś, ale to dopiero początek! "
+          }
         }
       }
     },
@@ -1809,6 +2889,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nothing here yet. Buy your first item in the shop!"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeszcze nic tu nie ma. Kup pierwszy przedmiot w sklepie!"
           }
         }
       }
@@ -1821,6 +2907,12 @@
             "state": "translated",
             "value": "Language"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Język"
+          }
         }
       }
     },
@@ -1830,6 +2922,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Category"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kategoria"
           }
         }
       }
@@ -1841,6 +2939,12 @@
             "state": "translated",
             "value": "Each step is its own small quest. It disappears from the list when done."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Każdy krok to osobny mały quest. Po wykonaniu znika z listy."
+          }
         }
       }
     },
@@ -1850,6 +2954,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Every completed quest deals damage"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Każdy ukończony quest zadaje obrażenia"
           }
         }
       }
@@ -1861,6 +2971,12 @@
             "state": "translated",
             "value": "Class"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klasa"
+          }
         }
       }
     },
@@ -1870,6 +2986,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your class affects which gear gives you a bigger bonus."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klasa wpływa na to, jaki sprzęt daje Ci większy bonus."
           }
         }
       }
@@ -1881,6 +3003,12 @@
             "state": "translated",
             "value": "You unlock classes, races and reward chests in the full version."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klasy, rasy i skrzynie z nagrodami odblokujesz w pełnej wersji."
+          }
         }
       }
     },
@@ -1891,6 +3019,12 @@
             "state": "translated",
             "value": "CODE"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KOD"
+          }
         }
       }
     },
@@ -1900,6 +3034,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Team code"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kod drużyny"
           }
         }
       }
@@ -1912,6 +3052,12 @@
             "state": "translated",
             "value": "League code"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kod ligi"
+          }
         }
       }
     },
@@ -1921,6 +3067,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "League code (8 characters)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kod ligi (8 znaków)"
           }
         }
       }
@@ -1932,6 +3084,12 @@
             "state": "translated",
             "value": "Code: %@"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kod: %@"
+          }
         }
       }
     },
@@ -1941,6 +3099,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "More quests"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kolejne questy"
           }
         }
       }
@@ -1952,6 +3116,12 @@
             "state": "translated",
             "value": "New chapters unlock as you progress. Come back after every level up."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kolejne rozdziały odblokowują się wraz z postępem. Wróć tu po każdym awansie."
+          }
         }
       }
     },
@@ -1961,6 +3131,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Collection"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kolekcja"
           }
         }
       }
@@ -1972,6 +3148,12 @@
             "state": "translated",
             "value": "Prize wheel"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koło nagród"
+          }
         }
       }
     },
@@ -1981,6 +3163,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Skin color"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kolor skóry"
           }
         }
       }
@@ -1992,6 +3180,12 @@
             "state": "translated",
             "value": "Skin color comes from your race: %@."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kolor skóry wynika z rasy: %@."
+          }
         }
       }
     },
@@ -2001,6 +3195,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hair color"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kolor włosów"
           }
         }
       }
@@ -2012,6 +3212,12 @@
             "state": "translated",
             "value": "Notification comfort"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komfort powiadomień"
+          }
         }
       }
     },
@@ -2021,6 +3227,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Contact and help"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontakt i pomoc"
           }
         }
       }
@@ -2032,6 +3244,12 @@
             "state": "translated",
             "value": "Contact the creator"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontakt z twórcą"
+          }
         }
       }
     },
@@ -2042,6 +3260,12 @@
             "state": "translated",
             "value": "Account"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konto"
+          }
         }
       }
     },
@@ -2051,6 +3275,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Account and sync"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konto i synchronizacja"
           }
         }
       }
@@ -2063,6 +3293,12 @@
             "state": "translated",
             "value": "Continue"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontynuuj"
+          }
         }
       }
     },
@@ -2072,6 +3308,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Continue with Apple"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontynuuj z Apple"
           }
         }
       }
@@ -2083,6 +3325,12 @@
             "state": "translated",
             "value": "Use without an account"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Korzystaj bez konta"
+          }
         }
       }
     },
@@ -2092,6 +3340,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cost: %lld gold"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koszt: %lld złota"
           }
         }
       }
@@ -2103,6 +3357,12 @@
             "state": "translated",
             "value": "Step"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krok"
+          }
         }
       }
     },
@@ -2112,6 +3372,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Step %lld of 4"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krok %lld z 4"
           }
         }
       }
@@ -2123,6 +3389,12 @@
             "state": "translated",
             "value": "Step %lld of 4: %@"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krok %lld z 4: %@"
+          }
         }
       }
     },
@@ -2132,6 +3404,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Steps (you can change them)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kroki (możesz je zmienić)"
           }
         }
       }
@@ -2143,6 +3421,12 @@
             "state": "translated",
             "value": "Chronicle"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kronika"
+          }
         }
       }
     },
@@ -2152,6 +3436,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "HOME CHRONICLE"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KRONIKA DOMU"
           }
         }
       }
@@ -2163,6 +3453,12 @@
             "state": "translated",
             "value": "Home chronicle: %@"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kronika domu: %@"
+          }
         }
       }
     },
@@ -2172,6 +3468,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kitchen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kuchnia"
           }
         }
       }
@@ -2183,6 +3485,12 @@
             "state": "translated",
             "value": "Buy Premium to keep using FocusMaster. One-time payment, no renewal."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kup Premium, aby dalej korzystać z FocusMaster. Jednorazowa płatność, bez odnawiania."
+          }
         }
       }
     },
@@ -2192,6 +3500,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buy once, use without limits — forever."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kup raz, korzystaj bez limitu — na zawsze."
           }
         }
       }
@@ -2203,6 +3517,12 @@
             "state": "translated",
             "value": "Buy for %lld gold"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kup za %lld złota"
+          }
         }
       }
     },
@@ -2212,6 +3532,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Purchased: %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kupiono: %@"
           }
         }
       }
@@ -2223,6 +3549,12 @@
             "state": "translated",
             "value": "Easy"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Łatwe"
+          }
         }
       }
     },
@@ -2233,12 +3565,24 @@
             "state": "translated",
             "value": "Bathroom"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Łazienka"
+          }
         }
       }
     },
     "LEVEL UP!": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LEVEL UP!"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "LEVEL UP!"
@@ -2253,6 +3597,12 @@
             "state": "translated",
             "value": "League"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liga"
+          }
         }
       }
     },
@@ -2262,6 +3612,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Friends league"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liga znajomych"
           }
         }
       }
@@ -2273,6 +3629,12 @@
             "state": "translated",
             "value": "Friends league. %@"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liga znajomych. %@"
+          }
         }
       }
     },
@@ -2282,6 +3644,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sign in"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Logowanie"
           }
         }
       }
@@ -2293,6 +3661,12 @@
             "state": "translated",
             "value": "By signing in you accept the terms and privacy policy."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Logując się, akceptujesz regulamin i politykę prywatności."
+          }
         }
       }
     },
@@ -2302,6 +3676,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Randomize again"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Losuj jeszcze raz"
           }
         }
       }
@@ -2313,6 +3693,12 @@
             "state": "translated",
             "value": "Random quest"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Losuj quest"
+          }
         }
       }
     },
@@ -2322,6 +3708,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Randomize look"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Losuj wygląd"
           }
         }
       }
@@ -2333,6 +3725,12 @@
             "state": "translated",
             "value": "Randomize!"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Losuj!"
+          }
         }
       }
     },
@@ -2343,12 +3741,24 @@
             "state": "translated",
             "value": "or"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lub"
+          }
         }
       }
     },
     "LVL": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LVL"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "LVL"
@@ -2363,12 +3773,24 @@
             "state": "translated",
             "value": "Lvl %lld"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lvl %lld"
+          }
         }
       }
     },
     "LVL %lld": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LVL %lld"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "LVL %lld"
@@ -2383,6 +3805,12 @@
             "state": "translated",
             "value": "Lvl %lld · %lld/100 HP"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lvl %lld · %lld/100 HP"
+          }
         }
       }
     },
@@ -2392,6 +3820,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Max level"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maksymalny poziom"
           }
         }
       }
@@ -2403,6 +3837,12 @@
             "state": "translated",
             "value": "I already have an account"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mam już konto"
+          }
         }
       }
     },
@@ -2412,6 +3852,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "I already have an account: sign in"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mam już konto: zaloguj się"
           }
         }
       }
@@ -2423,6 +3869,12 @@
             "state": "translated",
             "value": "Have a friend's code?"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masz kod od znajomego?"
+          }
         }
       }
     },
@@ -2433,12 +3885,24 @@
             "state": "translated",
             "value": "You have everything, you are a legend! "
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masz wszystko, jesteś legendą! "
+          }
         }
       }
     },
     "MAX": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MAX"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "MAX"
@@ -2454,6 +3918,12 @@
             "state": "translated",
             "value": "Rank"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miejsce"
+          }
         }
       }
     },
@@ -2463,6 +3933,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Room for %lld more items."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miejsce na jeszcze %lld przedmiotów."
           }
         }
       }
@@ -2475,6 +3951,12 @@
             "state": "translated",
             "value": "Month"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miesiąc"
+          }
         }
       }
     },
@@ -2484,6 +3966,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Monthly"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miesięczne"
           }
         }
       }
@@ -2495,6 +3983,12 @@
             "state": "translated",
             "value": "Hero missions"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Misje bohatera"
+          }
         }
       }
     },
@@ -2504,6 +3998,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Daily missions"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Misje dnia"
           }
         }
       }
@@ -2515,6 +4015,12 @@
             "state": "translated",
             "value": "Daily missions, hero missions, boss and weekly challenge"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Misje dnia, misje bohatera, boss i wyzwanie tygodnia"
+          }
         }
       }
     },
@@ -2524,6 +4030,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "MASTER"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MISTRZ"
           }
         }
       }
@@ -2535,6 +4047,12 @@
             "state": "translated",
             "value": "Master of Cleanliness"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mistrz Czystości"
+          }
         }
       }
     },
@@ -2544,6 +4062,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "MASTER OF CLEANLINESS!"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MISTRZ CZYSTOŚCI!"
           }
         }
       }
@@ -2555,6 +4079,12 @@
             "state": "translated",
             "value": "Theme"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Motyw"
+          }
         }
       }
     },
@@ -2564,6 +4094,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Background music"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muzyka w tle"
           }
         }
       }
@@ -2575,6 +4111,12 @@
             "state": "translated",
             "value": "Reward"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nagroda"
+          }
         }
       }
     },
@@ -2584,6 +4126,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Today's reward is waiting!"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nagroda dnia czeka!"
           }
         }
       }
@@ -2595,6 +4143,12 @@
             "state": "translated",
             "value": "Daily reward"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nagroda dzienna"
+          }
         }
       }
     },
@@ -2604,6 +4158,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reward claimed: gold chest"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nagroda odebrana: złota skrzynia"
           }
         }
       }
@@ -2615,6 +4175,12 @@
             "state": "translated",
             "value": "Wheel prize!"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nagroda z koła!"
+          }
         }
       }
     },
@@ -2624,6 +4190,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reward for all steps"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nagroda za wszystkie kroki"
           }
         }
       }
@@ -2635,6 +4207,12 @@
             "state": "translated",
             "value": "Completion reward"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nagroda za wykonanie"
+          }
         }
       }
     },
@@ -2644,6 +4222,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reward: %lld gold · %lld XP"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nagroda: %lld złota · %lld XP"
           }
         }
       }
@@ -2655,6 +4239,12 @@
             "state": "translated",
             "value": "Reward: +%lld XP"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nagroda: +%lld XP"
+          }
         }
       }
     },
@@ -2664,6 +4254,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rewards"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nagrody"
           }
         }
       }
@@ -2675,6 +4271,12 @@
             "state": "translated",
             "value": "Rewards and chests"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nagrody i skrzynie"
+          }
         }
       }
     },
@@ -2684,6 +4286,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Next goal: %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najbliższy cel: %@"
           }
         }
       }
@@ -2695,6 +4303,12 @@
             "state": "translated",
             "value": "Strongest day"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najmocniejszy dzień"
+          }
         }
       }
     },
@@ -2704,6 +4318,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Feed · 5 "
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nakarm · 5 "
           }
         }
       }
@@ -2715,6 +4335,12 @@
             "state": "translated",
             "value": "Next chapter closed"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Następny rozdział zamknięty"
+          }
         }
       }
     },
@@ -2724,6 +4350,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mood"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nastrój"
           }
         }
       }
@@ -2735,6 +4367,12 @@
             "state": "translated",
             "value": "Mood: %@"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nastrój: %@"
+          }
         }
       }
     },
@@ -2744,6 +4382,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Player name"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazwa gracza"
           }
         }
       }
@@ -2755,6 +4399,12 @@
             "state": "translated",
             "value": "League name"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazwa ligi"
+          }
         }
       }
     },
@@ -2764,6 +4414,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reward name"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazwa nagrody"
           }
         }
       }
@@ -2775,6 +4431,12 @@
             "state": "translated",
             "value": "Task name"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazwa zadania"
+          }
         }
       }
     },
@@ -2784,6 +4446,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nothing matches the filter."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nic nie pasuje do filtra."
           }
         }
       }
@@ -2795,6 +4463,12 @@
             "state": "translated",
             "value": "Nothing more for now"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nic więcej na teraz"
+          }
         }
       }
     },
@@ -2804,6 +4478,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nothing to do"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie ma nic do zrobienia"
           }
         }
       }
@@ -2815,6 +4495,12 @@
             "state": "translated",
             "value": "You do not have a pet yet. You can buy one in the Shop, in the Pets category."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie masz jeszcze peta. Kupisz go w Sklepie, w kategorii Pety."
+          }
         }
       }
     },
@@ -2824,6 +4510,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "I do not remember my password"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie pamiętam hasła"
           }
         }
       }
@@ -2835,6 +4527,12 @@
             "state": "translated",
             "value": "You will not see messages from %@ anymore. You can unblock them in the ⋯ menu."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie zobaczysz już wiadomości od %@. Możesz odblokować w menu ⋯."
+          }
         }
       }
     },
@@ -2844,6 +4542,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Incomplete"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieukończone"
           }
         }
       }
@@ -2855,6 +4559,12 @@
             "state": "translated",
             "value": "New reward"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nowa nagroda"
+          }
         }
       }
     },
@@ -2864,6 +4574,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "New achievement!"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nowe osiągnięcie!"
           }
         }
       }
@@ -2875,6 +4591,12 @@
             "state": "translated",
             "value": "New task"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nowe zadanie"
+          }
         }
       }
     },
@@ -2884,6 +4606,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A new day, a new chance. One small task is enough."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nowy dzień, nowa szansa. Jedno małe zadanie wystarczy."
           }
         }
       }
@@ -2895,6 +4623,12 @@
             "state": "translated",
             "value": "New day, new start"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nowy dzień, nowy start"
+          }
         }
       }
     },
@@ -2904,6 +4638,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "NEW LEVEL!"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NOWY POZIOM!"
           }
         }
       }
@@ -2915,6 +4655,12 @@
             "state": "translated",
             "value": "A new chapter awaits · %lld/%lld"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nowy rozdział czeka · %lld/%lld"
+          }
         }
       }
     },
@@ -2924,6 +4670,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "New week!"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nowy tydzień!"
           }
         }
       }
@@ -2935,6 +4687,12 @@
             "state": "translated",
             "value": "e.g. Clean the kitchen"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "np. Posprzątaj kuchnię"
+          }
         }
       }
     },
@@ -2944,6 +4702,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "e.g. Wipe the counters"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "np. Wytrzyj blaty"
           }
         }
       }
@@ -2956,6 +4720,12 @@
             "state": "translated",
             "value": "About"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O aplikacji"
+          }
         }
       }
     },
@@ -2965,6 +4735,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Both missions = wooden chest"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obie misje = drewniana skrzynia"
           }
         }
       }
@@ -2976,6 +4752,12 @@
             "state": "translated",
             "value": "Damage this week"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obrażenia w tym tygodniu"
+          }
         }
       }
     },
@@ -2985,6 +4767,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spin the wheel 🎡"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obróć koło 🎡"
           }
         }
       }
@@ -2996,6 +4784,12 @@
             "state": "translated",
             "value": "Spun today"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obrócone dziś"
+          }
         }
       }
     },
@@ -3005,6 +4799,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "From"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Od"
           }
         }
       }
@@ -3016,6 +4816,12 @@
             "state": "translated",
             "value": "Claiming the title!"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odbieram tytuł!"
+          }
         }
       }
     },
@@ -3025,6 +4831,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Claim"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odbierz"
           }
         }
       }
@@ -3036,6 +4848,12 @@
             "state": "translated",
             "value": "CLAIM"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ODBIERZ"
+          }
         }
       }
     },
@@ -3045,6 +4863,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Claim reward: %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odbierz nagrodę: %@"
           }
         }
       }
@@ -3056,6 +4880,12 @@
             "state": "translated",
             "value": "achievements unlocked"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "odblokowanych osiągnięć"
+          }
         }
       }
     },
@@ -3065,6 +4895,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unlock the full version"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odblokuj pełną wersję"
           }
         }
       }
@@ -3076,6 +4912,12 @@
             "state": "translated",
             "value": "Unblock all (%lld)"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odblokuj wszystkich (%lld)"
+          }
         }
       }
     },
@@ -3085,6 +4927,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Checked off %@. Undo if that was a mistake"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odhaczono %@. Cofnij, jeśli to pomyłka"
           }
         }
       }
@@ -3096,6 +4944,12 @@
             "state": "translated",
             "value": "Rest or add something small for later."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odpocznij albo dodaj coś małego na później."
+          }
         }
       }
     },
@@ -3105,6 +4959,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rest or plan something small for tomorrow."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odpocznij albo zaplanuj coś małego na jutro."
           }
         }
       }
@@ -3116,6 +4976,12 @@
             "state": "translated",
             "value": "Refresh my score"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odśwież mój wynik"
+          }
         }
       }
     },
@@ -3125,6 +4991,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "General"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ogólne"
           }
         }
       }
@@ -3136,12 +5008,24 @@
             "state": "translated",
             "value": "General notifications"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ogólne powiadomienia"
+          }
         }
       }
     },
     "OK": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "OK"
@@ -3156,6 +5040,12 @@
             "state": "translated",
             "value": "Optional. Once signed in, progress syncs across devices."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opcjonalne. Po zalogowaniu postęp synchronizuje się między urządzeniami."
+          }
         }
       }
     },
@@ -3165,6 +5055,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Leave"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opuść"
           }
         }
       }
@@ -3176,6 +5072,12 @@
             "state": "translated",
             "value": "Leave team"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opuść drużynę"
+          }
         }
       }
     },
@@ -3185,6 +5087,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Leave league"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opuść ligę"
           }
         }
       }
@@ -3196,6 +5104,12 @@
             "state": "translated",
             "value": "Leave the league?"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opuścić ligę?"
+          }
         }
       }
     },
@@ -3205,6 +5119,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You reached max level. Legend!"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Osiągnąłeś maksymalny poziom. Legenda!"
           }
         }
       }
@@ -3216,6 +5136,12 @@
             "state": "translated",
             "value": "You reached level %lld!"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Osiągnąłeś poziom %lld!"
+          }
         }
       }
     },
@@ -3225,6 +5151,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Achievements"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Osiągnięcia"
           }
         }
       }
@@ -3236,6 +5168,12 @@
             "state": "translated",
             "value": "Last sync"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ostatnia synchronizacja"
+          }
         }
       }
     },
@@ -3245,6 +5183,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Last 7 days"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ostatnie 7 dni"
           }
         }
       }
@@ -3256,6 +5200,12 @@
             "state": "translated",
             "value": "Opens the hero card"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwiera kartę bohatera"
+          }
         }
       }
     },
@@ -3265,6 +5215,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Opening…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwieranie…"
           }
         }
       }
@@ -3276,6 +5232,12 @@
             "state": "translated",
             "value": "Open"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz"
+          }
         }
       }
     },
@@ -3285,6 +5247,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open iOS settings"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz ustawienia iOS"
           }
         }
       }
@@ -3296,6 +5264,12 @@
             "state": "translated",
             "value": "Open all chests"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz wszystkie skrzynie"
+          }
         }
       }
     },
@@ -3305,6 +5279,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Marks the task as incomplete"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oznacza zadanie jako nieukończone"
           }
         }
       }
@@ -3316,6 +5296,12 @@
             "state": "translated",
             "value": "Marks the task as complete"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oznacza zadanie jako ukończone"
+          }
         }
       }
     },
@@ -3325,6 +5311,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pause"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pauza"
           }
         }
       }
@@ -3336,6 +5328,12 @@
             "state": "translated",
             "value": "Full stats"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pełne statystyki"
+          }
         }
       }
     },
@@ -3345,6 +5343,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pets"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pety"
           }
         }
       }
@@ -3356,6 +5360,12 @@
             "state": "translated",
             "value": "Five minutes have passed! Are you finishing or carrying on?"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pięć minut minęło! Kończysz czy jedziesz dalej?"
+          }
         }
       }
     },
@@ -3365,6 +5375,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "First quest of the day: +25 gold, +25 XP and a chance for an item · %lld days left"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pierwszy quest dnia: +25 złota, +25 XP i szansa na przedmiot · jeszcze %lld dni"
           }
         }
       }
@@ -3376,6 +5392,12 @@
             "state": "translated",
             "value": "Urgent streak reminder"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilne przypomnienie o serii"
+          }
         }
       }
     },
@@ -3385,6 +5407,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gender"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Płeć"
           }
         }
       }
@@ -3396,6 +5424,12 @@
             "state": "translated",
             "value": "Backpack"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plecak"
+          }
         }
       }
     },
@@ -3405,6 +5439,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Backpack is empty"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plecak jest pusty"
           }
         }
       }
@@ -3416,6 +5456,12 @@
             "state": "translated",
             "value": "Backpack: %lld of %lld"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plecak: %lld z %lld"
+          }
         }
       }
     },
@@ -3425,6 +5471,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Backpack: %lld, unlimited"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plecak: %lld, bez limitu"
           }
         }
       }
@@ -3437,6 +5489,12 @@
             "state": "translated",
             "value": "Animated on the left, static on the right. With Reduce Motion on, both should be still."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Po lewej wersja animowana, po prawej statyczna. Przy włączonym Reduce Motion obie powinny być nieruchome."
+          }
         }
       }
     },
@@ -3446,6 +5504,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "After the trial ends, continuing to use the app requires buying Premium."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Po zakończeniu triala dalsze korzystanie z aplikacji wymaga zakupu Premium."
           }
         }
       }
@@ -3457,6 +5521,12 @@
             "state": "translated",
             "value": "Double tap marks the task as incomplete"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podwójne dotknięcie oznacza zadanie jako nieukończone"
+          }
         }
       }
     },
@@ -3466,6 +5536,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Double tap marks the task as complete"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podwójne dotknięcie oznacza zadanie jako ukończone"
           }
         }
       }
@@ -3477,6 +5553,12 @@
             "state": "translated",
             "value": "Double XP for the next task"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podwójne XP na następne zadanie"
+          }
         }
       }
     },
@@ -3486,6 +5568,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Split into steps"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podziel na kroki"
           }
         }
       }
@@ -3497,6 +5585,12 @@
             "state": "translated",
             "value": "Split quest"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podziel quest"
+          }
         }
       }
     },
@@ -3506,6 +5600,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Show tutorial again"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż samouczek ponownie"
           }
         }
       }
@@ -3517,6 +5617,12 @@
             "state": "translated",
             "value": "Show all"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż wszystko"
+          }
         }
       }
     },
@@ -3526,6 +5632,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "DEFEATED"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "POKONANY"
           }
         }
       }
@@ -3537,6 +5649,12 @@
             "state": "translated",
             "value": "Combine 3 into 1 → higher rarity (×%lld)"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Połącz 3 w 1 → wyższa rzadkość (×%lld)"
+          }
         }
       }
     },
@@ -3546,6 +5664,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Privacy policy"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polityka prywatności"
           }
         }
       }
@@ -3557,6 +5681,12 @@
             "state": "translated",
             "value": "Skip"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomiń"
+          }
         }
       }
     },
@@ -3566,6 +5696,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Skip — use without an account"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomiń — korzystaj bez konta"
           }
         }
       }
@@ -3577,6 +5713,12 @@
             "state": "translated",
             "value": "Skip the start screen"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomiń ekran startowy"
+          }
         }
       }
     },
@@ -3586,6 +5728,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Skip the break"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomiń przerwę"
           }
         }
       }
@@ -3598,12 +5746,24 @@
             "state": "translated",
             "value": "Help"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomoc"
+          }
         }
       }
     },
     "Pomodoro": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomodoro"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "Pomodoro"
@@ -3618,6 +5778,12 @@
             "state": "translated",
             "value": "Quest nudges (10 and 30 min after due)"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ponaglenia do questów (10 i 30 min po czasie)"
+          }
         }
       }
     },
@@ -3627,6 +5793,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Backpack cleanup"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porządki w plecaku"
           }
         }
       }
@@ -3638,6 +5810,12 @@
             "state": "translated",
             "value": "You have: %lld"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posiadasz: %lld"
+          }
         }
       }
     },
@@ -3647,6 +5825,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Progress to level %lld"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Postęp do poziomu %lld"
           }
         }
       }
@@ -3658,6 +5842,12 @@
             "state": "translated",
             "value": "RPG progress"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Postęp RPG"
+          }
         }
       }
     },
@@ -3667,6 +5857,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Progress over time"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Postęp w czasie"
           }
         }
       }
@@ -3679,6 +5875,12 @@
             "state": "translated",
             "value": "Notifications"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Powiadomienia"
+          }
         }
       }
     },
@@ -3688,6 +5890,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Team notifications"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Powiadomienia drużyny"
           }
         }
       }
@@ -3699,6 +5907,12 @@
             "state": "translated",
             "value": "Notifications are blocked"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Powiadomienia są zablokowane"
+          }
         }
       }
     },
@@ -3708,6 +5922,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Repeat password"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Powtórz hasło"
           }
         }
       }
@@ -3719,6 +5939,12 @@
             "state": "translated",
             "value": "Level"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poziom"
+          }
         }
       }
     },
@@ -3728,6 +5954,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Level %lld"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poziom %lld"
           }
         }
       }
@@ -3739,6 +5971,12 @@
             "state": "translated",
             "value": "Max level "
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poziom MAX "
+          }
         }
       }
     },
@@ -3748,6 +5986,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Max level — Legend!"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poziom MAX — Legenda!"
           }
         }
       }
@@ -3759,12 +6003,24 @@
             "state": "translated",
             "value": "Work/Study"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Praca/Nauka"
+          }
         }
       }
     },
     "Premium": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premium"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "Premium"
@@ -3779,6 +6035,12 @@
             "state": "translated",
             "value": "Premium active"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premium aktywne"
+          }
         }
       }
     },
@@ -3788,6 +6050,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Premium active — thank you!"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premium aktywne — dziękujemy!"
           }
         }
       }
@@ -3799,6 +6067,12 @@
             "state": "translated",
             "value": "Profile"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil"
+          }
         }
       }
     },
@@ -3808,6 +6082,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Privacy"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prywatność"
           }
         }
       }
@@ -3819,6 +6099,12 @@
             "state": "translated",
             "value": "Chapters read: %lld of %lld"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przeczytane rozdziały: %lld z %lld"
+          }
         }
       }
     },
@@ -3828,6 +6114,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Items"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przedmioty"
           }
         }
       }
@@ -3839,6 +6131,12 @@
             "state": "translated",
             "value": "Items for class %@ give 50%% more."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przedmioty dla klasy %@ dają o 50%% więcej."
+          }
         }
       }
     },
@@ -3848,6 +6146,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Items drop from chests, bosses, hard quests and Pomodoro streaks."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przedmioty wypadają ze skrzyń, bossów, trudnych questów i serii Pomodoro."
           }
         }
       }
@@ -3859,6 +6163,12 @@
             "state": "translated",
             "value": "Overview"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przegląd"
+          }
         }
       }
     },
@@ -3868,6 +6178,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Switches between open and all tasks"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przełącza między otwartymi a wszystkimi zadaniami"
           }
         }
       }
@@ -3879,6 +6195,12 @@
             "state": "translated",
             "value": "Preparing missions…"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przygotowuję misje…"
+          }
         }
       }
     },
@@ -3888,6 +6210,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reminders"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przypomnienia"
           }
         }
       }
@@ -3899,6 +6227,12 @@
             "state": "translated",
             "value": "Quest reminders"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przypomnienia o questach"
+          }
         }
       }
     },
@@ -3908,6 +6242,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Restore purchase"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przywróć zakup"
           }
         }
       }
@@ -3920,6 +6260,12 @@
             "state": "translated",
             "value": "Points"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Punkty"
+          }
         }
       }
     },
@@ -3929,6 +6275,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Empty"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puste"
           }
         }
       }
@@ -3940,6 +6292,12 @@
             "state": "translated",
             "value": "Quests"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questy"
+          }
         }
       }
     },
@@ -3949,6 +6307,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Leaderboard"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ranking"
           }
         }
       }
@@ -3960,6 +6324,12 @@
             "state": "translated",
             "value": "The leaderboard appears when members join the league."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ranking pojawi się, gdy członkowie dołączą do ligi."
+          }
         }
       }
     },
@@ -3969,6 +6339,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Weekly report"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raport tygodnia"
           }
         }
       }
@@ -3980,6 +6356,12 @@
             "state": "translated",
             "value": "Race"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rasa"
+          }
         }
       }
     },
@@ -3989,6 +6371,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Once a day"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raz na dzień"
           }
         }
       }
@@ -4000,6 +6388,12 @@
             "state": "translated",
             "value": "Terms"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regulamin"
+          }
         }
       }
     },
@@ -4010,12 +6404,24 @@
             "state": "translated",
             "value": "Record: %lld"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekord: %lld"
+          }
         }
       }
     },
     "Reset": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "Reset"
@@ -4030,6 +6436,12 @@
             "state": "translated",
             "value": "Reset deletes all tasks, XP and gold — it cannot be undone. Version %@."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset usuwa wszystkie zadania, XP i złoto — nie da się go cofnąć. Wersja %@."
+          }
         }
       }
     },
@@ -4039,6 +6451,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reset all data?"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resetować wszystkie dane?"
           }
         }
       }
@@ -4050,6 +6468,12 @@
             "state": "translated",
             "value": "Reset"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resetuj"
+          }
         }
       }
     },
@@ -4059,6 +6483,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reset all data"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resetuj wszystkie dane"
           }
         }
       }
@@ -4070,6 +6500,12 @@
             "state": "translated",
             "value": "Distribute points (%lld)"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozdaj punkty (%lld)"
+          }
         }
       }
     },
@@ -4079,6 +6515,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Begin adventure"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozpocznij przygodę"
           }
         }
       }
@@ -4090,6 +6532,12 @@
             "state": "translated",
             "value": "Competition"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rywalizacja"
+          }
         }
       }
     },
@@ -4099,6 +6547,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Living room"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salon"
           }
         }
       }
@@ -4110,6 +6564,12 @@
             "state": "translated",
             "value": "Hero scene"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scena bohatera"
+          }
         }
       }
     },
@@ -4119,6 +6579,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld %@ streak in a row"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seria %lld %@ z rzędu"
           }
         }
       }
@@ -4130,6 +6596,12 @@
             "state": "translated",
             "value": "Day streak"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seria dni"
+          }
         }
       }
     },
@@ -4139,6 +6611,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Daily streak: %lld days"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seria dzienna: %lld dni"
           }
         }
       }
@@ -4150,6 +6628,12 @@
             "state": "translated",
             "value": "Week streak: %lld"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seria tygodni: %lld"
+          }
         }
       }
     },
@@ -4159,6 +6643,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Skills"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skille"
           }
         }
       }
@@ -4170,6 +6660,12 @@
             "state": "translated",
             "value": "Shop"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sklep"
+          }
         }
       }
     },
@@ -4179,6 +6675,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You get chests for level ups, achievements and sometimes for completed quests."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skrzynie dostajesz za awanse, osiągnięcia i czasem za ukończone questy."
           }
         }
       }
@@ -4190,6 +6692,12 @@
             "state": "translated",
             "value": "Focus"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skupienie"
+          }
         }
       }
     },
@@ -4199,6 +6707,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Specialization"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Specjalizacja"
           }
         }
       }
@@ -4210,6 +6724,12 @@
             "state": "translated",
             "value": "Specialization unlocks at level %lld. You are at %lld."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Specjalizacja odblokowuje się na poziomie %lld. Jesteś na %lld."
+          }
         }
       }
     },
@@ -4219,6 +6739,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Social"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Społeczne"
           }
         }
       }
@@ -4230,6 +6756,12 @@
             "state": "translated",
             "value": "We will review the message and, if needed, remove the content and block the user. You can also block them right away."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdzimy wiadomość i w razie potrzeby usuniemy treść oraz zablokujemy użytkownika. Możesz też zablokować go od razu."
+          }
         }
       }
     },
@@ -4239,6 +6771,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sell for %lld gold"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprzedaj za %lld złota"
           }
         }
       }
@@ -4250,6 +6788,12 @@
             "state": "translated",
             "value": "Silver chest claimed!"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Srebrna skrzynia odebrana!"
+          }
         }
       }
     },
@@ -4259,6 +6803,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Medium"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Średnie"
           }
         }
       }
@@ -4270,6 +6820,12 @@
             "state": "translated",
             "value": "Start: 2 minutes"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start: 2 minuty"
+          }
         }
       }
     },
@@ -4279,6 +6835,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Start: 5 minutes"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start: 5 minut"
           }
         }
       }
@@ -4290,6 +6852,12 @@
             "state": "translated",
             "value": "Stats"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statystyki"
+          }
         }
       }
     },
@@ -4299,6 +6867,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You will lose all progress, XP and gold. This cannot be undone."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stracisz cały postęp, XP i gold. Tej operacji nie da się cofnąć."
           }
         }
       }
@@ -4310,6 +6884,12 @@
             "state": "translated",
             "value": "Danger zone"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strefa niebezpieczna"
+          }
         }
       }
     },
@@ -4319,6 +6899,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Great!"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Super!"
           }
         }
       }
@@ -4330,6 +6916,12 @@
             "state": "translated",
             "value": "Great job! Weekly challenge complete."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Świetna robota! Wyzwanie tygodnia zaliczone."
+          }
         }
       }
     },
@@ -4339,6 +6931,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sync"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchronizacja"
           }
         }
       }
@@ -4350,6 +6948,12 @@
             "state": "translated",
             "value": "Sync now"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchronizuj teraz"
+          }
         }
       }
     },
@@ -4359,6 +6963,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bedroom"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sypialnia"
           }
         }
       }
@@ -4370,6 +6980,12 @@
             "state": "translated",
             "value": "Closet"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szatnia"
+          }
         }
       }
     },
@@ -4379,6 +6995,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yes, I am creating “%@”"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tak, tworzę „%@”"
           }
         }
       }
@@ -4390,6 +7012,12 @@
             "state": "translated",
             "value": "This week"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ten tydzień"
+          }
         }
       }
     },
@@ -4399,6 +7027,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "NOW"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TERAZ"
           }
         }
       }
@@ -4410,6 +7044,12 @@
             "state": "translated",
             "value": "Trial: %lld days left"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trial: pozostało %lld dni"
+          }
         }
       }
     },
@@ -4419,6 +7059,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hard"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trudne"
           }
         }
       }
@@ -4430,6 +7076,12 @@
             "state": "translated",
             "value": "Difficulty"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trudność"
+          }
         }
       }
     },
@@ -4439,6 +7091,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Permanently deletes the account and cloud data. This cannot be undone."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trwale usuwa konto i dane w chmurze. Tej operacji nie można cofnąć."
           }
         }
       }
@@ -4450,6 +7108,12 @@
             "state": "translated",
             "value": "Mode"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tryb"
+          }
         }
       }
     },
@@ -4459,6 +7123,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Calm mode"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tryb spokojny"
           }
         }
       }
@@ -4470,6 +7140,12 @@
             "state": "translated",
             "value": "Your trial has ended"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twój trial się skończył"
+          }
         }
       }
     },
@@ -4479,6 +7155,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your week"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twój tydzień"
           }
         }
       }
@@ -4490,6 +7172,12 @@
             "state": "translated",
             "value": "Your score will disappear from the leaderboard. You can rejoin with a code."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twój wynik zniknie z rankingu. Możesz dołączyć ponownie kodem."
+          }
         }
       }
     },
@@ -4499,6 +7187,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your class is already tied to your progress, so you cannot change it."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twoja klasa jest już związana z postępem, więc jej nie zmieniasz."
           }
         }
       }
@@ -4510,6 +7204,12 @@
             "state": "translated",
             "value": "Your collection"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twoja kolekcja"
+          }
         }
       }
     },
@@ -4519,6 +7219,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your name"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twoja nazwa"
           }
         }
       }
@@ -4530,6 +7236,12 @@
             "state": "translated",
             "value": "Your name in the team"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twoje imię w drużynie"
+          }
         }
       }
     },
@@ -4539,6 +7251,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your place: %lld of %lld"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twoje miejsce: %lld z %lld"
           }
         }
       }
@@ -4550,6 +7268,12 @@
             "state": "translated",
             "value": "Your chests"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twoje skrzynie"
+          }
         }
       }
     },
@@ -4559,6 +7283,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your gold"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twoje złoto"
           }
         }
       }
@@ -4570,6 +7300,12 @@
             "state": "translated",
             "value": "Week"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tydzień"
+          }
         }
       }
     },
@@ -4579,6 +7315,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Week %lld"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tydzień %lld"
           }
         }
       }
@@ -4590,6 +7332,12 @@
             "state": "translated",
             "value": "Weekly"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tygodniowe"
+          }
         }
       }
     },
@@ -4599,6 +7347,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Just 5 minutes (easy tasks)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tylko 5 minut (łatwe zadania)"
           }
         }
       }
@@ -4610,6 +7364,12 @@
             "state": "translated",
             "value": "Title"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tytuł"
+          }
         }
       }
     },
@@ -4619,6 +7379,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Share"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udostępnij"
           }
         }
       }
@@ -4630,6 +7396,12 @@
             "state": "translated",
             "value": "Share summary"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udostępnij podsumowanie"
+          }
         }
       }
     },
@@ -4639,6 +7411,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Complete tasks to unlock your first achievement."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukończ zadania, żeby odblokować pierwsze osiągnięcie."
           }
         }
       }
@@ -4650,6 +7428,12 @@
             "state": "translated",
             "value": "Complete tasks to see your stats!"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukończ zadania, żeby zobaczyć statystyki!"
+          }
         }
       }
     },
@@ -4659,6 +7443,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "completed"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ukończone"
           }
         }
       }
@@ -4670,6 +7460,12 @@
             "state": "translated",
             "value": "Completed"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukończone"
+          }
         }
       }
     },
@@ -4679,6 +7475,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Completed quests per day"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukończone questy dziennie"
           }
         }
       }
@@ -4690,6 +7492,12 @@
             "state": "translated",
             "value": "Completed!"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukończone!"
+          }
         }
       }
     },
@@ -4700,6 +7508,12 @@
             "state": "translated",
             "value": "Upgrade for %lld gold"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ulepsz za %lld złota"
+          }
         }
       }
     },
@@ -4709,6 +7523,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Racial ability"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umiejętność rasowa"
           }
         }
       }
@@ -4721,6 +7541,12 @@
             "state": "translated",
             "value": "Set it, go back to Settings and leave the app on the home screen. The banner appears after 5 seconds."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ustaw, wróć do Ustawień i wyjdź z aplikacji na ekran główny. Banner pojawi się po 5 sekundach."
+          }
         }
       }
     },
@@ -4730,6 +7556,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sets the %@ accent"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ustawia akcent %@"
           }
         }
       }
@@ -4741,6 +7573,12 @@
             "state": "translated",
             "value": "Settings"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ustawienia"
+          }
         }
       }
     },
@@ -4750,6 +7588,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Step settings"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ustawienia kroków"
           }
         }
       }
@@ -4761,6 +7605,12 @@
             "state": "translated",
             "value": "Delete account"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usuń konto"
+          }
         }
       }
     },
@@ -4770,6 +7620,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Delete task"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usuń zadanie"
           }
         }
       }
@@ -4781,6 +7637,12 @@
             "state": "translated",
             "value": "Delete the account permanently?"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usunąć konto na stałe?"
+          }
         }
       }
     },
@@ -4790,6 +7652,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "We will delete your account, progress, team messages and cloud data. This cannot be undone."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usuniemy Twoje konto, postęp, wiadomości w drużynach i dane z chmury. Nie da się tego cofnąć."
           }
         }
       }
@@ -4801,6 +7669,12 @@
             "state": "translated",
             "value": "Create team"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utwórz drużynę"
+          }
         }
       }
     },
@@ -4810,6 +7684,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Create league"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utwórz ligę"
           }
         }
       }
@@ -4821,6 +7701,12 @@
             "state": "translated",
             "value": "Create hero?"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utworzyć bohatera?"
+          }
         }
       }
     },
@@ -4830,6 +7716,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Use: %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Użyj: %@"
           }
         }
       }
@@ -4841,6 +7733,12 @@
             "state": "translated",
             "value": "Used"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Użyte"
+          }
         }
       }
     },
@@ -4850,6 +7748,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Used today"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Użyte dziś"
           }
         }
       }
@@ -4861,6 +7765,12 @@
             "state": "translated",
             "value": "In the free version you can enable reminders for %lld quests. Premium has no limit."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W darmowej wersji możesz włączyć przypomnienia dla %lld questów. W Premium nie ma limitu."
+          }
         }
       }
     },
@@ -4870,6 +7780,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "On fire!"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W ogniu!"
           }
         }
       }
@@ -4881,6 +7797,12 @@
             "state": "translated",
             "value": "This week: %lld tasks, %lld experience points, %lld focus sessions, %lld day streak."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W tym tygodniu: %lld zadań, %lld punktów doświadczenia, %lld sesji skupienia, seria %lld dni."
+          }
         }
       }
     },
@@ -4890,6 +7812,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Loading league…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wczytywanie ligi…"
           }
         }
       }
@@ -4901,6 +7829,12 @@
             "state": "translated",
             "value": "Message"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiadomość"
+          }
         }
       }
     },
@@ -4910,6 +7844,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Message dismissed"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiadomość odrzucona"
           }
         }
       }
@@ -4921,6 +7861,12 @@
             "state": "translated",
             "value": "The message contains prohibited words. Change the text and try again."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiadomość zawiera niedozwolone słowa. Zmień treść i spróbuj ponownie."
+          }
         }
       }
     },
@@ -4930,6 +7876,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Haptics"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wibracje"
           }
         }
       }
@@ -4941,6 +7893,12 @@
             "state": "translated",
             "value": "Vibration (haptics)"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wibracje (haptyka)"
+          }
         }
       }
     },
@@ -4950,6 +7908,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vibration works only on iPhone. Music plays quietly in the background and stops when the app leaves the screen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wibracje działają tylko na iPhonie. Muzyka gra cicho w tle i zatrzymuje się, gdy aplikacja schodzi z ekranu."
           }
         }
       }
@@ -4961,6 +7925,12 @@
             "state": "translated",
             "value": "View"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widok"
+          }
         }
       }
     },
@@ -4970,6 +7940,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You see only the 3 easiest tasks. No penalties today, and your streak is safe."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widzisz tylko 3 najłatwiejsze zadania. Dziś nie ma kar, a seria jest bezpieczna."
           }
         }
       }
@@ -4981,6 +7957,12 @@
             "state": "translated",
             "value": "More"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Więcej"
+          }
         }
       }
     },
@@ -4990,6 +7972,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "More options for %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Więcej opcji dla %@"
           }
         }
       }
@@ -5001,6 +7989,12 @@
             "state": "translated",
             "value": "More: goals, mood, points"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Więcej: cele, nastrój, punkty"
+          }
         }
       }
     },
@@ -5010,6 +8004,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bigger backpack and upgrades"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Większy plecak i ulepszanie"
           }
         }
       }
@@ -5021,6 +8021,12 @@
             "state": "translated",
             "value": "Welcome back"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Witaj ponownie"
+          }
         }
       }
     },
@@ -5030,6 +8036,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Welcome, %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Witaj, %@"
           }
         }
       }
@@ -5041,6 +8053,12 @@
             "state": "translated",
             "value": "Welcome, %@!"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Witaj, %@!"
+          }
         }
       }
     },
@@ -5050,6 +8068,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enable them in iOS Settings → FocusMaster → Notifications. Otherwise the reminder will not arrive."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Włącz je w Ustawieniach iOS → FocusMaster → Powiadomienia. Bez tego przypomnienie nie dotrze."
           }
         }
       }
@@ -5061,6 +8085,12 @@
             "state": "translated",
             "value": "Turn each one on or off and set a time."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Włącz lub wyłącz każde z nich i ustaw godzinę."
+          }
         }
       }
     },
@@ -5070,6 +8100,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Custom"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Własne"
           }
         }
       }
@@ -5081,6 +8117,12 @@
             "state": "translated",
             "value": "Custom accent color"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Własny kolor akcentu"
+          }
         }
       }
     },
@@ -5090,6 +8132,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enter at least 2 characters to continue."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wpisz co najmniej 2 znaki, żeby przejść dalej."
           }
         }
       }
@@ -5101,6 +8149,12 @@
             "state": "translated",
             "value": "Back"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wróć"
+          }
         }
       }
     },
@@ -5110,6 +8164,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Come back tomorrow for another reward"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wróć jutro po kolejną nagrodę"
           }
         }
       }
@@ -5121,6 +8181,12 @@
             "state": "translated",
             "value": "Back"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wstecz"
+          }
         }
       }
     },
@@ -5130,6 +8196,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "All"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wszystkie"
           }
         }
       }
@@ -5141,6 +8213,12 @@
             "state": "translated",
             "value": "All 3 = silver chest"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wszystkie 3 = srebrna skrzynia"
+          }
         }
       }
     },
@@ -5150,6 +8228,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "All chapters read"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wszystkie rozdziały przeczytane"
           }
         }
       }
@@ -5161,6 +8245,12 @@
             "state": "translated",
             "value": "All of today's tasks are checked off."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wszystkie zadania na dziś są odhaczone."
+          }
         }
       }
     },
@@ -5170,6 +8260,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Everything done for today"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wszystko na dziś zrobione"
           }
         }
       }
@@ -5181,6 +8277,12 @@
             "state": "translated",
             "value": "All done"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wszystko zrobione"
+          }
         }
       }
     },
@@ -5190,6 +8292,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "All done!"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wszystko zrobione!"
           }
         }
       }
@@ -5201,6 +8309,12 @@
             "state": "translated",
             "value": "Choose a class"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz klasę"
+          }
         }
       }
     },
@@ -5210,6 +8324,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choose a title"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz tytuł"
           }
         }
       }
@@ -5221,6 +8341,12 @@
             "state": "translated",
             "value": "You can change your choice at any time."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybór możesz zmienić w każdej chwili."
+          }
         }
       }
     },
@@ -5230,6 +8356,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Clear selection"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyczyść wybór"
           }
         }
       }
@@ -5241,6 +8373,12 @@
             "state": "translated",
             "value": "Appearance"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wygląd"
+          }
         }
       }
     },
@@ -5250,6 +8388,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Task chart for the last seven days"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wykres zadań w ciągu ostatnich siedmiu dni"
           }
         }
       }
@@ -5261,6 +8405,12 @@
             "state": "translated",
             "value": "Turn off Chaos Mode"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyłącz Chaos Mode"
+          }
         }
       }
     },
@@ -5270,6 +8420,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sign out"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyloguj"
           }
         }
       }
@@ -5281,6 +8437,12 @@
             "state": "translated",
             "value": "8h expedition"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyprawa 8h"
+          }
         }
       }
     },
@@ -5290,6 +8452,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Weekly challenge"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyzwanie tygodnia"
           }
         }
       }
@@ -5301,12 +8469,24 @@
             "state": "translated",
             "value": "Challenge complete!"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyzwanie ukończone!"
+          }
         }
       }
     },
     "XP": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "XP"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "XP"
@@ -5321,6 +8501,12 @@
             "state": "translated",
             "value": "XP %lld/%lld"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "XP %lld/%lld"
+          }
         }
       }
     },
@@ -5331,12 +8517,24 @@
             "state": "translated",
             "value": "XP per day"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "XP dziennie"
+          }
         }
       }
     },
     "XP MAX": {
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "XP MAX"
+          }
+        },
+        "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "XP MAX"
@@ -5351,6 +8549,12 @@
             "state": "translated",
             "value": "For every session: XP, gold and a hit on the boss. The timer keeps running after you close this window."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Za każdą sesję: XP, złoto i cios w bossa. Timer działa także po zamknięciu tego okna."
+          }
         }
       }
     },
@@ -5360,6 +8564,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Block user?"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zablokować użytkownika?"
           }
         }
       }
@@ -5371,6 +8581,12 @@
             "state": "translated",
             "value": "Block"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zablokuj"
+          }
         }
       }
     },
@@ -5380,6 +8596,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Block user"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zablokuj użytkownika"
           }
         }
       }
@@ -5392,6 +8614,12 @@
             "state": "translated",
             "value": "Start"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zacznij"
+          }
         }
       }
     },
@@ -5401,6 +8629,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Start today — first step!"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zacznij dzisiaj — pierwszy krok!"
           }
         }
       }
@@ -5412,6 +8646,12 @@
             "state": "translated",
             "value": "Start with 1 minute"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zacznij od 1 minuty"
+          }
         }
       }
     },
@@ -5421,6 +8661,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Start with 1 minute. One small task is enough to get going."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zacznij od 1 minuty. Jedno małe zadanie wystarczy, żeby ruszyć dalej."
           }
         }
       }
@@ -5432,6 +8678,12 @@
             "state": "translated",
             "value": "Start with 1 minute. A new day, a new chance."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zacznij od 1 minuty. Nowy dzień, nowa szansa."
+          }
         }
       }
     },
@@ -5441,6 +8693,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Start over"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zacznij od nowa"
           }
         }
       }
@@ -5452,6 +8710,12 @@
             "state": "translated",
             "value": "Start with this"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zacznij od tego"
+          }
         }
       }
     },
@@ -5461,6 +8725,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "START WITH THIS"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZACZNIJ OD TEGO"
           }
         }
       }
@@ -5472,6 +8742,12 @@
             "state": "translated",
             "value": "I am starting!"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaczynam!"
+          }
         }
       }
     },
@@ -5481,6 +8757,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Let us begin"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaczynamy"
           }
         }
       }
@@ -5492,6 +8774,12 @@
             "state": "translated",
             "value": "Tasks"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zadania"
+          }
         }
       }
     },
@@ -5501,6 +8789,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tasks by day"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zadania w dni"
           }
         }
       }
@@ -5512,6 +8806,12 @@
             "state": "translated",
             "value": "Tasks by category"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zadania wg kategorii"
+          }
         }
       }
     },
@@ -5521,6 +8821,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tasks reset — time for new XP!"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zadania zresetowane — czas na nowe XP!"
           }
         }
       }
@@ -5532,6 +8838,12 @@
             "state": "translated",
             "value": "Task"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zadanie"
+          }
         }
       }
     },
@@ -5541,6 +8853,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "By creating an account you accept the terms and privacy policy."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zakładając konto, akceptujesz regulamin i politykę prywatności."
           }
         }
       }
@@ -5552,6 +8870,12 @@
             "state": "translated",
             "value": "Range"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zakres"
+          }
         }
       }
     },
@@ -5561,6 +8885,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Signed in"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zalogowano"
           }
         }
       }
@@ -5572,6 +8902,12 @@
             "state": "translated",
             "value": "Sign in"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaloguj"
+          }
         }
       }
     },
@@ -5581,6 +8917,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sign in"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaloguj się"
           }
         }
       }
@@ -5592,6 +8934,12 @@
             "state": "translated",
             "value": "Sign in with the same account on iPhone, iPad and Mac. The newest change wins. On first sign-in, cloud data replaces the data on this device."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaloguj się tym samym kontem na iPhonie, iPadzie i Macu. Wygrywa najnowsza zmiana. Przy pierwszym logowaniu dane z chmury zastępują dane na tym urządzeniu."
+          }
         }
       }
     },
@@ -5601,6 +8949,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sign in so your habits, XP and gold are on every device."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaloguj się, aby Twoje nawyki, XP i gold były na każdym urządzeniu."
           }
         }
       }
@@ -5612,6 +8966,12 @@
             "state": "translated",
             "value": "Sign in so your habits are on every device."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaloguj się, żeby Twoje nawyki były na każdym urządzeniu."
+          }
         }
       }
     },
@@ -5621,6 +8981,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Create"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Załóż"
           }
         }
       }
@@ -5632,6 +8998,12 @@
             "state": "translated",
             "value": "Create account"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Załóż konto"
+          }
         }
       }
     },
@@ -5641,6 +9013,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Create an account to keep your progress safe."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Załóż konto, żeby Twoje postępy były bezpieczne."
           }
         }
       }
@@ -5652,6 +9030,12 @@
             "state": "translated",
             "value": "Create a league"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Załóż ligę"
+          }
         }
       }
     },
@@ -5661,6 +9045,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Create a new account"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Załóż nowe konto"
           }
         }
       }
@@ -5672,6 +9062,12 @@
             "state": "translated",
             "value": "Equipped"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Założone"
+          }
         }
       }
     },
@@ -5681,6 +9077,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Equipped gear"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Założony sprzęt"
           }
         }
       }
@@ -5692,6 +9094,12 @@
             "state": "translated",
             "value": "Turn cleaning into a game"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zamień sprzątanie w grę"
+          }
         }
       }
     },
@@ -5701,6 +9109,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Close"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zamknij"
           }
         }
       }
@@ -5712,6 +9126,12 @@
             "state": "translated",
             "value": "Saved to the chronicle"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisane w kronice"
+          }
         }
       }
     },
@@ -5721,6 +9141,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Save"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisz"
           }
         }
       }
@@ -5732,6 +9158,12 @@
             "state": "translated",
             "value": "Save to the chronicle (+%lld XP)"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisz w kronice (+%lld XP)"
+          }
         }
       }
     },
@@ -5741,6 +9173,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Invite"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaproś"
           }
         }
       }
@@ -5752,6 +9190,12 @@
             "state": "translated",
             "value": "Invite up to 20 friends and compete on earned XP."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaproś do 20 znajomych i rywalizujcie zdobytym XP."
+          }
         }
       }
     },
@@ -5761,6 +9205,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Invite friends with a code and compare earned XP. Requires a signed-in account."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaproś znajomych kodem i porównujcie zdobyte XP. Wymaga zalogowanego konta."
           }
         }
       }
@@ -5772,6 +9222,12 @@
             "state": "translated",
             "value": "Chat rules: no profanity or hate. Report abuse via the ⋯ menu on a message or block the user."
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zasady czatu: bez wulgaryzmów i hejtu. Nadużycia zgłoś przez menu ⋯ przy wiadomości albo zablokuj użytkownika."
+          }
         }
       }
     },
@@ -5781,6 +9237,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Earn gold or show all items."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zbieraj złoto albo pokaż wszystkie przedmioty."
           }
         }
       }
@@ -5792,6 +9254,12 @@
             "state": "translated",
             "value": "Take off"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zdejmij"
+          }
         }
       }
     },
@@ -5801,6 +9269,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Loot!"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zdobycz!"
           }
         }
       }
@@ -5812,6 +9286,12 @@
             "state": "translated",
             "value": "Health"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zdrowie"
+          }
         }
       }
     },
@@ -5821,6 +9301,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "To play on a team, sign in in Settings (Sync section)."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Żeby grać w drużynie, zaloguj się w Ustawieniach (sekcja Synchronizacja)."
           }
         }
       }
@@ -5832,6 +9318,12 @@
             "state": "translated",
             "value": "Report message"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zgłoś wiadomość"
+          }
         }
       }
     },
@@ -5841,6 +9333,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Scrap duplicates (%lld) · +%lld gold"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Złomuj duplikaty (%lld) · +%lld złota"
           }
         }
       }
@@ -5852,6 +9350,12 @@
             "state": "translated",
             "value": "Gold"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Złoto"
+          }
         }
       }
     },
@@ -5861,6 +9365,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bad day (once a week)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zły dzień (raz w tygodniu)"
           }
         }
       }
@@ -5872,6 +9382,12 @@
             "state": "translated",
             "value": "Bad day: minimum mode"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zły dzień: tryb minimum"
+          }
         }
       }
     },
@@ -5881,6 +9397,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Change the filter or add a new task."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zmień filtr albo dodaj nowe zadanie."
           }
         }
       }
@@ -5892,6 +9414,12 @@
             "state": "translated",
             "value": "Change hairstyle and colors"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zmień fryzurę i kolory"
+          }
         }
       }
     },
@@ -5901,6 +9429,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Change appearance"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zmień wygląd"
           }
         }
       }
@@ -5912,6 +9446,12 @@
             "state": "translated",
             "value": "Changes the hero title"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zmienia tytuł bohatera"
+          }
         }
       }
     },
@@ -5921,6 +9461,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "See all (+%lld)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobacz wszystkie (+%lld)"
           }
         }
       }
@@ -5932,6 +9478,12 @@
             "state": "translated",
             "value": "See what you will gain"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobacz, co zyskasz"
+          }
         }
       }
     },
@@ -5941,6 +9493,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "One copy of each item stays, equipped ones are untouched. Combine first, then scrap."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zostaje po jednym egzemplarzu każdego przedmiotu, założone nie są ruszane. Najpierw łącz, potem złomuj."
           }
         }
       }
@@ -5952,6 +9510,12 @@
             "state": "translated",
             "value": "left"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zostało"
+          }
         }
       }
     },
@@ -5961,6 +9525,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld seconds left"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zostało %lld sekund"
           }
         }
       }
@@ -5972,6 +9542,12 @@
             "state": "translated",
             "value": "Stay"
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zostań"
+          }
         }
       }
     },
@@ -5981,6 +9557,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Done"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zrobione"
           }
         }
       }
@@ -5992,6 +9574,12 @@
             "state": "translated",
             "value": "Done "
           }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zrobione "
+          }
         }
       }
     },
@@ -6001,6 +9589,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Done: %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zrobione: %@"
           }
         }
       }
