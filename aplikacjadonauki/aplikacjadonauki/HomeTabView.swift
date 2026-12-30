@@ -4,7 +4,6 @@ struct HomeTabView: View {
     @ObservedObject var vm: AppViewModel
     @ObservedObject var settings: SettingsStore
 
-    @State private var showPomodoro = false
     @State private var showTasks = false
     @State private var showGoals = false
     @State private var showMood = false
@@ -36,7 +35,6 @@ struct HomeTabView: View {
                         currentTaskCard
                     }
                     upNextList
-                    quickActions
                     leagueCard
                     heroSection
                     Spacer(minLength: 0)
@@ -48,7 +46,6 @@ struct HomeTabView: View {
                 .frame(maxWidth: .infinity)
             }
             .toolbar(.hidden, for: .navigationBar)
-            .sheet(isPresented: $showPomodoro) { PomodoroView(vm: vm) }
             .sheet(isPresented: $showTasks) { TasksTabView(vm: vm) }
             .sheet(isPresented: $showGoals) { GoalsView(vm: vm, accent: accent) }
             .sheet(isPresented: $showMood) { moodSheet }
@@ -360,61 +357,6 @@ struct HomeTabView: View {
         return "\(vm.experience) XP"
     }
 
-    // MARK: - Skróty
-
-    private var goalsProgress: String {
-        let daily = game.missionState?.missions ?? []
-        let heroM = hero.state?.missions ?? []
-        let done = daily.filter { $0.done }.count + heroM.filter { $0.done }.count
-        return "\(done)/\(daily.count + heroM.count)"
-    }
-
-    private var quickActions: some View {
-        HStack(spacing: FocusSpace.m) {
-            Button {
-                showPomodoro = true
-            } label: {
-                Label(
-                    pomodoro.running ? mmss(pomodoro.remaining) : "Pomodoro",
-                    systemImage: "timer"
-                )
-                .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(FocusTintedButtonStyle(tint: Dopamine.tangerine))
-
-            Button {
-                showTasks = true
-            } label: {
-                Label("Zadanie", systemImage: "plus")
-                    .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(FocusTintedButtonStyle(tint: Dopamine.mint))
-
-            Menu {
-                Button { showGoals = true } label: {
-                    Label("Cele \(goalsProgress)", systemImage: "target")
-                }
-                Button { showMood = true } label: {
-                    Label("Nastrój", systemImage: "face.smiling")
-                }
-                if vm.profile.pointsToAllocate > 0 {
-                    Button { showAttributes = true } label: {
-                        Label("Rozdaj punkty (\(vm.profile.pointsToAllocate))", systemImage: "plus.circle")
-                    }
-                }
-                Button { showLeague = true } label: {
-                    Label("Liga znajomych", systemImage: "trophy")
-                }
-            } label: {
-                Label("Więcej", systemImage: "ellipsis")
-                    .labelStyle(.iconOnly)
-                    .frame(width: FocusSpace.touch)
-            }
-            .buttonStyle(FocusTintedButtonStyle(tint: Dopamine.rgb(0xFF8FBF)))
-            .accessibilityLabel("Więcej: cele, nastrój, punkty")
-        }
-    }
-
     // MARK: - Stopka
 
     private var moodSheet: some View {
@@ -444,11 +386,6 @@ struct HomeTabView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(KenneyBackground(accent: accent))
         .presentationDetents([.height(190)])
-    }
-
-    private func mmss(_ t: TimeInterval) -> String {
-        let s = Int(t.rounded(.up))
-        return String(format: "%02d:%02d", s / 60, s % 60)
     }
 }
 
