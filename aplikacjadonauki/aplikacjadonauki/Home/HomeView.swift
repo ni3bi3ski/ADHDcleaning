@@ -87,7 +87,7 @@ struct HomeView: View {
                     .font(.title2)
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(league.league?.name ?? "Liga znajomych")
+                    Text(L10n.name(league.league?.name ?? "Liga znajomych"))
                         .font(FocusType.bodyStrong)
                         .foregroundStyle(FocusPalette.text)
                         .lineLimit(1)
@@ -109,13 +109,15 @@ struct HomeView: View {
         }
         .buttonStyle(.plain)
         .kenneyCard(accent: Dopamine.lemon, padding: FocusSpace.m)
-        .accessibilityLabel("Liga znajomych. \(leagueSubtitle)")
+        .accessibilityLabel("\(L10n.name("Liga znajomych")). \(leagueSubtitle)")
     }
 
     private var leagueSubtitle: String {
-        guard league.league != nil else { return "Zaproś znajomych kodem" }
+        guard league.league != nil else { return L10n.name("Zaproś znajomych kodem") }
         if let rank = league.myRank, let count = league.league.map({ $0.memberUids.count }) {
-            return "Twoje miejsce: \(rank) z \(count) · \(vm.experience) XP"
+            return L10n.isEnglish
+                ? "Your rank: \(rank) of \(count) · \(vm.experience) XP"
+                : "Twoje miejsce: \(rank) z \(count) · \(vm.experience) XP"
         }
         return "\(vm.experience) XP"
     }
@@ -136,7 +138,7 @@ struct HomeView: View {
                     Text("FocusMaster Premium")
                         .font(FocusType.bodyStrong)
                         .foregroundStyle(FocusPalette.text)
-                    Text("Bez limitu zadań, wszystkie motywy i pełne statystyki.")
+                    Text(L10n.name("Bez limitu zadań, wszystkie motywy i pełne statystyki."))
                         .font(FocusType.meta)
                         .foregroundStyle(FocusPalette.textSecondary)
                         .lineLimit(2)
@@ -153,7 +155,7 @@ struct HomeView: View {
         }
         .buttonStyle(.plain)
         .kenneyCard(accent: .orange, padding: FocusSpace.m)
-        .accessibilityLabel("FocusMaster Premium. Zobacz ofertę.")
+        .accessibilityLabel(L10n.isEnglish ? "FocusMaster Premium. See the offer." : "FocusMaster Premium. Zobacz ofertę.")
     }
 
     private var emptyState: some View {
@@ -161,14 +163,14 @@ struct HomeView: View {
             Image(systemName: "checkmark.seal.fill")
                 .font(.largeTitle)
                 .foregroundStyle(FocusPalette.success)
-            Text("Wszystko na dziś zrobione")
+            Text(L10n.name("Wszystko na dziś zrobione"))
                 .font(FocusType.section)
                 .foregroundStyle(FocusPalette.text)
-            Text("Odpocznij albo zaplanuj coś małego na jutro.")
+            Text(L10n.name("Odpocznij albo zaplanuj coś małego na jutro."))
                 .font(FocusType.meta)
                 .foregroundStyle(FocusPalette.textSecondary)
                 .multilineTextAlignment(.center)
-            Button("Dodaj zadanie") { showTasks = true }
+            Button(L10n.name("Dodaj zadanie")) { showTasks = true }
                 .buttonStyle(FocusSecondaryButtonStyle())
                 .padding(.top, FocusSpace.xs)
         }
@@ -180,7 +182,7 @@ struct HomeView: View {
         if let task = vm.recommendedTask {
             HStack(spacing: FocusSpace.m) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("TERAZ")
+                    Text(L10n.name("TERAZ"))
                         .font(FocusType.metaStrong)
                         .tracking(1.5)
                         .foregroundStyle(FocusPalette.textSecondary)
@@ -205,7 +207,7 @@ struct HomeView: View {
                         .background(Circle().fill(Dopamine.lemon))
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Zrobione: \(L10n.name(task.title))")
+                .accessibilityLabel("\(L10n.isEnglish ? "Done" : "Zrobione"): \(L10n.name(task.title))")
             }
             .kenneyCard(accent: accent, padding: FocusSpace.m)
         }
@@ -217,7 +219,7 @@ struct HomeView: View {
         let more = max(0, vm.pendingTasks.count - 4)
         if !upcoming.isEmpty {
             VStack(alignment: .leading, spacing: 0) {
-                Label("Kolejne questy", systemImage: "sparkles")
+                Label(L10n.name("Kolejne questy"), systemImage: "sparkles")
                     .font(FocusType.metaStrong)
                     .foregroundStyle(FocusPalette.textSecondary)
                     .padding(.horizontal, FocusSpace.m)
@@ -256,7 +258,7 @@ struct HomeView: View {
                 }
 
                 if more > 0 {
-                    Button("Zobacz wszystkie (+\(more))") { showTasks = true }
+                    Button(L10n.isEnglish ? "See all (+\(more))" : "Zobacz wszystkie (+\(more))") { showTasks = true }
                         .font(FocusType.metaStrong)
                         .foregroundStyle(accent)
                         .padding(.horizontal, FocusSpace.m)
@@ -288,36 +290,36 @@ struct HomeView: View {
             Button {
                 showTasks = true
             } label: {
-                Label("Zadanie", systemImage: "plus")
+                Label(L10n.name("Zadanie"), systemImage: "plus")
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(FocusTintedButtonStyle(tint: Dopamine.mint))
 
             Menu {
                 Button { showGoals = true } label: {
-                    Label("Cele \(goalsProgress)", systemImage: "target")
+                    Label(L10n.isEnglish ? "Goals \(goalsProgress)" : "Cele \(goalsProgress)", systemImage: "target")
                 }
                 Button { showMood = true } label: {
-                    Label("Nastrój", systemImage: "face.smiling")
+                    Label(L10n.name("Nastrój"), systemImage: "face.smiling")
                 }
                 if vm.profile.pointsToAllocate > 0 {
                     Button { showStats = true } label: {
-                        Label("Rozdaj punkty (\(vm.profile.pointsToAllocate))", systemImage: "plus.circle")
+                        Label(L10n.isEnglish ? "Allocate points (\(vm.profile.pointsToAllocate))" : "Rozdaj punkty (\(vm.profile.pointsToAllocate))", systemImage: "plus.circle")
                     }
                 }
             } label: {
-                Label("Więcej", systemImage: "ellipsis")
+                Label(L10n.name("Więcej"), systemImage: "ellipsis")
                     .labelStyle(.iconOnly)
                     .frame(width: FocusSpace.touch, height: FocusSpace.touch)
             }
             .buttonStyle(FocusTintedButtonStyle(tint: Dopamine.rgb(0xFF8FBF)))
-            .accessibilityLabel("Więcej: cele, nastrój, punkty")
+            .accessibilityLabel(L10n.isEnglish ? "More: goals, mood, points" : "Więcej: cele, nastrój, punkty")
         }
     }
 
     private var moodSheet: some View {
         VStack(spacing: FocusSpace.l) {
-            Text("Jak się dziś czujesz?")
+            Text(L10n.name("Jak się dziś czujesz?"))
                 .font(FocusType.section)
             HStack(spacing: FocusSpace.s) {
                 ForEach(MoodLevel.allCases) { mood in
@@ -334,7 +336,7 @@ struct HomeView: View {
                             }
                     }
                     .buttonStyle(PressableStyle())
-                    .accessibilityLabel(mood.rawValue)
+                    .accessibilityLabel(L10n.name(mood.rawValue))
                 }
             }
         }
