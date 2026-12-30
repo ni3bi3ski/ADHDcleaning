@@ -105,7 +105,7 @@ struct AttributesCard: View {
                                           : AnyShapeStyle(FocusPalette.surfaceRaised)
                                 ))
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(skill.name).font(.subheadline.weight(.bold))
+                                Text(L10n.name(skill.name)).font(.subheadline.weight(.bold))
                                 Text(skill.text)
                                     .font(.caption2)
                                     .foregroundStyle(FocusPalette.textSecondary)

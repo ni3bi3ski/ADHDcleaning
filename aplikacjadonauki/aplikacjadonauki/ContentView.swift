@@ -456,7 +456,7 @@ struct QuestsView: View {
             HStack(spacing: 10) {
                 Text(event.emoji).font(.title2)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(event.name)
+                    Text(L10n.name(event.name))
                         .font(.headline)
                         .foregroundStyle(FocusPalette.text)
                     Text("Pierwszy quest dnia: +25 złota, +25 XP i szansa na przedmiot · jeszcze \(SeasonalEvents.daysLeft(event)) dni")

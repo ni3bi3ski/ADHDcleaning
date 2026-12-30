@@ -1,0 +1,452 @@
+
+·
+%@
+%@ — %lld zadań
+%@ · %@
+%@ · %lld XP
+%@ · poziom %lld
+%@ (%lld/%lld)
+%@ %@
+%@ %@ · %@ %@
+%@, %@, %@
+%@, %@, %lld XP, %@, %@
+%@, %@, trudność %@, %lld XP
+%@, %lld XP
+%@, pozostało %@
+%@, puste
+%@: %@
+%@: %@, %@
+%@: %lld z %lld zrobione
+%lld
+%lld %@
+%lld ⚔️
+%lld Gold
+%lld na %lld
+%lld pkt
+%lld procent
+%lld questów
+%lld XP
+%lld XP razem
+%lld z %lld
+%lld z %lld miejsc
+%lld zadań
+%lld/%lld
+%lld/%lld zadań
+%lld/7
+%lld/16 znaków
+%lld%%
+%lld%% do poziomu %lld
++%lld gold
++%lld XP
++%lld XP · +%lld złota
++%lld XP zdobyte
+✓
+🏆
+👑
+💰
+🧹
+🪙
+7 dni
+14 dni
+30 dni
+100%
+albo e-mailem
+Atrybuty
+Avatar
+Awansowałeś na poziom %lld
+Bohater
+Bonus ze sprzętu: plus %lld procent XP, plus %lld procent złota
+Bonusy z ekwipunku
+Bonusy: plus %lld procent XP i plus %lld procent złota
+Boss tygodnia
+Brak historii, graj dalej!
+Brak miejsca. Nowe znaleziska przepadną.
+Brak zadań w tej kategorii
+Brak zadań w tym filtrze
+brakuje %lld
+Budujesz momentum!
+Całe życie bohatera
+Cele
+Cele %@
+Cele, ukończone %@
+Chaos
+Chaos Mode
+Cisza nocna
+Cisza nocna dotyczy ponagleń, przypomnień z wyprzedzeniem, serii, bossa i powiadomień drużyny. Pilne przypomnienie przebija tryb Skupienia, jeśli w Xcode jest włączona zdolność Time Sensitive Notifications.
+Codzienne przypomnienie
+Codzienne przypomnienie o queście
+Cofnij
+Czat drużyny
+Czcionka (motyw Fantasy)
+Częstotliwość
+Darmowo mieszczą się %lld przedmioty. W pełnej wersji plecak jest bez limitu, a przedmioty ulepszysz do +%lld.
+Dbanie o siebie
+Dla Ciebie teraz
+Dla Twojej klasy
+Do
+Do %lld osób. Boss ma wspólne HP, a nagrodę dostaje każdy, kto zadał choć jeden cios.
+Do poziomu %lld
+Dodaj
+Dodaj krok
+Dodaj punkt do %@
+Dodaj zadanie
+Dołącz kodem
+Dotknij ponownie, aby rozwinąć listę
+Dotknij ponownie, aby zwinąć listę
+Dotknij skrzyni, aby ją otworzyć
+Drewniane %lld · Srebrne %lld · Złote %lld
+Drużyna
+Drużyna +
+Duży quest
+Dwie minuty minęły
+Dziękujemy za zgłoszenie
+Dzień
+Dzień %lld
+Dzień %lld/7
+Dzienne
+Dzienne questy przypominają codziennie, tygodniowe w wybrany dzień tygodnia, a miesięczne w wybrany dzień miesiąca.
+Dziś koniec!
+Dziś: %lld sesji · 4 sesje pod rząd = srebrna skrzynia
+E-mail
+Edytuj profil
+Efekty dźwiękowe
+Ekwipunek
+Filtr
+Finanse
+Fitness
+Focus Master
+FocusMaster
+FocusMaster Premium
+FocusMaster Premium. Zobacz ofertę.
+Fokus
+Fryzura
+Godzina
+Godziny przypomnień
+gotowe
+Gra
+Hasło
+Hasło (min. 6 znaków)
+Historia tygodni
+HP
+HP %lld
+Ikona
+Imię
+Imię (2–16 znaków)
+Imię bohatera
+Imię, rasa i klasa będą na stałe.
+Imię, rasa i klasa są na stałe.
+Informacje
+Inne zadanie
+Jedno zadanie
+Jednorazowa płatność %@. Bez odnawiania.
+Jednorazowa płatność, bez odnawiania.
+Jeszcze %lld %@
+jeszcze %lld XP
+Jeszcze %lld XP do awansu
+Jeszcze dwie minuty
+Jeszcze nic nie zdobyłeś, ale to dopiero początek! 
+Jeszcze nic tu nie ma. Kup pierwszy przedmiot w sklepie!
+Kategoria
+Każdy ukończony quest zadaje obrażenia
+Klasa
+KOD
+Kod drużyny
+Kod ligi (8 znaków)
+Kod: %@
+Kolejne questy
+Kolekcja
+Koło nagród
+Kolor skóry wynika z rasy: %@.
+Kontakt i pomoc
+Kontakt z twórcą
+Konto
+Konto i synchronizacja
+Kontynuuj z Apple
+Korzystaj bez konta
+Koszt: %lld złota
+Krok
+Krok %lld z 4
+Krok %lld z 4: %@
+Kronika
+KRONIKA DOMU
+Kronika domu: %@
+Kuchnia
+Kup raz, korzystaj bez limitu — na zawsze.
+Kup za %lld złota
+Kupiono: %@
+LEVEL UP!
+Liga znajomych
+Liga znajomych. %@
+Logowanie
+Logując się, akceptujesz regulamin i politykę prywatności.
+Losuj jeszcze raz
+Losuj quest
+Losuj wygląd
+Losuj!
+lub
+LVL
+Lvl %lld
+LVL %lld
+Lvl %lld · %lld/100 HP
+Maksymalny poziom
+Mam już konto
+Mam już konto: zaloguj się
+Masz kod od znajomego?
+Masz wszystko, jesteś legendą! 
+MAX
+Miejsce na jeszcze %lld przedmiotów.
+Misje bohatera
+Misje dnia
+Misje dnia, misje bohatera, boss i wyzwanie tygodnia
+MISTRZ
+Mistrz Czystości
+MISTRZ CZYSTOŚCI!
+Muzyka w tle
+Nagroda
+Nagroda dnia czeka!
+Nagroda dzienna
+Nagroda odebrana: złota skrzynia
+Nagroda za wszystkie kroki
+Nagroda za wykonanie
+Nagroda: %lld złota · %lld XP
+Nagroda: +%lld XP
+Nagrody
+Nagrody i skrzynie
+Najbliższy cel: %@
+Nakarm · 5 
+Nastrój
+Nastrój: %@
+Nazwa gracza
+Nazwa ligi
+Nazwa nagrody
+Nazwa zadania
+Nic nie pasuje do filtra.
+Nic więcej na teraz
+Nie ma nic do zrobienia
+Nie masz jeszcze peta. Kupisz go w Sklepie, w kategorii Pety.
+Nie pamiętam hasła
+Nie zobaczysz już wiadomości od %@. Możesz odblokować w menu ⋯.
+Nieukończone
+Nowa nagroda
+Nowe zadanie
+NOWY POZIOM!
+Nowy rozdział czeka · %lld/%lld
+np. Posprzątaj kuchnię
+np. Wytrzyj blaty
+Obie misje = drewniana skrzynia
+Obrażenia w tym tygodniu
+Obróć koło 🎡
+Obrócone dziś
+Od
+Odbieram tytuł!
+Odbierz
+ODBIERZ
+Odbierz nagrodę: %@
+Odblokuj pełną wersję
+Odblokuj wszystkich (%lld)
+Odhaczono %@. Cofnij, jeśli to pomyłka
+Odpocznij albo dodaj coś małego na później.
+Odśwież mój wynik
+OK
+Opuść
+Opuść drużynę
+Opuść ligę
+Opuścić ligę?
+Osiągnąłeś maksymalny poziom. Legenda!
+Osiągnąłeś poziom %lld!
+Osiągnięcia
+Ostatnia synchronizacja
+Ostatnie 7 dni
+Otwiera kartę bohatera
+Otwieranie…
+Otwórz ustawienia iOS
+Oznacza zadanie jako nieukończone
+Oznacza zadanie jako ukończone
+Pauza
+Pełne statystyki
+Pety
+Pierwszy quest dnia: +25 złota, +25 XP i szansa na przedmiot · jeszcze %lld dni
+Pilne przypomnienie o serii
+Plecak
+Plecak jest pusty
+Plecak: %lld z %lld
+Plecak: %lld, bez limitu
+Podwójne dotknięcie oznacza zadanie jako nieukończone
+Podwójne dotknięcie oznacza zadanie jako ukończone
+Podwójne XP na następne zadanie
+Podziel na kroki
+Podziel quest
+Pokaż samouczek ponownie
+POKONANY
+Połącz 3 w 1 → wyższa rzadkość (×%lld)
+Polityka prywatności
+Pomiń ekran startowy
+Pomiń przerwę
+Pomodoro
+Ponaglenia do questów (10 i 30 min po czasie)
+Posiadasz: %lld
+Postęp do poziomu %lld
+Postęp RPG
+Postęp w czasie
+Powiadomienia drużyny
+Powiadomienia są zablokowane
+Powtórz hasło
+Poziom %lld
+Poziom MAX 
+Poziom MAX — Legenda!
+Praca/Nauka
+Premium
+Premium aktywne
+Przeczytane rozdziały: %lld z %lld
+Przedmioty
+Przedmioty dla klasy %@ dają o 50%% więcej.
+Przegląd
+Przełącza między otwartymi a wszystkimi zadaniami
+Przypomnienia
+Przypomnienia o questach
+Przywróć zakup
+Puste
+Questy
+Raport tygodnia
+Rasa
+Raz na dzień
+Regulamin
+Rekord: %lld
+Reset
+Reset usuwa wszystkie zadania, XP i złoto — nie da się go cofnąć. Wersja %@.
+Resetować wszystkie dane?
+Resetuj
+Resetuj wszystkie dane
+Rozdaj punkty (%lld)
+Rozpocznij przygodę
+Rywalizacja
+Salon
+Scena bohatera
+Seria %lld %@ z rzędu
+Seria dni
+Seria dzienna: %lld dni
+Seria tygodni: %lld
+Skille
+Skupienie
+Specjalizacja
+Specjalizacja odblokowuje się na poziomie %lld. Jesteś na %lld.
+Sprzedaj za %lld złota
+Srebrna skrzynia odebrana!
+Start: 2 minuty
+Start: 5 minut
+Strefa niebezpieczna
+Super!
+Synchronizacja
+Synchronizuj teraz
+Sypialnia
+Szatnia
+Tak, tworzę „%@”
+TERAZ
+Trial: pozostało %lld dni
+Trudne
+Trudność
+Tryb
+Tryb spokojny
+Twój tydzień
+Twoja klasa jest już związana z postępem, więc jej nie zmieniasz.
+Twoja kolekcja
+Twoja nazwa
+Twoje imię w drużynie
+Twoje miejsce: %lld z %lld
+Twoje skrzynie
+Twoje złoto
+Tydzień %lld
+Tygodniowe
+Tylko 5 minut (łatwe zadania)
+Tytuł
+Udostępnij
+Udostępnij podsumowanie
+Ukończone
+Ukończone!
+Ulepsz za %lld złota
+Ustawia akcent %@
+Ustawienia kroków
+Usuń zadanie
+Usunąć konto na stałe?
+Utwórz drużynę
+Utworzyć bohatera?
+Użyj: %@
+Użyte
+Użyte dziś
+W darmowej wersji możesz włączyć przypomnienia dla %lld questów. W Premium nie ma limitu.
+W ogniu!
+W tym tygodniu: %lld zadań, %lld punktów doświadczenia, %lld sesji skupienia, seria %lld dni.
+Wczytywanie ligi…
+Wiadomość
+Wiadomość odrzucona
+Wibracje (haptyka)
+Widok
+Więcej
+Więcej opcji dla %@
+Więcej: cele, nastrój, punkty
+Większy plecak i ulepszanie
+Witaj ponownie
+Witaj, %@
+Witaj, %@!
+Wpisz co najmniej 2 znaki, żeby przejść dalej.
+Wróć
+Wróć jutro po kolejną nagrodę
+Wstecz
+Wszystkie 3 = srebrna skrzynia
+Wszystko zrobione
+Wszystko zrobione!
+Wybierz tytuł
+Wyczyść wybór
+Wykres zadań w ciągu ostatnich siedmiu dni
+Wyłącz Chaos Mode
+Wyprawa 8h
+Wyzwanie tygodnia
+XP
+XP %lld/%lld
+XP dziennie
+XP MAX
+Zablokować użytkownika?
+Zablokuj
+Zablokuj użytkownika
+Zacznij dzisiaj — pierwszy krok!
+Zacznij od nowa
+Zacznij od tego
+ZACZNIJ OD TEGO
+Zaczynam!
+Zaczynamy
+Zadania w dni
+Zadania wg kategorii
+Zadanie
+Zakładając konto, akceptujesz regulamin i politykę prywatności.
+Zakres
+Zalogowano
+Zaloguj
+Zaloguj się tym samym kontem na iPhonie, iPadzie i Macu. Wygrywa najnowsza zmiana. Przy pierwszym logowaniu dane z chmury zastępują dane na tym urządzeniu.
+Zaloguj się, żeby Twoje nawyki były na każdym urządzeniu.
+Załóż
+Załóż konto
+Załóż konto, żeby Twoje postępy były bezpieczne.
+Załóż nowe konto
+Zamknij
+Zapisane w kronice
+Zapisz w kronice (+%lld XP)
+Zaproś
+Zdejmij
+Zdobycz!
+Zdrowie
+Zgłoś wiadomość
+Złomuj duplikaty (%lld) · +%lld złota
+Złoto
+Zły dzień (raz w tygodniu)
+Zmień filtr albo dodaj nowe zadanie.
+Zmień fryzurę i kolory
+Zmień wygląd
+Zmienia tytuł bohatera
+Zobacz wszystkie (+%lld)
+Zobacz, co zyskasz
+zostało
+Zostało %lld sekund
+Zostań
+Zrobione
+Zrobione 
+Zrobione: %@

@@ -1346,7 +1346,7 @@ struct AvatarDressingRoomView: View {
                             .background(Circle().fill(Color.gray))
                     }
                 }
-                Text(item.name)
+                Text(L10n.name(item.name))
                     .font(.caption2.weight(.semibold))
                     .multilineTextAlignment(.center)
                     .lineLimit(2)

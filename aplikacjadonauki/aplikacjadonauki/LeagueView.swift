@@ -114,7 +114,7 @@ struct LeagueView: View {
         List {
             Section {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(lg.name)
+                    Text(L10n.name(lg.name))
                         .font(.title2.bold())
                     HStack {
                         Text("Kod: \(lg.code)")

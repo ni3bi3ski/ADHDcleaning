@@ -491,7 +491,7 @@ struct CharacterSheetView: View {
                         .accessibilityHidden(true)
 
                     VStack(spacing: 4) {
-                        Text(vm.profile.name)
+                        Text(L10n.name(vm.profile.name))
                             .font(.title.bold())
                             .foregroundStyle(FocusPalette.text)
                         Text("Poziom \(vm.level)")

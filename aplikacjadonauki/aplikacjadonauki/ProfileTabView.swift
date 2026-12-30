@@ -157,7 +157,7 @@ struct ProfileTabView: View {
                     .padding(.vertical, 3)
                     .background(Capsule().fill(accent.gradient))
 
-                Text(vm.profile.name)
+                Text(L10n.name(vm.profile.name))
                     .font(.title2.weight(.bold))
                     .foregroundStyle(FocusPalette.text)
                     .lineLimit(1)
@@ -458,7 +458,7 @@ struct PetsView: View {
         HStack(spacing: 12) {
             PixelPetView(name: pet.name, size: 44)
             VStack(alignment: .leading, spacing: 3) {
-                Text(pet.name)
+                Text(L10n.name(pet.name))
                     .font(.subheadline.weight(.bold))
                     .lineLimit(1)
                 Text("Lvl \(pet.level) · \(pet.hp)/100 HP")

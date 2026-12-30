@@ -356,7 +356,7 @@ struct TeamChatView: View {
                 VStack(alignment: mine ? .trailing : .leading, spacing: 2) {
                     if !mine {
                         HStack(spacing: 6) {
-                            Text(m.name)
+                            Text(L10n.name(m.name))
                                 .font(.caption2.weight(.bold))
                                 .foregroundStyle(.secondary)
                             Menu {

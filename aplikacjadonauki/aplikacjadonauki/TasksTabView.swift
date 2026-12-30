@@ -163,7 +163,7 @@ struct TasksTabView: View {
             HStack(spacing: 10) {
                 Text(event.emoji).font(.title2)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(event.name)
+                    Text(L10n.name(event.name))
                         .font(.system(size: 16, weight: .bold, design: .rounded))
                     Text("Pierwszy quest dnia: +25 złota, +25 XP i szansa na przedmiot · jeszcze \(SeasonalEvents.daysLeft(event)) dni")
                         .font(.system(size: 13, weight: .medium, design: .rounded))
