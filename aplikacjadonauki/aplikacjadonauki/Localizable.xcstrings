@@ -5149,7 +5149,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wszystkie rozdziały przeczytane"
+            "value": "All chapters read"
           }
         }
       }
@@ -5159,7 +5159,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wszystkie zadania na dziś są odhaczone."
+            "value": "All of today's tasks are checked off."
           }
         }
       }
@@ -5169,7 +5169,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wszystko na dziś zrobione"
+            "value": "Everything done for today"
           }
         }
       }
@@ -5219,7 +5219,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wybór możesz zmienić w każdej chwili."
+            "value": "You can change your choice at any time."
           }
         }
       }
@@ -5299,7 +5299,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wyzwanie ukończone!"
+            "value": "Challenge complete!"
           }
         }
       }
@@ -5349,7 +5349,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Za każdą sesję: XP, złoto i cios w bossa. Timer działa także po zamknięciu tego okna."
+            "value": "For every session: XP, gold and a hit on the boss. The timer keeps running after you close this window."
           }
         }
       }
@@ -5600,7 +5600,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zaloguj się, aby Twoje nawyki, XP i gold były na każdym urządzeniu."
+            "value": "Sign in so your habits, XP and gold are on every device."
           }
         }
       }
@@ -5650,7 +5650,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Załóż ligę"
+            "value": "Create a league"
           }
         }
       }
@@ -5670,7 +5670,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Założone"
+            "value": "Equipped"
           }
         }
       }
@@ -5690,7 +5690,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zamień sprzątanie w grę"
+            "value": "Turn cleaning into a game"
           }
         }
       }
@@ -5750,7 +5750,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zaproś do 20 znajomych i rywalizujcie zdobytym XP."
+            "value": "Invite up to 20 friends and compete on earned XP."
           }
         }
       }
@@ -5760,7 +5760,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zaproś znajomych kodem i porównujcie zdobyte XP. Wymaga zalogowanego konta."
+            "value": "Invite friends with a code and compare earned XP. Requires a signed-in account."
           }
         }
       }
@@ -5770,7 +5770,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zasady czatu: bez wulgaryzmów i hejtu. Nadużycia zgłoś przez menu ⋯ przy wiadomości albo zablokuj użytkownika."
+            "value": "Chat rules: no profanity or hate. Report abuse via the ⋯ menu on a message or block the user."
           }
         }
       }
@@ -5780,7 +5780,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zbieraj złoto albo pokaż wszystkie przedmioty."
+            "value": "Earn gold or show all items."
           }
         }
       }
@@ -5820,7 +5820,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Żeby grać w drużynie, zaloguj się w Ustawieniach (sekcja Synchronizacja)."
+            "value": "To play on a team, sign in in Settings (Sync section)."
           }
         }
       }
@@ -5870,7 +5870,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zły dzień: tryb minimum"
+            "value": "Bad day: minimum mode"
           }
         }
       }
@@ -5940,7 +5940,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zostaje po jednym egzemplarzu każdego przedmiotu, założone nie są ruszane. Najpierw łącz, potem złomuj."
+            "value": "One copy of each item stays, equipped ones are untouched. Combine first, then scrap."
           }
         }
       }
