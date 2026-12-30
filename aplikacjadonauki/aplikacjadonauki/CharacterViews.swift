@@ -21,6 +21,8 @@ struct CharacterCreationView: View {
     private let hairColors = ["brown", "black", "blond", "ginger", "silver", "white", "neonPink", "violet", "aqua", "crimson"]
     private let stepTitles = ["Imię i rasa", "Klasa", "Wygląd", "Podsumowanie"]
 
+    private var isExisting: Bool { vm.profile.totalTasksCompleted > 0 || vm.experience > 0 }
+
     private var cleanName: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
     private var canContinue: Bool { step > 0 || cleanName.count >= 2 }
 
@@ -91,7 +93,22 @@ struct CharacterCreationView: View {
         .onChange(of: race) { _, new in
             if !new.skinOptions.contains(skin) { skin = new.skinOptions[0] }
         }
-        .onAppear { skin = race.skinOptions[1 % race.skinOptions.count] }
+        .onAppear {
+            if isExisting {
+                if cleanName.isEmpty { name = vm.profile.name }
+                playerClass = vm.profile.playerClass
+                if let r = vm.profile.race { race = r }
+                let opts = race.skinOptions
+                if let s = vm.profile.equippedAvatar[.body]?.colorName, opts.contains(s) {
+                    skin = s
+                } else {
+                    skin = opts[1 % opts.count]
+                }
+                if let h = vm.profile.equippedAvatar[.hair] { hair = h.name; hairColor = h.colorName }
+            } else {
+                skin = race.skinOptions[1 % race.skinOptions.count]
+            }
+        }
         .sheet(isPresented: $showLogin) {
             NavigationStack {
                 Form { AccountSyncSection(vm: vm) }
@@ -108,8 +125,13 @@ struct CharacterCreationView: View {
             Button("Tak, tworzę „\(cleanName)”") {
                 SoundManager.shared.playMagic()
                 withAnimation {
-                    vm.createCharacter(name: cleanName, race: race, playerClass: playerClass,
-                                       skin: skin, hair: hair, hairColor: hairColor)
+                    if isExisting {
+                        vm.finalizeExistingCharacter(name: cleanName, race: race,
+                                                     skin: skin, hair: hair, hairColor: hairColor)
+                    } else {
+                        vm.createCharacter(name: cleanName, race: race, playerClass: playerClass,
+                                           skin: skin, hair: hair, hairColor: hairColor)
+                    }
                 }
             }
             Button("Wróć", role: .cancel) {}
@@ -194,10 +216,20 @@ struct CharacterCreationView: View {
                 .font(FocusType.meta)
                 .foregroundStyle(Color.white.opacity(0.65))
 
-            ForEach(PlayerClass.allCases, id: \.self) { c in
-                optionRow(icon: c.icon, title: c.rawValue,
-                          subtitle: c.description + " · +1 " + c.bonusStat.rawValue,
-                          selected: playerClass == c) { playerClass = c }
+            if isExisting {
+                optionRow(icon: playerClass.icon, title: playerClass.rawValue,
+                          subtitle: playerClass.description + " · klasa zostaje bez zmian",
+                          selected: true) {}
+                Label("Twoja klasa jest już związana z postępem, więc jej nie zmieniasz.",
+                      systemImage: "lock.fill")
+                    .font(FocusType.meta)
+                    .foregroundStyle(Color.orange)
+            } else {
+                ForEach(PlayerClass.allCases, id: \.self) { c in
+                    optionRow(icon: c.icon, title: c.rawValue,
+                              subtitle: c.description + " · +1 " + c.bonusStat.rawValue,
+                              selected: playerClass == c) { playerClass = c }
+                }
             }
         }
     }
@@ -295,7 +327,9 @@ struct CharacterCreationView: View {
             VStack(alignment: .leading, spacing: FocusSpace.s) {
                 summaryLine("Rasa", race.realBonusText)
                 summaryLine("Klasa", playerClass.realBonusText)
-                summaryLine("Start", "+1 \(race.bonusStat.rawValue), +1 \(playerClass.bonusStat.rawValue)")
+                summaryLine("Start", isExisting
+                            ? "+1 \(race.bonusStat.rawValue)"
+                            : "+1 \(race.bonusStat.rawValue), +1 \(playerClass.bonusStat.rawValue)")
                 summaryLine("Moc", race.ability.title + ": " + race.ability.detail)
                 summaryLine("Wygląd", "\(hair), włosy: \(hairColor), skóra: \(skin)")
             }

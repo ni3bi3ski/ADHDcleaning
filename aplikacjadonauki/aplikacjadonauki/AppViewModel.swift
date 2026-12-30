@@ -751,6 +751,21 @@ final class AppViewModel: ObservableObject {
         saveToCloud()
     }
 
+    /// Dokończenie postaci dla konta sprzed kreatora. Klasa, poziom i postęp zostają bez zmian.
+    func finalizeExistingCharacter(name: String, race: PlayerRace,
+                                   skin: String, hair: String, hairColor: String) {
+        guard profile.characterCreated != true else { return }
+        let clean = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !clean.isEmpty { profile.name = String(clean.prefix(16)) }
+        if profile.race != race { profile.stats[race.bonusStat, default: 1] += 1 }
+        profile.race = race
+        profile.characterCreated = true
+        profile.equippedAvatar[.body] = AvatarItem(name: "Ciało", layer: .body, symbol: "person.fill", colorName: skin)
+        profile.equippedAvatar[.hair] = AvatarItem(name: hair, layer: .hair, symbol: "comb.fill", colorName: hairColor)
+        saveProfile()
+        saveToCloud()
+    }
+
     /// Zmiana wyglądu po utworzeniu postaci. Imię, rasa i klasa pozostają zablokowane.
     func updateAppearance(skin: String, hair: String, hairColor: String) {
         profile.equippedAvatar[.body] = AvatarItem(name: "Ciało", layer: .body,
