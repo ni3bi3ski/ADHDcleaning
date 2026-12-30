@@ -20,6 +20,7 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 profilSection
+                ligaSection
                 personalizacjaSection
                 dzwiekSection
                 przypomnieniaSection
@@ -76,6 +77,22 @@ struct SettingsView: View {
             Text("Konto")
         } footer: {
             Text("Opcjonalne. Po zalogowaniu postęp synchronizuje się między urządzeniami.")
+        }
+    }
+
+    // MARK: - Liga
+
+    private var ligaSection: some View {
+        Section {
+            NavigationLink {
+                LeagueView(vm: vm)
+            } label: {
+                Label("Liga znajomych", systemImage: "trophy.fill")
+            }
+        } header: {
+            Text("Rywalizacja")
+        } footer: {
+            Text("Zaproś znajomych kodem i porównujcie zdobyte XP. Wymaga zalogowanego konta.")
         }
     }
 
@@ -278,9 +295,3 @@ struct SettingsView: View {
         }
     }
 }
-
-#if DEBUG
-// MARK: - Galeria kontrolna awatarów
-// Ekran tylko w buildzie Debug. Pozwala obejrzeć sprita w każdym rozmiarze,
-// w każdym nastroju i dla każdej rasy bez przechodzenia przez kreator postaci.
-#endif

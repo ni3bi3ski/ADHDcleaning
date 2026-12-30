@@ -1,6 +1,8 @@
 import SwiftUI
+import FirebaseAuth
 
 struct LeagueView: View {
+    @ObservedObject var vm: AppViewModel
     @ObservedObject private var league = LeagueManager.shared
     @Environment(\.dismiss) private var dismiss
 
@@ -9,13 +11,11 @@ struct LeagueView: View {
     @State private var confirmLeave = false
 
     private var displayName: String {
-        UserDefaults.standard.string(forKey: "profile.name")
-            ?? AuthCompat.emailPrefix
+        guard let mail = AuthManager.shared.email else { return "Gracz" }
+        return String(mail.split(separator: "@").first ?? "Gracz")
     }
 
-    private var level: Int {
-        UserDefaults.standard.integer(forKey: "rpg.level")
-    }
+    private var level: Int { vm.level }
 
     var body: some View {
         NavigationStack {
@@ -43,8 +43,18 @@ struct LeagueView: View {
             } message: {
                 Text("Twój wynik zniknie z rankingu. Możesz dołączyć ponownie kodem.")
             }
-            .onAppear { league.start() }
+            .onAppear {
+                league.start()
+                pushScore()
+            }
+            .onChange(of: league.league?.code) { _, _ in pushScore() }
+            .onChange(of: vm.experience) { _, _ in pushScore() }
         }
+    }
+
+    private func pushScore() {
+        guard league.league != nil else { return }
+        league.submitWeeklyXp(vm.experience, displayName: displayName, level: level)
     }
 
     private var setupContent: some View {
@@ -53,7 +63,7 @@ struct LeagueView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Załóż ligę")
                         .font(.headline)
-                    Text("Zaproś do 20 znajomych i rywalizujcie tygodniowym XP.")
+                    Text("Zaproś do 20 znajomych i rywalizujcie zdobytym XP.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                     TextField("Nazwa ligi", text: $newName)
@@ -121,7 +131,7 @@ struct LeagueView: View {
                 .padding(.vertical, 4)
             }
 
-            Section("Ranking tygodnia") {
+            Section("Ranking") {
                 ForEach(Array(league.ranking.enumerated()), id: \.element.id) { index, member in
                     HStack(spacing: 12) {
                         Text(medal(index))
@@ -140,7 +150,7 @@ struct LeagueView: View {
                     }
                 }
                 if league.ranking.isEmpty {
-                    Text("Ranking pojawi się, gdy członkowie wyślą wynik.")
+                    Text("Ranking pojawi się, gdy członkowie dołączą do ligi.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
@@ -150,10 +160,7 @@ struct LeagueView: View {
                 if let rank = league.myRank {
                     Text("Twoje miejsce: \(rank) z \(league.ranking.count)")
                 }
-                Button("Wyślij mój wynik teraz") {
-                    let xp = UserDefaults.standard.integer(forKey: "stats.weeklyXP")
-                    league.submitWeeklyXp(xp, displayName: displayName, level: level)
-                }
+                Button("Odśwież mój wynik") { pushScore() }
                 Button("Opuść ligę", role: .destructive) { confirmLeave = true }
             }
 
@@ -172,18 +179,5 @@ struct LeagueView: View {
         case 2: return "🥉"
         default: return "\(index + 1)."
         }
-    }
-}
-
-private enum AuthCompat {
-    static var emailPrefix: String {
-        guard let mail = FirebaseAuthProxy.email else { return "Gracz" }
-        return String(mail.split(separator: "@").first ?? "Gracz")
-    }
-}
-
-private enum FirebaseAuthProxy {
-    static var email: String? {
-        UserDefaults.standard.string(forKey: "auth.email")
     }
 }
