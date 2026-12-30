@@ -21,7 +21,7 @@ struct AchievementBannerView: View {
                 Text("Nowe osiągnięcie!")
                     .font(FocusType.metaStrong)
                     .foregroundStyle(.white.opacity(0.85))
-                Text(achievement.title)
+                Text(L10n.name(achievement.title))
                     .font(FocusType.section)
                     .foregroundStyle(.white)
             }

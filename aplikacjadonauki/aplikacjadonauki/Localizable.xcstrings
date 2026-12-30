@@ -865,6 +865,22 @@
         }
       }
     },
+    "Amulet Świeżości": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amulet of Freshness"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amulet Świeżości"
+          }
+        }
+      }
+    },
     "Anuluj": {
       "localizations": {
         "en": {
@@ -974,6 +990,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bez limitu zadań, wszystkie motywy i pełne statystyki."
+          }
+        }
+      }
+    },
+    "Biała koszulka": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "White T-Shirt"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biała koszulka"
+          }
+        }
+      }
+    },
+    "Białe buty": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "White Shoes"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Białe buty"
+          }
+        }
+      }
+    },
+    "Białe ciało": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light Skin"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Białe ciało"
           }
         }
       }
@@ -1218,6 +1282,22 @@
         }
       }
     },
+    "Buława z Płynem do Szyb": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glass Cleaner Mace"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buława z Płynem do Szyb"
+          }
+        }
+      }
+    },
     "Całe życie bohatera": {
       "localizations": {
         "en": {
@@ -1330,6 +1410,22 @@
         }
       }
     },
+    "Ciało": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Body"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ciało"
+          }
+        }
+      }
+    },
     "Cisza nocna": {
       "localizations": {
         "en": {
@@ -1410,6 +1506,54 @@
         }
       }
     },
+    "Czapka Mikołaja": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Santa Hat"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Czapka Mikołaja"
+          }
+        }
+      }
+    },
+    "Czapka z daszkiem": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baseball Cap"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Czapka z daszkiem"
+          }
+        }
+      }
+    },
+    "Czarne spodnie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Black Trousers"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Czarne spodnie"
+          }
+        }
+      }
+    },
     "Czat drużyny": {
       "localizations": {
         "en": {
@@ -1438,6 +1582,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Czcionka (motyw Fantasy)"
+          }
+        }
+      }
+    },
+    "Czerwona koszulka": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Red T-Shirt"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Czerwona koszulka"
+          }
+        }
+      }
+    },
+    "Czerwone buty": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Red Shoes"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Czerwone buty"
           }
         }
       }
@@ -2179,6 +2355,38 @@
         }
       }
     },
+    "Epic HP Potion": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Epic HP Potion"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Epic HP Potion"
+          }
+        }
+      }
+    },
+    "Fartuch Domowego Bohatera": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Hero's Apron"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fartuch Domowego Bohatera"
+          }
+        }
+      }
+    },
     "Filtr": {
       "localizations": {
         "en": {
@@ -2207,6 +2415,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Finanse"
+          }
+        }
+      }
+    },
+    "Fioletowa bluza": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Purple Hoodie"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fioletowa bluza"
           }
         }
       }
@@ -2419,6 +2643,38 @@
         }
       }
     },
+    "Habit Czystego Sumienia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Habit of a Clean Conscience"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Habit Czystego Sumienia"
+          }
+        }
+      }
+    },
+    "Halloween": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halloween"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halloween"
+          }
+        }
+      }
+    },
     "Hasło": {
       "localizations": {
         "en": {
@@ -2447,6 +2703,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hasło (min. 6 znaków)"
+          }
+        }
+      }
+    },
+    "Hełm rycerza": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Knight's Helmet"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hełm rycerza"
           }
         }
       }
@@ -2916,6 +3188,22 @@
         }
       }
     },
+    "Kapelusz czarodzieja": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wizard's Hat"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapelusz czarodzieja"
+          }
+        }
+      }
+    },
     "Kategoria": {
       "localizations": {
         "en": {
@@ -3318,6 +3606,22 @@
         }
       }
     },
+    "Korona 👑": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crown 👑"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Korona 👑"
+          }
+        }
+      }
+    },
     "Korzystaj bez konta": {
       "localizations": {
         "en": {
@@ -3330,6 +3634,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Korzystaj bez konta"
+          }
+        }
+      }
+    },
+    "Kostur z Mopem": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mop Staff"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kostur z Mopem"
           }
         }
       }
@@ -3462,6 +3782,22 @@
         }
       }
     },
+    "Krótkie włosy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Short Hair"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krótkie włosy"
+          }
+        }
+      }
+    },
     "Kuchnia": {
       "localizations": {
         "en": {
@@ -3542,6 +3878,22 @@
         }
       }
     },
+    "Kurtka Leśnego Sprzątacza": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forest Cleaner's Jacket"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurtka Leśnego Sprzątacza"
+          }
+        }
+      }
+    },
     "Łatwe": {
       "localizations": {
         "en": {
@@ -3570,6 +3922,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Łazienka"
+          }
+        }
+      }
+    },
+    "Letnie wietrzenie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summer Air-Out"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letnie wietrzenie"
           }
         }
       }
@@ -3750,6 +4118,22 @@
         }
       }
     },
+    "Łuk z Gąbki": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sponge Bow"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Łuk z Gąbki"
+          }
+        }
+      }
+    },
     "LVL": {
       "localizations": {
         "en": {
@@ -3910,6 +4294,38 @@
         }
       }
     },
+    "Medalion Wytrwałości": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medal of Perseverance"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medalion Wytrwałości"
+          }
+        }
+      }
+    },
+    "Miecz rycerza": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Knight's Sword"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miecz rycerza"
+          }
+        }
+      }
+    },
     "Miejsce": {
       "extractionState": "stale",
       "localizations": {
@@ -3972,6 +4388,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Miesięczne"
+          }
+        }
+      }
+    },
+    "Miotła Bojowa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Battle Broom"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miotła Bojowa"
           }
         }
       }
@@ -4536,6 +4968,38 @@
         }
       }
     },
+    "Niebieska bluza": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blue Hoodie"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niebieska bluza"
+          }
+        }
+      }
+    },
+    "Niebieskie jeansy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blue Jeans"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niebieskie jeansy"
+          }
+        }
+      }
+    },
     "Nieukończone": {
       "localizations": {
         "en": {
@@ -4644,6 +5108,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "NOWY POZIOM!"
+          }
+        }
+      }
+    },
+    "Nowy Rok: świeży start": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Year: Fresh Start"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nowy Rok: świeży start"
           }
         }
       }
@@ -5033,6 +5513,22 @@
         }
       }
     },
+    "Okulary": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glasses"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okulary"
+          }
+        }
+      }
+    },
     "Opcjonalne. Po zalogowaniu postęp synchronizuje się między urządzeniami.": {
       "localizations": {
         "en": {
@@ -5369,6 +5865,22 @@
         }
       }
     },
+    "Pierścień Lśniących Okien": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ring of Shining Windows"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pierścień Lśniących Okien"
+          }
+        }
+      }
+    },
     "Pierwszy quest dnia: +25 złota, +25 XP i szansa na przedmiot · jeszcze %lld dni": {
       "localizations": {
         "en": {
@@ -5401,6 +5913,38 @@
         }
       }
     },
+    "Płaszcz Cichego Zmywaka": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloak of the Quiet Dishwasher"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Płaszcz Cichego Zmywaka"
+          }
+        }
+      }
+    },
+    "Płaszcz maga": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mage's Cloak"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Płaszcz maga"
+          }
+        }
+      }
+    },
     "Płeć": {
       "localizations": {
         "en": {
@@ -5429,6 +5973,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Plecak"
+          }
+        }
+      }
+    },
+    "Plecak Bohatera": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hero's Backpack"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plecak Bohatera"
           }
         }
       }
@@ -5590,6 +6150,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Podziel quest"
+          }
+        }
+      }
+    },
+    "Pogromca Kurzu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dust Slayer"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pogromca Kurzu"
           }
         }
       }
@@ -6509,6 +7085,22 @@
         }
       }
     },
+    "Różdżka maga": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mage's Wand"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Różdżka maga"
+          }
+        }
+      }
+    },
     "Rozpocznij przygodę": {
       "localizations": {
         "en": {
@@ -6633,6 +7225,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seria tygodni: %lld"
+          }
+        }
+      }
+    },
+    "Skarb \\(pet.name)": {
+      "extractionState": "stale",
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skarb \\(pet.name)"
           }
         }
       }
@@ -6973,6 +7576,22 @@
         }
       }
     },
+    "Szata Pralni Magów": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Robes of the Mages' Laundry"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szata Pralni Magów"
+          }
+        }
+      }
+    },
     "Szatnia": {
       "localizations": {
         "en": {
@@ -6989,6 +7608,22 @@
         }
       }
     },
+    "Sztylet do Skrobania": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrubbing Dagger"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sztylet do Skrobania"
+          }
+        }
+      }
+    },
     "Tak, tworzę „%@”": {
       "localizations": {
         "en": {
@@ -7001,6 +7636,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tak, tworzę „%@”"
+          }
+        }
+      }
+    },
+    "Talizman Pustego Kosza": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Talisman of the Empty Bin"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Talizman Pustego Kosza"
           }
         }
       }
@@ -7049,6 +7700,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Trial: pozostało %lld dni"
+          }
+        }
+      }
+    },
+    "Trofeum": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trophy"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trofeum"
           }
         }
       }
@@ -8014,6 +8681,22 @@
         }
       }
     },
+    "Wiosenne porządki": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spring Cleaning"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiosenne porządki"
+          }
+        }
+      }
+    },
     "Witaj ponownie": {
       "localizations": {
         "en": {
@@ -8538,6 +9221,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "XP MAX"
+          }
+        }
+      }
+    },
+    "XP Mega Boost": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "XP Mega Boost"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "XP Mega Boost"
           }
         }
       }
@@ -9247,6 +9946,38 @@
         }
       }
     },
+    "Zbroja rycerza": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Knight's Armor"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zbroja rycerza"
+          }
+        }
+      }
+    },
+    "Zbroja z Gąbek": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sponge Armor"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zbroja z Gąbek"
+          }
+        }
+      }
+    },
     "Zdejmij": {
       "localizations": {
         "en": {
@@ -9311,6 +10042,38 @@
         }
       }
     },
+    "Zegar Fokusa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Focus Clock"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zegar Fokusa"
+          }
+        }
+      }
+    },
+    "Zegar Pomodoro": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomodoro Clock"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zegar Pomodoro"
+          }
+        }
+      }
+    },
     "Zgłoś wiadomość": {
       "localizations": {
         "en": {
@@ -9323,6 +10086,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zgłoś wiadomość"
+          }
+        }
+      }
+    },
+    "Zimowe święta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Winter Holidays"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zimowe święta"
           }
         }
       }
@@ -9355,6 +10134,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Złoto"
+          }
+        }
+      }
+    },
+    "Złoty Mop": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Golden Mop"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Złoty Mop"
           }
         }
       }
@@ -9599,796 +10394,2082 @@
         }
       }
     },
-    "Amulet Świeżości": {
+    "+\\(g) złota": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Amulet Świeżości"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Amulet of Freshness"
+            "value": "+\\(g) złota"
           }
         }
       }
     },
-    "Biała koszulka": {
+    "+\\(heal) HP": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Biała koszulka"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "White T-Shirt"
+            "value": "+\\(heal) HP"
           }
         }
       }
     },
-    "Białe buty": {
+    "+\\(x) XP": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Białe buty"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "White Shoes"
+            "value": "+\\(x) XP"
           }
         }
       }
     },
-    "Białe ciało": {
+    "1 min sprzątania": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Białe ciało"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Light Skin"
+            "value": "1 min sprzątania"
           }
         }
       }
     },
-    "Buława z Płynem do Szyb": {
+    "10k kroków (spacer)": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buława z Płynem do Szyb"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Glass Cleaner Mace"
+            "value": "10k kroków (spacer)"
           }
         }
       }
     },
-    "Ciało": {
+    "30 min nauki/projektu": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ciało"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Body"
+            "value": "30 min nauki/projektu"
           }
         }
       }
     },
-    "Czapka Mikołaja": {
+    "5 min medytacji": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Czapka Mikołaja"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Santa Hat"
+            "value": "5 min medytacji"
           }
         }
       }
     },
-    "Czapka z daszkiem": {
+    "5 min rozciągania": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Czapka z daszkiem"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Baseball Cap"
+            "value": "5 min rozciągania"
           }
         }
       }
     },
-    "Czarne spodnie": {
+    "Adept": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Czarne spodnie"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Black Trousers"
+            "value": "Adept"
           }
         }
       }
     },
-    "Czerwona koszulka": {
+    "Awatar i sklep": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Czerwona koszulka"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Red T-Shirt"
+            "value": "Awatar i sklep"
           }
         }
       }
     },
-    "Czerwone buty": {
+    "Backup danych na komputerze": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Czerwone buty"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Red Shoes"
+            "value": "Backup danych na komputerze"
           }
         }
       }
     },
-    "Epic HP Potion": {
+    "Basen / rower / joga": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Epic HP Potion"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Epic HP Potion"
+            "value": "Basen / rower / joga"
           }
         }
       }
     },
-    "Fartuch Domowego Bohatera": {
+    "Bez kar": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fartuch Domowego Bohatera"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Home Hero's Apron"
+            "value": "Bez kar"
           }
         }
       }
     },
-    "Fioletowa bluza": {
+    "Bieg/ćwiczenia 30 min": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fioletowa bluza"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Purple Hoodie"
+            "value": "Bieg/ćwiczenia 30 min"
           }
         }
       }
     },
-    "Habit Czystego Sumienia": {
+    "Bogacz": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Habit Czystego Sumienia"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Habit of a Clean Conscience"
+            "value": "Bogacz"
           }
         }
       }
     },
-    "Halloween": {
+    "Bohaterski dzień": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Halloween"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Halloween"
+            "value": "Bohaterski dzień"
           }
         }
       }
     },
-    "Hełm rycerza": {
+    "Codzienne zadania": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hełm rycerza"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Knight's Helmet"
+            "value": "Codzienne zadania"
           }
         }
       }
     },
-    "Kapelusz czarodzieja": {
+    "Combo x10": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kapelusz czarodzieja"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wizard's Hat"
+            "value": "Combo x10"
           }
         }
       }
     },
-    "Korona 👑": {
+    "Combo x5": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Korona 👑"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crown 👑"
+            "value": "Combo x5"
           }
         }
       }
     },
-    "Kostur z Mopem": {
+    "Cześć, jestem Miotek! 🧹": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kostur z Mopem"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mop Staff"
+            "value": "Cześć, jestem Miotek! 🧹"
           }
         }
       }
     },
-    "Krótkie włosy": {
+    "Czysta łazienka": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Krótkie włosy"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Short Hair"
+            "value": "Czysta łazienka"
           }
         }
       }
     },
-    "Kurtka Leśnego Sprzątacza": {
+    "Daily Master": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kurtka Leśnego Sprzątacza"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Forest Cleaner's Jacket"
+            "value": "Daily Master"
           }
         }
       }
     },
-    "Letnie wietrzenie": {
+    "Do dzieła!": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Letnie wietrzenie"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Summer Air-Out"
+            "value": "Do dzieła!"
           }
         }
       }
     },
-    "Medalion Wytrwałości": {
+    "Dom oddycha": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Medalion Wytrwałości"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Medal of Perseverance"
+            "value": "Dom oddycha"
           }
         }
       }
     },
-    "Miecz rycerza": {
+    "Drobiazg do 50 zł 🛒": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Miecz rycerza"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Knight's Sword"
+            "value": "Drobiazg do 50 zł 🛒"
           }
         }
       }
     },
-    "Miotła Bojowa": {
+    "Drzemka 20 minut 😴": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Miotła Bojowa"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Battle Broom"
+            "value": "Drzemka 20 minut 😴"
           }
         }
       }
     },
-    "Niebieska bluza": {
+    "Dzień bez sprzątania": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Niebieska bluza"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Blue Hoodie"
+            "value": "Dzień bez sprzątania"
           }
         }
       }
     },
-    "Niebieskie jeansy": {
+    "Długa kąpiel 🛁": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Niebieskie jeansy"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Blue Jeans"
+            "value": "Długa kąpiel 🛁"
           }
         }
       }
     },
-    "Nowy Rok: świeży start": {
+    "Ekwipunek 🎒": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nowy Rok: świeży start"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "New Year: Fresh Start"
+            "value": "Ekwipunek 🎒"
           }
         }
       }
     },
-    "Okulary": {
+    "Eliksir HP Max ❤️‍🔥": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Okulary"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Glasses"
+            "value": "Eliksir HP Max ❤️‍🔥"
           }
         }
       }
     },
-    "Pierścień Lśniących Okien": {
+    "Eliksir Streak 🔥": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pierścień Lśniących Okien"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ring of Shining Windows"
+            "value": "Eliksir Streak 🔥"
           }
         }
       }
     },
-    "Plecak Bohatera": {
+    "Eliksir XP x2 🔮": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plecak Bohatera"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hero's Backpack"
+            "value": "Eliksir XP x2 🔮"
           }
         }
       }
     },
-    "Pogromca Kurzu": {
+    "Epilog": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pogromca Kurzu"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dust Slayer"
+            "value": "Epilog"
           }
         }
       }
     },
-    "Płaszcz Cichego Zmywaka": {
+    "Feniks Odrodzenia 🦅": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Płaszcz Cichego Zmywaka"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cloak of the Quiet Dishwasher"
+            "value": "Feniks Odrodzenia 🦅"
           }
         }
       }
     },
-    "Płaszcz maga": {
+    "Finansista": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Płaszcz maga"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mage's Cloak"
+            "value": "Finansista"
           }
         }
       }
     },
-    "Różdżka maga": {
+    "Fitness Freak": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Różdżka maga"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mage's Wand"
+            "value": "Fitness Freak"
           }
         }
       }
     },
-    "Skarb \\(pet.name)": {
+    "Focus God": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skarb \\(pet.name)"
+            "value": "Focus God"
           }
         }
       }
     },
-    "Szata Pralni Magów": {
+    "FocusMaster 🧠": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Szata Pralni Magów"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Robes of the Mages' Laundry"
+            "value": "FocusMaster 🧠"
           }
         }
       }
     },
-    "Sztylet do Skrobania": {
+    "Full Inventory": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sztylet do Skrobania"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scrubbing Dagger"
+            "value": "Full Inventory"
           }
         }
       }
     },
-    "Talizman Pustego Kosza": {
+    "Godzina grania": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Talizman Pustego Kosza"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Talisman of the Empty Bin"
+            "value": "Godzina grania"
           }
         }
       }
     },
-    "Trofeum": {
+    "GoldRush 💰": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Trofeum"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trophy"
+            "value": "GoldRush 💰"
           }
         }
       }
     },
-    "Wiosenne porządki": {
+    "HP Full Month": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wiosenne porządki"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spring Cleaning"
+            "value": "HP Full Month"
           }
         }
       }
     },
-    "XP Mega Boost": {
+    "Health Hero": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "XP Mega Boost"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "XP Mega Boost"
+            "value": "Health Hero"
           }
         }
       }
     },
-    "Zbroja rycerza": {
+    "IronWill 🛡️": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zbroja rycerza"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Knight's Armor"
+            "value": "IronWill 🛡️"
           }
         }
       }
     },
-    "Zbroja z Gąbek": {
+    "Kawa na mieście": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zbroja z Gąbek"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sponge Armor"
+            "value": "Kawa na mieście"
           }
         }
       }
     },
-    "Zegar Fokusa": {
+    "Klasa: \\(vm.profile.playerClass.rawValue)": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zegar Fokusa"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Focus Clock"
+            "value": "Klasa: \\(vm.profile.playerClass.rawValue)"
           }
         }
       }
     },
-    "Zegar Pomodoro": {
+    "Kolekcjoner": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zegar Pomodoro"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pomodoro Clock"
+            "value": "Kolekcjoner"
           }
         }
       }
     },
-    "Zimowe święta": {
+    "Kot Sprzątacz 🐱": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zimowe święta"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Winter Holidays"
+            "value": "Kot Sprzątacz 🐱"
           }
         }
       }
     },
-    "Złoty Mop": {
+    "Kryształowa kula": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Złoty Mop"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Golden Mop"
+            "value": "Kryształowa kula"
           }
         }
       }
     },
-    "Łuk z Gąbki": {
+    "Król/Królowa": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Łuk z Gąbki"
+            "value": "Król/Królowa"
           }
-        },
-        "en": {
+        }
+      }
+    },
+    "Kucharz": {
+      "localizations": {
+        "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sponge Bow"
+            "value": "Kucharz"
+          }
+        }
+      }
+    },
+    "Kuchnia, która pamięta": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kuchnia, która pamięta"
+          }
+        }
+      }
+    },
+    "Kurz, który patrzy": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurz, który patrzy"
+          }
+        }
+      }
+    },
+    "Legenda": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legenda"
+          }
+        }
+      }
+    },
+    "Legenda w plecaku": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legenda w plecaku"
+          }
+        }
+      }
+    },
+    "Lista zadań na dziś": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lista zadań na dziś"
+          }
+        }
+      }
+    },
+    "Losuj": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Losuj"
+          }
+        }
+      }
+    },
+    "LuckyStrike 🍀": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LuckyStrike 🍀"
+          }
+        }
+      }
+    },
+    "Lustro i para": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lustro i para"
+          }
+        }
+      }
+    },
+    "Masaż/SPA 💆": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masaż/SPA 💆"
+          }
+        }
+      }
+    },
+    "Miesięcznik": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miesięcznik"
+          }
+        }
+      }
+    },
+    "Milioner": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Milioner"
+          }
+        }
+      }
+    },
+    "Misje bohatera 📜": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Misje bohatera 📜"
+          }
+        }
+      }
+    },
+    "Mistrz Pomodoro": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mistrz Pomodoro"
+          }
+        }
+      }
+    },
+    "Modny Gracz": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modny Gracz"
+          }
+        }
+      }
+    },
+    "Nagroda dnia": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nagroda dnia"
+          }
+        }
+      }
+    },
+    "Niezłomny": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niezłomny"
+          }
+        }
+      }
+    },
+    "Noc filmowa": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noc filmowa"
+          }
+        }
+      }
+    },
+    "Nowa gra / film": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nowa gra / film"
+          }
+        }
+      }
+    },
+    "Nowa muzyka 🎵": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nowa muzyka 🎵"
+          }
+        }
+      }
+    },
+    "Nowe buty/ubranie 👟": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nowe buty/ubranie 👟"
+          }
+        }
+      }
+    },
+    "Ochrona serii": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ochrona serii"
+          }
+        }
+      }
+    },
+    "Odcinek serialu": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odcinek serialu"
+          }
+        }
+      }
+    },
+    "Odkrywca": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odkrywca"
+          }
+        }
+      }
+    },
+    "Odkurz salon": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odkurz salon"
+          }
+        }
+      }
+    },
+    "Odkurz sypialnię": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odkurz sypialnię"
+          }
+        }
+      }
+    },
+    "Odkurzyć salon": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odkurzyć salon"
+          }
+        }
+      }
+    },
+    "Odpisz 1 wiadomość": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odpisz 1 wiadomość"
+          }
+        }
+      }
+    },
+    "Odpisz na wiadomości": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odpisz na wiadomości"
+          }
+        }
+      }
+    },
+    "Opróżnij zmywarkę": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opróżnij zmywarkę"
+          }
+        }
+      }
+    },
+    "Pasek na górze": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasek na górze"
+          }
+        }
+      }
+    },
+    "Peleryna bohatera": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peleryna bohatera"
+          }
+        }
+      }
+    },
+    "Perfekcjonista": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perfekcjonista"
+          }
+        }
+      }
+    },
+    "Pet Master": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pet Master"
+          }
+        }
+      }
+    },
+    "Pełna zbroja": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pełna zbroja"
+          }
+        }
+      }
+    },
+    "Pielęgnacja dla siebie 🧴": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pielęgnacja dla siebie 🧴"
+          }
+        }
+      }
+    },
+    "Pierwsza krew": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pierwsza krew"
+          }
+        }
+      }
+    },
+    "Pierwszy oddech": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pierwszy oddech"
+          }
+        }
+      }
+    },
+    "Pierwszy pomidor": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pierwszy pomidor"
+          }
+        }
+      }
+    },
+    "Pierwszy pupil": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pierwszy pupil"
+          }
+        }
+      }
+    },
+    "Pierwszy łup": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pierwszy łup"
+          }
+        }
+      }
+    },
+    "Pies Porządkowy 🐶": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pies Porządkowy 🐶"
+          }
+        }
+      }
+    },
+    "Pizza": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pizza"
+          }
+        }
+      }
+    },
+    "Plecak Bohatera 🎒": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plecak Bohatera 🎒"
+          }
+        }
+      }
+    },
+    "Pokaż zrobione": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż zrobione"
+          }
+        }
+      }
+    },
+    "Pomidorowa seria": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomidorowa seria"
+          }
+        }
+      }
+    },
+    "Pomidorowy zapał": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomidorowy zapał"
+          }
+        }
+      }
+    },
+    "Pomodoro i małe kroki ⏱️": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomodoro i małe kroki ⏱️"
+          }
+        }
+      }
+    },
+    "Posprzątaj przedpokój": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posprzątaj przedpokój"
+          }
+        }
+      }
+    },
+    "Posłanie łóżka": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posłanie łóżka"
+          }
+        }
+      }
+    },
+    "Potion HP ❤️": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Potion HP ❤️"
+          }
+        }
+      }
+    },
+    "Pozmywać naczynia": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pozmywać naczynia"
+          }
+        }
+      }
+    },
+    "Pozmywać naczynia i wytrzeć blaty": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pozmywać naczynia i wytrzeć blaty"
+          }
+        }
+      }
+    },
+    "Pracownik miesiąca": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pracownik miesiąca"
+          }
+        }
+      }
+    },
+    "Pracuś": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pracuś"
+          }
+        }
+      }
+    },
+    "Prolog": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prolog"
+          }
+        }
+      }
+    },
+    "Przegląd kalendarza": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przegląd kalendarza"
+          }
+        }
+      }
+    },
+    "Przegląd tygodnia (weekly review)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przegląd tygodnia (weekly review)"
+          }
+        }
+      }
+    },
+    "Przejrzyj subskrypcje": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przejrzyj subskrypcje"
+          }
+        }
+      }
+    },
+    "Przejrzyj ubrania (oddaj niepotrzebne)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przejrzyj ubrania (oddaj niepotrzebne)"
+          }
+        }
+      }
+    },
+    "Przejrzyj wydatki tygodnia": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przejrzyj wydatki tygodnia"
+          }
+        }
+      }
+    },
+    "Przekąska na osłodę 🍦": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przekąska na osłodę 🍦"
+          }
+        }
+      }
+    },
+    "Przerwa Pomodoro": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przerwa Pomodoro"
+          }
+        }
+      }
+    },
+    "Przetrzyj listwy i ramy": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przetrzyj listwy i ramy"
+          }
+        }
+      }
+    },
+    "Przypomnienia 🔔": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przypomnienia 🔔"
+          }
+        }
+      }
+    },
+    "Przypomnienia: \\(activeCount) z \\(ReminderStore.freeReminderLimit)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przypomnienia: \\(activeCount) z \\(ReminderStore.freeReminderLimit)"
+          }
+        }
+      }
+    },
+    "Questy to Twoje zadania": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questy to Twoje zadania"
+          }
+        }
+      }
+    },
+    "Rasa: \\(race.rawValue)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rasa: \\(race.rawValue)"
+          }
+        }
+      }
+    },
+    "Regularny": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regularny"
+          }
+        }
+      }
+    },
+    "Rozbij": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozbij"
+          }
+        }
+      }
+    },
+    "Rozciągnij się 30s": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozciągnij się 30s"
+          }
+        }
+      }
+    },
+    "Rozdział I": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozdział I"
+          }
+        }
+      }
+    },
+    "Rozdział II": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozdział II"
+          }
+        }
+      }
+    },
+    "Rozdział III": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozdział III"
+          }
+        }
+      }
+    },
+    "Rozdział IV": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozdział IV"
+          }
+        }
+      }
+    },
+    "Rozdział V": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozdział V"
+          }
+        }
+      }
+    },
+    "Rozmowa ze znajomym ☎️": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozmowa ze znajomym ☎️"
+          }
+        }
+      }
+    },
+    "Roślinka lub kwiaty 🌱": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roślinka lub kwiaty 🌱"
+          }
+        }
+      }
+    },
+    "Rzadkie znalezisko": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rzadkie znalezisko"
+          }
+        }
+      }
+    },
+    "Self Care": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Self Care"
+          }
+        }
+      }
+    },
+    "Seria \\(streak) tyg.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seria \\(streak) tyg."
+          }
+        }
+      }
+    },
+    "Shopaholic": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shopaholic"
+          }
+        }
+      }
+    },
+    "Skill Master": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skill Master"
+          }
+        }
+      }
+    },
+    "Smocze jajo": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smocze jajo"
+          }
+        }
+      }
+    },
+    "Smok Motywacji 🐉": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smok Motywacji 🐉"
+          }
+        }
+      }
+    },
+    "Socialite": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Socialite"
+          }
+        }
+      }
+    },
+    "Sowa Mądrości 🦉": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sowa Mądrości 🦉"
+          }
+        }
+      }
+    },
+    "Spacer bez celu 🚶": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spacer bez celu 🚶"
+          }
+        }
+      }
+    },
+    "Sprawdź emaile": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź emaile"
+          }
+        }
+      }
+    },
+    "Sprawdź rachunki do zapłacenia": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź rachunki do zapłacenia"
+          }
+        }
+      }
+    },
+    "Sprawdź swój nastrój (journal)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź swój nastrój (journal)"
+          }
+        }
+      }
+    },
+    "Sprawdź wydatki dnia": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź wydatki dnia"
+          }
+        }
+      }
+    },
+    "Staty max": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Staty max"
+          }
+        }
+      }
+    },
+    "Statystyki w czasie 📈": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statystyki w czasie 📈"
+          }
+        }
+      }
+    },
+    "Telefon bez wyrzutów 📱": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefon bez wyrzutów 📱"
+          }
+        }
+      }
+    },
+    "Ten, który nie sprząta": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ten, który nie sprząta"
+          }
+        }
+      }
+    },
+    "Teraz: wynieść śmieci": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teraz: wynieść śmieci"
+          }
+        }
+      }
+    },
+    "TurboClean ⚡": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TurboClean ⚡"
+          }
+        }
+      }
+    },
+    "Twój bohater ⚔️": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twój bohater ⚔️"
+          }
+        }
+      }
+    },
+    "Twój quest na dziś": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twój quest na dziś"
+          }
+        }
+      }
+    },
+    "Twórca": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twórca"
+          }
+        }
+      }
+    },
+    "Tydzień bohatera": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tydzień bohatera"
+          }
+        }
+      }
+    },
+    "Tygodniowiec": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tygodniowiec"
+          }
+        }
+      }
+    },
+    "Ukończ jeden kurs/lekcję online": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukończ jeden kurs/lekcję online"
+          }
+        }
+      }
+    },
+    "Ulubiona książka 📖": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ulubiona książka 📖"
+          }
+        }
+      }
+    },
+    "Ulubiona playlista na głośno 🎧": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ulubiona playlista na głośno 🎧"
+          }
+        }
+      }
+    },
+    "Ulubiony deser": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ulubiony deser"
+          }
+        }
+      }
+    },
+    "Umyj kaloryfery": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umyj kaloryfery"
+          }
+        }
+      }
+    },
+    "Umyj naczynia": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umyj naczynia"
+          }
+        }
+      }
+    },
+    "Umyj okna": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umyj okna"
+          }
+        }
+      }
+    },
+    "Umyj podłogi": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umyj podłogi"
+          }
+        }
+      }
+    },
+    "Umyj podłogę w łazience": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umyj podłogę w łazience"
+          }
+        }
+      }
+    },
+    "Umyj zęby (rano+wieczór)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umyj zęby (rano+wieczór)"
+          }
+        }
+      }
+    },
+    "Umyć okna": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umyć okna"
+          }
+        }
+      }
+    },
+    "Uzupełnij leki/suplementy": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uzupełnij leki/suplementy"
+          }
+        }
+      }
+    },
+    "Weekend bez obowiązków 🏖️": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekend bez obowiązków 🏖️"
+          }
+        }
+      }
+    },
+    "Weteran": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weteran"
+          }
+        }
+      }
+    },
+    "Weź prysznic": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weź prysznic"
+          }
+        }
+      }
+    },
+    "Wieczór planszówek 🎲": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wieczór planszówek 🎲"
+          }
+        }
+      }
+    },
+    "Wizyta u lekarza/dentysta": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wizyta u lekarza/dentysta"
+          }
+        }
+      }
+    },
+    "Wodopój": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wodopój"
+          }
+        }
+      }
+    },
+    "Wolny wieczór: zero zadań 🌙": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wolny wieczór: zero zadań 🌙"
+          }
+        }
+      }
+    },
+    "Wycieczka za miasto 🚗": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wycieczka za miasto 🚗"
+          }
+        }
+      }
+    },
+    "Wyczyść aplikacje i pliki na telefonie": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyczyść aplikacje i pliki na telefonie"
+          }
+        }
+      }
+    },
+    "Wyczyść fugi w łazience": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyczyść fugi w łazience"
+          }
+        }
+      }
+    },
+    "Wyczyść kuchenkę": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyczyść kuchenkę"
+          }
+        }
+      }
+    },
+    "Wyczyść lodówkę": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyczyść lodówkę"
+          }
+        }
+      }
+    },
+    "Wyczyść lodówkę z przeterminowanych": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyczyść lodówkę z przeterminowanych"
+          }
+        }
+      }
+    },
+    "Wyczyść piekarnik": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyczyść piekarnik"
+          }
+        }
+      }
+    },
+    "Wyczyść portfel/torebkę": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyczyść portfel/torebkę"
+          }
+        }
+      }
+    },
+    "Wyczyść prysznic": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyczyść prysznic"
+          }
+        }
+      }
+    },
+    "Wyczyść skrzynkę mailową": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyczyść skrzynkę mailową"
+          }
+        }
+      }
+    },
+    "Wyczyść toaletę": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyczyść toaletę"
+          }
+        }
+      }
+    },
+    "Wyjście do kina 🎬": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyjście do kina 🎬"
+          }
+        }
+      }
+    },
+    "Wynieś śmieci": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wynieś śmieci"
+          }
+        }
+      }
+    },
+    "Wypij 2L wody": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wypij 2L wody"
+          }
+        }
+      }
+    },
+    "Wypij szklankę wody": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wypij szklankę wody"
+          }
+        }
+      }
+    },
+    "Wytrzyj blaty": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wytrzyj blaty"
+          }
+        }
+      }
+    },
+    "Wytrzyj kurze": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wytrzyj kurze"
+          }
+        }
+      }
+    },
+    "Wytrzyj lustro": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wytrzyj lustro"
+          }
+        }
+      }
+    },
+    "Wyzwaniowiec": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyzwaniowiec"
+          }
+        }
+      }
+    },
+    "Własne zadania: \\(min(customTaskCount, PremiumStore.freeCustomTaskLimit)) z \\(PremiumStore.freeCustomTaskLimit)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Własne zadania: \\(min(customTaskCount, PremiumStore.freeCustomTaskLimit)) z \\(PremiumStore.freeCustomTaskLimit)"
+          }
+        }
+      }
+    },
+    "Zaplanuj posiłki na tydzień": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaplanuj posiłki na tydzień"
+          }
+        }
+      }
+    },
+    "Zaplanuj priorytety na nowy tydzień": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaplanuj priorytety na nowy tydzień"
+          }
+        }
+      }
+    },
+    "Zaplanuj spotkanie ze znajomymi": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaplanuj spotkanie ze znajomymi"
+          }
+        }
+      }
+    },
+    "Zażyj leki/witaminy": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zażyj leki/witaminy"
+          }
+        }
+      }
+    },
+    "Zdrowy posiłek na wynos 🥗": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zdrowy posiłek na wynos 🥗"
+          }
+        }
+      }
+    },
+    "Zegar Fokusa ⏱️": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zegar Fokusa ⏱️"
+          }
+        }
+      }
+    },
+    "Zmień pościel": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zmień pościel"
+          }
+        }
+      }
+    },
+    "Zrób bilans budżetu": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zrób bilans budżetu"
+          }
+        }
+      }
+    },
+    "Zrób pedicure/manicure": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zrób pedicure/manicure"
+          }
+        }
+      }
+    },
+    "Zrób pranie": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zrób pranie"
+          }
+        }
+      }
+    },
+    "Złota zbroja": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Złota zbroja"
+          }
+        }
+      }
+    },
+    "Złoty Eliksir 💛": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Złoty Eliksir 💛"
+          }
+        }
+      }
+    },
+    "Złoty Mop (+XP) ✨": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Złoty Mop (+XP) ✨"
+          }
+        }
+      }
+    },
+    "Złóż pranie": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Złóż pranie"
+          }
+        }
+      }
+    },
+    "\\(cleanTitle) \\(i + 1)/\\(steps.count): \\(step)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\\(cleanTitle) \\(i + 1)/\\(steps.count): \\(step)"
+          }
+        }
+      }
+    },
+    "Śpij 7–8 godz.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Śpij 7–8 godz."
           }
         }
       }

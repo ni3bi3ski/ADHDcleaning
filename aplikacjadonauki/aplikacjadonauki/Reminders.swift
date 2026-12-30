@@ -257,7 +257,7 @@ struct ReminderSettingsView: View {
             )) {
                 HStack(spacing: 6) {
                     Image(systemName: item.icon)
-                    Text(item.title)
+                    Text(L10n.name(item.title))
                 }
             }
             if isOn {
@@ -275,7 +275,7 @@ struct ReminderSettingsView: View {
         let spec = store.specs[task.id.uuidString]
         return VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text(task.title)
+                Text(L10n.name(task.title))
                     .font(.subheadline.weight(.semibold))
                     .lineLimit(2)
                 Spacer()

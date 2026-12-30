@@ -775,7 +775,7 @@ private struct QuestTile: View {
                     }
                 }
 
-                Text(task.title)
+                Text(L10n.name(task.title))
                     .font(.footnote.weight(.bold))
                     .foregroundStyle(task.isDone ? FocusPalette.textSecondary : FocusPalette.text)
                     .strikethrough(task.isDone, color: FocusPalette.textSecondary)
@@ -832,7 +832,7 @@ private struct QuestTile: View {
         .sensoryFeedback(task.isDone ? .success : .impact(weight: .light), trigger: task.isDone)
         .animation(.snappy, value: task.isDone)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(task.title), \(task.category.rawValue), \(task.exp) XP, \(difficultyLabel), \(task.isDone ? "ukończone" : "do zrobienia")")
+        .accessibilityLabel("\(L10n.name(task.title)), \(task.category.rawValue), \(task.exp) XP, \(difficultyLabel), \(task.isDone ? "ukończone" : "do zrobienia")")
         .accessibilityHint(task.isDone
             ? "Podwójne dotknięcie oznacza zadanie jako nieukończone"
             : "Podwójne dotknięcie oznacza zadanie jako ukończone")

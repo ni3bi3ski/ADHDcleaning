@@ -164,7 +164,7 @@ struct AchievementCell: View {
             .frame(height: 66)
 
             VStack(spacing: 4) {
-                Text(achievement.title)
+                Text(L10n.name(achievement.title))
                     .font(.subheadline.weight(.bold))
                     .foregroundStyle(achievement.isUnlocked ? .primary : .secondary)
                     .multilineTextAlignment(.center)

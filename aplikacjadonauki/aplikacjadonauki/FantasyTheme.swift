@@ -118,7 +118,7 @@ struct GameSettingsSection: View {
             Section("Motyw") {
                 Picker("Motyw", selection: $game.theme) {
                     ForEach(GameTheme.allCases) { theme in
-                        Text(theme.title).tag(theme)
+                        Text(L10n.name(theme.title)).tag(theme)
                     }
                 }
                 .pickerStyle(.segmented)

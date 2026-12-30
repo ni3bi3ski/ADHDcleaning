@@ -200,7 +200,7 @@ struct HeroMissionsCard: View {
         return VStack(alignment: .leading, spacing: 4) {
             HStack {
                 PixelOrEmojiView(emoji: m.emoji, size: 20)
-                Text(m.title).font(.subheadline.weight(.semibold))
+                Text(L10n.name(m.title)).font(.subheadline.weight(.semibold))
                 Spacer()
                 Text(m.done ? "✓" : "\(p)/\(m.target)")
                     .font(.caption.weight(.bold))

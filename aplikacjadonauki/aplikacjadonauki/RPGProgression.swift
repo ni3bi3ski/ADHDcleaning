@@ -309,7 +309,7 @@ struct RPGSheetView: View {
                                         .foregroundStyle(progress.specialization == spec
                                                          ? Color.green : Color.secondary)
                                     VStack(alignment: .leading, spacing: 2) {
-                                        Text(spec.title)
+                                        Text(L10n.name(spec.title))
                                             .font(.subheadline.weight(.semibold))
                                             .foregroundStyle(FocusPalette.text)
                                         Text(spec.detail)
@@ -394,6 +394,6 @@ struct RPGSheetView: View {
         }
         progress.markAbilityUsed()
         vm.saveToCloud()
-        GameStore.shared.showToast("✨ \(ability.title): aktywne")
+        GameStore.shared.showToast("✨ \(L10n.name(ability.title)): aktywne")
     }
 }

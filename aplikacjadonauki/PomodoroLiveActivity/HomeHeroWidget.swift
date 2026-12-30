@@ -46,7 +46,7 @@ struct HomeHeroWidgetView: View {
                 .font(.caption2.weight(.semibold))
                 .foregroundStyle(.secondary)
 
-            Text(entry.title)
+            Text(L10n.name(entry.title))
                 .font(family == .systemSmall ? .subheadline.weight(.semibold) : .headline)
                 .lineLimit(2)
 

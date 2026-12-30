@@ -579,7 +579,7 @@ struct CharacterSheetView: View {
                     Text(item?.icon ?? slot.icon)
                         .font(.body)
                         .frame(width: 32)
-                    Text(slot.title)
+                    Text(L10n.name(slot.title))
                         .font(FocusType.metaStrong)
                         .foregroundStyle(FocusPalette.textSecondary)
                         .frame(width: 70, alignment: .leading)

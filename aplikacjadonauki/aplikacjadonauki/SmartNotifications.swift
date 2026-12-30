@@ -116,11 +116,11 @@ final class NudgePlanner {
                 guard let day = cal.date(byAdding: .day, value: offset, to: startToday),
                       let base = cal.date(bySettingHour: spec.minutes / 60, minute: spec.minutes % 60, second: 0, of: day) else { continue }
                 var steps: [(String, Int, String, String)] = [
-                    ("pre", -10, "⏳ Za 10 minut", "\(task.title). Przygotuj się, to tylko mały krok.")
+                    ("pre", -10, "⏳ Za 10 minut", "\(L10n.name(task.title)). Przygotuj się, to tylko mały krok.")
                 ]
                 if NotifPrefs.nagOn {
-                    steps.append(("n1", 10, "Quest nadal czeka", "\(task.title): zacznij od 2 minut, reszta pójdzie sama."))
-                    steps.append(("n2", 30, "Ostatnie wezwanie ⚔️", "\(task.title): zrób choć jeden mały krok, a nagroda i seria są Twoje."))
+                    steps.append(("n1", 10, "Quest nadal czeka", "\(L10n.name(task.title)): zacznij od 2 minut, reszta pójdzie sama."))
+                    steps.append(("n2", 30, "Ostatnie wezwanie ⚔️", "\(L10n.name(task.title)): zrób choć jeden mały krok, a nagroda i seria są Twoje."))
                 }
                 for (kind, delta, title, body) in steps {
                     guard let fire = cal.date(byAdding: .minute, value: delta, to: base),

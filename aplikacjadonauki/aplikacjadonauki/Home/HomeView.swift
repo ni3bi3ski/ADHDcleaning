@@ -184,7 +184,7 @@ struct HomeView: View {
                         .font(FocusType.metaStrong)
                         .tracking(1.5)
                         .foregroundStyle(FocusPalette.textSecondary)
-                    Text(task.title)
+                    Text(L10n.name(task.title))
                         .font(FocusType.bodyStrong)
                         .foregroundStyle(FocusPalette.text)
                         .lineLimit(1)
@@ -205,7 +205,7 @@ struct HomeView: View {
                         .background(Circle().fill(Dopamine.lemon))
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Zrobione: \(task.title)")
+                .accessibilityLabel("Zrobione: \(L10n.name(task.title))")
             }
             .kenneyCard(accent: accent, padding: FocusSpace.m)
         }
@@ -233,7 +233,7 @@ struct HomeView: View {
                             Circle()
                                 .strokeBorder(FocusPalette.textSecondary, lineWidth: 2)
                                 .frame(width: 20, height: 20)
-                            Text(task.title)
+                            Text(L10n.name(task.title))
                                 .font(FocusType.bodyStrong)
                                 .foregroundStyle(FocusPalette.text)
                                 .lineLimit(1)
@@ -247,7 +247,7 @@ struct HomeView: View {
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("\(task.title), \(task.exp) XP")
+                    .accessibilityLabel("\(L10n.name(task.title)), \(task.exp) XP")
 
                     Rectangle()
                         .fill(FocusPalette.textSecondary.opacity(0.18))

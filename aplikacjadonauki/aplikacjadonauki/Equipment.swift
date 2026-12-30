@@ -73,7 +73,7 @@ struct EquipmentItem: Codable, Identifiable, Equatable, Sendable {
     }
 
     func bonusText(for cls: PlayerClass) -> String {
-        "+\(percent(for: cls))% \(bonus.title)"
+        "+\(percent(for: cls))% \(L10n.name(bonus.title))"
     }
 }
 
@@ -413,8 +413,8 @@ struct EquipmentView: View {
         }
         .accessibilityElement(children: .combine)
         .accessibilityLabel(item == nil
-                            ? "\(slot.title), puste"
-                            : "\(slot.title): \(item!.name), \(item!.bonusText(for: cls))")
+                            ? "\(L10n.name(slot.title)), puste"
+                            : "\(L10n.name(slot.title)): \(item!.name), \(item!.bonusText(for: cls))")
     }
 
     // MARK: - Miejsce

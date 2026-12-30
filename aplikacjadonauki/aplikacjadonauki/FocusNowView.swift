@@ -64,7 +64,7 @@ struct FocusNowView: View {
                 .tracking(1.4)
                 .foregroundStyle(FocusPalette.textSecondary)
 
-            Text(task.title)
+            Text(L10n.name(task.title))
                 .font(.system(.largeTitle, design: .rounded).weight(.bold))
                 .foregroundStyle(FocusPalette.text)
                 .multilineTextAlignment(.center)

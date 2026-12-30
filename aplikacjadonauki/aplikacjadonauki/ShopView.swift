@@ -139,7 +139,7 @@ struct ShopView: View {
     private func purchase(_ item: ShopItem) {
         let bought = vm.buyItem(item)
         guard bought else {
-            shopError = vm.lastShopError ?? "Nie udało się kupić: \(item.title)."
+            shopError = vm.lastShopError ?? "Nie udało się kupić: \(L10n.name(item.title))."
             return
         }
         purchaseTick += 1
@@ -185,7 +185,7 @@ struct ShopView: View {
             }
             if let goal {
                 HStack {
-                    Text("Najbliższy cel: \(goal.title)")
+                    Text("Najbliższy cel: \(L10n.name(goal.title))")
                         .font(.caption.weight(.semibold))
                         .lineLimit(1)
                     Spacer()
@@ -352,7 +352,7 @@ struct ShopView: View {
                             .frame(width: 38, height: 38)
                             .background(Circle().fill(item.shopTint.gradient))
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(item.title).font(.subheadline.weight(.bold))
+                            Text(L10n.name(item.title)).font(.subheadline.weight(.bold))
                             Text(item.category.rawValue).font(.caption2).foregroundStyle(FocusPalette.textSecondary)
                         }
                         Spacer()
@@ -386,7 +386,7 @@ private struct ShopRow: View {
                     .frame(width: 40, height: 40)
                     .background(Circle().fill(tint.gradient))
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(item.title)
+                    Text(L10n.name(item.title))
                         .font(.subheadline.weight(.bold))
                         .lineLimit(2)
                     if !item.description.isEmpty {

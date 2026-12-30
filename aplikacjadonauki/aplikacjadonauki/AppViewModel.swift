@@ -1181,7 +1181,7 @@ final class AppViewModel: ObservableObject {
     private func scheduleAchievementNotification(achievement: Achievement) {
         let content = UNMutableNotificationContent()
         content.title = "Osiągnięcie! \(achievement.icon)"
-        content.body  = "\(achievement.title) — \(achievement.description)"
+        content.body  = "\(L10n.name(achievement.title)) — \(achievement.description)"
         content.sound = .default
         UNUserNotificationCenter.current().add(
             UNNotificationRequest(

@@ -80,7 +80,7 @@ private struct PomodoroLockView: View {
             HStack(spacing: 12) {
                 Text(state.emoji).font(.system(size: 34))
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(state.title).font(.headline)
+                    Text(L10n.name(state.title)).font(.headline)
                     Text(subtitle).font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer()

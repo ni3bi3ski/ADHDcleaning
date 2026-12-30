@@ -554,7 +554,7 @@ struct MissionsCard: View {
             .frame(width: 30)
             VStack(alignment: .leading, spacing: 5) {
                 HStack {
-                    Text(mission.title)
+                    Text(L10n.name(mission.title))
                         .font(.subheadline.weight(.semibold))
                         .strikethrough(mission.done)
                         .foregroundStyle(mission.done ? Color.secondary : Color.primary)

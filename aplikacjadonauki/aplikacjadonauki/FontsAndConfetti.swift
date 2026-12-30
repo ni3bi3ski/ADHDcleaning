@@ -33,7 +33,7 @@ struct FantasyFontSection: View {
     var body: some View {
         Picker("Czcionka (motyw Fantasy)", selection: $choice) {
             ForEach(FantasyFont.allCases) { f in
-                Text(f.title).tag(f.rawValue)
+                Text(L10n.name(f.title)).tag(f.rawValue)
             }
         }
     }

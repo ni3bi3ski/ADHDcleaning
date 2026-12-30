@@ -25,7 +25,7 @@ extension GameStore {
                 guard let loot = openChest(tier, vm: vm) else { break }
                 result.opened += 1
                 if !loot.title.hasPrefix("+") {
-                    counts["\(loot.emoji) \(loot.title)", default: 0] += 1
+                    counts["\(loot.emoji) \(L10n.name(loot.title))", default: 0] += 1
                 }
             }
         }

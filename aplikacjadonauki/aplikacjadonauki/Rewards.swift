@@ -225,7 +225,7 @@ struct RewardsCenterView: View {
                     PixelChestView(tier: tier, open: false, size: 54)
                         .frame(width: 60)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(tier.title).font(.subheadline.weight(.bold))
+                        Text(L10n.name(tier.title)).font(.subheadline.weight(.bold))
                         Text("Posiadasz: \(game.chestCount(tier))")
                             .font(.caption)
                             .foregroundStyle(FocusPalette.textSecondary)
@@ -283,7 +283,7 @@ struct ChestOpenOverlay: View {
                 if stage == 2, let loot {
                     VStack(spacing: 6) {
                         Text(loot.emoji).font(.system(size: 54))
-                        Text(loot.title)
+                        Text(L10n.name(loot.title))
                             .font(.title2.weight(.heavy))
                             .foregroundStyle(Color.white)
                         Text(loot.detail)

@@ -170,7 +170,7 @@ struct SettingsView: View {
                     Image(systemName: theme.icon)
                         .font(.footnote.weight(.bold))
                         .foregroundStyle(theme.tint)
-                    Text(theme.title)
+                    Text(L10n.name(theme.title))
                         .font(FocusType.metaStrong)
                         .foregroundStyle(FocusPalette.text)
                     Spacer(minLength: 0)

@@ -177,7 +177,7 @@ struct StoryView: View {
 
     private var header: some View {
         VStack(spacing: 6) {
-            Text(StoryArc.title)
+            Text(L10n.name(StoryArc.title))
                 .font(FocusType.display)
                 .foregroundStyle(FocusPalette.text)
                 .multilineTextAlignment(.center)
@@ -201,7 +201,7 @@ struct StoryView: View {
                     Text(chapter.subtitle.uppercased())
                         .font(.caption2.weight(.semibold))
                         .foregroundStyle(.secondary)
-                    Text(chapter.title)
+                    Text(L10n.name(chapter.title))
                         .font(FocusType.section)
                         .foregroundStyle(FocusPalette.text)
                 }
@@ -252,7 +252,7 @@ struct StoryView: View {
         store.markRead(chapter)
         vm.experience += chapter.xpReward
         vm.saveToCloud()
-        GameStore.shared.showToast("📖 \(chapter.title) — zapisane")
+        GameStore.shared.showToast("📖 \(L10n.name(chapter.title)) — zapisane")
     }
 }
 
@@ -365,7 +365,7 @@ struct StoryEntryCard: View {
                         .foregroundStyle(.secondary)
 
                     if let chapter = nextChapter {
-                        Text(chapter.title)
+                        Text(L10n.name(chapter.title))
                             .font(FocusType.section)
                             .foregroundStyle(FocusPalette.text)
                             .lineLimit(1)

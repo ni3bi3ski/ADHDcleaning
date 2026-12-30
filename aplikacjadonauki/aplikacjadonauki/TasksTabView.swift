@@ -415,7 +415,7 @@ struct TasksTabView: View {
                     Text("Zrobione")
                         .font(FocusType.meta)
                         .foregroundStyle(FocusPalette.textSecondary)
-                    Text(task.title)
+                    Text(L10n.name(task.title))
                         .font(FocusType.metaStrong)
                         .foregroundStyle(FocusPalette.text)
                         .lineLimit(1)
@@ -442,7 +442,7 @@ struct TasksTabView: View {
             .padding(.bottom, 96)
             .transition(.move(edge: .bottom).combined(with: .opacity))
             .accessibilityElement(children: .combine)
-            .accessibilityLabel("Odhaczono \(task.title). Cofnij, jeśli to pomyłka")
+            .accessibilityLabel("Odhaczono \(L10n.name(task.title)). Cofnij, jeśli to pomyłka")
         }
     }
 
@@ -642,7 +642,7 @@ struct RandomQuestView: View {
 
             if let task = current {
                 VStack(spacing: 6) {
-                    Text(task.title)
+                    Text(L10n.name(task.title))
                         .font(.headline)
                         .multilineTextAlignment(.center)
                     Text("+\(task.exp) XP · +\(task.gold) złota")
