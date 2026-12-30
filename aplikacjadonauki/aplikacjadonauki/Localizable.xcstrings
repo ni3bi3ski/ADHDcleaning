@@ -33,17 +33,6 @@
         }
       }
     },
-    "\\(cleanTitle) \\(i + 1)/\\(steps.count): \\(step)": {
-      "extractionState": "stale",
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "\\(cleanTitle) \\(i + 1)/\\(steps.count): \\(step)"
-          }
-        }
-      }
-    },
     "%@": {
       "localizations": {
         "en": {
@@ -616,39 +605,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld%% do poziomu %lld"
-          }
-        }
-      }
-    },
-    "+\\(g) złota": {
-      "extractionState": "stale",
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "+\\(g) złota"
-          }
-        }
-      }
-    },
-    "+\\(heal) HP": {
-      "extractionState": "stale",
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "+\\(heal) HP"
-          }
-        }
-      }
-    },
-    "+\\(x) XP": {
-      "extractionState": "stale",
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "+\\(x) XP"
           }
         }
       }
@@ -3996,17 +3952,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Klasa wpływa na to, jaki sprzęt daje Ci większy bonus."
-          }
-        }
-      }
-    },
-    "Klasa: \\(vm.profile.playerClass.rawValue)": {
-      "extractionState": "stale",
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Klasa: \\(vm.profile.playerClass.rawValue)"
           }
         }
       }
@@ -8646,17 +8591,6 @@
         }
       }
     },
-    "Przypomnienia: \\(activeCount) z \\(ReminderStore.freeReminderLimit)": {
-      "extractionState": "stale",
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Przypomnienia: \\(activeCount) z \\(ReminderStore.freeReminderLimit)"
-          }
-        }
-      }
-    },
     "Przywróć zakup": {
       "localizations": {
         "en": {
@@ -8798,17 +8732,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rasa"
-          }
-        }
-      }
-    },
-    "Rasa: \\(race.rawValue)": {
-      "extractionState": "stale",
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rasa: \\(race.rawValue)"
           }
         }
       }
@@ -9229,17 +9152,6 @@
         }
       }
     },
-    "Seria \\(streak) tyg.": {
-      "extractionState": "stale",
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seria \\(streak) tyg."
-          }
-        }
-      }
-    },
     "Seria %lld %@ z rzędu": {
       "localizations": {
         "en": {
@@ -9316,17 +9228,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Shopaholic"
-          }
-        }
-      }
-    },
-    "Skarb \\(pet.name)": {
-      "extractionState": "stale",
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Skarb \\(pet.name)"
           }
         }
       }
@@ -11506,17 +11407,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Własne"
-          }
-        }
-      }
-    },
-    "Własne zadania: \\(min(customTaskCount, PremiumStore.freeCustomTaskLimit)) z \\(PremiumStore.freeCustomTaskLimit)": {
-      "extractionState": "stale",
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Własne zadania: \\(min(customTaskCount, PremiumStore.freeCustomTaskLimit)) z \\(PremiumStore.freeCustomTaskLimit)"
           }
         }
       }
