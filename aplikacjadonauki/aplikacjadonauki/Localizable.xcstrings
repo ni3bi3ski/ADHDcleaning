@@ -1,3126 +1,5668 @@
 {
-  "sourceLanguage" : "pl",
-  "strings" : {
-    "" : {
-
-    },
-    "·" : {
-
-    },
-    "%@" : {
-
-    },
-    "%@ — %lld zadań" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ — %2$lld zadań"
+  "sourceLanguage": "pl",
+  "strings": {
+    "": {},
+    "·": {},
+    "%@": {},
+    "%@ — %lld zadań": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ — %lld tasks"
           }
         }
       }
     },
-    "%@ · %@" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ · %2$@"
+    "%@ · %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ · %2$@"
           }
         }
       }
     },
-    "%@ · %lld XP" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ · %2$lld XP"
+    "%@ · %lld XP": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ · %2$lld XP"
           }
         }
       }
     },
-    "%@ · poziom %lld" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ · poziom %2$lld"
+    "%@ · poziom %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · level %lld"
           }
         }
       }
     },
-    "%@ (%lld/%lld)" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ (%2$lld/%3$lld)"
+    "%@ (%lld/%lld)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ (%2$lld/%3$lld)"
           }
         }
       }
     },
-    "%@ %@" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ %2$@"
+    "%@ %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ %2$@"
           }
         }
       }
     },
-    "%@ %@ · %@ %@" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ %2$@ · %3$@ %4$@"
+    "%@ %@ · %@ %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ %2$@ · %3$@ %4$@"
           }
         }
       }
     },
-    "%@, %@, %@" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@, %2$@, %3$@"
+    "%@, %@, %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@, %2$@, %3$@"
           }
         }
       }
     },
-    "%@, %@, %lld XP, %@, %@" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@, %2$@, %3$lld XP, %4$@, %5$@"
+    "%@, %@, %lld XP, %@, %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@, %2$@, %3$lld XP, %4$@, %5$@"
           }
         }
       }
     },
-    "%@, %@, trudność %@, %lld XP" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@, %2$@, trudność %3$@, %4$lld XP"
+    "%@, %@, trudność %@, %lld XP": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@, difficulty %@, %lld XP"
           }
         }
       }
     },
-    "%@, %lld XP" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@, %2$lld XP"
+    "%@, %lld XP": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@, %2$lld XP"
           }
         }
       }
     },
-    "%@, pozostało %@" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@, pozostało %2$@"
+    "%@, pozostało %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@ left"
           }
         }
       }
-    },
-    "%@, puste" : {
-
     },
-    "%@: %@" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@: %2$@"
+    "%@, puste": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, empty"
           }
         }
       }
     },
-    "%@: %@, %@" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@: %2$@, %3$@"
+    "%@: %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@: %2$@"
           }
         }
       }
     },
-    "%@: %lld z %lld zrobione" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@: %2$lld z %3$lld zrobione"
+    "%@: %@, %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@: %2$@, %3$@"
           }
         }
       }
     },
-    "%lld" : {
-
-    },
-    "%lld %@" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld %2$@"
+    "%@: %lld z %lld zrobione": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: %lld of %lld done"
           }
         }
       }
-    },
-    "%lld ⚔️" : {
-
     },
-    "%lld Gold" : {
-
-    },
-    "%lld na %lld" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld na %2$lld"
+    "%lld": {},
+    "%lld %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld %2$@"
           }
         }
       }
-    },
-    "%lld pkt" : {
-
     },
-    "%lld procent" : {
-
-    },
-    "%lld questów" : {
-
-    },
-    "%lld XP" : {
-
-    },
-    "%lld XP razem" : {
-
-    },
-    "%lld z %lld" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld z %2$lld"
+    "%lld ⚔️": {},
+    "%lld Gold": {},
+    "%lld na %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld of %lld"
           }
         }
       }
     },
-    "%lld z %lld miejsc" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld z %2$lld miejsc"
+    "%lld pkt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld pts"
           }
         }
       }
     },
-    "%lld zadań" : {
-
-    },
-    "%lld/%lld" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld/%2$lld"
+    "%lld procent": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld percent"
           }
         }
       }
     },
-    "%lld/%lld zadań" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld/%2$lld zadań"
+    "%lld questów": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld quests"
           }
         }
       }
-    },
-    "%lld/7" : {
-
-    },
-    "%lld/16 znaków" : {
-
-    },
-    "%lld%%" : {
-
     },
-    "%lld%% do poziomu %lld" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld%% do poziomu %2$lld"
+    "%lld XP": {},
+    "%lld XP razem": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld XP total"
           }
         }
       }
     },
-    "+%lld gold" : {
-
-    },
-    "+%lld XP" : {
-
-    },
-    "+%lld XP · +%lld złota" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "+%1$lld XP · +%2$lld złota"
+    "%lld z %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld of %lld"
           }
         }
       }
-    },
-    "+%lld XP zdobyte" : {
-
-    },
-    "✓" : {
-
-    },
-    "🏆" : {
-
-    },
-    "👑" : {
-
-    },
-    "💰" : {
-
-    },
-    "🧹" : {
-
     },
-    "🪙" : {
-
-    },
-    "7 dni" : {
-
-    },
-    "14 dni" : {
-
-    },
-    "30 dni" : {
-
-    },
-    "100%" : {
-
-    },
-    "Absolutny ogień! Tak trzymaj " : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Absolutny ogień! Tak trzymaj "
+    "%lld z %lld miejsc": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld of %lld spots"
           }
         }
       }
-    },
-    "albo e-mailem" : {
-
     },
-    "Anuluj" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancel"
+    "%lld zadań": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld tasks"
           }
         }
       }
     },
-    "Aplikacja" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "App"
+    "%lld/%lld": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld/%2$lld"
           }
         }
       }
-    },
-    "Atrybuty" : {
-
-    },
-    "Avatar" : {
-
     },
-    "Awansowałeś na poziom %lld" : {
-
-    },
-    "Bez konta postęp zostaje tylko na tym urządzeniu." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bez konta postęp zostaje tylko na tym urządzeniu."
+    "%lld/%lld zadań": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld/%lld tasks"
           }
         }
       }
     },
-    "Bez limitu zadań, wszystkie motywy i pełne statystyki." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bez limitu zadań, wszystkie motywy i pełne statystyki."
+    "%lld/7": {},
+    "%lld/16 znaków": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld/16 characters"
           }
         }
       }
     },
-    "Biegłość zwiększa XP w danej kategorii: +2% przy 10 zadaniach, +4% przy 30, +6% przy 60, +10% przy 100." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Biegłość zwiększa XP w danej kategorii: +2% przy 10 zadaniach, +4% przy 30, +6% przy 60, +10% przy 100."
+    "%lld%%": {},
+    "%lld%% do poziomu %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%% to level %lld"
           }
         }
       }
     },
-    "Biegłości" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Biegłości"
+    "+%lld gold": {},
+    "+%lld XP": {},
+    "+%lld XP · +%lld złota": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld XP · +%lld gold"
           }
         }
       }
-    },
-    "Bohater" : {
-
     },
-    "Bonus ze sprzętu: plus %lld procent XP, plus %lld procent złota" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Bonus ze sprzętu: plus %1$lld procent XP, plus %2$lld procent złota"
+    "+%lld XP zdobyte": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld XP earned"
           }
         }
       }
     },
-    "Bonusy z ekwipunku" : {
-
-    },
-    "Bonusy: plus %lld procent XP i plus %lld procent złota" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Bonusy: plus %1$lld procent XP i plus %2$lld procent złota"
+    "✓": {},
+    "🏆": {},
+    "👑": {},
+    "💰": {},
+    "🧹": {},
+    "🪙": {},
+    "7 dni": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 days"
           }
         }
       }
-    },
-    "Boss tygodnia" : {
-
     },
-    "Brak historii, graj dalej!" : {
-
-    },
-    "Brak miejsca. Nowe znaleziska przepadną." : {
-
-    },
-    "Brak questów." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Brak questów."
+    "14 dni": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "14 days"
           }
         }
       }
     },
-    "Brak wiadomości. Napisz pierwszą!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Brak wiadomości. Napisz pierwszą!"
+    "30 dni": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 days"
           }
         }
       }
-    },
-    "Brak zadań w tej kategorii" : {
-
-    },
-    "Brak zadań w tym filtrze" : {
-
     },
-    "brakuje %lld" : {
-
-    },
-    "Budujesz momentum!" : {
-
-    },
-    "Całe życie bohatera" : {
-
-    },
-    "Cel osiągnięty!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cel osiągnięty!"
+    "100%": {},
+    "Absolutny ogień! Tak trzymaj ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Absolutny ogień! Tak trzymaj "
           }
         }
       }
-    },
-    "Cele" : {
-
-    },
-    "Cele %@" : {
-
-    },
-    "Cele, ukończone %@" : {
-
-    },
-    "Chaos" : {
-
-    },
-    "Chaos Mode" : {
-
     },
-    "Cisza nocna" : {
-
-    },
-    "Cisza nocna dotyczy ponagleń, przypomnień z wyprzedzeniem, serii, bossa i powiadomień drużyny. Pilne przypomnienie przebija tryb Skupienia, jeśli w Xcode jest włączona zdolność Time Sensitive Notifications." : {
-
-    },
-    "Codzienne przypomnienie" : {
-
-    },
-    "Codzienne przypomnienie o queście" : {
-
-    },
-    "Cofnij" : {
-
-    },
-    "Czat drużyny" : {
-
-    },
-    "Czcionka (motyw Fantasy)" : {
-
-    },
-    "Częstotliwość" : {
-
-    },
-    "CZYSTOŚCI" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CZYSTOŚCI"
+    "albo e-mailem": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "or by email"
           }
         }
       }
     },
-    "Dalej" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Next"
+    "Anuluj": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
           }
         }
       }
     },
-    "Darmowo mieszczą się %lld przedmioty. W pełnej wersji plecak jest bez limitu, a przedmioty ulepszysz do +%lld." : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Darmowo mieszczą się %1$lld przedmioty. W pełnej wersji plecak jest bez limitu, a przedmioty ulepszysz do +%2$lld."
+    "Aplikacja": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App"
           }
         }
       }
-    },
-    "Dbanie o siebie" : {
-
-    },
-    "Dla Ciebie teraz" : {
-
-    },
-    "Dla Twojej klasy" : {
-
-    },
-    "Do" : {
-
-    },
-    "Do %lld osób. Boss ma wspólne HP, a nagrodę dostaje każdy, kto zadał choć jeden cios." : {
-
-    },
-    "Do poziomu %lld" : {
-
-    },
-    "Dodaj" : {
-
-    },
-    "Dodaj krok" : {
-
     },
-    "Dodaj punkt do %@" : {
-
-    },
-    "Dodaj zadanie" : {
-
-    },
-    "Dołącz" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dołącz"
+    "Atrybuty": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attributes"
           }
         }
       }
     },
-    "Dołącz do ligi" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Join league"
+    "Avatar": {},
+    "Awansowałeś na poziom %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You reached level %lld"
           }
         }
       }
     },
-    "Dołącz kodem" : {
-
-    },
-    "Dom jest czysty. Kurz wróci." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dom jest czysty. Kurz wróci."
+    "Bez konta postęp zostaje tylko na tym urządzeniu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bez konta postęp zostaje tylko na tym urządzeniu."
           }
         }
       }
     },
-    "Doświadczenie" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Experience"
+    "Bez limitu zadań, wszystkie motywy i pełne statystyki.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bez limitu zadań, wszystkie motywy i pełne statystyki."
           }
         }
       }
-    },
-    "Dotknij ponownie, aby rozwinąć listę" : {
-
     },
-    "Dotknij ponownie, aby zwinąć listę" : {
-
-    },
-    "Dotknij skrzyni, aby ją otworzyć" : {
-
-    },
-    "DOTKNIJ, ABY ZACZĄĆ" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DOTKNIJ, ABY ZACZĄĆ"
+    "Biegłość zwiększa XP w danej kategorii: +2% przy 10 zadaniach, +4% przy 30, +6% przy 60, +10% przy 100.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biegłość zwiększa XP w danej kategorii: +2% przy 10 zadaniach, +4% przy 30, +6% przy 60, +10% przy 100."
           }
         }
       }
     },
-    "Drewniane %lld · Srebrne %lld · Złote %lld" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Drewniane %1$lld · Srebrne %2$lld · Złote %3$lld"
+    "Biegłości": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biegłości"
           }
         }
       }
-    },
-    "Drużyna" : {
-
-    },
-    "Drużyna +" : {
-
     },
-    "Duży quest" : {
-
-    },
-    "Dwie minuty minęły" : {
-
-    },
-    "Dwie minuty minęły. Jeśli jesteś w środku, dokończ. Jeśli nie — odhacz i idź dalej." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dwie minuty minęły. Jeśli jesteś w środku, dokończ. Jeśli nie — odhacz i idź dalej."
+    "Bohater": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hero"
           }
         }
       }
-    },
-    "Dziękujemy za zgłoszenie" : {
-
-    },
-    "Dzień" : {
-
-    },
-    "Dzień %lld" : {
-
-    },
-    "Dzień %lld/7" : {
-
-    },
-    "Dzienne" : {
-
-    },
-    "Dzienne questy przypominają codziennie, tygodniowe w wybrany dzień tygodnia, a miesięczne w wybrany dzień miesiąca." : {
-
     },
-    "Dziś" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Today"
+    "Bonus ze sprzętu: plus %lld procent XP, plus %lld procent złota": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gear bonus: plus %lld percent XP, plus %lld percent gold"
           }
         }
       }
     },
-    "Dziś koniec!" : {
-
-    },
-    "Dziś: %lld sesji · 4 sesje pod rząd = srebrna skrzynia" : {
-
-    },
-    "Dzisiejsza nagroda odebrana. Wróć jutro po kolejną!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dzisiejsza nagroda odebrana. Wróć jutro po kolejną!"
+    "Bonusy z ekwipunku": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Equipment bonuses"
           }
         }
       }
     },
-    "Dźwięk" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sound"
+    "Bonusy: plus %lld procent XP i plus %lld procent złota": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bonuses: plus %lld percent XP and plus %lld percent gold"
           }
         }
       }
     },
-    "Dźwięk i dotyk" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dźwięk i dotyk"
+    "Boss tygodnia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly boss"
           }
         }
       }
     },
-    "Dźwięki respektują przełącznik wyciszenia w telefonie." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dźwięki respektują przełącznik wyciszenia w telefonie."
+    "Brak historii, graj dalej!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No history yet, keep playing!"
           }
         }
       }
-    },
-    "E-mail" : {
-
-    },
-    "Edytuj profil" : {
-
-    },
-    "Efekty dźwiękowe" : {
-
-    },
-    "Ekwipunek" : {
-
-    },
-    "Filtr" : {
-
-    },
-    "Finanse" : {
-
     },
-    "Fitness" : {
-
-    },
-    "Focus Master" : {
-
-    },
-    "FocusMaster" : {
-
-    },
-    "FocusMaster Premium" : {
-
-    },
-    "FocusMaster Premium. Zobacz ofertę." : {
-
-    },
-    "Fokus" : {
-
-    },
-    "Fryzura" : {
-
-    },
-    "Główna" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Główna"
+    "Brak miejsca. Nowe znaleziska przepadną.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No space left. New finds will be lost."
           }
         }
       }
     },
-    "Godzina" : {
-
+    "Brak questów.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak questów."
+          }
+        }
+      }
     },
-    "Godziny przypomnień" : {
-
+    "Brak wiadomości. Napisz pierwszą!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak wiadomości. Napisz pierwszą!"
+          }
+        }
+      }
     },
-    "gotowe" : {
-
+    "Brak zadań w tej kategorii": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No tasks in this category"
+          }
+        }
+      }
     },
-    "Gotowe" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Done"
+    "Brak zadań w tym filtrze": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No tasks in this filter"
           }
         }
       }
     },
-    "Gra" : {
-
+    "brakuje %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld short"
+          }
+        }
+      }
     },
-    "Hasło" : {
-
+    "Budujesz momentum!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You are building momentum!"
+          }
+        }
+      }
     },
-    "Hasło (min. 6 znaków)" : {
-
+    "Całe życie bohatera": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whole hero life"
+          }
+        }
+      }
     },
-    "Historia tygodni" : {
-
+    "Cel osiągnięty!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cel osiągnięty!"
+          }
+        }
+      }
     },
-    "HP" : {
-
+    "Cele": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goals"
+          }
+        }
+      }
     },
-    "HP %lld" : {
-
+    "Cele %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goals %@"
+          }
+        }
+      }
     },
-    "Ikona" : {
-
+    "Cele, ukończone %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goals, completed %@"
+          }
+        }
+      }
     },
-    "Imię" : {
-
+    "Chaos": {},
+    "Chaos Mode": {},
+    "Cisza nocna": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quiet hours"
+          }
+        }
+      }
     },
-    "Imię (2–16 znaków)" : {
-
+    "Cisza nocna dotyczy ponagleń, przypomnień z wyprzedzeniem, serii, bossa i powiadomień drużyny. Pilne przypomnienie przebija tryb Skupienia, jeśli w Xcode jest włączona zdolność Time Sensitive Notifications.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quiet hours cover nudges, advance reminders, streaks, the boss and team notifications. An urgent reminder overrides Focus mode if Time Sensitive Notifications are enabled in Xcode."
+          }
+        }
+      }
     },
-    "Imię bohatera" : {
-
+    "Codzienne przypomnienie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily reminder"
+          }
+        }
+      }
     },
-    "Imię, rasa i klasa będą na stałe." : {
-
+    "Codzienne przypomnienie o queście": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily quest reminder"
+          }
+        }
+      }
     },
-    "Imię, rasa i klasa są na stałe." : {
-
+    "Cofnij": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo"
+          }
+        }
+      }
     },
-    "Imienia, rasy i klasy nie będzie można później zmienić." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Imienia, rasy i klasy nie będzie można później zmienić."
+    "Czat drużyny": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Team chat"
           }
         }
       }
     },
-    "Imienia, rasy i klasy nie można zmienić." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Imienia, rasy i klasy nie można zmienić."
+    "Czcionka (motyw Fantasy)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Font (Fantasy theme)"
           }
         }
       }
     },
-    "Informacje" : {
-
+    "Częstotliwość": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frequency"
+          }
+        }
+      }
     },
-    "Inne zadanie" : {
-
+    "CZYSTOŚCI": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CZYSTOŚCI"
+          }
+        }
+      }
     },
-    "Jak masz na imię, bohaterze?" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "What is your name, hero?"
+    "Dalej": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next"
           }
         }
       }
     },
-    "Jak się czujesz?" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jak się czujesz?"
+    "Darmowo mieszczą się %lld przedmioty. W pełnej wersji plecak jest bez limitu, a przedmioty ulepszysz do +%lld.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The free version holds %lld items. In the full version the backpack is unlimited and you can upgrade items to +%lld."
           }
         }
       }
     },
-    "Jak się dziś czujesz?" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jak się dziś czujesz?"
+    "Dbanie o siebie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Self-care"
           }
         }
       }
     },
-    "Jedno krótkie powiadomienie dziennie o Twoim queście. Niezależne od przypomnień ustawionych przy zadaniach." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jedno krótkie powiadomienie dziennie o Twoim queście. Niezależne od przypomnień ustawionych przy zadaniach."
+    "Dla Ciebie teraz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For you now"
           }
         }
       }
     },
-    "Jedno małe zadanie. Dasz radę!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jedno małe zadanie. Dasz radę!"
+    "Dla Twojej klasy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For your class"
           }
         }
       }
     },
-    "Jedno użycie dziennie. Odnawia się o północy." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jedno użycie dziennie. Odnawia się o północy."
+    "Do": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To"
           }
         }
       }
     },
-    "Jedno zadanie" : {
-
+    "Do %lld osób. Boss ma wspólne HP, a nagrodę dostaje każdy, kto zadał choć jeden cios.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For up to %lld people. The boss has shared HP, and everyone who lands at least one hit gets the reward."
+          }
+        }
+      }
     },
-    "Jednorazowa płatność %@. Bez odnawiania." : {
-
+    "Do poziomu %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To level %lld"
+          }
+        }
+      }
     },
-    "Jednorazowa płatność, bez odnawiania." : {
-
+    "Dodaj": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add"
+          }
+        }
+      }
     },
-    "Jeszcze %lld %@" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Jeszcze %1$lld %2$@"
+    "Dodaj krok": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add step"
           }
         }
       }
     },
-    "jeszcze %lld XP" : {
-
+    "Dodaj punkt do %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a point to %@"
+          }
+        }
+      }
     },
-    "Jeszcze %lld XP do awansu" : {
-
+    "Dodaj zadanie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add task"
+          }
+        }
+      }
     },
-    "Jeszcze dwie minuty" : {
-
+    "Dołącz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dołącz"
+          }
+        }
+      }
     },
-    "Jeszcze nic nie zdobyłeś, ale to dopiero początek! " : {
-
+    "Dołącz do ligi": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Join league"
+          }
+        }
+      }
     },
-    "Jeszcze nic tu nie ma. Kup pierwszy przedmiot w sklepie!" : {
-
+    "Dołącz kodem": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Join with code"
+          }
+        }
+      }
     },
-    "Język" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Language"
+    "Dom jest czysty. Kurz wróci.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dom jest czysty. Kurz wróci."
           }
         }
       }
     },
-    "Kategoria" : {
-
+    "Doświadczenie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experience"
+          }
+        }
+      }
     },
-    "Każdy krok to osobny mały quest. Po wykonaniu znika z listy." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Każdy krok to osobny mały quest. Po wykonaniu znika z listy."
+    "Dotknij ponownie, aby rozwinąć listę": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap again to expand the list"
           }
         }
       }
     },
-    "Każdy ukończony quest zadaje obrażenia" : {
-
+    "Dotknij ponownie, aby zwinąć listę": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap again to collapse the list"
+          }
+        }
+      }
     },
-    "Klasa" : {
-
+    "Dotknij skrzyni, aby ją otworzyć": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the chest to open it"
+          }
+        }
+      }
     },
-    "Klasa wpływa na to, jaki sprzęt daje Ci większy bonus." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Klasa wpływa na to, jaki sprzęt daje Ci większy bonus."
+    "DOTKNIJ, ABY ZACZĄĆ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DOTKNIJ, ABY ZACZĄĆ"
           }
         }
       }
     },
-    "Klasy, rasy i skrzynie z nagrodami odblokujesz w pełnej wersji." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Klasy, rasy i skrzynie z nagrodami odblokujesz w pełnej wersji."
+    "Drewniane %lld · Srebrne %lld · Złote %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wooden %lld · Silver %lld · Gold %lld"
           }
         }
       }
     },
-    "KOD" : {
-
+    "Drużyna": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Team"
+          }
+        }
+      }
     },
-    "Kod drużyny" : {
-
+    "Drużyna +": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Team +"
+          }
+        }
+      }
     },
-    "Kod ligi" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "League code"
+    "Duży quest": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Big quest"
           }
         }
       }
     },
-    "Kod ligi (8 znaków)" : {
-
+    "Dwie minuty minęły": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two minutes passed"
+          }
+        }
+      }
     },
-    "Kod: %@" : {
-
+    "Dwie minuty minęły. Jeśli jesteś w środku, dokończ. Jeśli nie — odhacz i idź dalej.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dwie minuty minęły. Jeśli jesteś w środku, dokończ. Jeśli nie — odhacz i idź dalej."
+          }
+        }
+      }
     },
-    "Kolejne questy" : {
-
+    "Dziękujemy za zgłoszenie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thanks for the report"
+          }
+        }
+      }
     },
-    "Kolejne rozdziały odblokowują się wraz z postępem. Wróć tu po każdym awansie." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kolejne rozdziały odblokowują się wraz z postępem. Wróć tu po każdym awansie."
+    "Dzień": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day"
           }
         }
       }
     },
-    "Kolekcja" : {
-
+    "Dzień %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day %lld"
+          }
+        }
+      }
     },
-    "Koło nagród" : {
-
+    "Dzień %lld/7": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day %lld/7"
+          }
+        }
+      }
     },
-    "Kolor skóry" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Skin color"
+    "Dzienne": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily"
           }
         }
       }
     },
-    "Kolor skóry wynika z rasy: %@." : {
-
+    "Dzienne questy przypominają codziennie, tygodniowe w wybrany dzień tygodnia, a miesięczne w wybrany dzień miesiąca.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily quests remind you every day, weekly quests on a chosen weekday, and monthly quests on a chosen day of the month."
+          }
+        }
+      }
     },
-    "Kolor włosów" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hair color"
+    "Dziś": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today"
           }
         }
       }
     },
-    "Komfort powiadomień" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Komfort powiadomień"
+    "Dziś koniec!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That is it for today!"
           }
         }
       }
     },
-    "Kontakt i pomoc" : {
-
+    "Dziś: %lld sesji · 4 sesje pod rząd = srebrna skrzynia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today: %lld sessions · 4 in a row = silver chest"
+          }
+        }
+      }
     },
-    "Kontakt z twórcą" : {
-
+    "Dzisiejsza nagroda odebrana. Wróć jutro po kolejną!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dzisiejsza nagroda odebrana. Wróć jutro po kolejną!"
+          }
+        }
+      }
     },
-    "Konto" : {
-
+    "Dźwięk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sound"
+          }
+        }
+      }
     },
-    "Konto i synchronizacja" : {
-
+    "Dźwięk i dotyk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dźwięk i dotyk"
+          }
+        }
+      }
     },
-    "Kontynuuj" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Continue"
+    "Dźwięki respektują przełącznik wyciszenia w telefonie.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dźwięki respektują przełącznik wyciszenia w telefonie."
           }
         }
       }
     },
-    "Kontynuuj z Apple" : {
-
+    "E-mail": {},
+    "Edytuj profil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit profile"
+          }
+        }
+      }
     },
-    "Korzystaj bez konta" : {
-
+    "Efekty dźwiękowe": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sound effects"
+          }
+        }
+      }
     },
-    "Koszt: %lld złota" : {
-
+    "Ekwipunek": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Equipment"
+          }
+        }
+      }
     },
-    "Krok" : {
-
+    "Filtr": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filter"
+          }
+        }
+      }
     },
-    "Krok %lld z 4" : {
-
+    "Finanse": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finances"
+          }
+        }
+      }
     },
-    "Krok %lld z 4: %@" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Krok %1$lld z 4: %2$@"
+    "Fitness": {},
+    "Focus Master": {},
+    "FocusMaster": {},
+    "FocusMaster Premium": {},
+    "FocusMaster Premium. Zobacz ofertę.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FocusMaster Premium. See the offer."
           }
         }
       }
     },
-    "Kroki (możesz je zmienić)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kroki (możesz je zmienić)"
+    "Fokus": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Focus"
           }
         }
       }
     },
-    "Kronika" : {
-
+    "Fryzura": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hairstyle"
+          }
+        }
+      }
     },
-    "KRONIKA DOMU" : {
-
+    "Główna": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Główna"
+          }
+        }
+      }
     },
-    "Kronika domu: %@" : {
-
+    "Godzina": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time"
+          }
+        }
+      }
     },
-    "Kuchnia" : {
-
+    "Godziny przypomnień": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminder times"
+          }
+        }
+      }
     },
-    "Kup Premium, aby dalej korzystać z FocusMaster. Jednorazowa płatność, bez odnawiania." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kup Premium, aby dalej korzystać z FocusMaster. Jednorazowa płatność, bez odnawiania."
+    "gotowe": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "done"
           }
         }
       }
     },
-    "Kup raz, korzystaj bez limitu — na zawsze." : {
-
+    "Gotowe": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
     },
-    "Kup za %lld złota" : {
-
+    "Gra": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Game"
+          }
+        }
+      }
     },
-    "Kupiono: %@" : {
-
+    "Hasło": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Password"
+          }
+        }
+      }
     },
-    "Łatwe" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Łatwe"
+    "Hasło (min. 6 znaków)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Password (min. 6 characters)"
           }
         }
       }
     },
-    "Łazienka" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Łazienka"
+    "Historia tygodni": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Week history"
           }
         }
       }
     },
-    "LEVEL UP!" : {
-
+    "HP": {},
+    "HP %lld": {},
+    "Ikona": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Icon"
+          }
+        }
+      }
     },
-    "Liga" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "League"
+    "Imię": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
           }
         }
       }
     },
-    "Liga znajomych" : {
-
+    "Imię (2–16 znaków)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name (2–16 characters)"
+          }
+        }
+      }
     },
-    "Liga znajomych. %@" : {
-
+    "Imię bohatera": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hero name"
+          }
+        }
+      }
+    },
+    "Imię, rasa i klasa będą na stałe.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name, race and class will be permanent."
+          }
+        }
+      }
+    },
+    "Imię, rasa i klasa są na stałe.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name, race and class are permanent."
+          }
+        }
+      }
+    },
+    "Imienia, rasy i klasy nie będzie można później zmienić.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imienia, rasy i klasy nie będzie można później zmienić."
+          }
+        }
+      }
+    },
+    "Imienia, rasy i klasy nie można zmienić.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imienia, rasy i klasy nie można zmienić."
+          }
+        }
+      }
+    },
+    "Informacje": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Information"
+          }
+        }
+      }
+    },
+    "Inne zadanie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other task"
+          }
+        }
+      }
+    },
+    "Jak masz na imię, bohaterze?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What is your name, hero?"
+          }
+        }
+      }
+    },
+    "Jak się czujesz?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jak się czujesz?"
+          }
+        }
+      }
+    },
+    "Jak się dziś czujesz?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jak się dziś czujesz?"
+          }
+        }
+      }
+    },
+    "Jedno krótkie powiadomienie dziennie o Twoim queście. Niezależne od przypomnień ustawionych przy zadaniach.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jedno krótkie powiadomienie dziennie o Twoim queście. Niezależne od przypomnień ustawionych przy zadaniach."
+          }
+        }
+      }
+    },
+    "Jedno małe zadanie. Dasz radę!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jedno małe zadanie. Dasz radę!"
+          }
+        }
+      }
+    },
+    "Jedno użycie dziennie. Odnawia się o północy.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jedno użycie dziennie. Odnawia się o północy."
+          }
+        }
+      }
+    },
+    "Jedno zadanie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One task"
+          }
+        }
+      }
+    },
+    "Jednorazowa płatność %@. Bez odnawiania.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One-time payment %@. No renewal."
+          }
+        }
+      }
+    },
+    "Jednorazowa płatność, bez odnawiania.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One-time payment, no renewal."
+          }
+        }
+      }
+    },
+    "Jeszcze %lld %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld %@ to go"
+          }
+        }
+      }
+    },
+    "jeszcze %lld XP": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld XP to go"
+          }
+        }
+      }
+    },
+    "Jeszcze %lld XP do awansu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld XP to level up"
+          }
+        }
+      }
+    },
+    "Jeszcze dwie minuty": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two minutes to go"
+          }
+        }
+      }
+    },
+    "Jeszcze nic nie zdobyłeś, ale to dopiero początek! ": {},
+    "Jeszcze nic tu nie ma. Kup pierwszy przedmiot w sklepie!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing here yet. Buy your first item in the shop!"
+          }
+        }
+      }
+    },
+    "Język": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Language"
+          }
+        }
+      }
+    },
+    "Kategoria": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Category"
+          }
+        }
+      }
+    },
+    "Każdy krok to osobny mały quest. Po wykonaniu znika z listy.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Każdy krok to osobny mały quest. Po wykonaniu znika z listy."
+          }
+        }
+      }
+    },
+    "Każdy ukończony quest zadaje obrażenia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every completed quest deals damage"
+          }
+        }
+      }
+    },
+    "Klasa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Class"
+          }
+        }
+      }
+    },
+    "Klasa wpływa na to, jaki sprzęt daje Ci większy bonus.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klasa wpływa na to, jaki sprzęt daje Ci większy bonus."
+          }
+        }
+      }
+    },
+    "Klasy, rasy i skrzynie z nagrodami odblokujesz w pełnej wersji.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klasy, rasy i skrzynie z nagrodami odblokujesz w pełnej wersji."
+          }
+        }
+      }
+    },
+    "KOD": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CODE"
+          }
+        }
+      }
+    },
+    "Kod drużyny": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Team code"
+          }
+        }
+      }
+    },
+    "Kod ligi": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "League code"
+          }
+        }
+      }
+    },
+    "Kod ligi (8 znaków)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "League code (8 characters)"
+          }
+        }
+      }
+    },
+    "Kod: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code: %@"
+          }
+        }
+      }
+    },
+    "Kolejne questy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More quests"
+          }
+        }
+      }
+    },
+    "Kolejne rozdziały odblokowują się wraz z postępem. Wróć tu po każdym awansie.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kolejne rozdziały odblokowują się wraz z postępem. Wróć tu po każdym awansie."
+          }
+        }
+      }
+    },
+    "Kolekcja": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collection"
+          }
+        }
+      }
+    },
+    "Koło nagród": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prize wheel"
+          }
+        }
+      }
+    },
+    "Kolor skóry": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skin color"
+          }
+        }
+      }
+    },
+    "Kolor skóry wynika z rasy: %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skin color comes from your race: %@."
+          }
+        }
+      }
+    },
+    "Kolor włosów": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hair color"
+          }
+        }
+      }
+    },
+    "Komfort powiadomień": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komfort powiadomień"
+          }
+        }
+      }
+    },
+    "Kontakt i pomoc": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contact and help"
+          }
+        }
+      }
+    },
+    "Kontakt z twórcą": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contact the creator"
+          }
+        }
+      }
+    },
+    "Konto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account"
+          }
+        }
+      }
+    },
+    "Konto i synchronizacja": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account and sync"
+          }
+        }
+      }
+    },
+    "Kontynuuj": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue"
+          }
+        }
+      }
+    },
+    "Kontynuuj z Apple": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue with Apple"
+          }
+        }
+      }
+    },
+    "Korzystaj bez konta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use without an account"
+          }
+        }
+      }
+    },
+    "Koszt: %lld złota": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cost: %lld gold"
+          }
+        }
+      }
+    },
+    "Krok": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step"
+          }
+        }
+      }
+    },
+    "Krok %lld z 4": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step %lld of 4"
+          }
+        }
+      }
+    },
+    "Krok %lld z 4: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step %lld of 4: %@"
+          }
+        }
+      }
+    },
+    "Kroki (możesz je zmienić)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kroki (możesz je zmienić)"
+          }
+        }
+      }
+    },
+    "Kronika": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chronicle"
+          }
+        }
+      }
+    },
+    "KRONIKA DOMU": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HOME CHRONICLE"
+          }
+        }
+      }
+    },
+    "Kronika domu: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home chronicle: %@"
+          }
+        }
+      }
+    },
+    "Kuchnia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kitchen"
+          }
+        }
+      }
+    },
+    "Kup Premium, aby dalej korzystać z FocusMaster. Jednorazowa płatność, bez odnawiania.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kup Premium, aby dalej korzystać z FocusMaster. Jednorazowa płatność, bez odnawiania."
+          }
+        }
+      }
+    },
+    "Kup raz, korzystaj bez limitu — na zawsze.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buy once, use without limits — forever."
+          }
+        }
+      }
+    },
+    "Kup za %lld złota": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buy for %lld gold"
+          }
+        }
+      }
+    },
+    "Kupiono: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Purchased: %@"
+          }
+        }
+      }
+    },
+    "Łatwe": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Łatwe"
+          }
+        }
+      }
+    },
+    "Łazienka": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Łazienka"
+          }
+        }
+      }
+    },
+    "LEVEL UP!": {},
+    "Liga": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "League"
+          }
+        }
+      }
+    },
+    "Liga znajomych": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Friends league"
+          }
+        }
+      }
+    },
+    "Liga znajomych. %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Friends league. %@"
+          }
+        }
+      }
+    },
+    "Logowanie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in"
+          }
+        }
+      }
+    },
+    "Logując się, akceptujesz regulamin i politykę prywatności.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By signing in you accept the terms and privacy policy."
+          }
+        }
+      }
+    },
+    "Losuj jeszcze raz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Randomize again"
+          }
+        }
+      }
+    },
+    "Losuj quest": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Random quest"
+          }
+        }
+      }
+    },
+    "Losuj wygląd": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Randomize look"
+          }
+        }
+      }
+    },
+    "Losuj!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Randomize!"
+          }
+        }
+      }
+    },
+    "lub": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "or"
+          }
+        }
+      }
+    },
+    "LVL": {},
+    "Lvl %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lvl %lld"
+          }
+        }
+      }
+    },
+    "LVL %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LVL %lld"
+          }
+        }
+      }
+    },
+    "Lvl %lld · %lld/100 HP": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lvl %lld · %lld/100 HP"
+          }
+        }
+      }
+    },
+    "Maksymalny poziom": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Max level"
+          }
+        }
+      }
+    },
+    "Mam już konto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I already have an account"
+          }
+        }
+      }
+    },
+    "Mam już konto: zaloguj się": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I already have an account: sign in"
+          }
+        }
+      }
+    },
+    "Masz kod od znajomego?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Have a friend's code?"
+          }
+        }
+      }
+    },
+    "Masz wszystko, jesteś legendą! ": {},
+    "MAX": {},
+    "Miejsce": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rank"
+          }
+        }
+      }
+    },
+    "Miejsce na jeszcze %lld przedmiotów.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Room for %lld more items."
+          }
+        }
+      }
+    },
+    "Miesiąc": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Month"
+          }
+        }
+      }
+    },
+    "Miesięczne": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miesięczne"
+          }
+        }
+      }
+    },
+    "Misje bohatera": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hero missions"
+          }
+        }
+      }
+    },
+    "Misje dnia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily missions"
+          }
+        }
+      }
+    },
+    "Misje dnia, misje bohatera, boss i wyzwanie tygodnia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily missions, hero missions, boss and weekly challenge"
+          }
+        }
+      }
+    },
+    "MISTRZ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MASTER"
+          }
+        }
+      }
+    },
+    "Mistrz Czystości": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Master of Cleanliness"
+          }
+        }
+      }
+    },
+    "MISTRZ CZYSTOŚCI!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MASTER OF CLEANLINESS!"
+          }
+        }
+      }
+    },
+    "Motyw": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Theme"
+          }
+        }
+      }
+    },
+    "Muzyka w tle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Background music"
+          }
+        }
+      }
+    },
+    "Nagroda": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reward"
+          }
+        }
+      }
+    },
+    "Nagroda dnia czeka!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's reward is waiting!"
+          }
+        }
+      }
+    },
+    "Nagroda dzienna": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily reward"
+          }
+        }
+      }
+    },
+    "Nagroda odebrana: złota skrzynia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reward claimed: gold chest"
+          }
+        }
+      }
+    },
+    "Nagroda z koła!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nagroda z koła!"
+          }
+        }
+      }
+    },
+    "Nagroda za wszystkie kroki": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reward for all steps"
+          }
+        }
+      }
+    },
+    "Nagroda za wykonanie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Completion reward"
+          }
+        }
+      }
+    },
+    "Nagroda: %lld złota · %lld XP": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reward: %lld gold · %lld XP"
+          }
+        }
+      }
+    },
+    "Nagroda: +%lld XP": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reward: +%lld XP"
+          }
+        }
+      }
+    },
+    "Nagrody": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rewards"
+          }
+        }
+      }
+    },
+    "Nagrody i skrzynie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rewards and chests"
+          }
+        }
+      }
+    },
+    "Najbliższy cel: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next goal: %@"
+          }
+        }
+      }
+    },
+    "Najmocniejszy dzień": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najmocniejszy dzień"
+          }
+        }
+      }
+    },
+    "Nakarm · 5 ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feed · 5 "
+          }
+        }
+      }
+    },
+    "Następny rozdział zamknięty": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Następny rozdział zamknięty"
+          }
+        }
+      }
+    },
+    "Nastrój": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mood"
+          }
+        }
+      }
+    },
+    "Nastrój: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mood: %@"
+          }
+        }
+      }
+    },
+    "Nazwa gracza": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Player name"
+          }
+        }
+      }
+    },
+    "Nazwa ligi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "League name"
+          }
+        }
+      }
+    },
+    "Nazwa nagrody": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reward name"
+          }
+        }
+      }
+    },
+    "Nazwa zadania": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Task name"
+          }
+        }
+      }
+    },
+    "Nic nie pasuje do filtra.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing matches the filter."
+          }
+        }
+      }
+    },
+    "Nic więcej na teraz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing more for now"
+          }
+        }
+      }
+    },
+    "Nie ma nic do zrobienia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing to do"
+          }
+        }
+      }
+    },
+    "Nie masz jeszcze peta. Kupisz go w Sklepie, w kategorii Pety.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You do not have a pet yet. You can buy one in the Shop, in the Pets category."
+          }
+        }
+      }
+    },
+    "Nie pamiętam hasła": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I do not remember my password"
+          }
+        }
+      }
+    },
+    "Nie zobaczysz już wiadomości od %@. Możesz odblokować w menu ⋯.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You will not see messages from %@ anymore. You can unblock them in the ⋯ menu."
+          }
+        }
+      }
+    },
+    "Nieukończone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incomplete"
+          }
+        }
+      }
+    },
+    "Nowa nagroda": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New reward"
+          }
+        }
+      }
+    },
+    "Nowe osiągnięcie!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nowe osiągnięcie!"
+          }
+        }
+      }
+    },
+    "Nowe zadanie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New task"
+          }
+        }
+      }
+    },
+    "Nowy dzień, nowa szansa. Jedno małe zadanie wystarczy.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A new day, a new chance. One small task is enough."
+          }
+        }
+      }
+    },
+    "Nowy dzień, nowy start": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New day, new start"
+          }
+        }
+      }
+    },
+    "NOWY POZIOM!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NEW LEVEL!"
+          }
+        }
+      }
+    },
+    "Nowy rozdział czeka · %lld/%lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A new chapter awaits · %lld/%lld"
+          }
+        }
+      }
+    },
+    "Nowy tydzień!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New week!"
+          }
+        }
+      }
+    },
+    "np. Posprzątaj kuchnię": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. Clean the kitchen"
+          }
+        }
+      }
+    },
+    "np. Wytrzyj blaty": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. Wipe the counters"
+          }
+        }
+      }
+    },
+    "O aplikacji": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About"
+          }
+        }
+      }
+    },
+    "Obie misje = drewniana skrzynia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Both missions = wooden chest"
+          }
+        }
+      }
+    },
+    "Obrażenia w tym tygodniu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Damage this week"
+          }
+        }
+      }
+    },
+    "Obróć koło 🎡": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spin the wheel 🎡"
+          }
+        }
+      }
+    },
+    "Obrócone dziś": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spun today"
+          }
+        }
+      }
+    },
+    "Od": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From"
+          }
+        }
+      }
+    },
+    "Odbieram tytuł!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claiming the title!"
+          }
+        }
+      }
+    },
+    "Odbierz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claim"
+          }
+        }
+      }
+    },
+    "ODBIERZ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CLAIM"
+          }
+        }
+      }
+    },
+    "Odbierz nagrodę: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claim reward: %@"
+          }
+        }
+      }
+    },
+    "odblokowanych osiągnięć": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "odblokowanych osiągnięć"
+          }
+        }
+      }
+    },
+    "Odblokuj pełną wersję": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlock the full version"
+          }
+        }
+      }
+    },
+    "Odblokuj wszystkich (%lld)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unblock all (%lld)"
+          }
+        }
+      }
+    },
+    "Odhaczono %@. Cofnij, jeśli to pomyłka": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checked off %@. Undo if that was a mistake"
+          }
+        }
+      }
+    },
+    "Odpocznij albo dodaj coś małego na później.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rest or add something small for later."
+          }
+        }
+      }
+    },
+    "Odpocznij albo zaplanuj coś małego na jutro.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odpocznij albo zaplanuj coś małego na jutro."
+          }
+        }
+      }
+    },
+    "Odśwież mój wynik": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refresh my score"
+          }
+        }
+      }
+    },
+    "Ogólne": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ogólne"
+          }
+        }
+      }
+    },
+    "Ogólne powiadomienia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ogólne powiadomienia"
+          }
+        }
+      }
+    },
+    "OK": {},
+    "Opcjonalne. Po zalogowaniu postęp synchronizuje się między urządzeniami.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opcjonalne. Po zalogowaniu postęp synchronizuje się między urządzeniami."
+          }
+        }
+      }
+    },
+    "Opuść": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave"
+          }
+        }
+      }
+    },
+    "Opuść drużynę": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave team"
+          }
+        }
+      }
+    },
+    "Opuść ligę": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave league"
+          }
+        }
+      }
+    },
+    "Opuścić ligę?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave the league?"
+          }
+        }
+      }
+    },
+    "Osiągnąłeś maksymalny poziom. Legenda!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You reached max level. Legend!"
+          }
+        }
+      }
+    },
+    "Osiągnąłeś poziom %lld!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You reached level %lld!"
+          }
+        }
+      }
+    },
+    "Osiągnięcia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Achievements"
+          }
+        }
+      }
+    },
+    "Ostatnia synchronizacja": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last sync"
+          }
+        }
+      }
+    },
+    "Ostatnie 7 dni": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last 7 days"
+          }
+        }
+      }
+    },
+    "Otwiera kartę bohatera": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the hero card"
+          }
+        }
+      }
+    },
+    "Otwieranie…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opening…"
+          }
+        }
+      }
+    },
+    "Otwórz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz"
+          }
+        }
+      }
+    },
+    "Otwórz ustawienia iOS": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open iOS settings"
+          }
+        }
+      }
+    },
+    "Otwórz wszystkie skrzynie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz wszystkie skrzynie"
+          }
+        }
+      }
+    },
+    "Oznacza zadanie jako nieukończone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marks the task as incomplete"
+          }
+        }
+      }
+    },
+    "Oznacza zadanie jako ukończone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marks the task as complete"
+          }
+        }
+      }
+    },
+    "Pauza": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        }
+      }
+    },
+    "Pełne statystyki": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full stats"
+          }
+        }
+      }
+    },
+    "Pety": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pets"
+          }
+        }
+      }
+    },
+    "Pięć minut minęło! Kończysz czy jedziesz dalej?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pięć minut minęło! Kończysz czy jedziesz dalej?"
+          }
+        }
+      }
+    },
+    "Pierwszy quest dnia: +25 złota, +25 XP i szansa na przedmiot · jeszcze %lld dni": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First quest of the day: +25 gold, +25 XP and a chance for an item · %lld days left"
+          }
+        }
+      }
+    },
+    "Pilne przypomnienie o serii": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Urgent streak reminder"
+          }
+        }
+      }
+    },
+    "Płeć": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gender"
+          }
+        }
+      }
+    },
+    "Plecak": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backpack"
+          }
+        }
+      }
+    },
+    "Plecak jest pusty": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backpack is empty"
+          }
+        }
+      }
+    },
+    "Plecak: %lld z %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backpack: %lld of %lld"
+          }
+        }
+      }
+    },
+    "Plecak: %lld, bez limitu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backpack: %lld, unlimited"
+          }
+        }
+      }
+    },
+    "Po lewej wersja animowana, po prawej statyczna. Przy włączonym Reduce Motion obie powinny być nieruchome.": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Po lewej wersja animowana, po prawej statyczna. Przy włączonym Reduce Motion obie powinny być nieruchome."
+          }
+        }
+      }
+    },
+    "Po zakończeniu triala dalsze korzystanie z aplikacji wymaga zakupu Premium.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Po zakończeniu triala dalsze korzystanie z aplikacji wymaga zakupu Premium."
+          }
+        }
+      }
+    },
+    "Podwójne dotknięcie oznacza zadanie jako nieukończone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Double tap marks the task as incomplete"
+          }
+        }
+      }
+    },
+    "Podwójne dotknięcie oznacza zadanie jako ukończone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Double tap marks the task as complete"
+          }
+        }
+      }
+    },
+    "Podwójne XP na następne zadanie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Double XP for the next task"
+          }
+        }
+      }
+    },
+    "Podziel na kroki": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Split into steps"
+          }
+        }
+      }
+    },
+    "Podziel quest": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Split quest"
+          }
+        }
+      }
+    },
+    "Pokaż samouczek ponownie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show tutorial again"
+          }
+        }
+      }
+    },
+    "Pokaż wszystko": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show all"
+          }
+        }
+      }
+    },
+    "POKONANY": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DEFEATED"
+          }
+        }
+      }
+    },
+    "Połącz 3 w 1 → wyższa rzadkość (×%lld)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Combine 3 into 1 → higher rarity (×%lld)"
+          }
+        }
+      }
+    },
+    "Polityka prywatności": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy policy"
+          }
+        }
+      }
+    },
+    "Pomiń": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip"
+          }
+        }
+      }
+    },
+    "Pomiń — korzystaj bez konta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomiń — korzystaj bez konta"
+          }
+        }
+      }
+    },
+    "Pomiń ekran startowy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip the start screen"
+          }
+        }
+      }
+    },
+    "Pomiń przerwę": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip the break"
+          }
+        }
+      }
+    },
+    "Pomoc": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Help"
+          }
+        }
+      }
+    },
+    "Pomodoro": {},
+    "Ponaglenia do questów (10 i 30 min po czasie)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quest nudges (10 and 30 min after due)"
+          }
+        }
+      }
+    },
+    "Porządki w plecaku": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porządki w plecaku"
+          }
+        }
+      }
+    },
+    "Posiadasz: %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You have: %lld"
+          }
+        }
+      }
+    },
+    "Postęp do poziomu %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progress to level %lld"
+          }
+        }
+      }
+    },
+    "Postęp RPG": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RPG progress"
+          }
+        }
+      }
+    },
+    "Postęp w czasie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progress over time"
+          }
+        }
+      }
+    },
+    "Powiadomienia": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications"
+          }
+        }
+      }
+    },
+    "Powiadomienia drużyny": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Team notifications"
+          }
+        }
+      }
+    },
+    "Powiadomienia są zablokowane": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications are blocked"
+          }
+        }
+      }
+    },
+    "Powtórz hasło": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repeat password"
+          }
+        }
+      }
+    },
+    "Poziom": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level"
+          }
+        }
+      }
+    },
+    "Poziom %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level %lld"
+          }
+        }
+      }
+    },
+    "Poziom MAX ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Max level "
+          }
+        }
+      }
+    },
+    "Poziom MAX — Legenda!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Max level — Legend!"
+          }
+        }
+      }
+    },
+    "Praca/Nauka": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Work/Study"
+          }
+        }
+      }
+    },
+    "Premium": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premium"
+          }
+        }
+      }
+    },
+    "Premium aktywne": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premium active"
+          }
+        }
+      }
+    },
+    "Premium aktywne — dziękujemy!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premium aktywne — dziękujemy!"
+          }
+        }
+      }
+    },
+    "Profil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profile"
+          }
+        }
+      }
+    },
+    "Prywatność": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy"
+          }
+        }
+      }
+    },
+    "Przeczytane rozdziały: %lld z %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chapters read: %lld of %lld"
+          }
+        }
+      }
+    },
+    "Przedmioty": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Items"
+          }
+        }
+      }
+    },
+    "Przedmioty dla klasy %@ dają o 50%% więcej.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Items for class %@ give 50%% more."
+          }
+        }
+      }
+    },
+    "Przedmioty wypadają ze skrzyń, bossów, trudnych questów i serii Pomodoro.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przedmioty wypadają ze skrzyń, bossów, trudnych questów i serii Pomodoro."
+          }
+        }
+      }
+    },
+    "Przegląd": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overview"
+          }
+        }
+      }
+    },
+    "Przełącza między otwartymi a wszystkimi zadaniami": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switches between open and all tasks"
+          }
+        }
+      }
+    },
+    "Przygotowuję misje…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przygotowuję misje…"
+          }
+        }
+      }
+    },
+    "Przypomnienia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminders"
+          }
+        }
+      }
+    },
+    "Przypomnienia o questach": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quest reminders"
+          }
+        }
+      }
+    },
+    "Przywróć zakup": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore purchase"
+          }
+        }
+      }
+    },
+    "Punkty": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Points"
+          }
+        }
+      }
+    },
+    "Puste": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empty"
+          }
+        }
+      }
+    },
+    "Questy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quests"
+          }
+        }
+      }
+    },
+    "Ranking": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leaderboard"
+          }
+        }
+      }
+    },
+    "Ranking pojawi się, gdy członkowie dołączą do ligi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ranking pojawi się, gdy członkowie dołączą do ligi."
+          }
+        }
+      }
+    },
+    "Raport tygodnia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly report"
+          }
+        }
+      }
+    },
+    "Rasa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Race"
+          }
+        }
+      }
+    },
+    "Raz na dzień": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Once a day"
+          }
+        }
+      }
+    },
+    "Regulamin": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terms"
+          }
+        }
+      }
+    },
+    "Rekord: %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record: %lld"
+          }
+        }
+      }
+    },
+    "Reset": {},
+    "Reset usuwa wszystkie zadania, XP i złoto — nie da się go cofnąć. Wersja %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset deletes all tasks, XP and gold — it cannot be undone. Version %@."
+          }
+        }
+      }
+    },
+    "Resetować wszystkie dane?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset all data?"
+          }
+        }
+      }
+    },
+    "Resetuj": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset"
+          }
+        }
+      }
+    },
+    "Resetuj wszystkie dane": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset all data"
+          }
+        }
+      }
+    },
+    "Rozdaj punkty (%lld)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distribute points (%lld)"
+          }
+        }
+      }
+    },
+    "Rozpocznij przygodę": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Begin adventure"
+          }
+        }
+      }
+    },
+    "Rywalizacja": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Competition"
+          }
+        }
+      }
+    },
+    "Salon": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Living room"
+          }
+        }
+      }
+    },
+    "Scena bohatera": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hero scene"
+          }
+        }
+      }
+    },
+    "Seria %lld %@ z rzędu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld %@ streak in a row"
+          }
+        }
+      }
+    },
+    "Seria dni": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day streak"
+          }
+        }
+      }
+    },
+    "Seria dzienna: %lld dni": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily streak: %lld days"
+          }
+        }
+      }
+    },
+    "Seria tygodni: %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Week streak: %lld"
+          }
+        }
+      }
+    },
+    "Skille": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skills"
+          }
+        }
+      }
+    },
+    "Sklep": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shop"
+          }
+        }
+      }
+    },
+    "Skrzynie dostajesz za awanse, osiągnięcia i czasem za ukończone questy.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skrzynie dostajesz za awanse, osiągnięcia i czasem za ukończone questy."
+          }
+        }
+      }
+    },
+    "Skupienie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Focus"
+          }
+        }
+      }
     },
-    "Logowanie" : {
-
+    "Specjalizacja": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Specialization"
+          }
+        }
+      }
+    },
+    "Specjalizacja odblokowuje się na poziomie %lld. Jesteś na %lld.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Specialization unlocks at level %lld. You are at %lld."
+          }
+        }
+      }
+    },
+    "Społeczne": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Społeczne"
+          }
+        }
+      }
+    },
+    "Sprawdzimy wiadomość i w razie potrzeby usuniemy treść oraz zablokujemy użytkownika. Możesz też zablokować go od razu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdzimy wiadomość i w razie potrzeby usuniemy treść oraz zablokujemy użytkownika. Możesz też zablokować go od razu."
+          }
+        }
+      }
+    },
+    "Sprzedaj za %lld złota": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sell for %lld gold"
+          }
+        }
+      }
+    },
+    "Srebrna skrzynia odebrana!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Silver chest claimed!"
+          }
+        }
+      }
+    },
+    "Średnie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Średnie"
+          }
+        }
+      }
+    },
+    "Start: 2 minuty": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start: 2 minutes"
+          }
+        }
+      }
+    },
+    "Start: 5 minut": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start: 5 minutes"
+          }
+        }
+      }
+    },
+    "Statystyki": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stats"
+          }
+        }
+      }
+    },
+    "Stracisz cały postęp, XP i gold. Tej operacji nie da się cofnąć.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stracisz cały postęp, XP i gold. Tej operacji nie da się cofnąć."
+          }
+        }
+      }
+    },
+    "Strefa niebezpieczna": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danger zone"
+          }
+        }
+      }
+    },
+    "Super!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Great!"
+          }
+        }
+      }
+    },
+    "Świetna robota! Wyzwanie tygodnia zaliczone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Świetna robota! Wyzwanie tygodnia zaliczone."
+          }
+        }
+      }
+    },
+    "Synchronizacja": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync"
+          }
+        }
+      }
+    },
+    "Synchronizuj teraz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync now"
+          }
+        }
+      }
+    },
+    "Sypialnia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bedroom"
+          }
+        }
+      }
+    },
+    "Szatnia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Closet"
+          }
+        }
+      }
+    },
+    "Tak, tworzę „%@”": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yes, I am creating “%@”"
+          }
+        }
+      }
+    },
+    "Ten tydzień": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ten tydzień"
+          }
+        }
+      }
+    },
+    "TERAZ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NOW"
+          }
+        }
+      }
+    },
+    "Trial: pozostało %lld dni": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trial: %lld days left"
+          }
+        }
+      }
+    },
+    "Trudne": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hard"
+          }
+        }
+      }
+    },
+    "Trudność": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Difficulty"
+          }
+        }
+      }
+    },
+    "Trwale usuwa konto i dane w chmurze. Tej operacji nie można cofnąć.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trwale usuwa konto i dane w chmurze. Tej operacji nie można cofnąć."
+          }
+        }
+      }
+    },
+    "Tryb": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode"
+          }
+        }
+      }
+    },
+    "Tryb spokojny": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calm mode"
+          }
+        }
+      }
+    },
+    "Twój trial się skończył": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twój trial się skończył"
+          }
+        }
+      }
+    },
+    "Twój tydzień": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your week"
+          }
+        }
+      }
+    },
+    "Twój wynik zniknie z rankingu. Możesz dołączyć ponownie kodem.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twój wynik zniknie z rankingu. Możesz dołączyć ponownie kodem."
+          }
+        }
+      }
+    },
+    "Twoja klasa jest już związana z postępem, więc jej nie zmieniasz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your class is already tied to your progress, so you cannot change it."
+          }
+        }
+      }
+    },
+    "Twoja kolekcja": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your collection"
+          }
+        }
+      }
+    },
+    "Twoja nazwa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your name"
+          }
+        }
+      }
+    },
+    "Twoje imię w drużynie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your name in the team"
+          }
+        }
+      }
+    },
+    "Twoje miejsce: %lld z %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your place: %lld of %lld"
+          }
+        }
+      }
+    },
+    "Twoje skrzynie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your chests"
+          }
+        }
+      }
+    },
+    "Twoje złoto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your gold"
+          }
+        }
+      }
+    },
+    "Tydzień": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Week"
+          }
+        }
+      }
+    },
+    "Tydzień %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Week %lld"
+          }
+        }
+      }
+    },
+    "Tygodniowe": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly"
+          }
+        }
+      }
+    },
+    "Tylko 5 minut (łatwe zadania)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Just 5 minutes (easy tasks)"
+          }
+        }
+      }
+    },
+    "Tytuł": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Title"
+          }
+        }
+      }
+    },
+    "Udostępnij": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share"
+          }
+        }
+      }
+    },
+    "Udostępnij podsumowanie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share summary"
+          }
+        }
+      }
+    },
+    "Ukończ zadania, żeby odblokować pierwsze osiągnięcie.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukończ zadania, żeby odblokować pierwsze osiągnięcie."
+          }
+        }
+      }
+    },
+    "Ukończ zadania, żeby zobaczyć statystyki!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukończ zadania, żeby zobaczyć statystyki!"
+          }
+        }
+      }
+    },
+    "ukończone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ukończone"
+          }
+        }
+      }
+    },
+    "Ukończone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Completed"
+          }
+        }
+      }
+    },
+    "Ukończone questy dziennie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukończone questy dziennie"
+          }
+        }
+      }
+    },
+    "Ukończone!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Completed!"
+          }
+        }
+      }
+    },
+    "Ulepsz za %lld złota": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upgrade for %lld gold"
+          }
+        }
+      }
+    },
+    "Umiejętność rasowa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umiejętność rasowa"
+          }
+        }
+      }
+    },
+    "Ustaw, wróć do Ustawień i wyjdź z aplikacji na ekran główny. Banner pojawi się po 5 sekundach.": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ustaw, wróć do Ustawień i wyjdź z aplikacji na ekran główny. Banner pojawi się po 5 sekundach."
+          }
+        }
+      }
+    },
+    "Ustawia akcent %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sets the %@ accent"
+          }
+        }
+      }
+    },
+    "Ustawienia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        }
+      }
+    },
+    "Ustawienia kroków": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step settings"
+          }
+        }
+      }
+    },
+    "Usuń konto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete account"
+          }
+        }
+      }
+    },
+    "Usuń zadanie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete task"
+          }
+        }
+      }
     },
-    "Logując się, akceptujesz regulamin i politykę prywatności." : {
-
+    "Usunąć konto na stałe?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete the account permanently?"
+          }
+        }
+      }
     },
-    "Losuj jeszcze raz" : {
-
+    "Usuniemy Twoje konto, postęp, wiadomości w drużynach i dane z chmury. Nie da się tego cofnąć.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usuniemy Twoje konto, postęp, wiadomości w drużynach i dane z chmury. Nie da się tego cofnąć."
+          }
+        }
+      }
     },
-    "Losuj quest" : {
-
+    "Utwórz drużynę": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create team"
+          }
+        }
+      }
     },
-    "Losuj wygląd" : {
-
+    "Utwórz ligę": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create league"
+          }
+        }
+      }
     },
-    "Losuj!" : {
-
+    "Utworzyć bohatera?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create hero?"
+          }
+        }
+      }
     },
-    "lub" : {
-
+    "Użyj: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use: %@"
+          }
+        }
+      }
     },
-    "LVL" : {
-
+    "Użyte": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Used"
+          }
+        }
+      }
     },
-    "Lvl %lld" : {
-
+    "Użyte dziś": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Used today"
+          }
+        }
+      }
     },
-    "LVL %lld" : {
-
+    "W darmowej wersji możesz włączyć przypomnienia dla %lld questów. W Premium nie ma limitu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the free version you can enable reminders for %lld quests. Premium has no limit."
+          }
+        }
+      }
     },
-    "Lvl %lld · %lld/100 HP" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Lvl %1$lld · %2$lld/100 HP"
+    "W ogniu!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On fire!"
           }
         }
       }
-    },
-    "Maksymalny poziom" : {
-
-    },
-    "Mam już konto" : {
-
-    },
-    "Mam już konto: zaloguj się" : {
-
     },
-    "Masz kod od znajomego?" : {
-
-    },
-    "Masz wszystko, jesteś legendą! " : {
-
-    },
-    "MAX" : {
-
-    },
-    "Miejsce" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rank"
+    "W tym tygodniu: %lld zadań, %lld punktów doświadczenia, %lld sesji skupienia, seria %lld dni.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This week: %lld tasks, %lld experience points, %lld focus sessions, %lld day streak."
           }
         }
       }
-    },
-    "Miejsce na jeszcze %lld przedmiotów." : {
-
     },
-    "Miesiąc" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Month"
+    "Wczytywanie ligi…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading league…"
           }
         }
       }
     },
-    "Miesięczne" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Miesięczne"
+    "Wiadomość": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message"
           }
         }
       }
     },
-    "Misje bohatera" : {
-
-    },
-    "Misje dnia" : {
-
-    },
-    "Misje dnia, misje bohatera, boss i wyzwanie tygodnia" : {
-
-    },
-    "MISTRZ" : {
-
-    },
-    "Mistrz Czystości" : {
-
-    },
-    "MISTRZ CZYSTOŚCI!" : {
-
-    },
-    "Motyw" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Theme"
+    "Wiadomość odrzucona": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message dismissed"
           }
         }
       }
-    },
-    "Muzyka w tle" : {
-
-    },
-    "Nagroda" : {
-
     },
-    "Nagroda dnia czeka!" : {
-
-    },
-    "Nagroda dzienna" : {
-
-    },
-    "Nagroda odebrana: złota skrzynia" : {
-
-    },
-    "Nagroda z koła!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nagroda z koła!"
+    "Wiadomość zawiera niedozwolone słowa. Zmień treść i spróbuj ponownie.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiadomość zawiera niedozwolone słowa. Zmień treść i spróbuj ponownie."
           }
         }
       }
-    },
-    "Nagroda za wszystkie kroki" : {
-
     },
-    "Nagroda za wykonanie" : {
-
-    },
-    "Nagroda: %lld złota · %lld XP" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Nagroda: %1$lld złota · %2$lld XP"
+    "Wibracje": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haptics"
           }
         }
       }
-    },
-    "Nagroda: +%lld XP" : {
-
-    },
-    "Nagrody" : {
-
-    },
-    "Nagrody i skrzynie" : {
-
     },
-    "Najbliższy cel: %@" : {
-
-    },
-    "Najmocniejszy dzień" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Najmocniejszy dzień"
+    "Wibracje (haptyka)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vibration (haptics)"
           }
         }
       }
-    },
-    "Nakarm · 5 " : {
-
     },
-    "Następny rozdział zamknięty" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Następny rozdział zamknięty"
+    "Wibracje działają tylko na iPhonie. Muzyka gra cicho w tle i zatrzymuje się, gdy aplikacja schodzi z ekranu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wibracje działają tylko na iPhonie. Muzyka gra cicho w tle i zatrzymuje się, gdy aplikacja schodzi z ekranu."
           }
         }
       }
-    },
-    "Nastrój" : {
-
-    },
-    "Nastrój: %@" : {
-
-    },
-    "Nazwa gracza" : {
-
-    },
-    "Nazwa ligi" : {
-
-    },
-    "Nazwa nagrody" : {
-
-    },
-    "Nazwa zadania" : {
-
     },
-    "Nic nie pasuje do filtra." : {
-
-    },
-    "Nic więcej na teraz" : {
-
-    },
-    "Nie ma nic do zrobienia" : {
-
-    },
-    "Nie masz jeszcze peta. Kupisz go w Sklepie, w kategorii Pety." : {
-
-    },
-    "Nie pamiętam hasła" : {
-
-    },
-    "Nie zobaczysz już wiadomości od %@. Możesz odblokować w menu ⋯." : {
-
-    },
-    "Nieukończone" : {
-
-    },
-    "Nowa nagroda" : {
-
-    },
-    "Nowe osiągnięcie!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nowe osiągnięcie!"
+    "Widok": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View"
           }
         }
       }
     },
-    "Nowe zadanie" : {
-
-    },
-    "Nowy dzień, nowa szansa. Jedno małe zadanie wystarczy." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A new day, a new chance. One small task is enough."
+    "Widzisz tylko 3 najłatwiejsze zadania. Dziś nie ma kar, a seria jest bezpieczna.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widzisz tylko 3 najłatwiejsze zadania. Dziś nie ma kar, a seria jest bezpieczna."
           }
         }
       }
     },
-    "Nowy dzień, nowy start" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "New day, new start"
+    "Więcej": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More"
           }
         }
       }
-    },
-    "NOWY POZIOM!" : {
-
     },
-    "Nowy rozdział czeka · %lld/%lld" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Nowy rozdział czeka · %1$lld/%2$lld"
+    "Więcej opcji dla %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More options for %@"
           }
         }
       }
     },
-    "Nowy tydzień!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "New week!"
+    "Więcej: cele, nastrój, punkty": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More: goals, mood, points"
           }
         }
       }
-    },
-    "np. Posprzątaj kuchnię" : {
-
-    },
-    "np. Wytrzyj blaty" : {
-
     },
-    "O aplikacji" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "About"
+    "Większy plecak i ulepszanie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bigger backpack and upgrades"
           }
         }
       }
-    },
-    "Obie misje = drewniana skrzynia" : {
-
-    },
-    "Obrażenia w tym tygodniu" : {
-
-    },
-    "Obróć koło 🎡" : {
-
-    },
-    "Obrócone dziś" : {
-
     },
-    "Od" : {
-
-    },
-    "Odbieram tytuł!" : {
-
-    },
-    "Odbierz" : {
-
-    },
-    "ODBIERZ" : {
-
-    },
-    "Odbierz nagrodę: %@" : {
-
-    },
-    "odblokowanych osiągnięć" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "odblokowanych osiągnięć"
+    "Witaj ponownie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welcome back"
           }
         }
       }
-    },
-    "Odblokuj pełną wersję" : {
-
-    },
-    "Odblokuj wszystkich (%lld)" : {
-
-    },
-    "Odhaczono %@. Cofnij, jeśli to pomyłka" : {
-
     },
-    "Odpocznij albo dodaj coś małego na później." : {
-
-    },
-    "Odpocznij albo zaplanuj coś małego na jutro." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Odpocznij albo zaplanuj coś małego na jutro."
+    "Witaj, %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welcome, %@"
           }
         }
       }
-    },
-    "Odśwież mój wynik" : {
-
     },
-    "Ogólne" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ogólne"
+    "Witaj, %@!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welcome, %@!"
           }
         }
       }
     },
-    "Ogólne powiadomienia" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ogólne powiadomienia"
+    "Włącz je w Ustawieniach iOS → FocusMaster → Powiadomienia. Bez tego przypomnienie nie dotrze.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Włącz je w Ustawieniach iOS → FocusMaster → Powiadomienia. Bez tego przypomnienie nie dotrze."
           }
         }
       }
     },
-    "OK" : {
-
-    },
-    "Opcjonalne. Po zalogowaniu postęp synchronizuje się między urządzeniami." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opcjonalne. Po zalogowaniu postęp synchronizuje się między urządzeniami."
+    "Włącz lub wyłącz każde z nich i ustaw godzinę.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Włącz lub wyłącz każde z nich i ustaw godzinę."
           }
         }
       }
-    },
-    "Opuść" : {
-
-    },
-    "Opuść drużynę" : {
-
-    },
-    "Opuść ligę" : {
-
-    },
-    "Opuścić ligę?" : {
-
-    },
-    "Osiągnąłeś maksymalny poziom. Legenda!" : {
-
     },
-    "Osiągnąłeś poziom %lld!" : {
-
-    },
-    "Osiągnięcia" : {
-
-    },
-    "Ostatnia synchronizacja" : {
-
-    },
-    "Ostatnie 7 dni" : {
-
-    },
-    "Otwiera kartę bohatera" : {
-
-    },
-    "Otwieranie…" : {
-
-    },
-    "Otwórz" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otwórz"
+    "Własne": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Własne"
           }
         }
       }
     },
-    "Otwórz ustawienia iOS" : {
-
-    },
-    "Otwórz wszystkie skrzynie" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otwórz wszystkie skrzynie"
+    "Własny kolor akcentu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Własny kolor akcentu"
           }
         }
       }
-    },
-    "Oznacza zadanie jako nieukończone" : {
-
     },
-    "Oznacza zadanie jako ukończone" : {
-
-    },
-    "Pauza" : {
-
-    },
-    "Pełne statystyki" : {
-
-    },
-    "Pety" : {
-
-    },
-    "Pięć minut minęło! Kończysz czy jedziesz dalej?" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pięć minut minęło! Kończysz czy jedziesz dalej?"
+    "Wpisz co najmniej 2 znaki, żeby przejść dalej.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter at least 2 characters to continue."
           }
         }
       }
     },
-    "Pierwszy quest dnia: +25 złota, +25 XP i szansa na przedmiot · jeszcze %lld dni" : {
-
-    },
-    "Pilne przypomnienie o serii" : {
-
-    },
-    "Płeć" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gender"
+    "Wróć": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
           }
         }
       }
-    },
-    "Plecak" : {
-
-    },
-    "Plecak jest pusty" : {
-
     },
-    "Plecak: %lld z %lld" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Plecak: %1$lld z %2$lld"
+    "Wróć jutro po kolejną nagrodę": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Come back tomorrow for another reward"
           }
         }
       }
     },
-    "Plecak: %lld, bez limitu" : {
-
-    },
-    "Po lewej wersja animowana, po prawej statyczna. Przy włączonym Reduce Motion obie powinny być nieruchome." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Po lewej wersja animowana, po prawej statyczna. Przy włączonym Reduce Motion obie powinny być nieruchome."
+    "Wstecz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
           }
         }
       }
     },
-    "Po zakończeniu triala dalsze korzystanie z aplikacji wymaga zakupu Premium." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Po zakończeniu triala dalsze korzystanie z aplikacji wymaga zakupu Premium."
+    "Wszystkie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All"
           }
         }
       }
-    },
-    "Podwójne dotknięcie oznacza zadanie jako nieukończone" : {
-
-    },
-    "Podwójne dotknięcie oznacza zadanie jako ukończone" : {
-
-    },
-    "Podwójne XP na następne zadanie" : {
-
     },
-    "Podziel na kroki" : {
-
-    },
-    "Podziel quest" : {
-
-    },
-    "Pokaż samouczek ponownie" : {
-
-    },
-    "Pokaż wszystko" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show all"
+    "Wszystkie 3 = srebrna skrzynia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All 3 = silver chest"
           }
         }
       }
-    },
-    "POKONANY" : {
-
     },
-    "Połącz 3 w 1 → wyższa rzadkość (×%lld)" : {
-
-    },
-    "Polityka prywatności" : {
-
-    },
-    "Pomiń" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Skip"
+    "Wszystkie rozdziały przeczytane": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wszystkie rozdziały przeczytane"
           }
         }
       }
     },
-    "Pomiń — korzystaj bez konta" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pomiń — korzystaj bez konta"
+    "Wszystkie zadania na dziś są odhaczone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wszystkie zadania na dziś są odhaczone."
           }
         }
       }
-    },
-    "Pomiń ekran startowy" : {
-
-    },
-    "Pomiń przerwę" : {
-
     },
-    "Pomoc" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Help"
+    "Wszystko na dziś zrobione": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wszystko na dziś zrobione"
           }
         }
       }
     },
-    "Pomodoro" : {
-
-    },
-    "Ponaglenia do questów (10 i 30 min po czasie)" : {
-
-    },
-    "Porządki w plecaku" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Porządki w plecaku"
+    "Wszystko zrobione": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All done"
           }
         }
       }
-    },
-    "Posiadasz: %lld" : {
-
-    },
-    "Postęp do poziomu %lld" : {
-
     },
-    "Postęp RPG" : {
-
-    },
-    "Postęp w czasie" : {
-
-    },
-    "Powiadomienia" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notifications"
+    "Wszystko zrobione!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All done!"
           }
         }
       }
-    },
-    "Powiadomienia drużyny" : {
-
-    },
-    "Powiadomienia są zablokowane" : {
-
     },
-    "Powtórz hasło" : {
-
-    },
-    "Poziom" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Level"
+    "Wybierz klasę": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a class"
           }
         }
       }
-    },
-    "Poziom %lld" : {
-
-    },
-    "Poziom MAX " : {
-
-    },
-    "Poziom MAX — Legenda!" : {
-
     },
-    "Praca/Nauka" : {
-
-    },
-    "Premium" : {
-
-    },
-    "Premium aktywne" : {
-
-    },
-    "Premium aktywne — dziękujemy!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Premium aktywne — dziękujemy!"
+    "Wybierz tytuł": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a title"
           }
         }
       }
     },
-    "Profil" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Profile"
+    "Wybór możesz zmienić w każdej chwili.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybór możesz zmienić w każdej chwili."
           }
         }
       }
     },
-    "Prywatność" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Privacy"
+    "Wyczyść wybór": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear selection"
           }
         }
       }
     },
-    "Przeczytane rozdziały: %lld z %lld" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Przeczytane rozdziały: %1$lld z %2$lld"
+    "Wygląd": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appearance"
           }
         }
       }
-    },
-    "Przedmioty" : {
-
     },
-    "Przedmioty dla klasy %@ dają o 50%% więcej." : {
-
-    },
-    "Przedmioty wypadają ze skrzyń, bossów, trudnych questów i serii Pomodoro." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Przedmioty wypadają ze skrzyń, bossów, trudnych questów i serii Pomodoro."
+    "Wykres zadań w ciągu ostatnich siedmiu dni": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Task chart for the last seven days"
           }
         }
       }
-    },
-    "Przegląd" : {
-
     },
-    "Przełącza między otwartymi a wszystkimi zadaniami" : {
-
-    },
-    "Przygotowuję misje…" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Przygotowuję misje…"
+    "Wyłącz Chaos Mode": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn off Chaos Mode"
           }
         }
       }
-    },
-    "Przypomnienia" : {
-
     },
-    "Przypomnienia o questach" : {
-
-    },
-    "Przywróć zakup" : {
-
-    },
-    "Punkty" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Points"
+    "Wyloguj": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign out"
           }
         }
       }
-    },
-    "Puste" : {
-
-    },
-    "Questy" : {
-
     },
-    "Ranking" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Leaderboard"
+    "Wyprawa 8h": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "8h expedition"
           }
         }
       }
     },
-    "Ranking pojawi się, gdy członkowie dołączą do ligi." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ranking pojawi się, gdy członkowie dołączą do ligi."
+    "Wyzwanie tygodnia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly challenge"
           }
         }
       }
-    },
-    "Raport tygodnia" : {
-
-    },
-    "Rasa" : {
-
-    },
-    "Raz na dzień" : {
-
-    },
-    "Regulamin" : {
-
-    },
-    "Rekord: %lld" : {
-
-    },
-    "Reset" : {
-
-    },
-    "Reset usuwa wszystkie zadania, XP i złoto — nie da się go cofnąć. Wersja %@." : {
-
-    },
-    "Resetować wszystkie dane?" : {
-
-    },
-    "Resetuj" : {
-
-    },
-    "Resetuj wszystkie dane" : {
-
-    },
-    "Rozdaj punkty (%lld)" : {
-
-    },
-    "Rozpocznij przygodę" : {
-
     },
-    "Rywalizacja" : {
-
-    },
-    "Salon" : {
-
-    },
-    "Scena bohatera" : {
-
-    },
-    "Seria %lld %@ z rzędu" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Seria %1$lld %2$@ z rzędu"
+    "Wyzwanie ukończone!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyzwanie ukończone!"
           }
         }
       }
-    },
-    "Seria dni" : {
-
     },
-    "Seria dzienna: %lld dni" : {
-
-    },
-    "Seria tygodni: %lld" : {
-
-    },
-    "Skille" : {
-
-    },
-    "Sklep" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Shop"
+    "XP": {},
+    "XP %lld/%lld": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "new",
+            "value": "XP %1$lld/%2$lld"
           }
         }
       }
     },
-    "Skrzynie dostajesz za awanse, osiągnięcia i czasem za ukończone questy." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Skrzynie dostajesz za awanse, osiągnięcia i czasem za ukończone questy."
+    "XP dziennie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "XP per day"
           }
         }
       }
-    },
-    "Skupienie" : {
-
     },
-    "Specjalizacja" : {
-
-    },
-    "Specjalizacja odblokowuje się na poziomie %lld. Jesteś na %lld." : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Specjalizacja odblokowuje się na poziomie %1$lld. Jesteś na %2$lld."
+    "XP MAX": {},
+    "Za każdą sesję: XP, złoto i cios w bossa. Timer działa także po zamknięciu tego okna.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Za każdą sesję: XP, złoto i cios w bossa. Timer działa także po zamknięciu tego okna."
           }
         }
       }
     },
-    "Społeczne" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Społeczne"
+    "Zablokować użytkownika?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Block user?"
           }
         }
       }
     },
-    "Sprawdzimy wiadomość i w razie potrzeby usuniemy treść oraz zablokujemy użytkownika. Możesz też zablokować go od razu." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sprawdzimy wiadomość i w razie potrzeby usuniemy treść oraz zablokujemy użytkownika. Możesz też zablokować go od razu."
+    "Zablokuj": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Block"
           }
         }
       }
-    },
-    "Sprzedaj za %lld złota" : {
-
     },
-    "Srebrna skrzynia odebrana!" : {
-
-    },
-    "Średnie" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Średnie"
+    "Zablokuj użytkownika": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Block user"
           }
         }
       }
-    },
-    "Start: 2 minuty" : {
-
     },
-    "Start: 5 minut" : {
-
-    },
-    "Statystyki" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stats"
+    "Zacznij": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start"
           }
         }
       }
     },
-    "Stracisz cały postęp, XP i gold. Tej operacji nie da się cofnąć." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stracisz cały postęp, XP i gold. Tej operacji nie da się cofnąć."
+    "Zacznij dzisiaj — pierwszy krok!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start today — first step!"
           }
         }
       }
-    },
-    "Strefa niebezpieczna" : {
-
     },
-    "Super!" : {
-
-    },
-    "Świetna robota! Wyzwanie tygodnia zaliczone." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Świetna robota! Wyzwanie tygodnia zaliczone."
+    "Zacznij od 1 minuty": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start with 1 minute"
           }
         }
       }
-    },
-    "Synchronizacja" : {
-
     },
-    "Synchronizuj teraz" : {
-
-    },
-    "Sypialnia" : {
-
-    },
-    "Szatnia" : {
-
-    },
-    "Tak, tworzę „%@”" : {
-
-    },
-    "Ten tydzień" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ten tydzień"
+    "Zacznij od 1 minuty. Jedno małe zadanie wystarczy, żeby ruszyć dalej.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start with 1 minute. One small task is enough to get going."
           }
         }
       }
-    },
-    "TERAZ" : {
-
-    },
-    "Trial: pozostało %lld dni" : {
-
-    },
-    "Trudne" : {
-
-    },
-    "Trudność" : {
-
     },
-    "Trwale usuwa konto i dane w chmurze. Tej operacji nie można cofnąć." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trwale usuwa konto i dane w chmurze. Tej operacji nie można cofnąć."
+    "Zacznij od 1 minuty. Nowy dzień, nowa szansa.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start with 1 minute. A new day, a new chance."
           }
         }
       }
     },
-    "Tryb" : {
-
-    },
-    "Tryb spokojny" : {
-
-    },
-    "Twój trial się skończył" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Twój trial się skończył"
+    "Zacznij od nowa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start over"
           }
         }
       }
     },
-    "Twój tydzień" : {
-
-    },
-    "Twój wynik zniknie z rankingu. Możesz dołączyć ponownie kodem." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Twój wynik zniknie z rankingu. Możesz dołączyć ponownie kodem."
+    "Zacznij od tego": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start with this"
           }
         }
       }
-    },
-    "Twoja klasa jest już związana z postępem, więc jej nie zmieniasz." : {
-
     },
-    "Twoja kolekcja" : {
-
-    },
-    "Twoja nazwa" : {
-
-    },
-    "Twoje imię w drużynie" : {
-
-    },
-    "Twoje miejsce: %lld z %lld" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Twoje miejsce: %1$lld z %2$lld"
+    "ZACZNIJ OD TEGO": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "START WITH THIS"
           }
         }
       }
-    },
-    "Twoje skrzynie" : {
-
     },
-    "Twoje złoto" : {
-
-    },
-    "Tydzień" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Week"
+    "Zaczynam!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I am starting!"
           }
         }
       }
-    },
-    "Tydzień %lld" : {
-
-    },
-    "Tygodniowe" : {
-
-    },
-    "Tylko 5 minut (łatwe zadania)" : {
-
     },
-    "Tytuł" : {
-
-    },
-    "Udostępnij" : {
-
-    },
-    "Udostępnij podsumowanie" : {
-
-    },
-    "Ukończ zadania, żeby odblokować pierwsze osiągnięcie." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ukończ zadania, żeby odblokować pierwsze osiągnięcie."
+    "Zaczynamy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let us begin"
           }
         }
       }
     },
-    "Ukończ zadania, żeby zobaczyć statystyki!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ukończ zadania, żeby zobaczyć statystyki!"
+    "Zadania": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tasks"
           }
         }
       }
     },
-    "ukończone" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ukończone"
+    "Zadania w dni": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tasks by day"
           }
         }
       }
-    },
-    "Ukończone" : {
-
     },
-    "Ukończone questy dziennie" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ukończone questy dziennie"
+    "Zadania wg kategorii": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tasks by category"
           }
         }
       }
     },
-    "Ukończone!" : {
-
-    },
-    "Ulepsz za %lld złota" : {
-
-    },
-    "Umiejętność rasowa" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Umiejętność rasowa"
+    "Zadania zresetowane — czas na nowe XP!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tasks reset — time for new XP!"
           }
         }
       }
     },
-    "Ustaw, wróć do Ustawień i wyjdź z aplikacji na ekran główny. Banner pojawi się po 5 sekundach." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ustaw, wróć do Ustawień i wyjdź z aplikacji na ekran główny. Banner pojawi się po 5 sekundach."
+    "Zadanie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Task"
           }
         }
       }
     },
-    "Ustawia akcent %@" : {
-
-    },
-    "Ustawienia" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Settings"
+    "Zakładając konto, akceptujesz regulamin i politykę prywatności.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By creating an account you accept the terms and privacy policy."
           }
         }
       }
-    },
-    "Ustawienia kroków" : {
-
     },
-    "Usuń konto" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete account"
+    "Zakres": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Range"
           }
         }
       }
     },
-    "Usuń zadanie" : {
-
-    },
-    "Usunąć konto na stałe?" : {
-
-    },
-    "Usuniemy Twoje konto, postęp, wiadomości w drużynach i dane z chmury. Nie da się tego cofnąć." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Usuniemy Twoje konto, postęp, wiadomości w drużynach i dane z chmury. Nie da się tego cofnąć."
+    "Zalogowano": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signed in"
           }
         }
       }
     },
-    "Utwórz drużynę" : {
-
-    },
-    "Utwórz ligę" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Create league"
+    "Zaloguj": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in"
           }
         }
       }
-    },
-    "Utworzyć bohatera?" : {
-
     },
-    "Użyj: %@" : {
-
-    },
-    "Użyte" : {
-
-    },
-    "Użyte dziś" : {
-
-    },
-    "W darmowej wersji możesz włączyć przypomnienia dla %lld questów. W Premium nie ma limitu." : {
-
-    },
-    "W ogniu!" : {
-
-    },
-    "W tym tygodniu: %lld zadań, %lld punktów doświadczenia, %lld sesji skupienia, seria %lld dni." : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "W tym tygodniu: %1$lld zadań, %2$lld punktów doświadczenia, %3$lld sesji skupienia, seria %4$lld dni."
+    "Zaloguj się": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in"
           }
         }
       }
-    },
-    "Wczytywanie ligi…" : {
-
-    },
-    "Wiadomość" : {
-
-    },
-    "Wiadomość odrzucona" : {
-
     },
-    "Wiadomość zawiera niedozwolone słowa. Zmień treść i spróbuj ponownie." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wiadomość zawiera niedozwolone słowa. Zmień treść i spróbuj ponownie."
+    "Zaloguj się tym samym kontem na iPhonie, iPadzie i Macu. Wygrywa najnowsza zmiana. Przy pierwszym logowaniu dane z chmury zastępują dane na tym urządzeniu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in with the same account on iPhone, iPad and Mac. The newest change wins. On first sign-in, cloud data replaces the data on this device."
           }
         }
       }
     },
-    "Wibracje" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Haptics"
+    "Zaloguj się, aby Twoje nawyki, XP i gold były na każdym urządzeniu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaloguj się, aby Twoje nawyki, XP i gold były na każdym urządzeniu."
           }
         }
       }
     },
-    "Wibracje (haptyka)" : {
-
-    },
-    "Wibracje działają tylko na iPhonie. Muzyka gra cicho w tle i zatrzymuje się, gdy aplikacja schodzi z ekranu." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wibracje działają tylko na iPhonie. Muzyka gra cicho w tle i zatrzymuje się, gdy aplikacja schodzi z ekranu."
+    "Zaloguj się, żeby Twoje nawyki były na każdym urządzeniu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in so your habits are on every device."
           }
         }
       }
-    },
-    "Widok" : {
-
     },
-    "Widzisz tylko 3 najłatwiejsze zadania. Dziś nie ma kar, a seria jest bezpieczna." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Widzisz tylko 3 najłatwiejsze zadania. Dziś nie ma kar, a seria jest bezpieczna."
+    "Załóż": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create"
           }
         }
       }
-    },
-    "Więcej" : {
-
-    },
-    "Więcej opcji dla %@" : {
-
-    },
-    "Więcej: cele, nastrój, punkty" : {
-
-    },
-    "Większy plecak i ulepszanie" : {
-
-    },
-    "Witaj ponownie" : {
-
-    },
-    "Witaj, %@" : {
-
     },
-    "Witaj, %@!" : {
-
-    },
-    "Włącz je w Ustawieniach iOS → FocusMaster → Powiadomienia. Bez tego przypomnienie nie dotrze." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Włącz je w Ustawieniach iOS → FocusMaster → Powiadomienia. Bez tego przypomnienie nie dotrze."
+    "Załóż konto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create account"
           }
         }
       }
     },
-    "Włącz lub wyłącz każde z nich i ustaw godzinę." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Włącz lub wyłącz każde z nich i ustaw godzinę."
+    "Załóż konto, żeby Twoje postępy były bezpieczne.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create an account to keep your progress safe."
           }
         }
       }
     },
-    "Własne" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Własne"
+    "Załóż ligę": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Załóż ligę"
           }
         }
       }
     },
-    "Własny kolor akcentu" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Własny kolor akcentu"
+    "Załóż nowe konto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create a new account"
           }
         }
       }
-    },
-    "Wpisz co najmniej 2 znaki, żeby przejść dalej." : {
-
-    },
-    "Wróć" : {
-
-    },
-    "Wróć jutro po kolejną nagrodę" : {
-
     },
-    "Wstecz" : {
-
-    },
-    "Wszystkie" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "All"
+    "Założone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Założone"
           }
         }
       }
-    },
-    "Wszystkie 3 = srebrna skrzynia" : {
-
     },
-    "Wszystkie rozdziały przeczytane" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wszystkie rozdziały przeczytane"
+    "Założony sprzęt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Equipped gear"
           }
         }
       }
     },
-    "Wszystkie zadania na dziś są odhaczone." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wszystkie zadania na dziś są odhaczone."
+    "Zamień sprzątanie w grę": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zamień sprzątanie w grę"
           }
         }
       }
     },
-    "Wszystko na dziś zrobione" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wszystko na dziś zrobione"
+    "Zamknij": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
           }
         }
       }
-    },
-    "Wszystko zrobione" : {
-
-    },
-    "Wszystko zrobione!" : {
-
     },
-    "Wybierz klasę" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose a class"
+    "Zapisane w kronice": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved to the chronicle"
           }
         }
       }
     },
-    "Wybierz tytuł" : {
-
-    },
-    "Wybór możesz zmienić w każdej chwili." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wybór możesz zmienić w każdej chwili."
+    "Zapisz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
           }
         }
       }
-    },
-    "Wyczyść wybór" : {
-
     },
-    "Wygląd" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Appearance"
+    "Zapisz w kronice (+%lld XP)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save to the chronicle (+%lld XP)"
           }
         }
       }
-    },
-    "Wykres zadań w ciągu ostatnich siedmiu dni" : {
-
-    },
-    "Wyłącz Chaos Mode" : {
-
     },
-    "Wyloguj" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sign out"
+    "Zaproś": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invite"
           }
         }
       }
     },
-    "Wyprawa 8h" : {
-
-    },
-    "Wyzwanie tygodnia" : {
-
-    },
-    "Wyzwanie ukończone!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wyzwanie ukończone!"
+    "Zaproś do 20 znajomych i rywalizujcie zdobytym XP.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaproś do 20 znajomych i rywalizujcie zdobytym XP."
           }
         }
       }
     },
-    "XP" : {
-
-    },
-    "XP %lld/%lld" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "XP %1$lld/%2$lld"
+    "Zaproś znajomych kodem i porównujcie zdobyte XP. Wymaga zalogowanego konta.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaproś znajomych kodem i porównujcie zdobyte XP. Wymaga zalogowanego konta."
           }
         }
       }
-    },
-    "XP dziennie" : {
-
     },
-    "XP MAX" : {
-
-    },
-    "Za każdą sesję: XP, złoto i cios w bossa. Timer działa także po zamknięciu tego okna." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Za każdą sesję: XP, złoto i cios w bossa. Timer działa także po zamknięciu tego okna."
+    "Zasady czatu: bez wulgaryzmów i hejtu. Nadużycia zgłoś przez menu ⋯ przy wiadomości albo zablokuj użytkownika.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zasady czatu: bez wulgaryzmów i hejtu. Nadużycia zgłoś przez menu ⋯ przy wiadomości albo zablokuj użytkownika."
           }
         }
       }
-    },
-    "Zablokować użytkownika?" : {
-
-    },
-    "Zablokuj" : {
-
-    },
-    "Zablokuj użytkownika" : {
-
     },
-    "Zacznij" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start"
+    "Zbieraj złoto albo pokaż wszystkie przedmioty.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zbieraj złoto albo pokaż wszystkie przedmioty."
           }
         }
       }
     },
-    "Zacznij dzisiaj — pierwszy krok!" : {
-
-    },
-    "Zacznij od 1 minuty" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start with 1 minute"
+    "Zdejmij": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take off"
           }
         }
       }
     },
-    "Zacznij od 1 minuty. Jedno małe zadanie wystarczy, żeby ruszyć dalej." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start with 1 minute. One small task is enough to get going."
+    "Zdobycz!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loot!"
           }
         }
       }
     },
-    "Zacznij od 1 minuty. Nowy dzień, nowa szansa." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start with 1 minute. A new day, a new chance."
+    "Zdrowie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Health"
           }
         }
       }
-    },
-    "Zacznij od nowa" : {
-
-    },
-    "Zacznij od tego" : {
-
-    },
-    "ZACZNIJ OD TEGO" : {
-
     },
-    "Zaczynam!" : {
-
-    },
-    "Zaczynamy" : {
-
-    },
-    "Zadania" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tasks"
+    "Żeby grać w drużynie, zaloguj się w Ustawieniach (sekcja Synchronizacja).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Żeby grać w drużynie, zaloguj się w Ustawieniach (sekcja Synchronizacja)."
           }
         }
       }
-    },
-    "Zadania w dni" : {
-
-    },
-    "Zadania wg kategorii" : {
-
     },
-    "Zadania zresetowane — czas na nowe XP!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tasks reset — time for new XP!"
+    "Zgłoś wiadomość": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Report message"
           }
         }
       }
-    },
-    "Zadanie" : {
-
-    },
-    "Zakładając konto, akceptujesz regulamin i politykę prywatności." : {
-
-    },
-    "Zakres" : {
-
-    },
-    "Zalogowano" : {
-
     },
-    "Zaloguj" : {
-
-    },
-    "Zaloguj się" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sign in"
+    "Złomuj duplikaty (%lld) · +%lld złota": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrap duplicates (%lld) · +%lld gold"
           }
         }
       }
-    },
-    "Zaloguj się tym samym kontem na iPhonie, iPadzie i Macu. Wygrywa najnowsza zmiana. Przy pierwszym logowaniu dane z chmury zastępują dane na tym urządzeniu." : {
-
     },
-    "Zaloguj się, aby Twoje nawyki, XP i gold były na każdym urządzeniu." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zaloguj się, aby Twoje nawyki, XP i gold były na każdym urządzeniu."
+    "Złoto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gold"
           }
         }
       }
-    },
-    "Zaloguj się, żeby Twoje nawyki były na każdym urządzeniu." : {
-
-    },
-    "Załóż" : {
-
     },
-    "Załóż konto" : {
-
-    },
-    "Załóż konto, żeby Twoje postępy były bezpieczne." : {
-
-    },
-    "Załóż ligę" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Załóż ligę"
+    "Zły dzień (raz w tygodniu)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bad day (once a week)"
           }
         }
       }
     },
-    "Załóż nowe konto" : {
-
-    },
-    "Założone" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Założone"
+    "Zły dzień: tryb minimum": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zły dzień: tryb minimum"
           }
         }
       }
     },
-    "Założony sprzęt" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Equipped gear"
+    "Zmień filtr albo dodaj nowe zadanie.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change the filter or add a new task."
           }
         }
       }
     },
-    "Zamień sprzątanie w grę" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zamień sprzątanie w grę"
+    "Zmień fryzurę i kolory": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change hairstyle and colors"
           }
         }
       }
-    },
-    "Zamknij" : {
-
     },
-    "Zapisane w kronice" : {
-
-    },
-    "Zapisz" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save"
+    "Zmień wygląd": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change appearance"
           }
         }
       }
-    },
-    "Zapisz w kronice (+%lld XP)" : {
-
     },
-    "Zaproś" : {
-
-    },
-    "Zaproś do 20 znajomych i rywalizujcie zdobytym XP." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zaproś do 20 znajomych i rywalizujcie zdobytym XP."
+    "Zmienia tytuł bohatera": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changes the hero title"
           }
         }
       }
     },
-    "Zaproś znajomych kodem i porównujcie zdobyte XP. Wymaga zalogowanego konta." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zaproś znajomych kodem i porównujcie zdobyte XP. Wymaga zalogowanego konta."
+    "Zobacz wszystkie (+%lld)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See all (+%lld)"
           }
         }
       }
     },
-    "Zasady czatu: bez wulgaryzmów i hejtu. Nadużycia zgłoś przez menu ⋯ przy wiadomości albo zablokuj użytkownika." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zasady czatu: bez wulgaryzmów i hejtu. Nadużycia zgłoś przez menu ⋯ przy wiadomości albo zablokuj użytkownika."
+    "Zobacz, co zyskasz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See what you will gain"
           }
         }
       }
     },
-    "Zbieraj złoto albo pokaż wszystkie przedmioty." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zbieraj złoto albo pokaż wszystkie przedmioty."
+    "Zostaje po jednym egzemplarzu każdego przedmiotu, założone nie są ruszane. Najpierw łącz, potem złomuj.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zostaje po jednym egzemplarzu każdego przedmiotu, założone nie są ruszane. Najpierw łącz, potem złomuj."
           }
         }
       }
-    },
-    "Zdejmij" : {
-
     },
-    "Zdobycz!" : {
-
-    },
-    "Zdrowie" : {
-
-    },
-    "Żeby grać w drużynie, zaloguj się w Ustawieniach (sekcja Synchronizacja)." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Żeby grać w drużynie, zaloguj się w Ustawieniach (sekcja Synchronizacja)."
+    "zostało": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "left"
           }
         }
       }
     },
-    "Zgłoś wiadomość" : {
-
-    },
-    "Złomuj duplikaty (%lld) · +%lld złota" : {
-      "localizations" : {
-        "pl" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Złomuj duplikaty (%1$lld) · +%2$lld złota"
+    "Zostało %lld sekund": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld seconds left"
           }
         }
       }
-    },
-    "Złoto" : {
-
     },
-    "Zły dzień (raz w tygodniu)" : {
-
-    },
-    "Zły dzień: tryb minimum" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zły dzień: tryb minimum"
+    "Zostań": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stay"
           }
         }
       }
-    },
-    "Zmień filtr albo dodaj nowe zadanie." : {
-
-    },
-    "Zmień fryzurę i kolory" : {
-
-    },
-    "Zmień wygląd" : {
-
     },
-    "Zmienia tytuł bohatera" : {
-
-    },
-    "Zobacz wszystkie (+%lld)" : {
-
-    },
-    "Zobacz, co zyskasz" : {
-
-    },
-    "Zostaje po jednym egzemplarzu każdego przedmiotu, założone nie są ruszane. Najpierw łącz, potem złomuj." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zostaje po jednym egzemplarzu każdego przedmiotu, założone nie są ruszane. Najpierw łącz, potem złomuj."
+    "Zrobione": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
           }
         }
       }
-    },
-    "zostało" : {
-
     },
-    "Zostało %lld sekund" : {
-
-    },
-    "Zostań" : {
-
-    },
-    "Zrobione" : {
-
-    },
-    "Zrobione " : {
-
+    "Zrobione ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done "
+          }
+        }
+      }
     },
-    "Zrobione: %@" : {
-
+    "Zrobione: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done: %@"
+          }
+        }
+      }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }
