@@ -20,8 +20,8 @@ struct TaskRow: View {
 
     private var difficultyText: String {
         switch difficulty {
-        case .easy: "łatwe"
-        case .medium: "średnie"
+        case .easy: L10n.name("łatwe")
+        case .medium: L10n.name("średnie")
         case .hard: "trudne"
         }
     }
@@ -126,7 +126,7 @@ struct TaskRow: View {
     .background(Theme.Palette.canvas)
 }
 
-#Preview("Duży font") {
+#Preview(L10n.name("Duży font")) {
     TaskRow(title: "Pozmywać naczynia i wytrzeć blaty", exp: 25, isDone: false,
             category: .kitchen, difficulty: .medium) {}
         .padding()

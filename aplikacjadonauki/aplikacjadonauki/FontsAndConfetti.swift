@@ -12,7 +12,7 @@ enum FantasyFont: String, CaseIterable, Identifiable {
         switch self {
         case .standard: return "Standardowa"
         case .serif:    return "Szeryfowa (dawna)"
-        case .rounded:  return "Zaokrąglona"
+        case .rounded:  return L10n.name("Zaokrąglona")
         case .mono:     return "Maszynowa"
         }
     }

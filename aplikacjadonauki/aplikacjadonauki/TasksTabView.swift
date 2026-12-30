@@ -213,11 +213,11 @@ struct TasksTabView: View {
         let done  = daily.filter { $0.isDone }.count
         let p     = daily.isEmpty ? 0.0 : Double(done) / Double(daily.count)
         let message: String = {
-            if daily.isEmpty { return "Dodaj pierwsze zadanie" }
-            if p >= 1 { return "Wszystko zrobione!" }
-            if done == 0 { return "Zacznij od najmniejszego zadania" }
-            if p >= 0.5 { return "Ponad połowa, jedziesz!" }
-            return "Dobrze Ci idzie, tak trzymaj"
+            if daily.isEmpty { return L10n.name("Dodaj pierwsze zadanie") }
+            if p >= 1 { return L10n.name("Wszystko zrobione!") }
+            if done == 0 { return L10n.name("Zacznij od najmniejszego zadania") }
+            if p >= 0.5 { return L10n.name("Ponad połowa, jedziesz!") }
+            return L10n.name("Dobrze Ci idzie, tak trzymaj")
         }()
         return VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline) {
@@ -449,9 +449,9 @@ struct TasksTabView: View {
     private func sectionHeader(frequency: TaskFrequency, done: Int, total: Int) -> some View {
         let title: String = {
             switch frequency {
-            case .daily:   return "Dzienne"
-            case .weekly:  return "Tygodniowe"
-            case .monthly: return "Miesięczne"
+            case .daily:   return L10n.isEnglish ? "Daily" : "Dzienne"
+            case .weekly:  return L10n.isEnglish ? "Weekly" : "Tygodniowe"
+            case .monthly: return L10n.isEnglish ? "Monthly" : "Miesięczne"
             }
         }()
 
@@ -695,7 +695,7 @@ struct RandomQuestView: View {
                     .font(.subheadline.weight(.semibold))
                     .disabled(rolling)
             } else if pool.isEmpty {
-                Text("Wszystko zrobione!")
+                Text(L10n.name("Wszystko zrobione!"))
                     .font(.headline)
                     .padding(.vertical, 30)
             } else {

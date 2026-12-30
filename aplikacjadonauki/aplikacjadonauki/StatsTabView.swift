@@ -107,19 +107,19 @@ struct StatsTabView: View {
             HStack(spacing: FocusSpace.s) {
                 compactMetric(
                     value: "\(vm.todayTasksCompleted)/\(max(vm.todayTotalTasks, vm.todayTasksCompleted))",
-                    label: "Zadania dziś",
+                    label: L10n.name("Zadania dziś"),
                     icon: "checkmark.circle.fill",
                     tint: FocusPalette.success
                 )
                 compactMetric(
                     value: "+\(todayXP)",
-                    label: "XP dziś",
+                    label: L10n.name("XP dziś"),
                     icon: "bolt.fill",
                     tint: FocusPalette.action
                 )
                 compactMetric(
                     value: "\(vm.streak)",
-                    label: vm.streak == 1 ? "Tydzień serii" : "Tygodnie serii",
+                    label: vm.streak == 1 ? L10n.name("Tydzień serii") : "Tygodnie serii",
                     icon: "flame.fill",
                     tint: FocusPalette.warning
                 )
@@ -418,8 +418,8 @@ struct StatsTabView: View {
                 .font(.headline)
             HStack(spacing: 10) {
                 focusStat("Sesji", "\(sessions.count)")
-                focusStat("Łącznie", "\(Int(total / 60)) min")
-                focusStat("Najdłuższa", "\(Int(longest / 60)) min")
+                focusStat(L10n.name("Łącznie"), "\(Int(total / 60)) min")
+                focusStat(L10n.name("Najdłuższa"), "\(Int(longest / 60)) min")
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
