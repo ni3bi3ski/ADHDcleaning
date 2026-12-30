@@ -9,12 +9,14 @@ struct HomeTabView: View {
     @State private var showGoals = false
     @State private var showMood = false
     @State private var showAttributes = false
+    @State private var showLeague = false
     @State private var appeared = false
     @State private var bob = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ObservedObject private var game = GameStore.shared
     @ObservedObject private var pomodoro = PomodoroEngine.shared
     @ObservedObject private var hero = HeroMissions.shared
+    @ObservedObject private var league = LeagueManager.shared
 
     private var accent: Color {
         FocusAccent.color(for: settings.accentColorName)
@@ -35,6 +37,7 @@ struct HomeTabView: View {
                     }
                     upNextList
                     quickActions
+                    leagueCard
                     heroSection
                     Spacer(minLength: 0)
                 }
@@ -49,6 +52,7 @@ struct HomeTabView: View {
             .sheet(isPresented: $showTasks) { TasksTabView(vm: vm) }
             .sheet(isPresented: $showGoals) { GoalsView(vm: vm, accent: accent) }
             .sheet(isPresented: $showMood) { moodSheet }
+            .sheet(isPresented: $showLeague) { LeagueView(vm: vm) }
             .sheet(isPresented: $showAttributes) {
                 NavigationStack {
                     ScrollView {
@@ -75,6 +79,7 @@ struct HomeTabView: View {
             }
             .onAppear {
                 pomodoro.vm = vm
+                league.start()
                 guard !reduceMotion else { appeared = true; return }
                 withAnimation(.spring(response: 0.6, dampingFraction: 0.8)) { appeared = true }
                 withAnimation(.easeInOut(duration: 1.6).repeatForever(autoreverses: true)) { bob = true }
@@ -309,6 +314,52 @@ struct HomeTabView: View {
         }
     }
 
+    // MARK: - Skrót ligi
+
+    private var leagueCard: some View {
+        Button {
+            HapticManager.impact(.light)
+            showLeague = true
+        } label: {
+            HStack(spacing: FocusSpace.m) {
+                Text("🏆")
+                    .font(.title2)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(league.league?.name ?? "Liga znajomych")
+                        .font(FocusType.bodyStrong)
+                        .foregroundStyle(FocusPalette.text)
+                        .lineLimit(1)
+
+                    Text(leagueSubtitle)
+                        .font(FocusType.meta)
+                        .foregroundStyle(FocusPalette.textSecondary)
+                        .lineLimit(1)
+                }
+
+                Spacer(minLength: 0)
+
+                Image(systemName: "chevron.right")
+                    .font(.caption.bold())
+                    .foregroundStyle(FocusPalette.textSecondary)
+            }
+            .padding(.horizontal, FocusSpace.m)
+            .frame(minHeight: 56)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .kenneyCard(accent: Dopamine.lemon, padding: 0)
+        .accessibilityLabel("Liga znajomych. \(leagueSubtitle)")
+    }
+
+    private var leagueSubtitle: String {
+        guard league.league != nil else { return "Zaproś znajomych kodem" }
+        if let rank = league.myRank, let count = league.league.map({ $0.memberUids.count }) {
+            return "Twoje miejsce: \(rank) z \(count) · \(vm.experience) XP"
+        }
+        return "\(vm.experience) XP"
+    }
+
     // MARK: - Skróty
 
     private var goalsProgress: String {
@@ -350,6 +401,9 @@ struct HomeTabView: View {
                     Button { showAttributes = true } label: {
                         Label("Rozdaj punkty (\(vm.profile.pointsToAllocate))", systemImage: "plus.circle")
                     }
+                }
+                Button { showLeague = true } label: {
+                    Label("Liga znajomych", systemImage: "trophy")
                 }
             } label: {
                 Label("Więcej", systemImage: "ellipsis")
