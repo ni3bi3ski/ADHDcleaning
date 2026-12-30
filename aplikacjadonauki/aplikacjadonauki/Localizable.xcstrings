@@ -526,7 +526,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Absolutny ogień! Tak trzymaj "
+            "value": "Absolute fire! Keep it up "
           }
         }
       }
@@ -597,7 +597,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bez konta postęp zostaje tylko na tym urządzeniu."
+            "value": "Without an account, progress stays only on this device."
           }
         }
       }
@@ -607,7 +607,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bez limitu zadań, wszystkie motywy i pełne statystyki."
+            "value": "Unlimited tasks, all themes and full stats."
           }
         }
       }
@@ -617,7 +617,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Biegłość zwiększa XP w danej kategorii: +2% przy 10 zadaniach, +4% przy 30, +6% przy 60, +10% przy 100."
+            "value": "Proficiency increases XP in a category: +2% at 10 tasks, +4% at 30, +6% at 60, +10% at 100."
           }
         }
       }
@@ -627,7 +627,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Biegłości"
+            "value": "Proficiencies"
           }
         }
       }
@@ -707,7 +707,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brak questów."
+            "value": "No quests."
           }
         }
       }
@@ -717,7 +717,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brak wiadomości. Napisz pierwszą!"
+            "value": "No messages. Write the first one!"
           }
         }
       }
@@ -777,7 +777,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cel osiągnięty!"
+            "value": "Goal reached!"
           }
         }
       }
@@ -917,7 +917,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "CZYSTOŚCI"
+            "value": "CLEANLINESS"
           }
         }
       }
@@ -1047,7 +1047,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dołącz"
+            "value": "Join"
           }
         }
       }
@@ -1078,7 +1078,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dom jest czysty. Kurz wróci."
+            "value": "The house is clean. Dust will return."
           }
         }
       }
@@ -1128,7 +1128,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "DOTKNIJ, ABY ZACZĄĆ"
+            "value": "TAP TO START"
           }
         }
       }
@@ -1188,7 +1188,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dwie minuty minęły. Jeśli jesteś w środku, dokończ. Jeśli nie — odhacz i idź dalej."
+            "value": "Two minutes have passed. If you are in the middle, finish. If not — check it off and move on."
           }
         }
       }
@@ -1288,7 +1288,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dzisiejsza nagroda odebrana. Wróć jutro po kolejną!"
+            "value": "Today's reward claimed. Come back tomorrow for another!"
           }
         }
       }
@@ -1308,7 +1308,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dźwięk i dotyk"
+            "value": "Sound and touch"
           }
         }
       }
@@ -1318,7 +1318,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dźwięki respektują przełącznik wyciszenia w telefonie."
+            "value": "Sounds respect the phone's mute switch."
           }
         }
       }
@@ -1458,7 +1458,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Główna"
+            "value": "Home"
           }
         }
       }
@@ -1628,7 +1628,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Imienia, rasy i klasy nie będzie można później zmienić."
+            "value": "You will not be able to change your name, race or class later."
           }
         }
       }
@@ -1638,7 +1638,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Imienia, rasy i klasy nie można zmienić."
+            "value": "You cannot change your name, race or class."
           }
         }
       }
@@ -1678,7 +1678,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jak się czujesz?"
+            "value": "How do you feel?"
           }
         }
       }
@@ -1688,7 +1688,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jak się dziś czujesz?"
+            "value": "How do you feel today?"
           }
         }
       }
@@ -1698,7 +1698,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jedno krótkie powiadomienie dziennie o Twoim queście. Niezależne od przypomnień ustawionych przy zadaniach."
+            "value": "One short notification a day about your quest. Independent of the reminders set on tasks."
           }
         }
       }
@@ -1708,7 +1708,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jedno małe zadanie. Dasz radę!"
+            "value": "One small task. You can do it!"
           }
         }
       }
@@ -1718,7 +1718,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jedno użycie dziennie. Odnawia się o północy."
+            "value": "One use per day. Resets at midnight."
           }
         }
       }
@@ -1798,7 +1798,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jeszcze nic nie zdobyłeś, ale to dopiero początek! "
+            "value": "You have not earned anything yet, but this is just the beginning! "
           }
         }
       }
@@ -1839,7 +1839,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Każdy krok to osobny mały quest. Po wykonaniu znika z listy."
+            "value": "Each step is its own small quest. It disappears from the list when done."
           }
         }
       }
@@ -1869,7 +1869,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Klasa wpływa na to, jaki sprzęt daje Ci większy bonus."
+            "value": "Your class affects which gear gives you a bigger bonus."
           }
         }
       }
@@ -1879,7 +1879,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Klasy, rasy i skrzynie z nagrodami odblokujesz w pełnej wersji."
+            "value": "You unlock classes, races and reward chests in the full version."
           }
         }
       }
@@ -1950,7 +1950,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kolejne rozdziały odblokowują się wraz z postępem. Wróć tu po każdym awansie."
+            "value": "New chapters unlock as you progress. Come back after every level up."
           }
         }
       }
@@ -2010,7 +2010,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Komfort powiadomień"
+            "value": "Notification comfort"
           }
         }
       }
@@ -2131,7 +2131,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kroki (możesz je zmienić)"
+            "value": "Steps (you can change them)"
           }
         }
       }
@@ -2181,7 +2181,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kup Premium, aby dalej korzystać z FocusMaster. Jednorazowa płatność, bez odnawiania."
+            "value": "Buy Premium to keep using FocusMaster. One-time payment, no renewal."
           }
         }
       }
@@ -2221,7 +2221,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Łatwe"
+            "value": "Easy"
           }
         }
       }
@@ -2231,7 +2231,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Łazienka"
+            "value": "Bathroom"
           }
         }
       }
@@ -2431,7 +2431,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Masz wszystko, jesteś legendą! "
+            "value": "You have everything, you are a legend! "
           }
         }
       }
@@ -2483,7 +2483,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Miesięczne"
+            "value": "Monthly"
           }
         }
       }
@@ -2613,7 +2613,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nagroda z koła!"
+            "value": "Wheel prize!"
           }
         }
       }
@@ -2693,7 +2693,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Najmocniejszy dzień"
+            "value": "Strongest day"
           }
         }
       }
@@ -2713,7 +2713,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Następny rozdział zamknięty"
+            "value": "Next chapter closed"
           }
         }
       }
@@ -2863,7 +2863,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nowe osiągnięcie!"
+            "value": "New achievement!"
           }
         }
       }
@@ -3054,7 +3054,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "odblokowanych osiągnięć"
+            "value": "achievements unlocked"
           }
         }
       }
@@ -3104,7 +3104,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odpocznij albo zaplanuj coś małego na jutro."
+            "value": "Rest or plan something small for tomorrow."
           }
         }
       }
@@ -3124,7 +3124,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ogólne"
+            "value": "General"
           }
         }
       }
@@ -3134,7 +3134,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ogólne powiadomienia"
+            "value": "General notifications"
           }
         }
       }
@@ -3154,7 +3154,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opcjonalne. Po zalogowaniu postęp synchronizuje się między urządzeniami."
+            "value": "Optional. Once signed in, progress syncs across devices."
           }
         }
       }
@@ -3274,7 +3274,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwórz"
+            "value": "Open"
           }
         }
       }
@@ -3294,7 +3294,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otwórz wszystkie skrzynie"
+            "value": "Open all chests"
           }
         }
       }
@@ -3354,7 +3354,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pięć minut minęło! Kończysz czy jedziesz dalej?"
+            "value": "Five minutes have passed! Are you finishing or carrying on?"
           }
         }
       }
@@ -3435,7 +3435,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Po lewej wersja animowana, po prawej statyczna. Przy włączonym Reduce Motion obie powinny być nieruchome."
+            "value": "Animated on the left, static on the right. With Reduce Motion on, both should be still."
           }
         }
       }
@@ -3445,7 +3445,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Po zakończeniu triala dalsze korzystanie z aplikacji wymaga zakupu Premium."
+            "value": "After the trial ends, continuing to use the app requires buying Premium."
           }
         }
       }
@@ -3565,7 +3565,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pomiń — korzystaj bez konta"
+            "value": "Skip — use without an account"
           }
         }
       }
@@ -3626,7 +3626,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Porządki w plecaku"
+            "value": "Backpack cleanup"
           }
         }
       }
@@ -3787,7 +3787,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Premium aktywne — dziękujemy!"
+            "value": "Premium active — thank you!"
           }
         }
       }
@@ -3847,7 +3847,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przedmioty wypadają ze skrzyń, bossów, trudnych questów i serii Pomodoro."
+            "value": "Items drop from chests, bosses, hard quests and Pomodoro streaks."
           }
         }
       }
@@ -3877,7 +3877,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przygotowuję misje…"
+            "value": "Preparing missions…"
           }
         }
       }
@@ -3958,7 +3958,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ranking pojawi się, gdy członkowie dołączą do ligi."
+            "value": "The leaderboard appears when members join the league."
           }
         }
       }
@@ -4178,7 +4178,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skrzynie dostajesz za awanse, osiągnięcia i czasem za ukończone questy."
+            "value": "You get chests for level ups, achievements and sometimes for completed quests."
           }
         }
       }
@@ -4218,7 +4218,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Społeczne"
+            "value": "Social"
           }
         }
       }
@@ -4228,7 +4228,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sprawdzimy wiadomość i w razie potrzeby usuniemy treść oraz zablokujemy użytkownika. Możesz też zablokować go od razu."
+            "value": "We will review the message and, if needed, remove the content and block the user. You can also block them right away."
           }
         }
       }
@@ -4258,7 +4258,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Średnie"
+            "value": "Medium"
           }
         }
       }
@@ -4298,7 +4298,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stracisz cały postęp, XP i gold. Tej operacji nie da się cofnąć."
+            "value": "You will lose all progress, XP and gold. This cannot be undone."
           }
         }
       }
@@ -4328,7 +4328,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Świetna robota! Wyzwanie tygodnia zaliczone."
+            "value": "Great job! Weekly challenge complete."
           }
         }
       }
@@ -4388,7 +4388,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ten tydzień"
+            "value": "This week"
           }
         }
       }
@@ -4438,7 +4438,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Trwale usuwa konto i dane w chmurze. Tej operacji nie można cofnąć."
+            "value": "Permanently deletes the account and cloud data. This cannot be undone."
           }
         }
       }
@@ -4468,7 +4468,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Twój trial się skończył"
+            "value": "Your trial has ended"
           }
         }
       }
@@ -4488,7 +4488,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Twój wynik zniknie z rankingu. Możesz dołączyć ponownie kodem."
+            "value": "Your score will disappear from the leaderboard. You can rejoin with a code."
           }
         }
       }
@@ -4638,7 +4638,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ukończ zadania, żeby odblokować pierwsze osiągnięcie."
+            "value": "Complete tasks to unlock your first achievement."
           }
         }
       }
@@ -4648,7 +4648,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ukończ zadania, żeby zobaczyć statystyki!"
+            "value": "Complete tasks to see your stats!"
           }
         }
       }
@@ -4658,7 +4658,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "ukończone"
+            "value": "completed"
           }
         }
       }
@@ -4678,7 +4678,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ukończone questy dziennie"
+            "value": "Completed quests per day"
           }
         }
       }
@@ -4708,7 +4708,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Umiejętność rasowa"
+            "value": "Racial ability"
           }
         }
       }
@@ -4719,7 +4719,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ustaw, wróć do Ustawień i wyjdź z aplikacji na ekran główny. Banner pojawi się po 5 sekundach."
+            "value": "Set it, go back to Settings and leave the app on the home screen. The banner appears after 5 seconds."
           }
         }
       }
@@ -4789,7 +4789,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Usuniemy Twoje konto, postęp, wiadomości w drużynach i dane z chmury. Nie da się tego cofnąć."
+            "value": "We will delete your account, progress, team messages and cloud data. This cannot be undone."
           }
         }
       }
@@ -4919,7 +4919,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wiadomość zawiera niedozwolone słowa. Zmień treść i spróbuj ponownie."
+            "value": "The message contains prohibited words. Change the text and try again."
           }
         }
       }
@@ -4949,7 +4949,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wibracje działają tylko na iPhonie. Muzyka gra cicho w tle i zatrzymuje się, gdy aplikacja schodzi z ekranu."
+            "value": "Vibration works only on iPhone. Music plays quietly in the background and stops when the app leaves the screen."
           }
         }
       }
@@ -4969,7 +4969,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Widzisz tylko 3 najłatwiejsze zadania. Dziś nie ma kar, a seria jest bezpieczna."
+            "value": "You see only the 3 easiest tasks. No penalties today, and your streak is safe."
           }
         }
       }
@@ -5049,7 +5049,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Włącz je w Ustawieniach iOS → FocusMaster → Powiadomienia. Bez tego przypomnienie nie dotrze."
+            "value": "Enable them in iOS Settings → FocusMaster → Notifications. Otherwise the reminder will not arrive."
           }
         }
       }
@@ -5059,7 +5059,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Włącz lub wyłącz każde z nich i ustaw godzinę."
+            "value": "Turn each one on or off and set a time."
           }
         }
       }
@@ -5069,7 +5069,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Własne"
+            "value": "Custom"
           }
         }
       }
@@ -5079,7 +5079,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Własny kolor akcentu"
+            "value": "Custom accent color"
           }
         }
       }
