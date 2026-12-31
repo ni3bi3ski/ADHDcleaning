@@ -607,8 +607,12 @@ final class AppViewModel: ObservableObject {
         saveToCloud()
 
         let content = UNMutableNotificationContent()
-        content.title = "\(pet.icon) \(pet.name) wrócił z wyprawy!"
-        content.body  = "Sprawdź co przyniósł ze świata!"
+        content.title = L10n.isEnglish
+            ? "\(pet.icon) \(L10n.name(pet.name)) is back from an expedition!"
+            : "\(pet.icon) \(pet.name) wrócił z wyprawy!"
+        content.body = L10n.isEnglish
+            ? "Check what they brought back!"
+            : "Sprawdź co przyniósł ze świata!"
         content.sound = .default
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 8 * 3600, repeats: false)
         UNUserNotificationCenter.current().add(
@@ -628,7 +632,7 @@ final class AppViewModel: ObservableObject {
         case 1...50:
             let goldReward = Int.random(in: 10...30) * max(1, pet.level)
             gold += goldReward
-            rewardDescription = "+\(goldReward) 🪙 złota"
+            rewardDescription = L10n.isEnglish ? "+\(goldReward) 🪙 gold" : "+\(goldReward) 🪙 złota"
         case 51...80:
             let expReward = Int.random(in: 20...50) * max(1, pet.level)
             experience += expReward
@@ -641,11 +645,13 @@ final class AppViewModel: ObservableObject {
                 let item = InventoryItem(name: "Skarb \(pet.name)", icon: "gift.fill",
                                          description: "Rzadkie znalezisko z wyprawy 🗺️")
                 profile.inventory.append(item)
-                rewardDescription = "Rzadki przedmiot: \(item.name)! 🎁"
+                rewardDescription = L10n.isEnglish
+                    ? "Rare item: Treasure \(L10n.name(pet.name))! 🎁"
+                    : "Rzadki przedmiot: \(item.name)! 🎁"
             } else {
                 let bonus = 100
                 gold += bonus
-                rewardDescription = "Ekwipunek pełny — +\(bonus) 🪙 złota"
+                rewardDescription = L10n.isEnglish ? "Inventory full — +\(bonus) 🪙 gold" : "Ekwipunek pełny — +\(bonus) 🪙 złota"
             }
         default: break
         }
@@ -740,7 +746,7 @@ final class AppViewModel: ObservableObject {
                          gender: PlayerGender = .female) {
         guard profile.characterCreated != true else { return }
         let clean = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        profile.name = clean.isEmpty ? "Sprzątacz" : String(clean.prefix(16))
+        profile.name = clean.isEmpty ? (L10n.isEnglish ? "Cleaner" : "Sprzątacz") : String(clean.prefix(16))
         profile.race = race
         profile.playerClass = playerClass
         profile.gender = gender
@@ -826,11 +832,13 @@ final class AppViewModel: ObservableObject {
         let premiumTitles = ["Feniks", "Smok", "FocusMaster", "Złoty Eliksir"]
         if !PremiumStore.shared.isPremium,
            premiumTitles.contains(where: { item.title.contains($0) }) {
-            lastShopError = "Ten przedmiot jest dostępny w wersji Premium."
+            lastShopError = L10n.isEnglish ? "This item is available in the full version." : "Ten przedmiot jest dostępny w wersji Premium."
             return false
         }
         guard gold >= item.cost else {
-            lastShopError = "Za mało złota. Potrzebujesz \(item.cost), masz \(gold)."
+            lastShopError = L10n.isEnglish
+                ? "Not enough gold. You need \(item.cost), you have \(gold)."
+                : "Za mało złota. Potrzebujesz \(item.cost), masz \(gold)."
             return false
         }
         gold -= item.cost
@@ -894,10 +902,12 @@ final class AppViewModel: ObservableObject {
     private func hatchDragonEgg() {
         if let idx = profile.pets.firstIndex(where: { $0.name.contains("Smok") }) {
             profile.pets[idx].level += 1
-            GameStore.shared.showToast("Twój smok awansował na poziom \(profile.pets[idx].level)!")
+            GameStore.shared.showToast(L10n.isEnglish
+                ? "Your dragon reached level \(profile.pets[idx].level)!"
+                : "Twój smok awansował na poziom \(profile.pets[idx].level)!")
         } else {
             buyPet("Smok Motywacji", icon: "🐉")
-            GameStore.shared.showToast("Smocze jajo się wykluło!")
+            GameStore.shared.showToast(L10n.isEnglish ? "The dragon egg hatched!" : "Smocze jajo się wykluło!")
         }
     }
 
@@ -1167,8 +1177,10 @@ final class AppViewModel: ObservableObject {
 
     private func scheduleLevelUpNotification(newLevel: Int) {
         let content = UNMutableNotificationContent()
-        content.title = "Awans! 🎉"
-        content.body  = "Osiągnąłeś poziom \(newLevel)! Tak trzymaj!"
+        content.title = L10n.name("Awans! 🎉")
+        content.body = L10n.isEnglish
+            ? "You reached level \(newLevel)! Keep it up!"
+            : "Osiągnąłeś poziom \(newLevel)! Tak trzymaj!"
         content.sound = .default
         UNUserNotificationCenter.current().add(
             UNNotificationRequest(
@@ -1180,7 +1192,7 @@ final class AppViewModel: ObservableObject {
 
     private func scheduleAchievementNotification(achievement: Achievement) {
         let content = UNMutableNotificationContent()
-        content.title = "Osiągnięcie! \(achievement.icon)"
+        content.title = L10n.isEnglish ? "Achievement! \(achievement.icon)" : "Osiągnięcie! \(achievement.icon)"
         content.body  = "\(L10n.name(achievement.title)) — \(achievement.description)"
         content.sound = .default
         UNUserNotificationCenter.current().add(
@@ -1193,8 +1205,10 @@ final class AppViewModel: ObservableObject {
 
     private func schedulepenaltyNotification(hp: Int) {
         let content = UNMutableNotificationContent()
-        content.title = "Kara! 💀"
-        content.body  = "Pominąłeś daily tasks. Straciłeś \(hp) HP!"
+        content.title = L10n.name("Kara! 💀")
+        content.body = L10n.isEnglish
+            ? "You missed your daily tasks. You lost \(hp) HP!"
+            : "Pominąłeś daily tasks. Straciłeś \(hp) HP!"
         content.sound = .default
         UNUserNotificationCenter.current().add(
             UNNotificationRequest(

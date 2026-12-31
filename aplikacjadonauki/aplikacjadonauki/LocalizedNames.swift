@@ -11,6 +11,20 @@ enum L10n {
     }
 
     static let english: [String: String] = [
+        "Awans! 🎉": "Level up! 🎉",
+        "Kara! 💀": "Penalty! 💀",
+        "Smok Motywacji": "Motivation Dragon",
+        "Feniks Odrodzenia": "Rebirth Phoenix",
+        "Ciało": "Body",
+        "Plecak Bohatera": "Hero's Backpack",
+        "+1 slot ekwipunku": "+1 equipment slot",
+        "Zegar Fokusa": "Focus Clock",
+        "+10 XP z każdej sesji": "+10 XP from every session",
+        "Złoty Mop": "Golden Mop",
+        "Kot Sprzątacz": "Cleaning Cat",
+        "Pies Porządkowy": "Tidy Dog",
+        "Sowa Mądrości": "Owl of Wisdom",
+        "Wytworzone w kuźni": "Crafted in the forge",
         "Losuj quest": "Random quest",
         "Tylko 5 minut (łatwe zadania)": "Only 5 minutes (easy tasks)",
         "Losuj jeszcze raz": "Roll again",
