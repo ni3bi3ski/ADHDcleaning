@@ -233,8 +233,8 @@ struct ProfileTabView: View {
     }
 
     private var classLine: String {
-        (vm.profile.race.map { $0.icon + " " + L10n.name($0.rawValue) + " · " } ?? "")
-            + vm.profile.playerClass.icon + " " + L10n.name(vm.profile.playerClass.rawValue)
+        (vm.profile.race.map { $0.icon + " " + $0.localizedName + " · " } ?? "")
+            + vm.profile.playerClass.icon + " " + vm.profile.playerClass.localizedName
     }
 
     // MARK: - Nastrój
@@ -516,5 +516,31 @@ private struct ProfileSectionBackground: View {
                 .strokeBorder(FocusPalette.border, lineWidth: 1)
         }
         .shadow(color: KenneyTheme.shadow(for: colorScheme), radius: 8, x: 0, y: 3)
+    }
+}
+
+extension PlayerRace {
+    var localizedName: String {
+        guard L10n.isEnglish else { return rawValue }
+        switch self {
+        case .human:  return "Human"
+        case .elf:    return "Elf"
+        case .dwarf:  return "Dwarf"
+        case .orc:    return "Orc"
+        case .triton: return "Triton"
+        }
+    }
+}
+
+extension PlayerClass {
+    var localizedName: String {
+        guard L10n.isEnglish else { return rawValue }
+        switch self {
+        case .warrior: return "Warrior"
+        case .mage:    return "Mage"
+        case .rogue:   return "Rogue"
+        case .cleric:  return "Cleric"
+        case .ranger:  return "Ranger"
+        }
     }
 }

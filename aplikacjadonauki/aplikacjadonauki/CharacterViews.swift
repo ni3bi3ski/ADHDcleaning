@@ -504,11 +504,11 @@ struct CharacterSheetView: View {
                     VStack(spacing: FocusSpace.s) {
                         if let race = vm.profile.race {
                             infoCard(icon: race.icon,
-                                     title: "Rasa: \(race.rawValue)",
+                                     title: L10n.isEnglish ? "Race: \(race.localizedName)" : "Rasa: \(race.rawValue)",
                                      text: race.perk + " · +1 " + race.bonusStat.rawValue)
                         }
                         infoCard(icon: vm.profile.playerClass.icon,
-                                 title: "Klasa: \(vm.profile.playerClass.rawValue)",
+                                 title: L10n.isEnglish ? "Class: \(vm.profile.playerClass.localizedName)" : "Klasa: \(vm.profile.playerClass.rawValue)",
                                  text: vm.profile.playerClass.description + " · +1 " + vm.profile.playerClass.bonusStat.rawValue)
                     }
 

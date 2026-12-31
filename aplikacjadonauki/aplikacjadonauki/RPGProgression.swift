@@ -246,7 +246,7 @@ struct RPGSheetView: View {
             Form {
                 Section {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("\(race?.icon ?? "🙂") \(race?.rawValue ?? "Bohater")")
+                        Text("\(race?.icon ?? "🙂") \(race?.localizedName ?? (L10n.isEnglish ? "Hero" : "Bohater"))")
                             .font(FocusType.section)
                         Text(race?.realBonusText ?? "Brak wybranej rasy.")
                             .font(.subheadline)
@@ -281,7 +281,7 @@ struct RPGSheetView: View {
                 }
 
                 Section {
-                    LabeledContent("Klasa", value: "\(cls.icon) \(cls.rawValue)")
+                    LabeledContent(L10n.isEnglish ? "Class" : "Klasa", value: "\(cls.icon) \(cls.localizedName)")
                     Text(cls.realBonusText)
                         .font(.footnote)
                         .foregroundStyle(.secondary)
