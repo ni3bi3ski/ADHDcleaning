@@ -144,7 +144,7 @@ struct TasksTabView: View {
                     .foregroundStyle(Dopamine.lemon)
                     .shadow(color: Color.black.opacity(0.25), radius: 2, y: 1)
                 PlainQuestRow(
-                    title: next.title,
+                    title: L10n.name(next.title),
                     exp: next.exp,
                     isDone: next.isDone,
                     category: next.category,
@@ -318,7 +318,7 @@ struct TasksTabView: View {
 
     private func taskRow(_ task: CleaningTask) -> some View {
         PlainQuestRow(
-            title: task.title,
+            title: L10n.name(task.title),
             exp: task.exp,
             isDone: task.isDone,
             category: task.category,
