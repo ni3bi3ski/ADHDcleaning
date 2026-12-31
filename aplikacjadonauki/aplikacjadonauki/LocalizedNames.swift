@@ -11,6 +11,21 @@ enum L10n {
     }
 
     static let english: [String: String] = [
+        "⏳ Za 10 minut": "⏳ In 10 minutes",
+        "Quest nadal czeka": "Your quest is still waiting",
+        "Ostatnie wezwanie ⚔️": "Last call ⚔️",
+        "⏳ 5 minut do końca sesji": "⏳ 5 minutes left in the session",
+        "⏳ Przerwa kończy się za minutę": "⏳ Break ends in a minute",
+        "Dokończ myśl i zanotuj, gdzie skończyłeś.": "Finish your thought and note where you left off.",
+        "Za chwilę wracamy do działania. Przygotuj się.": "We're getting back to work soon. Get ready.",
+        "Ktoś z drużyny": "Someone on your team",
+        "Drużyna się skupia!": "Your team is focusing!",
+        "🎁 Złota skrzynia za awans!": "🎁 Golden chest for leveling up!",
+        "🎁 Drewniana skrzynia za awans!": "🎁 Wooden chest for leveling up!",
+        "🎁 Znalazłeś drewnianą skrzynię!": "🎁 You found a wooden chest!",
+        "🏆 Złota skrzynia za wielkie osiągnięcie!": "🏆 Golden chest for a great achievement!",
+        "🏆 Srebrna skrzynia za osiągnięcie!": "🏆 Silver chest for an achievement!",
+        "🎁 Prezent powitalny: drewniana skrzynia!": "🎁 Welcome gift: a wooden chest!",
         "Chwilka...": "Just a sec...",
         "Kup Premium": "Get Premium",
         "Zakup czeka na zatwierdzenie.": "The purchase is awaiting approval.",

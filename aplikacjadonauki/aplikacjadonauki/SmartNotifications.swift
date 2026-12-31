@@ -116,11 +116,11 @@ final class NudgePlanner {
                 guard let day = cal.date(byAdding: .day, value: offset, to: startToday),
                       let base = cal.date(bySettingHour: spec.minutes / 60, minute: spec.minutes % 60, second: 0, of: day) else { continue }
                 var steps: [(String, Int, String, String)] = [
-                    ("pre", -10, "⏳ Za 10 minut", "\(L10n.name(task.title)). Przygotuj się, to tylko mały krok.")
+                    ("pre", -10, L10n.name("⏳ Za 10 minut"), L10n.isEnglish ? "\(L10n.name(task.title)). Get ready, it's just a small step." : "\(L10n.name(task.title)). Przygotuj się, to tylko mały krok.")
                 ]
                 if NotifPrefs.nagOn {
-                    steps.append(("n1", 10, "Quest nadal czeka", "\(L10n.name(task.title)): zacznij od 2 minut, reszta pójdzie sama."))
-                    steps.append(("n2", 30, "Ostatnie wezwanie ⚔️", "\(L10n.name(task.title)): zrób choć jeden mały krok, a nagroda i seria są Twoje."))
+                    steps.append(("n1", 10, L10n.name("Quest nadal czeka"), L10n.isEnglish ? "\(L10n.name(task.title)): start with 2 minutes, the rest will follow." : "\(L10n.name(task.title)): zacznij od 2 minut, reszta pójdzie sama."))
+                    steps.append(("n2", 30, L10n.name("Ostatnie wezwanie ⚔️"), L10n.isEnglish ? "\(L10n.name(task.title)): take at least one small step and the reward and streak are yours." : "\(L10n.name(task.title)): zrób choć jeden mały krok, a nagroda i seria są Twoje."))
                 }
                 for (kind, delta, title, body) in steps {
                     guard let fire = cal.date(byAdding: .minute, value: delta, to: base),
@@ -169,8 +169,8 @@ extension PomodoroEngine {
         let lead: TimeInterval = phase == .work ? 5 * 60 : 60
         guard seconds > lead + 60 else { return }
         let content = UNMutableNotificationContent()
-        content.title = phase == .work ? "⏳ 5 minut do końca sesji" : "⏳ Przerwa kończy się za minutę"
-        content.body = phase == .work ? "Dokończ myśl i zanotuj, gdzie skończyłeś." : "Za chwilę wracamy do działania. Przygotuj się."
+        content.title = L10n.name(phase == .work ? "⏳ 5 minut do końca sesji" : "⏳ Przerwa kończy się za minutę")
+        content.body = L10n.name(phase == .work ? "Dokończ myśl i zanotuj, gdzie skończyłeś." : "Za chwilę wracamy do działania. Przygotuj się.")
         content.sound = .default
         center.add(UNNotificationRequest(
             identifier: "pomodoro.pre", content: content,
@@ -207,18 +207,18 @@ final class FocusWatcher {
                   until > Date(),
                   Date().timeIntervalSince(at) < 600,
                   at.timeIntervalSince1970 > (baseline[id] ?? 0) else { continue }
-            notify(name: names[id] ?? (f["name"] as? String) ?? "Ktoś z drużyny")
+            notify(name: names[id] ?? (f["name"] as? String) ?? L10n.name("Ktoś z drużyny"))
         }
         seen = current
     }
 
     private func notify(name: String) {
         guard NotifPrefs.teamOn else { return }
-        let body = "\(name) właśnie zaczął sesję skupienia. Dołączysz? 🍅"
+        let body = L10n.isEnglish ? "\(name) just started a focus session. Want to join? 🍅" : "\(name) właśnie zaczął sesję skupienia. Dołączysz? 🍅"
         GameStore.shared.showToast("👥 " + body)
         guard UIApplication.shared.applicationState != .active, !NotifPrefs.isQuiet(Date()) else { return }
         let content = UNMutableNotificationContent()
-        content.title = "Drużyna się skupia!"
+        content.title = L10n.name("Drużyna się skupia!")
         content.body = body
         content.sound = .default
         UNUserNotificationCenter.current().add(

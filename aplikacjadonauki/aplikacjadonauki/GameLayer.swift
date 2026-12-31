@@ -28,7 +28,7 @@ struct GameLayer: ViewModifier {
             .overlay(alignment: .top) {
                 Group {
                     if let text = game.toast {
-                        Text(text)
+                        Text(L10n.name(text))
                             .font(.subheadline.weight(.bold))
                             .foregroundStyle(Color.white)
                             .padding(.horizontal, 16)
