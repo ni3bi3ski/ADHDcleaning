@@ -11,6 +11,22 @@ enum L10n {
     }
 
     static let english: [String: String] = [
+        "Stać mnie": "Affordable",
+        "Tygodnie serii": "Streak weeks",
+        "Sesji": "Sessions",
+        "Zadania": "Tasks",
+        "XP total": "Total XP",
+        "Gold zdobyty": "Gold earned",
+        "Wyzwania": "Challenges",
+        "Ulubiona kat.": "Top category",
+        "Smocze jajo": "Dragon egg",
+        "Wykluwa się w smoka, który daje największy bonus XP": "Hatches into a dragon that gives the biggest XP bonus",
+        "Złota zbroja": "Golden armor",
+        "Zmniejsza kary HP o połowę": "Halves HP penalties",
+        "Kryształowa kula": "Crystal orb",
+        "Każde ukończone zadanie daje o 10% więcej złota": "Every completed task gives 10% more gold",
+        "Peleryna bohatera": "Hero's cape",
+        "Unikatowa peleryna widoczna na awatarze i w profilu": "A unique cape visible on your avatar and profile",
         "⏳ Za 10 minut": "⏳ In 10 minutes",
         "Quest nadal czeka": "Your quest is still waiting",
         "Ostatnie wezwanie ⚔️": "Last call ⚔️",

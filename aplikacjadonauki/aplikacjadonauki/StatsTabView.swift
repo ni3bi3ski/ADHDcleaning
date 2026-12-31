@@ -119,7 +119,7 @@ struct StatsTabView: View {
                 )
                 compactMetric(
                     value: "\(vm.streak)",
-                    label: vm.streak == 1 ? L10n.name("Tydzień serii") : "Tygodnie serii",
+                    label: vm.streak == 1 ? L10n.name("Tydzień serii") : L10n.name("Tygodnie serii"),
                     icon: "flame.fill",
                     tint: FocusPalette.warning
                 )
@@ -238,7 +238,7 @@ struct StatsTabView: View {
                         showPaywall = true
                     }
                 } label: {
-                    Label(premium.isPremium ? "Pełne statystyki" : "Premium",
+                    Label(L10n.name(premium.isPremium ? "Pełne statystyki" : "Premium"),
                           systemImage: premium.isPremium ? "chart.xyaxis.line" : "lock.fill")
                         .font(.subheadline.weight(.bold))
                         .frame(maxWidth: .infinity)
@@ -253,7 +253,7 @@ struct StatsTabView: View {
     }
 
     private func dayLabel(for index: Int) -> String {
-        let days = ["Pn", "Wt", "Śr", "Cz", "Pt", "Sb", "Nd"]
+        let days = L10n.isEnglish ? ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"] : ["Pn", "Wt", "Śr", "Cz", "Pt", "Sb", "Nd"]
         let today = Calendar.current.component(.weekday, from: Date())
         let todayIdx = (today + 5) % 7
         let dayIdx = (todayIdx - 6 + index + 7) % 7
@@ -275,7 +275,7 @@ struct StatsTabView: View {
                 .padding(.vertical)
             }
             .background(KenneyBackground(accent: .purple))
-            .navigationTitle("Pełne statystyki")
+            .navigationTitle(L10n.name("Pełne statystyki"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -341,16 +341,16 @@ struct StatsTabView: View {
                 .font(.headline)
             LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 2), spacing: 12) {
                 LifetimeStatCard(icon: "checkmark.circle.fill", color: .green,
-                                 label: "Zadania", value: "\(vm.profile.totalTasksCompleted)")
+                                 label: L10n.name("Zadania"), value: "\(vm.profile.totalTasksCompleted)")
                 LifetimeStatCard(icon: "bolt.fill", color: .blue,
-                                 label: "XP total", value: "\(vm.experience)")
+                                 label: L10n.name("XP total"), value: "\(vm.experience)")
                 LifetimeStatCard(icon: "dollarsign.circle.fill", color: .yellow,
-                                 label: "Gold zdobyty", value: "\(vm.profile.totalGoldEarned)")
+                                 label: L10n.name("Gold zdobyty"), value: "\(vm.profile.totalGoldEarned)")
                 LifetimeStatCard(icon: "star.fill", color: .purple,
-                                 label: "Wyzwania", value: "\(vm.profile.challengesCompleted)")
+                                 label: L10n.name("Wyzwania"), value: "\(vm.profile.challengesCompleted)")
                 if let fav = vm.profile.favoriteCategory {
                     LifetimeStatCard(icon: fav.icon, color: fav.swiftUIColor,
-                                     label: "Ulubiona kat.", value: fav.rawValue)
+                                     label: L10n.name("Ulubiona kat."), value: L10n.name(fav.rawValue))
                 }
             }
         }
@@ -382,7 +382,7 @@ struct StatsTabView: View {
                             .font(.caption)
                             .foregroundStyle(cat.swiftUIColor)
                             .frame(width: 20)
-                        Text(cat.rawValue)
+                        Text(L10n.name(cat.rawValue))
                             .font(.caption.bold())
                             .frame(width: 80, alignment: .leading)
                         ProgressView(value: Double(count), total: Double(max(maxVal, 1)))
@@ -417,7 +417,7 @@ struct StatsTabView: View {
             Label("Skupienie", systemImage: "timer")
                 .font(.headline)
             HStack(spacing: 10) {
-                focusStat("Sesji", "\(sessions.count)")
+                focusStat(L10n.name("Sesji"), "\(sessions.count)")
                 focusStat(L10n.name("Łącznie"), "\(Int(total / 60)) min")
                 focusStat(L10n.name("Najdłuższa"), "\(Int(longest / 60)) min")
             }

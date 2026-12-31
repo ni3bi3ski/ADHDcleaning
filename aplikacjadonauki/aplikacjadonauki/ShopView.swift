@@ -98,14 +98,14 @@ struct ShopView: View {
             )) {
                 Button("OK", role: .cancel) { shopError = nil }
             } message: {
-                Text(shopError ?? "")
+                Text(L10n.name(shopError ?? ""))
             }
             .onAppear {
                 vm.addMissingShopDefaults()
                 pickInitialCategory()
             }
             .confirmationDialog(
-                pending?.title ?? "",
+                L10n.name(pending?.title ?? ""),
                 isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } }),
                 titleVisibility: .visible,
                 presenting: pending
@@ -113,7 +113,7 @@ struct ShopView: View {
                 Button("Kup za \(item.cost) złota") { purchase(item) }
                 Button("Anuluj", role: .cancel) {}
             } message: { item in
-                Text(item.description)
+                Text(L10n.name(item.description))
             }
         }
     }
@@ -139,7 +139,7 @@ struct ShopView: View {
     private func purchase(_ item: ShopItem) {
         let bought = vm.buyItem(item)
         guard bought else {
-            shopError = vm.lastShopError ?? "Nie udało się kupić: \(L10n.name(item.title))."
+            shopError = vm.lastShopError ?? (L10n.isEnglish ? "Couldn't buy: \(L10n.name(item.title))." : "Nie udało się kupić: \(L10n.name(item.title)).")
             return
         }
         purchaseTick += 1
@@ -154,7 +154,7 @@ struct ShopView: View {
     @ViewBuilder
     private var toastView: some View {
         if let toast {
-            Label("Kupiono: \(toast)", systemImage: "checkmark.circle.fill")
+            Label((L10n.isEnglish ? "Purchased: " : "Kupiono: ") + L10n.name(toast), systemImage: "checkmark.circle.fill")
                 .font(.subheadline.weight(.bold))
                 .foregroundStyle(Color.white)
                 .padding(.horizontal, 16)
@@ -251,7 +251,7 @@ struct ShopView: View {
             HStack(spacing: 5) {
                 Image(systemName: icon)
                     .font(.system(size: 10, weight: .bold))
-                Text(label)
+                Text(L10n.name(label))
                     .font(.caption.weight(.bold))
             }
             .foregroundStyle(isSelected ? Color.white : color)
@@ -314,7 +314,7 @@ struct ShopView: View {
     private func shopSection(category: ShopCategory, items: [ShopItem]) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Label(category.rawValue, systemImage: category.icon).font(.headline)
+                Label(L10n.name(category.rawValue), systemImage: category.icon).font(.headline)
                 Spacer()
                 Text("\(items.filter { $0.isPurchased }.count)/\(items.count)")
                     .font(.caption.weight(.bold))
@@ -353,7 +353,7 @@ struct ShopView: View {
                             .background(Circle().fill(item.shopTint.gradient))
                         VStack(alignment: .leading, spacing: 2) {
                             Text(L10n.name(item.title)).font(.subheadline.weight(.bold))
-                            Text(item.category.rawValue).font(.caption2).foregroundStyle(FocusPalette.textSecondary)
+                            Text(L10n.name(item.category.rawValue)).font(.caption2).foregroundStyle(FocusPalette.textSecondary)
                         }
                         Spacer()
                         Image(systemName: "checkmark.seal.fill").foregroundStyle(Color.green)
@@ -391,7 +391,7 @@ private struct ShopRow: View {
                         .lineLimit(2)
                     if !item.description.isEmpty {
                         Text(item.category == .skill && !item.isPremiumOnly
-                             ? item.description + " (działa 24 godz.)" : item.description)
+                             ? L10n.name(item.description) + (L10n.isEnglish ? " (lasts 24 h)" : " (działa 24 godz.)") : L10n.name(item.description))
                             .font(.caption2)
                             .foregroundStyle(FocusPalette.textSecondary)
                             .lineLimit(2)
