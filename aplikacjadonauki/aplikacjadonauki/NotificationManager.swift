@@ -54,8 +54,8 @@ final class NotificationManager: ObservableObject {
         }
 
         let content = UNMutableNotificationContent()
-        content.title = "Test powiadomienia"
-        content.body = "Jeśli to widzisz, powiadomienia działają poprawnie."
+        content.title = L10n.name("Test powiadomienia")
+        content.body = L10n.name("Jeśli to widzisz, powiadomienia działają poprawnie.")
         content.sound = .default
 
         let trigger = UNTimeIntervalNotificationTrigger(

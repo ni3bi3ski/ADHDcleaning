@@ -11,6 +11,8 @@ enum L10n {
     }
 
     static let english: [String: String] = [
+        "Test powiadomienia": "Test notification",
+        "Jeśli to widzisz, powiadomienia działają poprawnie.": "If you can see this, notifications are working correctly.",
         "Awans! 🎉": "Level up! 🎉",
         "Kara! 💀": "Penalty! 💀",
         "Smok Motywacji": "Motivation Dragon",
