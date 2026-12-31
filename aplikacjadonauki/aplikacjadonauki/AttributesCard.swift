@@ -36,7 +36,7 @@ struct AttributesCard: View {
                     .font(.headline)
                 Spacer(minLength: 0)
                 if points > 0 {
-                    Text("\(points) pkt")
+                    Text(L10n.isEnglish ? "\(points) pts" : "\(points) pkt")
                         .font(.caption.weight(.heavy))
                         .foregroundStyle(Color.black.opacity(0.8))
                         .padding(.horizontal, 9)
@@ -54,7 +54,7 @@ struct AttributesCard: View {
                         .background(Circle().fill(c.opacity(0.14)))
 
                     VStack(alignment: .leading, spacing: 3) {
-                        Text(stat.rawValue)
+                        Text(L10n.name(stat.rawValue))
                             .font(.subheadline.weight(.bold))
                         ProgressView(value: Double(min(value, 10)), total: 10)
                             .tint(c)
@@ -83,7 +83,7 @@ struct AttributesCard: View {
                         .buttonStyle(.plain)
                         .disabled(value >= 10)
                         .opacity(value >= 10 ? 0.35 : 1)
-                        .accessibilityLabel("Dodaj punkt do \(stat.rawValue)")
+                        .accessibilityLabel(L10n.isEnglish ? "Add a point to \(L10n.name(stat.rawValue))" : "Dodaj punkt do \(stat.rawValue)")
                     }
                 }
                 .padding(.vertical, 1)
@@ -106,7 +106,7 @@ struct AttributesCard: View {
                                 ))
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(L10n.name(skill.name)).font(.subheadline.weight(.bold))
-                                Text(skill.text)
+                                Text(L10n.name(skill.text))
                                     .font(.caption2)
                                     .foregroundStyle(FocusPalette.textSecondary)
                             }

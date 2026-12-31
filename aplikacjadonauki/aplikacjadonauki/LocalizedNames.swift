@@ -11,6 +11,17 @@ enum L10n {
     }
 
     static let english: [String: String] = [
+        "Siła": "Strength",
+        "Inteligencja": "Intelligence",
+        "Zręczność": "Dexterity",
+        "Percepcja": "Perception",
+        "Silna wola": "Willpower",
+        "Charyzma": "Charisma",
+        "+50% XP za każde zadanie": "+50% XP for every task",
+        "+50% złota za zadanie": "+50% gold per task",
+        "+10 XP za każdą sesję Pomodoro": "+10 XP for every Pomodoro session",
+        "Kary HP zmniejszone o 50%": "HP penalties reduced by 50%",
+        "10% szansy na potrójne XP": "10% chance for triple XP",
         "Telefon bez wyrzutów 📱": "Guilt-free phone 📱",
         "10 minut scrollowania bez poczucia winy": "10 minutes of scrolling without guilt",
         "Ulubiona playlista na głośno 🎧": "Favorite playlist, turned up 🎧",
