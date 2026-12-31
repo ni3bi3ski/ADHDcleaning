@@ -851,6 +851,18 @@ struct PixelAvatarSprite: View {
     var animated: Bool = true
     var mood: AvatarMood = .normal
     var time: Double? = nil
+
+    var body: some View {
+        PixelAvatarHD(equipped: equipped, size: size, animated: animated, mood: mood, time: time)
+    }
+}
+
+struct PixelAvatarSpriteLegacy: View {
+    let equipped: [AvatarLayer: AvatarItem]
+    var size: CGFloat = 96
+    var animated: Bool = true
+    var mood: AvatarMood = .normal
+    var time: Double? = nil
     @Environment(\.avatarRace) private var race
     @ObservedObject private var cape = HeroCapeState.shared
     @Environment(\.accessibilityReduceMotion) private var reduceMotion

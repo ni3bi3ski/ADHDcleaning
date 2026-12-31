@@ -34,7 +34,7 @@ struct TasksTabView: View {
                     filterSection
                     taskListSection
                 }
-                .padding(.top, UIDevice.current.userInterfaceIdiom == .pad ? 8 : 64)
+                .padding(.top, hudTopInset)
                 .padding(.bottom, 100)
             }
             .background(

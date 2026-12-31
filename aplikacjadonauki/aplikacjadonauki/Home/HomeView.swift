@@ -11,6 +11,7 @@ struct HomeView: View {
     @State private var showStats = false
     @State private var showPremium = false
     @State private var showLeague = false
+    @State private var topInset: CGFloat = 0
     @ObservedObject private var premium = PremiumStore.shared
 
     @ObservedObject private var game = GameStore.shared
@@ -27,6 +28,15 @@ struct HomeView: View {
             .flatMap { $0.windows }
             .first { $0.isKeyWindow }?
             .safeAreaInsets.top ?? 0
+    }
+
+    private var topInsetReader: some View {
+        GeometryReader { geo in
+            Color.clear
+                .onAppear { topInset = geo.safeAreaInsets.top }
+                .onChange(of: geo.safeAreaInsets.top) { _, value in topInset = value }
+        }
+        .ignoresSafeArea()
     }
 
     var body: some View {
@@ -55,11 +65,12 @@ struct HomeView: View {
                     Spacer(minLength: 0)
                 }
                 .padding(.horizontal, FocusSpace.l)
-                .padding(.top, FocusSpace.xs + safeTopInset)
+                .padding(.top, hudTopInset + max(topInset, safeTopInset))
                 .padding(.bottom, 84)
                 .frame(maxWidth: 640)
                 .frame(maxWidth: .infinity)
             }
+            .background(topInsetReader)
             .toolbar(.hidden, for: .navigationBar)
             .sheet(isPresented: $showPomodoro) { PomodoroView(vm: vm) }
             .sheet(isPresented: $showTasks) { TasksTabView(vm: vm) }
