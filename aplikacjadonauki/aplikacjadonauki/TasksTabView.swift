@@ -165,7 +165,9 @@ struct TasksTabView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(L10n.name(event.name))
                         .font(.system(size: 16, weight: .bold, design: .rounded))
-                    Text("Pierwszy quest dnia: +25 złota, +25 XP i szansa na przedmiot · jeszcze \(SeasonalEvents.daysLeft(event)) dni")
+                    Text(L10n.isEnglish
+                         ? "First quest of the day: +25 gold, +25 XP and a chance for an item · \(SeasonalEvents.daysLeft(event)) days left"
+                         : "Pierwszy quest dnia: +25 złota, +25 XP i szansa na przedmiot · jeszcze \(SeasonalEvents.daysLeft(event)) dni")
                         .font(.system(size: 13, weight: .medium, design: .rounded))
                         .foregroundStyle(.white.opacity(0.85))
                 }
@@ -442,7 +444,9 @@ struct TasksTabView: View {
             .padding(.bottom, 96)
             .transition(.move(edge: .bottom).combined(with: .opacity))
             .accessibilityElement(children: .combine)
-            .accessibilityLabel("Odhaczono \(L10n.name(task.title)). Cofnij, jeśli to pomyłka")
+            .accessibilityLabel(L10n.isEnglish
+                                ? "Checked off \(L10n.name(task.title)). Undo if that was a mistake"
+                                : "Odhaczono \(L10n.name(task.title)). Cofnij, jeśli to pomyłka")
         }
     }
 
@@ -469,7 +473,7 @@ struct TasksTabView: View {
         .padding(.top, 18)
         .padding(.bottom, 2)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(title): \(done) z \(total) zrobione")
+        .accessibilityLabel(L10n.isEnglish ? "\(title): \(done) of \(total) done" : "\(title): \(done) z \(total) zrobione")
         .accessibilityAddTraits(.isHeader)
     }
 
@@ -482,7 +486,7 @@ struct TasksTabView: View {
                     .font(.title2).foregroundStyle(.purple)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Nagroda z koła!").font(.subheadline).bold()
-                    Text(reward.rawValue).font(.caption).foregroundStyle(FocusPalette.textSecondary)
+                    Text(L10n.name(reward.rawValue)).font(.caption).foregroundStyle(FocusPalette.textSecondary)
                 }
                 Spacer()
             }
@@ -633,11 +637,11 @@ struct RandomQuestView: View {
 
     var body: some View {
         VStack(spacing: 16) {
-            Text("Losuj quest")
+            Text(L10n.name("Losuj quest"))
                 .font(.title2.weight(.heavy))
                 .padding(.top, 20)
 
-            Toggle("Tylko 5 minut (łatwe zadania)", isOn: $onlyFive)
+            Toggle(L10n.name("Tylko 5 minut (łatwe zadania)"), isOn: $onlyFive)
                 .padding(.horizontal, 24)
 
             if let task = current {
@@ -645,7 +649,7 @@ struct RandomQuestView: View {
                     Text(L10n.name(task.title))
                         .font(.headline)
                         .multilineTextAlignment(.center)
-                    Text("+\(task.exp) XP · +\(task.gold) złota")
+                    Text(L10n.isEnglish ? "+\(task.exp) XP · +\(task.gold) gold" : "+\(task.exp) XP · +\(task.gold) złota")
                         .font(.caption)
                         .foregroundStyle(FocusPalette.textSecondary)
                 }
@@ -659,7 +663,7 @@ struct RandomQuestView: View {
                         .font(.system(size: 44, weight: .heavy, design: .rounded))
                         .monospacedDigit()
                 } else if fiveDone {
-                    Text("Pięć minut minęło! Kończysz czy jedziesz dalej?")
+                    Text(L10n.name("Pięć minut minęło! Kończysz czy jedziesz dalej?"))
                         .font(.subheadline.weight(.semibold))
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 24)
@@ -669,7 +673,7 @@ struct RandomQuestView: View {
                         timerRunning = true
                         HapticManager.impact(.light)
                     } label: {
-                        Label("Start: 5 minut", systemImage: "timer")
+                        Label(L10n.name("Start: 5 minut"), systemImage: "timer")
                             .font(.subheadline.weight(.bold))
                             .padding(.horizontal, 22)
                             .padding(.vertical, 10)
@@ -682,7 +686,7 @@ struct RandomQuestView: View {
                     HapticManager.notification(true)
                     dismiss()
                 } label: {
-                    Text("Zrobione ")
+                    Text(L10n.isEnglish ? "Done " : "Zrobione ")
                         .font(.headline)
                         .foregroundStyle(Color.white)
                         .frame(maxWidth: .infinity)
@@ -691,7 +695,7 @@ struct RandomQuestView: View {
                 }
                 .padding(.horizontal, 24)
 
-                Button("Losuj jeszcze raz") { roll() }
+                Button(L10n.name("Losuj jeszcze raz")) { roll() }
                     .font(.subheadline.weight(.semibold))
                     .disabled(rolling)
             } else if pool.isEmpty {
@@ -700,7 +704,7 @@ struct RandomQuestView: View {
                     .padding(.vertical, 30)
             } else {
                 Button { roll() } label: {
-                    Text("Losuj!")
+                    Text(L10n.name("Losuj!"))
                         .font(.headline)
                         .foregroundStyle(Color.white)
                         .frame(maxWidth: .infinity)
@@ -761,10 +765,10 @@ enum WeeklyReport {
         let start = cal.date(byAdding: .day, value: -6, to: end) ?? end
 
         let short = DateFormatter()
-        short.locale = Locale(identifier: "pl_PL")
+        short.locale = L10n.isEnglish ? Locale(identifier: "en_US") : Locale(identifier: "pl_PL")
         short.dateFormat = "EEE"
         let long = DateFormatter()
-        long.locale = Locale(identifier: "pl_PL")
+        long.locale = L10n.isEnglish ? Locale(identifier: "en_US") : Locale(identifier: "pl_PL")
         long.dateFormat = "EEEE"
 
         let pomoLog = UserDefaults.standard.dictionary(forKey: pomoKey) as? [String: Int] ?? [:]
@@ -788,7 +792,7 @@ enum WeeklyReport {
                 s.bosses.append(String(entry.dropFirst(key.count + 1)))
             }
         }
-        if let b = best { s.bestDay = "\(long.string(from: b.day)) (\(b.count) zad.)" }
+        if let b = best { s.bestDay = L10n.isEnglish ? "\(long.string(from: b.day)) (\(b.count) tasks)" : "\(long.string(from: b.day)) (\(b.count) zad.)" }
         return s
     }
 }
@@ -800,8 +804,10 @@ struct WeeklyReportView: View {
     private func delta(_ cur: Int, _ prev: Int) -> String {
         if cur == 0 && prev == 0 { return "" }
         let d = cur - prev
-        if d == 0 { return "tyle samo co tydzień wcześniej" }
-        return d > 0 ? "↑ +\(d) vs tydzień wcześniej" : "↓ \(d) vs tydzień wcześniej"
+        if d == 0 { return L10n.isEnglish ? "same as last week" : "tyle samo co tydzień wcześniej" }
+        return L10n.isEnglish
+            ? (d > 0 ? "↑ +\(d) vs last week" : "↓ \(d) vs last week")
+            : (d > 0 ? "↑ +\(d) vs tydzień wcześniej" : "↓ \(d) vs tydzień wcześniej")
     }
 
     private func tile(_ emoji: String, _ title: String, _ value: String, _ note: String = "") -> some View {
@@ -811,7 +817,7 @@ struct WeeklyReportView: View {
                     .frame(width: 26, height: 26)
             }
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.caption).foregroundStyle(FocusPalette.textSecondary)
+                Text(L10n.name(title)).font(.caption).foregroundStyle(FocusPalette.textSecondary)
                 Text(value).font(.headline)
                 if !note.isEmpty {
                     Text(note).font(.caption2).foregroundStyle(FocusPalette.textSecondary)
@@ -860,7 +866,7 @@ struct WeeklyReportView: View {
                 .padding()
             }
             .background(Color(.systemGroupedBackground))
-            .navigationTitle("Twój tydzień")
+            .navigationTitle(L10n.name("Twój tydzień"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
