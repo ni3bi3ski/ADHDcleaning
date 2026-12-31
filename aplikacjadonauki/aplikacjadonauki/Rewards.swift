@@ -20,7 +20,9 @@ struct RewardsCard: View {
                     Text(game.canClaimToday ? "Nagroda dnia czeka!" : "Nagrody i skrzynie")
                         .font(.subheadline.weight(.bold))
                         .foregroundStyle(FocusPalette.text)
-                    Text("Drewniane \(game.chestCount(.wooden)) · Srebrne \(game.chestCount(.silver)) · Złote \(game.chestCount(.golden))")
+                    Text(L10n.isEnglish
+                         ? "Wooden \(game.chestCount(.wooden)) · Silver \(game.chestCount(.silver)) · Golden \(game.chestCount(.golden))"
+                         : "Drewniane \(game.chestCount(.wooden)) · Srebrne \(game.chestCount(.silver)) · Złote \(game.chestCount(.golden))")
                         .font(.caption2)
                         .foregroundStyle(FocusPalette.textSecondary)
                 }
@@ -101,7 +103,9 @@ struct RewardsCenterView: View {
                 Label("Nagroda dzienna", systemImage: "calendar.badge.clock")
                     .font(.headline)
                 Spacer()
-                Text("Dzień \(min(7, game.canClaimToday ? game.effectiveClaimed + 1 : game.claimedCount))/7")
+                Text(L10n.isEnglish
+                     ? "Day \(min(7, game.canClaimToday ? game.effectiveClaimed + 1 : game.claimedCount))/7"
+                     : "Dzień \(min(7, game.canClaimToday ? game.effectiveClaimed + 1 : game.claimedCount))/7")
                     .font(.caption.weight(.bold))
                     .foregroundStyle(FocusPalette.textSecondary)
             }
@@ -118,10 +122,12 @@ struct RewardsCenterView: View {
                         claimTick += 1
                         GameAudio.shared.play(.reward)
                         HapticManager.notification(true)
-                        game.showToast("🎁 Odebrano: \(reward.label)")
+                        game.showToast(L10n.isEnglish ? "🎁 Claimed: \(L10n.name(reward.label))" : "🎁 Odebrano: \(reward.label)")
                     }
                 } label: {
-                    Text("Odbierz nagrodę: \(GameStore.dailyCalendar[min(game.effectiveClaimed, 6)].label)")
+                    Text(L10n.isEnglish
+                         ? "Claim reward: \(L10n.name(GameStore.dailyCalendar[min(game.effectiveClaimed, 6)].label))"
+                         : "Odbierz nagrodę: \(GameStore.dailyCalendar[min(game.effectiveClaimed, 6)].label)")
                         .font(.subheadline.weight(.heavy))
                         .foregroundStyle(Color.white)
                         .frame(maxWidth: .infinity)
@@ -144,7 +150,7 @@ struct RewardsCenterView: View {
         let claimed = index < game.effectiveClaimed
         let isNext = game.canClaimToday && index == game.effectiveClaimed
         return VStack(spacing: 4) {
-            Text("Dzień \(index + 1)")
+            Text(L10n.isEnglish ? "Day \(index + 1)" : "Dzień \(index + 1)")
                 .font(.caption2.weight(.bold))
                 .foregroundStyle(FocusPalette.textSecondary)
             ZStack {
@@ -161,7 +167,7 @@ struct RewardsCenterView: View {
                 }
             }
             .frame(height: 52)
-            Text(reward.label)
+            Text(L10n.name(reward.label))
                 .font(.caption2.weight(.semibold))
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
@@ -186,7 +192,7 @@ struct RewardsCenterView: View {
                 Label("Koło nagród", systemImage: "sparkles")
                     .font(.headline)
                 Spacer()
-                Text(vm.hasSpunWheelToday ? "Obrócone dziś" : "Raz na dzień")
+                Text(L10n.name(vm.hasSpunWheelToday ? "Obrócone dziś" : "Raz na dzień"))
                     .font(.caption.weight(.bold))
                     .foregroundStyle(FocusPalette.textSecondary)
             }
@@ -196,7 +202,7 @@ struct RewardsCenterView: View {
                 vm.spinWheel()
                 claimTick += 1
             } label: {
-                Text(vm.hasSpunWheelToday ? "Wróć jutro po kolejną nagrodę" : "Obróć koło 🎡")
+                Text(L10n.name(vm.hasSpunWheelToday ? "Wróć jutro po kolejną nagrodę" : "Obróć koło 🎡"))
                     .font(.subheadline.weight(.heavy))
                     .foregroundStyle(Color.white)
                     .frame(maxWidth: .infinity)
@@ -226,7 +232,7 @@ struct RewardsCenterView: View {
                         .frame(width: 60)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(L10n.name(tier.title)).font(.subheadline.weight(.bold))
-                        Text("Posiadasz: \(game.chestCount(tier))")
+                        Text(L10n.isEnglish ? "You have: \(game.chestCount(tier))" : "Posiadasz: \(game.chestCount(tier))")
                             .font(.caption)
                             .foregroundStyle(FocusPalette.textSecondary)
                     }
@@ -235,7 +241,7 @@ struct RewardsCenterView: View {
                         HapticManager.impact(.medium)
                         opening = tier
                     } label: {
-                        Text("Otwórz")
+                        Text(L10n.name("Otwórz"))
                             .font(.subheadline.weight(.bold))
                             .foregroundStyle(Color.white)
                             .padding(.horizontal, 16)
@@ -269,7 +275,7 @@ struct ChestOpenOverlay: View {
 
             VStack(spacing: 22) {
                 Spacer()
-                Text(stage == 0 ? "Dotknij skrzyni, aby ją otworzyć" : (stage == 1 ? "Otwieranie…" : "Zdobycz!"))
+                Text(L10n.name(stage == 0 ? "Dotknij skrzyni, aby ją otworzyć" : (stage == 1 ? "Otwieranie…" : "Zdobycz!")))
                     .font(.headline)
                     .foregroundStyle(Color.white.opacity(0.9))
 
@@ -286,7 +292,7 @@ struct ChestOpenOverlay: View {
                         Text(L10n.name(loot.title))
                             .font(.title2.weight(.heavy))
                             .foregroundStyle(Color.white)
-                        Text(loot.detail)
+                        Text(L10n.name(loot.detail))
                             .font(.subheadline)
                             .foregroundStyle(Color.white.opacity(0.8))
                             .multilineTextAlignment(.center)
@@ -295,7 +301,7 @@ struct ChestOpenOverlay: View {
                     .transition(.scale.combined(with: .opacity))
 
                     Button { onClose() } label: {
-                        Text("Super!")
+                        Text(L10n.name("Super!"))
                             .font(.headline)
                             .foregroundStyle(Color.black)
                             .padding(.horizontal, 44)

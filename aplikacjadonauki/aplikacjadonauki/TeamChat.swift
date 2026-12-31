@@ -144,7 +144,7 @@ final class TeamChatStore: ObservableObject {
         guard !NotifPrefs.isQuiet(Date()) else { return }
         if UserDefaults.standard.bool(forKey: "push.ready") { return }
         let content = UNMutableNotificationContent()
-        content.title = "Czat drużyny"
+        content.title = L10n.name("Czat drużyny")
         content.body = body
         content.sound = .default
         UNUserNotificationCenter.current().add(
@@ -216,7 +216,11 @@ struct TeamChatView: View {
     @State private var showReportedAlert = false
     @State private var blockCandidate: TeamChatStore.Message?
 
-    private let quick = ["💪 Do roboty!", "🎉 Brawo!", "⏳ Dołączam do skupienia", "🫶 Trzymaj się!"]
+    private var quick: [String] {
+        L10n.isEnglish
+            ? ["💪 Let's go!", "🎉 Nice!", "⏳ Joining focus", "🫶 Hang in there!"]
+            : ["💪 Do roboty!", "🎉 Brawo!", "⏳ Dołączam do skupienia", "🫶 Trzymaj się!"]
+    }
 
     private var myUID: String { Auth.auth().currentUser?.uid ?? "" }
 
@@ -225,13 +229,13 @@ struct TeamChatView: View {
             ScrollViewReader { proxy in
                 ScrollView {
                     LazyVStack(spacing: 8) {
-                        Text("Zasady czatu: bez wulgaryzmów i hejtu. Nadużycia zgłoś przez menu ⋯ przy wiadomości albo zablokuj użytkownika.")
+                        Text(L10n.name("Zasady czatu: bez wulgaryzmów i hejtu. Nadużycia zgłoś przez menu ⋯ przy wiadomości albo zablokuj użytkownika."))
                             .font(.caption2)
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
                             .padding(.bottom, 4)
                         if chat.visibleMessages.isEmpty {
-                            Text("Brak wiadomości. Napisz pierwszą!")
+                            Text(L10n.name("Brak wiadomości. Napisz pierwszą!"))
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                                 .padding(.top, 40)
@@ -258,7 +262,7 @@ struct TeamChatView: View {
             }
 
             HStack(spacing: 8) {
-                TextField("Wiadomość", text: $draft, axis: .vertical)
+                TextField(L10n.name("Wiadomość"), text: $draft, axis: .vertical)
                     .lineLimit(1...4)
                     .textFieldStyle(.roundedBorder)
                 Button {
@@ -271,21 +275,21 @@ struct TeamChatView: View {
             }
             .padding()
         }
-        .navigationTitle("Czat drużyny")
+        .navigationTitle(L10n.name("Czat drużyny"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
                     if let url = URL(string: "mailto:\(ChatModeration.contactEmail)?subject=Focus%20Master") {
                         Link(destination: url) {
-                            Label("Kontakt z twórcą", systemImage: "envelope")
+                            Label(L10n.name("Kontakt z twórcą"), systemImage: "envelope")
                         }
                     }
                     if !chat.blocked.isEmpty {
                         Button {
                             chat.unblockAll()
                         } label: {
-                            Label("Odblokuj wszystkich (\(chat.blocked.count))", systemImage: "hand.raised")
+                            Label(L10n.isEnglish ? "Unblock everyone (\(chat.blocked.count))" : "Odblokuj wszystkich (\(chat.blocked.count))", systemImage: "hand.raised")
                         }
                     }
                 } label: {
@@ -296,12 +300,12 @@ struct TeamChatView: View {
         .alert("Wiadomość odrzucona", isPresented: $showFilterAlert) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text("Wiadomość zawiera niedozwolone słowa. Zmień treść i spróbuj ponownie.")
+            Text(L10n.name("Wiadomość zawiera niedozwolone słowa. Zmień treść i spróbuj ponownie."))
         }
         .alert("Dziękujemy za zgłoszenie", isPresented: $showReportedAlert) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text("Sprawdzimy wiadomość i w razie potrzeby usuniemy treść oraz zablokujemy użytkownika. Możesz też zablokować go od razu.")
+            Text(L10n.name("Sprawdzimy wiadomość i w razie potrzeby usuniemy treść oraz zablokujemy użytkownika. Możesz też zablokować go od razu."))
         }
         .confirmationDialog(
             "Zablokować użytkownika?",
@@ -314,7 +318,9 @@ struct TeamChatView: View {
             }
             Button("Anuluj", role: .cancel) { blockCandidate = nil }
         } message: {
-            Text("Nie zobaczysz już wiadomości od \(blockCandidate?.name ?? "tego użytkownika"). Możesz odblokować w menu ⋯.")
+            Text(L10n.isEnglish
+                         ? "You won't see messages from \(blockCandidate?.name ?? "this user") anymore. You can unblock them in the ⋯ menu."
+                         : "Nie zobaczysz już wiadomości od \(blockCandidate?.name ?? "tego użytkownika"). Możesz odblokować w menu ⋯.")
         }
         .onAppear {
             chat.chatOpen = true
@@ -364,12 +370,12 @@ struct TeamChatView: View {
                                     chat.report(m)
                                     showReportedAlert = true
                                 } label: {
-                                    Label("Zgłoś wiadomość", systemImage: "exclamationmark.bubble")
+                                    Label(L10n.name("Zgłoś wiadomość"), systemImage: "exclamationmark.bubble")
                                 }
                                 Button(role: .destructive) {
                                     blockCandidate = m
                                 } label: {
-                                    Label("Zablokuj użytkownika", systemImage: "hand.raised.fill")
+                                    Label(L10n.name("Zablokuj użytkownika"), systemImage: "hand.raised.fill")
                                 }
                             } label: {
                                 Image(systemName: "ellipsis.circle")
@@ -378,7 +384,7 @@ struct TeamChatView: View {
                             }
                         }
                     }
-                    Text(hidden ? "Wiadomość ukryta (niewłaściwa treść)" : m.text)
+                    Text(hidden ? L10n.name("Wiadomość ukryta (niewłaściwa treść)") : m.text)
                         .italic(hidden)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 8)

@@ -30,6 +30,7 @@ struct HeaderCardView: View {
     }
 
     private var streakWord: String {
+        if L10n.isEnglish { return streak == 1 ? "week" : "weeks" }
         if streak == 1 { return "tydzień" }
         let last = streak % 10
         let last100 = streak % 100
@@ -84,12 +85,12 @@ struct HeaderCardView: View {
                                 }
                             }
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(isMasterLevel ? "Mistrz Czystości" : "Poziom \(level)")
+                                Text(L10n.isEnglish ? (isMasterLevel ? "Master of Cleanliness" : "Level \(level)") : (isMasterLevel ? "Mistrz Czystości" : "Poziom \(level)"))
                                     .font(.title3).bold()
                                     .foregroundStyle(.white)
                                 Text(isMasterLevel
-                                     ? "Poziom MAX — Legenda!"
-                                     : "Jeszcze \(xpRemaining) XP do awansu")
+                                     ? (L10n.isEnglish ? "MAX level — Legend!" : "Poziom MAX — Legenda!")
+                                     : (L10n.isEnglish ? "\(xpRemaining) XP to level up" : "Jeszcze \(xpRemaining) XP do awansu"))
                                     .font(.caption)
                                     .foregroundStyle(.white.opacity(0.75))
                             }
@@ -134,26 +135,26 @@ struct HeaderCardView: View {
                     Text("")
                         .font(.title3)
                     VStack(alignment: .leading, spacing: 1) {
-                        Text("Seria \(streak) \(streakWord) z rzędu")
+                        Text(L10n.isEnglish ? "Streak: \(streak) \(streakWord) in a row" : "Seria \(streak) \(streakWord) z rzędu")
                             .font(.subheadline).bold()
                             .foregroundStyle(.white)
                         if streak >= 7 {
-                            Text("Absolutny ogień! Tak trzymaj ")
+                            Text(L10n.isEnglish ? "Absolute fire! Keep it up " : "Absolutny ogień! Tak trzymaj ")
                                 .font(.caption2)
                                 .foregroundStyle(.white.opacity(0.75))
                         } else if streak >= 3 {
-                            Text("Budujesz momentum!")
+                            Text(L10n.name("Budujesz momentum!"))
                                 .font(.caption2)
                                 .foregroundStyle(.white.opacity(0.75))
                         } else if streak == 0 {
-                            Text("Zacznij dzisiaj — pierwszy krok!")
+                            Text(L10n.name("Zacznij dzisiaj — pierwszy krok!"))
                                 .font(.caption2)
                                 .foregroundStyle(.white.opacity(0.75))
                         }
                     }
                     Spacer()
                     if streak >= 7 {
-                        Text("W ogniu!")
+                        Text(L10n.name("W ogniu!"))
                             .font(FocusType.metaStrong)
                             .foregroundStyle(.orange)
                             .padding(.horizontal, 10).padding(.vertical, 4)
@@ -194,7 +195,7 @@ struct HeaderCardView: View {
                     .frame(height: 10)
 
                     HStack {
-                        Text(isMasterLevel ? "Poziom MAX " : "Postęp do poziomu \(level + 1)")
+                        Text(L10n.isEnglish ? (isMasterLevel ? "MAX level " : "Progress to level \(level + 1)") : (isMasterLevel ? "Poziom MAX " : "Postęp do poziomu \(level + 1)"))
                             .font(.caption2)
                             .foregroundStyle(.white.opacity(0.70))
                         Spacer()
