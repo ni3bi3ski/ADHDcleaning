@@ -154,9 +154,9 @@ final class PremiumStore: ObservableObject {
     }
 
     var purchaseButtonTitle: String {
-        if isLoading { return "Chwilka..." }
-        if let product { return "Kup Premium — \(product.displayPrice)" }
-        return "Oferta niedostępna — dotknij, aby ponowić"
+        if isLoading { return L10n.name("Chwilka...") }
+        if let product { return "\(L10n.name("Kup Premium")) — \(product.displayPrice)" }
+        return L10n.name("Oferta niedostępna — dotknij, aby ponowić")
     }
 
     func buyOrRetry() async {
@@ -291,8 +291,8 @@ struct PremiumPaywallView: View {
             Image(systemName: icon).font(.subheadline.weight(.bold))
                 .foregroundStyle(.orange).frame(width: 24)
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.subheadline.weight(.semibold))
-                Text(subtitle).font(.caption2).foregroundStyle(.secondary)
+                Text(L10n.name(title)).font(.subheadline.weight(.semibold))
+                Text(L10n.name(subtitle)).font(.caption2).foregroundStyle(.secondary)
             }
             Spacer(minLength: 0)
         }
@@ -304,7 +304,7 @@ struct PremiumPaywallView: View {
     private var purchaseSection: some View {
         VStack(spacing: 10) {
             if store.isTrialing {
-                Text("Trial: pozostało \(store.trialDaysLeft) dni")
+                Text(L10n.isEnglish ? "Trial: \(store.trialDaysLeft) days left" : "Trial: pozostało \(store.trialDaysLeft) dni")
                     .font(.subheadline.weight(.semibold)).foregroundStyle(.orange)
                 Text("Po zakończeniu triala dalsze korzystanie z aplikacji wymaga zakupu Premium.")
                     .font(.caption2).foregroundStyle(.secondary)
@@ -326,7 +326,7 @@ struct PremiumPaywallView: View {
             .buttonStyle(PressableStyle())
             .disabled(store.isLoading)
 
-            Text(store.product.map { "Jednorazowa płatność \($0.displayPrice). Bez odnawiania." } ?? "Jednorazowa płatność, bez odnawiania.")
+            Text(store.product.map { L10n.isEnglish ? "One-time payment \($0.displayPrice). No renewal." : "Jednorazowa płatność \($0.displayPrice). Bez odnawiania." } ?? L10n.name("Jednorazowa płatność, bez odnawiania."))
                 .font(.caption2).foregroundStyle(.secondary).multilineTextAlignment(.center)
 
             Button("Przywróć zakup") { Task { await store.restore() } }
@@ -335,7 +335,7 @@ struct PremiumPaywallView: View {
             PremiumLegalLinks()
 
             if let error = store.lastError {
-                Text(error).font(.caption2).foregroundStyle(.red).multilineTextAlignment(.center)
+                Text(L10n.name(error)).font(.caption2).foregroundStyle(.red).multilineTextAlignment(.center)
             }
         }
         .padding(.top, 4)
@@ -367,14 +367,14 @@ struct PremiumUpsellCard: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
                 Image(systemName: "crown.fill").foregroundStyle(accent)
-                Text(title).font(.subheadline.weight(.bold))
+                Text(L10n.name(title)).font(.subheadline.weight(.bold))
                 Spacer(minLength: 0)
                 Text("Premium")
                     .font(.system(size: 9, weight: .bold)).foregroundStyle(accent)
                     .padding(.horizontal, 6).padding(.vertical, 2)
                     .background(Capsule().fill(accent.opacity(0.15)))
             }
-            Text(message).font(.caption2).foregroundStyle(.secondary)
+            Text(L10n.name(message)).font(.caption2).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             Button(action: action) {
                 Text("Zobacz, co zyskasz").font(.caption.weight(.bold))
@@ -447,7 +447,7 @@ struct PremiumLockView: View {
                         PremiumLegalLinks()
 
                         if let error = store.lastError {
-                            Text(error)
+                            Text(L10n.name(error))
                                 .font(.caption)
                                 .foregroundStyle(.red)
                                 .multilineTextAlignment(.center)
@@ -468,7 +468,7 @@ struct PremiumLockView: View {
             Image(systemName: icon)
                 .foregroundStyle(.orange)
                 .frame(width: 24)
-            Text(title).font(.subheadline.weight(.semibold))
+            Text(L10n.name(title)).font(.subheadline.weight(.semibold))
             Spacer(minLength: 0)
         }
         .padding(.horizontal, 12).padding(.vertical, 8)

@@ -295,7 +295,7 @@ struct QuestsView: View {
                 Image(systemName: icon)
                     .font(.body.weight(.bold))
                     .foregroundStyle(tint)
-                Text(title)
+                Text(L10n.name(title))
                     .font(FocusType.metaStrong)
                     .foregroundStyle(FocusPalette.text)
                     .monospacedDigit()
@@ -313,7 +313,7 @@ struct QuestsView: View {
             }
         }
         .buttonStyle(PressableStyle())
-        .accessibilityLabel(label ?? title)
+        .accessibilityLabel(L10n.name(label ?? title))
     }
 
     private func mmss(_ t: TimeInterval) -> String {
@@ -374,7 +374,7 @@ struct QuestsView: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
                 .contentTransition(.numericText())
-            Text(label)
+            Text(L10n.name(label))
                 .font(FocusType.meta)
                 .foregroundStyle(FocusPalette.textSecondary)
                 .lineLimit(1)
@@ -490,10 +490,10 @@ struct QuestsView: View {
     // MARK: Filtry
     private var filterSection: some View {
         HStack(spacing: 4) {
-            freqSegment("Wszystkie", on: selectedFilter == nil) { pickFilter(nil) }
-            freqSegment("Dzienne", on: selectedFilter == .daily) { pickFilter(.daily) }
-            freqSegment("Tygodniowe", on: selectedFilter == .weekly) { pickFilter(.weekly) }
-            freqSegment("Miesięczne", on: selectedFilter == .monthly) { pickFilter(.monthly) }
+            freqSegment(L10n.name("Wszystkie"), on: selectedFilter == nil) { pickFilter(nil) }
+            freqSegment(L10n.name("Dzienne"), on: selectedFilter == .daily) { pickFilter(.daily) }
+            freqSegment(L10n.name("Tygodniowe"), on: selectedFilter == .weekly) { pickFilter(.weekly) }
+            freqSegment(L10n.name("Miesięczne"), on: selectedFilter == .monthly) { pickFilter(.monthly) }
         }
         .padding(4)
         .background {
@@ -559,9 +559,9 @@ struct QuestsView: View {
             if nextTask == nil { emptyState }
         } else {
             let groups: [(String, String, Color, TaskFrequency)] = [
-                ("Dzienne", "sun.max.fill", .orange, .daily),
-                ("Tygodniowe", "calendar.badge.clock", .blue, .weekly),
-                ("Miesięczne", "calendar", .purple, .monthly)
+                (L10n.name("Dzienne"), "sun.max.fill", .orange, .daily),
+                (L10n.name("Tygodniowe"), "calendar.badge.clock", .blue, .weekly),
+                (L10n.name("Miesięczne"), "calendar", .purple, .monthly)
             ]
             ForEach(groups, id: \.0) { group in
                 let items = tasks.filter { $0.frequency == group.3 }
@@ -628,7 +628,7 @@ struct QuestsView: View {
             .padding(.horizontal, 16)
         } else {
             PremiumUpsellCard(
-                title: "Własne zadania: \(min(customTaskCount, PremiumStore.freeCustomTaskLimit)) z \(PremiumStore.freeCustomTaskLimit)",
+                title: L10n.isEnglish ? "Custom tasks: \(min(customTaskCount, PremiumStore.freeCustomTaskLimit)) of \(PremiumStore.freeCustomTaskLimit)" : "Własne zadania: \(min(customTaskCount, PremiumStore.freeCustomTaskLimit)) z \(PremiumStore.freeCustomTaskLimit)",
                 message: "W Premium dodasz ich bez limitu, a do tego odblokujesz wszystkie motywy, pełne statystyki i kopię w iCloud."
             ) {
                 showPaywall = true

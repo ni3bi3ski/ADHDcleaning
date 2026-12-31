@@ -22,7 +22,7 @@ struct TaskRow: View {
         switch difficulty {
         case .easy: L10n.name("łatwe")
         case .medium: L10n.name("średnie")
-        case .hard: "trudne"
+        case .hard: L10n.name("trudne")
         }
     }
 
@@ -50,14 +50,14 @@ struct TaskRow: View {
                     .frame(width: Theme.Space.touch, height: Theme.Space.touch)
 
                 VStack(alignment: .leading, spacing: Theme.Space.xxs) {
-                    Text(title)
+                    Text(L10n.name(title))
                         .font(titleFont)
                         .foregroundStyle(isDone ? Theme.Palette.textSecondary : Theme.Palette.text)
                         .strikethrough(isDone, color: Theme.Palette.textSecondary)
                         .lineLimit(variant == .compact ? 1 : 2)
                         .multilineTextAlignment(.leading)
 
-                    Text("\(category.rawValue) · \(difficultyText)")
+                    Text("\(L10n.name(category.rawValue)) · \(difficultyText)")
                         .font(Theme.Typo.meta)
                         .foregroundStyle(Theme.Palette.textSecondary)
                         .lineLimit(1)

@@ -267,10 +267,10 @@ struct TasksTabView: View {
     private var filterSection: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 22) {
-                filterTab("Wszystkie", nil)
-                filterTab("Dzienne", .daily)
-                filterTab("Tygodniowe", .weekly)
-                filterTab("Miesięczne", .monthly)
+                filterTab(L10n.name("Wszystkie"), nil)
+                filterTab(L10n.name("Dzienne"), .daily)
+                filterTab(L10n.name("Tygodniowe"), .weekly)
+                filterTab(L10n.name("Miesięczne"), .monthly)
             }
             .padding(.horizontal, 20)
         }

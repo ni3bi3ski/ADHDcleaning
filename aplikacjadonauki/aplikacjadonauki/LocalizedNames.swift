@@ -2,7 +2,7 @@ import Foundation
 
 enum L10n {
     static var isEnglish: Bool {
-        Locale.current.language.languageCode?.identifier == "en"
+        (Bundle.main.preferredLocalizations.first ?? "pl").hasPrefix("en")
     }
 
     static func name(_ value: String) -> String {
@@ -11,6 +11,20 @@ enum L10n {
     }
 
     static let english: [String: String] = [
+        "Chwilka...": "Just a sec...",
+        "Kup Premium": "Get Premium",
+        "Zakup czeka na zatwierdzenie.": "The purchase is awaiting approval.",
+        "Jednorazowa płatność, bez odnawiania.": "One-time payment, no renewal.",
+        "Wszystkie motywy i fonty": "All themes and fonts",
+        "Pełne statystyki": "Full statistics",
+        "Kopia w iCloud": "iCloud backup",
+        "Wszystkie sloty ekwipunku i pokoje": "All inventory slots and rooms",
+        "W Premium dodasz ich bez limitu, a do tego odblokujesz wszystkie motywy, pełne statystyki i kopię w iCloud.": "Premium removes the limit and also unlocks all themes, full statistics and iCloud backup.",
+        "Do zrobienia": "To do",
+        "Z zrobionymi": "With completed",
+        "Rozbij zadanie na kroki": "Break task into steps",
+        "Rozbij": "Split",
+        "trudne": "hard",
         "1 min sprzątania": "1 minute of cleaning",
         "5 min medytacji": "5 minutes of meditation",
         "5 min rozciągania": "5 minutes of stretching",
@@ -133,5 +147,9 @@ enum L10n {
         "Duży font": "Large font",
         "łatwe": "easy",
         "średnie": "medium",
+        "Wszystkie": "All",
+        "Dzienne": "Daily",
+        "Tygodniowe": "Weekly",
+        "Miesięczne": "Monthly",
     ]
 }
