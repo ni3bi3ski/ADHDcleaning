@@ -11,6 +11,23 @@ enum L10n {
     }
 
     static let english: [String: String] = [
+        "Edytuj profil": "Edit profile",
+        "Ustawienia": "Settings",
+        "Szatnia awatara": "Avatar wardrobe",
+        "Ekwipunek": "Equipment",
+        "Pety": "Pets",
+        "Maksymalny poziom": "Maximum level",
+        "Jak się czujesz?": "How are you feeling?",
+        "Dotknij, aby zapisać nastrój": "Tap to log your mood",
+        "Ukończ zadania, żeby odblokować pierwsze osiągnięcie.": "Complete tasks to unlock your first achievement.",
+        "Kup pierwszego peta w Sklepie": "Buy your first pet in the Shop",
+        "Wyprawa wróciła, odbierz nagrodę": "Your expedition has returned, claim your reward",
+        "Nie masz jeszcze peta. Kupisz go w Sklepie, w kategorii Pety.": "You don't have a pet yet. You can buy one in the Shop, in the Pets category.",
+        "Gotowe": "Done",
+        "Odbierz": "Claim",
+        "Wyprawa 8h": "Expedition 8h",
+        "Zmienia tytuł bohatera": "Changes your hero's title",
+        "Otwiera kartę bohatera": "Opens your character sheet",
         "Stać mnie": "Affordable",
         "Tygodnie serii": "Streak weeks",
         "Sesji": "Sessions",

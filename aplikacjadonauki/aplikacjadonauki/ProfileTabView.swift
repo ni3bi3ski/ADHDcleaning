@@ -113,19 +113,19 @@ struct ProfileTabView: View {
         }
         .overlay(alignment: .topTrailing) {
             HStack(spacing: 6) {
-                heroIconButton("pencil", label: "Edytuj profil") {
+                heroIconButton("pencil", label: L10n.name("Edytuj profil")) {
                     showEditProfile = true
                 }
-                heroIconButton("gearshape.fill", label: "Ustawienia") {
+                heroIconButton("gearshape.fill", label: L10n.name("Ustawienia")) {
                     showSettings = true
                 }
-                heroIconButton("tshirt.fill", label: "Szatnia awatara") {
+                heroIconButton("tshirt.fill", label: L10n.name("Szatnia awatara")) {
                     showDressingRoom = true
                 }
-                heroIconButton("backpack.fill", label: "Ekwipunek") {
+                heroIconButton("backpack.fill", label: L10n.name("Ekwipunek")) {
                     showEquipment = true
                 }
-                heroIconButton("pawprint.fill", label: "Pety") {
+                heroIconButton("pawprint.fill", label: L10n.name("Pety")) {
                     showPets = true
                 }
             }
@@ -169,7 +169,7 @@ struct ProfileTabView: View {
             HStack(spacing: 6) {
                 Button { showTitlePicker = true } label: {
                     HStack(spacing: 4) {
-                        Text(vm.profile.displayTitle)
+                        Text(L10n.name(vm.profile.displayTitle))
                             .font(FocusType.metaStrong)
                             .lineLimit(1)
                         Image(systemName: "chevron.down")
@@ -181,7 +181,7 @@ struct ProfileTabView: View {
                     .background(Capsule().fill(accent.opacity(0.13)))
                 }
                 .buttonStyle(.plain)
-                .accessibilityHint("Zmienia tytuł bohatera")
+                .accessibilityHint(L10n.name("Zmienia tytuł bohatera"))
 
                 Button { showCharacterSheet = true } label: {
                     Text(classLine)
@@ -194,7 +194,7 @@ struct ProfileTabView: View {
                         .background(Capsule().fill(FocusPalette.progressTrack))
                 }
                 .buttonStyle(.plain)
-                .accessibilityHint("Otwiera kartę bohatera")
+                .accessibilityHint(L10n.name("Otwiera kartę bohatera"))
 
                 Spacer(minLength: 0)
             }
@@ -212,13 +212,15 @@ struct ProfileTabView: View {
                                   tint: accent, height: 6)
                 HStack {
                     Text(vm.isMasterLevel
-                         ? "Maksymalny poziom"
-                         : "\(Int(vm.levelProgress * 100))% do poziomu \(vm.level + 1)")
+                         ? L10n.name("Maksymalny poziom")
+                         : (L10n.isEnglish
+                            ? "\(Int(vm.levelProgress * 100))% to level \(vm.level + 1)"
+                            : "\(Int(vm.levelProgress * 100))% do poziomu \(vm.level + 1)"))
                         .font(.caption2)
                         .foregroundStyle(FocusPalette.textSecondary)
                     Spacer()
                     if !vm.isMasterLevel {
-                        Text("jeszcze \(xpRemaining) XP")
+                        Text(L10n.isEnglish ? "\(xpRemaining) XP to go" : "jeszcze \(xpRemaining) XP")
                             .font(.caption2.weight(.semibold))
                             .foregroundStyle(FocusPalette.textSecondary)
                     }
@@ -231,8 +233,8 @@ struct ProfileTabView: View {
     }
 
     private var classLine: String {
-        (vm.profile.race.map { $0.icon + " " + $0.rawValue + " · " } ?? "")
-            + vm.profile.playerClass.icon + " " + vm.profile.playerClass.rawValue
+        (vm.profile.race.map { $0.icon + " " + L10n.name($0.rawValue) + " · " } ?? "")
+            + vm.profile.playerClass.icon + " " + L10n.name(vm.profile.playerClass.rawValue)
     }
 
     // MARK: - Nastrój
@@ -253,10 +255,10 @@ struct ProfileTabView: View {
                         .frame(width: 40, height: 40)
                 }
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Jak się czujesz?")
+                    Text(L10n.name("Jak się czujesz?"))
                         .font(FocusType.bodyStrong)
                         .foregroundStyle(FocusPalette.text)
-                    Text(vm.currentMood?.rawValue ?? "Dotknij, aby zapisać nastrój")
+                    Text(vm.currentMood.map { L10n.name($0.rawValue) } ?? L10n.name("Dotknij, aby zapisać nastrój"))
                         .font(FocusType.meta)
                         .foregroundStyle(FocusPalette.textSecondary)
                 }
@@ -270,12 +272,12 @@ struct ProfileTabView: View {
         }
         .buttonStyle(.plain)
         .kenneyCard(accent: accent, padding: FocusSpace.m)
-        .accessibilityLabel("Nastrój: \(vm.currentMood?.rawValue ?? "nie zapisano")")
+        .accessibilityLabel(L10n.isEnglish ? "Mood: \(vm.currentMood.map { L10n.name($0.rawValue) } ?? "not logged")" : "Nastrój: \(vm.currentMood.map { L10n.name($0.rawValue) } ?? "nie zapisano")")
     }
 
     private var moodSheet: some View {
         VStack(spacing: FocusSpace.l) {
-            Text("Jak się dziś czujesz?")
+            Text(L10n.name("Jak się dziś czujesz?"))
                 .font(FocusType.section)
             HStack(spacing: FocusSpace.s) {
                 ForEach(MoodLevel.allCases) { mood in
@@ -292,7 +294,7 @@ struct ProfileTabView: View {
                             }
                     }
                     .buttonStyle(PressableStyle())
-                    .accessibilityLabel(mood.rawValue)
+                    .accessibilityLabel(L10n.name(mood.rawValue))
                 }
             }
         }
@@ -327,7 +329,7 @@ struct ProfileTabView: View {
                                   tint: .yellow, height: 8)
 
                 if recent.isEmpty {
-                    Text("Ukończ zadania, żeby odblokować pierwsze osiągnięcie.")
+                    Text(L10n.name("Ukończ zadania, żeby odblokować pierwsze osiągnięcie."))
                         .font(FocusType.meta)
                         .foregroundStyle(FocusPalette.textSecondary)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -361,7 +363,7 @@ struct ProfileTabView: View {
 
     private var collectionSection: some View {
         VStack(alignment: .leading, spacing: FocusSpace.s) {
-            Text("Kolekcja")
+            Text(L10n.name("Kolekcja"))
                 .font(FocusType.metaStrong)
                 .foregroundStyle(FocusPalette.textSecondary)
                 .padding(.horizontal, FocusSpace.l + FocusSpace.xs)
@@ -412,9 +414,9 @@ struct ProfileTabView: View {
 
     private var petsSubtitle: String {
         let pets = vm.profile.pets
-        if pets.isEmpty { return "Kup pierwszego peta w Sklepie" }
-        if pets.contains(where: { $0.isOnExpedition && $0.expeditionReady }) { return "Wyprawa wróciła, odbierz nagrodę" }
-        return "\(pets.count) · karmienie i wyprawy"
+        if pets.isEmpty { return L10n.name("Kup pierwszego peta w Sklepie") }
+        if pets.contains(where: { $0.isOnExpedition && $0.expeditionReady }) { return L10n.name("Wyprawa wróciła, odbierz nagrodę") }
+        return L10n.isEnglish ? "\(pets.count) · feeding and expeditions" : "\(pets.count) · karmienie i wyprawy"
     }
 }
 
@@ -428,7 +430,7 @@ struct PetsView: View {
             ScrollView {
                 VStack(spacing: 12) {
                     if vm.profile.pets.isEmpty {
-                        Text("Nie masz jeszcze peta. Kupisz go w Sklepie, w kategorii Pety.")
+                        Text(L10n.name("Nie masz jeszcze peta. Kupisz go w Sklepie, w kategorii Pety."))
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
@@ -444,11 +446,11 @@ struct PetsView: View {
                 .padding(16)
             }
             .background(KenneyBackground(accent: .pink))
-            .navigationTitle("Pety")
+            .navigationTitle(L10n.name("Pety"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Gotowe") { dismiss() }.bold()
+                    Button(L10n.name("Gotowe")) { dismiss() }.bold()
                 }
             }
         }
@@ -470,7 +472,7 @@ struct PetsView: View {
             VStack(spacing: 6) {
                 if pet.isOnExpedition {
                     if pet.expeditionReady {
-                        Button("Odbierz") {
+                        Button(L10n.name("Odbierz")) {
                             vm.claimExpeditionReward(pet)
                             if let reward = vm.lastClaimedExpeditionReward {
                                 GameStore.shared.showToast("\(pet.name): \(reward)")
@@ -485,10 +487,10 @@ struct PetsView: View {
                             .foregroundStyle(.secondary)
                     }
                 } else {
-                    Button("Nakarm · 5 ") { vm.feedPet(pet) }
+                    Button(L10n.isEnglish ? "Feed · 5 " : "Nakarm · 5 ") { vm.feedPet(pet) }
                         .buttonStyle(.bordered)
                         .disabled(vm.gold < 5)
-                    Button("Wyprawa 8h") { vm.sendPetOnExpedition(pet) }
+                    Button(L10n.name("Wyprawa 8h")) { vm.sendPetOnExpedition(pet) }
                         .buttonStyle(.bordered)
                 }
             }
