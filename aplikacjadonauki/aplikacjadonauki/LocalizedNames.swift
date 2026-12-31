@@ -11,6 +11,20 @@ enum L10n {
     }
 
     static let english: [String: String] = [
+        "Niebieski": "Blue",
+        "Fioletowy": "Purple",
+        "Różowy": "Pink",
+        "Czerwony": "Red",
+        "Pomarańczowy": "Orange",
+        "Żółty": "Yellow",
+        "Zielony": "Green",
+        "Miętowy": "Mint",
+        "Turkusowy": "Teal",
+        "Indygo": "Indigo",
+        "Mało bodźców, dużo kontrastu": "Few stimuli, high contrast",
+        "Ciepłe kolory i wyłączony ruch": "Warm colors and motion off",
+        "Żywe akcenty, gdy potrzebujesz kopa": "Vivid accents when you need a boost",
+        "Ciemno i cicho na wieczór": "Dark and quiet for the evening",
         "Broń": "Weapon",
         "Pancerz": "Armor",
         "Amulet": "Amulet",

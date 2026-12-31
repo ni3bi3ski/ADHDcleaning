@@ -134,7 +134,7 @@ struct SettingsView: View {
                                 }
                             }
                             .buttonStyle(.plain)
-                            .accessibilityLabel(item.name)
+                            .accessibilityLabel(L10n.name(item.name))
                             .accessibilityAddTraits(settings.accentColorName == item.name
                                                     ? [.isSelected] : [])
                         }
@@ -181,7 +181,7 @@ struct SettingsView: View {
                     }
                 }
 
-                Text(theme.subtitle)
+                Text(L10n.name(theme.subtitle))
                     .font(.system(size: 10))
                     .foregroundStyle(FocusPalette.textSecondary)
                     .lineLimit(2)
@@ -207,7 +207,7 @@ struct SettingsView: View {
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(selected ? [.isSelected] : [])
-        .accessibilityHint("Ustawia akcent \(theme.accentName)")
+        .accessibilityHint(L10n.isEnglish ? "Sets the \(L10n.name(theme.accentName)) accent" : "Ustawia akcent \(theme.accentName)")
     }
 
     // MARK: - Przypomnienia
