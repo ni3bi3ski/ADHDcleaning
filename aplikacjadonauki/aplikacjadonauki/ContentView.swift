@@ -327,15 +327,15 @@ struct QuestsView: View {
         let done  = daily.filter { $0.isDone }.count
         let open  = vm.tasks.filter { !$0.isDone }.count
         return VStack(spacing: 14) {
-            HStack(spacing: 12) {
-                if vm.chaosModeActive {
+            if vm.chaosModeActive {
+                HStack(spacing: 12) {
                     Label("Chaos", systemImage: "flame.fill")
                         .font(.caption.weight(.bold))
                         .foregroundStyle(FocusPalette.danger)
                         .padding(.horizontal, 10).padding(.vertical, 5)
                         .background(Capsule().fill(Color.red.opacity(0.12)))
+                    Spacer()
                 }
-                Spacer()
             }
 
             HStack(spacing: FocusSpace.s) {

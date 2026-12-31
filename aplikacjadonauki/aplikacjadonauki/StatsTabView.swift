@@ -29,7 +29,7 @@ struct StatsTabView: View {
                     weekCard
                 }
                 .padding(.top, isPresented ? 12 : hudTopInset)
-                .padding(.bottom, 24)
+                .padding(.bottom, isPresented ? 24 : 170)
             }
             .background(KenneyBackground(accent: .purple))
             .navigationTitle(isPresented ? "Statystyki" : "")

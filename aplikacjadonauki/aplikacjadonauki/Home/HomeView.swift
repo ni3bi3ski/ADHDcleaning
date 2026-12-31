@@ -41,13 +41,8 @@ struct HomeView: View {
 
     var body: some View {
         NavigationStack {
-            ZStack(alignment: .top) {
-                KenneyBackground(accent: accent)
-
+            ScrollView {
                 VStack(spacing: FocusSpace.m) {
-                    HUDView(vm: vm, accent: accent, atTop: true)
-                        .padding(.bottom, FocusSpace.xs)
-
                     if vm.pendingTasks.isEmpty {
                         emptyState
                     } else {
@@ -62,15 +57,17 @@ struct HomeView: View {
                         premiumTile
                     }
 
-                    Spacer(minLength: 0)
                 }
                 .padding(.horizontal, FocusSpace.l)
-                .padding(.top, hudTopInset + max(topInset, safeTopInset))
-                .padding(.bottom, 84)
+                .padding(.top, hudTopInset)
+                .padding(.bottom, 170)
                 .frame(maxWidth: 640)
                 .frame(maxWidth: .infinity)
             }
-            .background(topInsetReader)
+            .background(KenneyBackground(accent: accent))
+            .safeAreaInset(edge: .top, spacing: 0) {
+                HUDView(vm: vm, accent: accent, atTop: true)
+            }
             .toolbar(.hidden, for: .navigationBar)
             .sheet(isPresented: $showPomodoro) { PomodoroView(vm: vm) }
             .sheet(isPresented: $showTasks) { TasksTabView(vm: vm) }
