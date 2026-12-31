@@ -200,7 +200,7 @@ final class EquipmentStore: ObservableObject {
     @discardableResult
     func rollItem(source: DropSource, vm: AppViewModel, chance: Double) -> EquipmentItem? {
         guard vm.canAddEquipmentItem else {
-            GameStore.shared.showToast("Plecak pełny (\(vm.equipmentSlotsLimit) slotów). Więcej miejsc w pełnej wersji.")
+            GameStore.shared.showToast(L10n.isEnglish ? "Backpack full (\(vm.equipmentSlotsLimit) slots). More space in the full version." : "Plecak pełny (\(vm.equipmentSlotsLimit) slotów). Więcej miejsc w pełnej wersji.")
             return nil
         }
         guard Double.random(in: 0...1) <= chance else { return nil }
@@ -223,7 +223,7 @@ final class EquipmentStore: ObservableObject {
         case .hard:   chance = 0.10
         }
         if let item = rollItem(source: .hardQuest, vm: vm, chance: chance) {
-            GameStore.shared.showToast("Znalezisko: \(item.icon) \(item.name) (\(item.rarity.title))")
+            GameStore.shared.showToast(L10n.isEnglish ? "Found: \(item.icon) \(L10n.name(item.name)) (\(L10n.name(item.rarity.title)))" : "Znalezisko: \(item.icon) \(item.name) (\(item.rarity.title))")
         }
     }
 }
@@ -267,11 +267,11 @@ struct EquipmentView: View {
                 .padding(.vertical, FocusSpace.l)
             }
             .background(KenneyBackground(accent: .orange))
-            .navigationTitle("Ekwipunek")
+            .navigationTitle(L10n.name("Ekwipunek"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Zamknij") { dismiss() }
+                    Button(L10n.name("Zamknij")) { dismiss() }
                 }
             }
             .sheet(isPresented: $showPaywall) { PremiumPaywallView() }
@@ -286,7 +286,7 @@ struct EquipmentView: View {
         let gold = Int((b.gold * 100).rounded())
 
         return VStack(alignment: .leading, spacing: FocusSpace.s) {
-            Text("Bonusy z ekwipunku")
+            Text(L10n.name("Bonusy z ekwipunku"))
                 .font(FocusType.section)
                 .foregroundStyle(FocusPalette.text)
 
@@ -295,7 +295,7 @@ struct EquipmentView: View {
                 bonusPill(icon: "dollarsign.circle.fill", value: "+\(gold)%", label: "Gold", tint: .orange)
             }
 
-            Text("Przedmioty dla klasy \(cls.rawValue) dają o 50% więcej.")
+            Text(L10n.isEnglish ? "Items for the \(L10n.name(cls.rawValue)) class give 50% more." : "Przedmioty dla klasy \(cls.rawValue) dają o 50% więcej.")
                 .font(FocusType.meta)
                 .foregroundStyle(FocusPalette.textSecondary)
         }
@@ -310,7 +310,7 @@ struct EquipmentView: View {
                 .strokeBorder(FocusPalette.border, lineWidth: 1)
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("Bonusy: plus \(xp) procent XP i plus \(gold) procent złota")
+        .accessibilityLabel(L10n.isEnglish ? "Bonuses: plus \(xp) percent XP and plus \(gold) percent gold" : "Bonusy: plus \(xp) procent XP i plus \(gold) procent złota")
     }
 
     private func bonusPill(icon: String, value: String, label: String, tint: Color) -> some View {
@@ -340,7 +340,7 @@ struct EquipmentView: View {
 
     private var equippedSection: some View {
         VStack(alignment: .leading, spacing: FocusSpace.s) {
-            Text("Założone")
+            Text(L10n.name("Założone"))
                 .font(FocusType.section)
                 .foregroundStyle(FocusPalette.text)
                 .padding(.horizontal, FocusSpace.xs)
@@ -369,16 +369,16 @@ struct EquipmentView: View {
                 }
 
             VStack(alignment: .leading, spacing: 3) {
-                Text(slot.title.uppercased())
+                Text(L10n.name(slot.title).uppercased())
                     .font(FocusType.meta)
                     .foregroundStyle(FocusPalette.textSecondary)
                 if let item {
-                    Text(item.name + (item.level > 0 ? " +\(item.level)" : ""))
+                    Text(L10n.name(item.name) + (item.level > 0 ? " +\(item.level)" : ""))
                         .font(FocusType.bodyStrong)
                         .foregroundStyle(FocusPalette.text)
                         .lineLimit(1)
                     HStack(spacing: 6) {
-                        Text(item.rarity.title)
+                        Text(L10n.name(item.rarity.title))
                             .font(FocusType.metaStrong)
                             .foregroundStyle(item.rarity.color)
                         Text(item.bonusText(for: cls))
@@ -386,7 +386,7 @@ struct EquipmentView: View {
                             .foregroundStyle(FocusPalette.textSecondary)
                     }
                 } else {
-                    Text("Puste")
+                    Text(L10n.name("Puste"))
                         .font(FocusType.body)
                         .foregroundStyle(FocusPalette.textSecondary)
                 }
@@ -395,7 +395,7 @@ struct EquipmentView: View {
             Spacer(minLength: FocusSpace.s)
 
             if item != nil {
-                Button("Zdejmij") {
+                Button(L10n.name("Zdejmij")) {
                     store.unequip(slot, vm: vm)
                     HapticManager.impact(.light)
                 }
@@ -413,8 +413,8 @@ struct EquipmentView: View {
         }
         .accessibilityElement(children: .combine)
         .accessibilityLabel(item == nil
-                            ? "\(L10n.name(slot.title)), puste"
-                            : "\(L10n.name(slot.title)): \(item!.name), \(item!.bonusText(for: cls))")
+                            ? "\(L10n.name(slot.title)), \(L10n.name("puste"))"
+                            : "\(L10n.name(slot.title)): \(L10n.name(item!.name)), \(item!.bonusText(for: cls))")
     }
 
     // MARK: - Miejsce
@@ -435,11 +435,12 @@ struct EquipmentView: View {
             }
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(limit == Int.max ? "Plecak: \(used), bez limitu" : "Plecak: \(used) z \(limit)")
+                Text(L10n.isEnglish ? (limit == Int.max ? "Backpack: \(used), no limit" : "Backpack: \(used) of \(limit)") : (limit == Int.max ? "Plecak: \(used), bez limitu" : "Plecak: \(used) z \(limit)"))
                     .font(FocusType.bodyStrong)
                     .foregroundStyle(FocusPalette.text)
-                Text(isFull ? "Brak miejsca. Nowe znaleziska przepadną."
-                            : "Miejsce na jeszcze \(limit == Int.max ? 0 : limit - used) przedmiotów.")
+                Text(isFull
+                         ? (L10n.isEnglish ? "No space. New finds will be lost." : "Brak miejsca. Nowe znaleziska przepadną.")
+                         : (L10n.isEnglish ? "Room for \(limit == Int.max ? 0 : limit - used) more items." : "Miejsce na jeszcze \(limit == Int.max ? 0 : limit - used) przedmiotów."))
                     .font(FocusType.meta)
                     .foregroundStyle(FocusPalette.textSecondary)
             }
@@ -459,7 +460,7 @@ struct EquipmentView: View {
     private var backpackSection: some View {
         VStack(alignment: .leading, spacing: FocusSpace.s) {
             HStack {
-                Text("Plecak")
+                Text(L10n.name("Plecak"))
                     .font(FocusType.section)
                     .foregroundStyle(FocusPalette.text)
                 Spacer()
@@ -474,7 +475,7 @@ struct EquipmentView: View {
             if store.owned.isEmpty {
                 emptyBackpack
             } else if backpackItems.isEmpty {
-                Text("Nic nie pasuje do filtra.")
+                Text(L10n.name("Nic nie pasuje do filtra."))
                     .font(FocusType.meta)
                     .foregroundStyle(FocusPalette.textSecondary)
                     .frame(maxWidth: .infinity)
@@ -492,18 +493,18 @@ struct EquipmentView: View {
     private var filterRow: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: FocusSpace.s) {
-                FilterChip(label: "Wszystko", icon: "square.grid.2x2.fill", color: .gray,
+                FilterChip(label: L10n.name("Wszystko"), icon: "square.grid.2x2.fill", color: .gray,
                            isSelected: filterSlot == nil) {
                     withAnimation(.snappy) { filterSlot = nil }
                 }
                 ForEach(EquipSlot.allCases) { slot in
-                    FilterChip(label: slot.title, icon: "circle.fill", color: slot == .weapon ? .red
+                    FilterChip(label: L10n.name(slot.title), icon: "circle.fill", color: slot == .weapon ? .red
                                : (slot == .armor ? .blue : .purple),
                                isSelected: filterSlot == slot) {
                         withAnimation(.snappy) { filterSlot = slot }
                     }
                 }
-                FilterChip(label: "Dla mojej klasy", icon: "star.fill", color: .yellow,
+                FilterChip(label: L10n.name("Dla mojej klasy"), icon: "star.fill", color: .yellow,
                            isSelected: onlyAffinity) {
                     withAnimation(.snappy) { onlyAffinity.toggle() }
                 }
@@ -517,10 +518,10 @@ struct EquipmentView: View {
             Image(systemName: "shippingbox")
                 .font(.largeTitle)
                 .foregroundStyle(FocusPalette.textSecondary)
-            Text("Plecak jest pusty")
+            Text(L10n.name("Plecak jest pusty"))
                 .font(FocusType.section)
                 .foregroundStyle(FocusPalette.text)
-            Text("Przedmioty wypadają ze skrzyń, bossów, trudnych questów i serii Pomodoro.")
+            Text(L10n.name("Przedmioty wypadają ze skrzyń, bossów, trudnych questów i serii Pomodoro."))
                 .font(FocusType.meta)
                 .foregroundStyle(FocusPalette.textSecondary)
                 .multilineTextAlignment(.center)
@@ -557,7 +558,7 @@ struct EquipmentView: View {
 
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 5) {
-                    Text(item.name + (item.level > 0 ? " +\(item.level)" : ""))
+                    Text(L10n.name(item.name) + (item.level > 0 ? " +\(item.level)" : ""))
                         .font(FocusType.bodyStrong)
                         .foregroundStyle(FocusPalette.text)
                         .lineLimit(1)
@@ -569,7 +570,7 @@ struct EquipmentView: View {
                     }
                 }
                 HStack(spacing: 6) {
-                    Text(item.rarity.title)
+                    Text(L10n.name(item.rarity.title))
                         .font(FocusType.metaStrong)
                         .foregroundStyle(item.rarity.color)
                     Text(item.bonusText(for: cls))
@@ -581,14 +582,14 @@ struct EquipmentView: View {
             Spacer(minLength: FocusSpace.s)
 
             if isOn {
-                Text("Założone")
+                Text(L10n.name("Założone"))
                     .font(FocusType.metaStrong)
                     .foregroundStyle(FocusPalette.success)
                     .padding(.horizontal, FocusSpace.s)
                     .padding(.vertical, 6)
                     .background(Capsule().fill(FocusPalette.success.opacity(0.14)))
             } else {
-                Button("Załóż") {
+                Button(L10n.name("Załóż")) {
                     store.equip(item, vm: vm)
                     HapticManager.impact(.medium)
                     SoundManager.shared.playTick()
@@ -601,16 +602,16 @@ struct EquipmentView: View {
                     Button {
                         store.upgrade(item, vm: vm)
                     } label: {
-                        Label("Ulepsz za \(cost) złota", systemImage: "arrow.up.circle")
+                        Label(L10n.isEnglish ? "Upgrade for \(cost) gold" : "Ulepsz za \(cost) złota", systemImage: "arrow.up.circle")
                     }
                     .disabled(!canUpgrade)
                 } else if PremiumStore.shared.isPremium && item.level >= EquipmentStore.maxUpgrade {
-                    Text("Maksymalny poziom")
+                    Text(L10n.name("Maksymalny poziom"))
                 }
                 Button(role: .destructive) {
                     store.sell(item, vm: vm)
                 } label: {
-                    Label("Sprzedaj za \(item.rarity.sellValue) złota", systemImage: "banknote")
+                    Label(L10n.isEnglish ? "Sell for \(item.rarity.sellValue) gold" : "Sprzedaj za \(item.rarity.sellValue) złota", systemImage: "banknote")
                 }
             } label: {
                 Image(systemName: "ellipsis")
@@ -619,7 +620,7 @@ struct EquipmentView: View {
                     .frame(width: 44, height: 44)
                     .contentShape(Rectangle())
             }
-            .accessibilityLabel("Więcej opcji dla \(item.name)")
+            .accessibilityLabel(L10n.isEnglish ? "More options for \(L10n.name(item.name))" : "Więcej opcji dla \(item.name)")
         }
         .padding(FocusSpace.m)
         .frame(minHeight: 64)
@@ -632,18 +633,18 @@ struct EquipmentView: View {
                 .strokeBorder(item.rarity.color.opacity(0.28), lineWidth: 1)
         }
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("\(item.name), \(item.rarity.title), \(item.bonusText(for: cls))")
+        .accessibilityLabel("\(L10n.name(item.name)), \(L10n.name(item.rarity.title)), \(item.bonusText(for: cls))")
     }
 
     private var lockedCard: some View {
         VStack(alignment: .leading, spacing: FocusSpace.s) {
-            Label("Większy plecak i ulepszanie", systemImage: "lock.fill")
+            Label(L10n.name("Większy plecak i ulepszanie"), systemImage: "lock.fill")
                 .font(FocusType.bodyStrong)
                 .foregroundStyle(FocusPalette.text)
-            Text("Darmowo mieszczą się \(AppViewModel.freeEquipmentSlots) przedmioty. W pełnej wersji plecak jest bez limitu, a przedmioty ulepszysz do +\(EquipmentStore.maxUpgrade).")
+            Text(L10n.isEnglish ? "\(AppViewModel.freeEquipmentSlots) items fit for free. In the full version the backpack has no limit, and you can upgrade items up to +\(EquipmentStore.maxUpgrade)." : "Darmowo mieszczą się \(AppViewModel.freeEquipmentSlots) przedmioty. W pełnej wersji plecak jest bez limitu, a przedmioty ulepszysz do +\(EquipmentStore.maxUpgrade).")
                 .font(FocusType.meta)
                 .foregroundStyle(FocusPalette.textSecondary)
-            Button("Odblokuj pełną wersję") { showPaywall = true }
+            Button(L10n.name("Odblokuj pełną wersję")) { showPaywall = true }
                 .buttonStyle(FocusPrimaryButtonStyle())
         }
         .padding(FocusSpace.l)
@@ -741,7 +742,7 @@ struct EquipmentCleanupCard: View {
         let merges = store.mergeCount()
         if scrap.count > 0 || merges > 0 {
             VStack(alignment: .leading, spacing: 10) {
-                Text("Porządki w plecaku")
+                Text(L10n.name("Porządki w plecaku"))
                     .font(.headline)
 
                 if merges > 0 {
@@ -749,10 +750,10 @@ struct EquipmentCleanupCard: View {
                         let made = store.mergeDuplicates(vm: vm)
                         guard !made.isEmpty else { return }
                         HapticManager.notification(true)
-                        let names = made.map { "\($0.icon) \($0.name) (\($0.rarity.title))" }.joined(separator: ", ")
-                        GameStore.shared.showToast("⬆️ Połączono: \(names)")
+                        let names = made.map { "\($0.icon) \(L10n.name($0.name)) (\(L10n.name($0.rarity.title)))" }.joined(separator: ", ")
+                        GameStore.shared.showToast(L10n.isEnglish ? "⬆️ Merged: \(names)" : "⬆️ Połączono: \(names)")
                     } label: {
-                        Label("Połącz 3 w 1 → wyższa rzadkość (×\(merges))", systemImage: "arrow.up.circle.fill")
+                        Label(L10n.isEnglish ? "Merge 3 into 1 → higher rarity (×\(merges))" : "Połącz 3 w 1 → wyższa rzadkość (×\(merges))", systemImage: "arrow.up.circle.fill")
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .equipActionLabel("kenneyButtonBlue")
                     }
@@ -764,16 +765,16 @@ struct EquipmentCleanupCard: View {
                         let r = store.scrapDuplicates(vm: vm)
                         guard r.count > 0 else { return }
                         HapticManager.impact(.medium)
-                        GameStore.shared.showToast("Złomowano \(r.count) duplikatów: +\(r.gold) złota")
+                        GameStore.shared.showToast(L10n.isEnglish ? "Scrapped \(r.count) duplicates: +\(r.gold) gold" : "Złomowano \(r.count) duplikatów: +\(r.gold) złota")
                     } label: {
-                        Label("Złomuj duplikaty (\(scrap.count)) · +\(scrap.gold) złota", systemImage: "arrow.3.trianglepath")
+                        Label(L10n.isEnglish ? "Scrap duplicates (\(scrap.count)) · +\(scrap.gold) gold" : "Złomuj duplikaty (\(scrap.count)) · +\(scrap.gold) złota", systemImage: "arrow.3.trianglepath")
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .equipActionLabel("kenneyButtonGreen")
                     }
                     .buttonStyle(KenneyPressStyle())
                 }
 
-                Text("Zostaje po jednym egzemplarzu każdego przedmiotu, założone nie są ruszane. Najpierw łącz, potem złomuj.")
+                Text(L10n.name("Zostaje po jednym egzemplarzu każdego przedmiotu, założone nie są ruszane. Najpierw łącz, potem złomuj."))
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             }
