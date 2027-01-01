@@ -544,3 +544,88 @@ extension PlayerClass {
         }
     }
 }
+
+extension PlayerRace {
+    var localizedBonusText: String {
+        guard L10n.isEnglish else { return realBonusText }
+        switch self {
+        case .human:  return "+5% XP and +5% gold per task"
+        case .elf:    return "+15% XP for Focus tasks"
+        case .dwarf:  return "+15% gold for Kitchen tasks"
+        case .orc:    return "+15% XP for Fitness tasks"
+        case .triton: return "+10% gold per task"
+        }
+    }
+}
+
+extension PlayerClass {
+    var localizedBonusText: String {
+        guard L10n.isEnglish else { return realBonusText }
+        switch self {
+        case .warrior: return "+20% XP in Kitchen and Fitness"
+        case .mage:    return "+30% XP in Focus and Bedroom"
+        case .rogue:   return "15% chance for double gold"
+        case .cleric:  return "+2 HP for Health and Fitness"
+        case .ranger:  return "+10% XP and gold with a 3-week streak"
+        }
+    }
+    var localizedHpPenaltyText: String {
+        guard L10n.isEnglish else { return hpPenaltyText }
+        switch self {
+        case .warrior: return "Missed task: −3 HP"
+        case .cleric:  return "Missed task: −2 HP"
+        default:       return "Missed task: −5 HP"
+        }
+    }
+}
+
+extension RacialAbility {
+    var localizedTitle: String {
+        guard L10n.isEnglish else { return title }
+        switch self {
+        case .adaptability: return "Adaptability"
+        case .focusTrance:  return "Focus Trance"
+        case .stoneGrit:    return "Stone Grit"
+        case .fury:         return "Fury"
+        case .tide:         return "Tide"
+        }
+    }
+    var localizedDetail: String {
+        guard L10n.isEnglish else { return detail }
+        switch self {
+        case .adaptability: return "Once a day: +20 XP unconditionally."
+        case .focusTrance:  return "Once a day: +30 XP if you complete a Pomodoro session."
+        case .stoneGrit:    return "Once a day: +15 gold and +10 HP."
+        case .fury:         return "Once a day: your next task gives double XP."
+        case .tide:         return "Once a day: +25 gold."
+        }
+    }
+}
+
+extension Specialization {
+    var localizedTitle: String {
+        guard L10n.isEnglish else { return title }
+        switch self {
+        case .guardian: return "Guardian"; case .berserker: return "Berserker"
+        case .archivist: return "Archivist"; case .alchemist: return "Alchemist"
+        case .shadow: return "Shadow"; case .treasurer: return "Treasurer"
+        case .healer: return "Healer"; case .zealot: return "Zealot"
+        case .tracker: return "Tracker"; case .beastmaster: return "Beastmaster"
+        }
+    }
+    var localizedDetail: String {
+        guard L10n.isEnglish else { return detail }
+        switch self {
+        case .guardian: return "HP penalties halved."
+        case .berserker: return "+25% XP when your streak is 5 or more."
+        case .archivist: return "+15% XP in Bedroom and Focus."
+        case .alchemist: return "+20% gold per task."
+        case .shadow: return "+15% chance for double gold."
+        case .treasurer: return "+15% gold per task."
+        case .healer: return "+1 HP for every completed task."
+        case .zealot: return "+20% XP in Health and Fitness."
+        case .tracker: return "+15% XP when your streak is 3 or more."
+        case .beastmaster: return "Pets give an extra +2 XP."
+        }
+    }
+}

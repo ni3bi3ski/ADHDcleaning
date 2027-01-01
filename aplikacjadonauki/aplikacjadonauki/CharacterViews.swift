@@ -226,8 +226,8 @@ struct CharacterCreationView: View {
                 .padding(.top, FocusSpace.s)
 
             ForEach(PlayerRace.allCases) { r in
-                optionRow(icon: r.icon, title: r.rawValue,
-                          subtitle: r.perk + " · +1 " + r.bonusStat.rawValue,
+                optionRow(icon: r.icon, title: r.localizedName,
+                          subtitle: r.localizedBonusText + " · +1 " + L10n.name(r.bonusStat.rawValue),
                           selected: race == r) { race = r }
             }
         }
@@ -242,8 +242,8 @@ struct CharacterCreationView: View {
                 .foregroundStyle(Color.white.opacity(0.65))
 
             if isExisting {
-                optionRow(icon: playerClass.icon, title: playerClass.rawValue,
-                          subtitle: playerClass.description + " · klasa zostaje bez zmian",
+                optionRow(icon: playerClass.icon, title: playerClass.localizedName,
+                          subtitle: playerClass.localizedBonusText + (L10n.isEnglish ? " · class stays the same" : " · klasa zostaje bez zmian"),
                           selected: true) {}
                 Label("Twoja klasa jest już związana z postępem, więc jej nie zmieniasz.",
                       systemImage: "lock.fill")
@@ -251,8 +251,8 @@ struct CharacterCreationView: View {
                     .foregroundStyle(Color.orange)
             } else {
                 ForEach(PlayerClass.allCases, id: \.self) { c in
-                    optionRow(icon: c.icon, title: c.rawValue,
-                              subtitle: c.description + " · +1 " + c.bonusStat.rawValue,
+                    optionRow(icon: c.icon, title: c.localizedName,
+                              subtitle: c.localizedBonusText + " · +1 " + L10n.name(c.bonusStat.rawValue),
                               selected: playerClass == c) { playerClass = c }
                 }
             }
@@ -271,7 +271,7 @@ struct CharacterCreationView: View {
                     }
                 }
             } else {
-                Text("Kolor skóry wynika z rasy: \(race.rawValue).")
+                Text(L10n.isEnglish ? "Skin color is determined by race: \(race.localizedName)." : "Kolor skóry wynika z rasy: \(race.rawValue).")
                     .font(FocusType.meta)
                     .foregroundStyle(Color.white.opacity(0.7))
             }
@@ -284,7 +284,7 @@ struct CharacterCreationView: View {
                       spacing: FocusSpace.s) {
                 ForEach(hairStyles, id: \.self) { h in
                     Button { hair = h } label: {
-                        Text(h)
+                        Text(L10n.name(h))
                             .font(FocusType.metaStrong)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, FocusSpace.s)
@@ -346,17 +346,17 @@ struct CharacterCreationView: View {
             Text(cleanName.isEmpty ? "Bohater" : cleanName)
                 .font(.title.bold())
 
-            Text("\(race.icon) \(race.rawValue) · \(playerClass.icon) \(playerClass.rawValue)")
+            Text("\(race.icon) \(race.localizedName) · \(playerClass.icon) \(playerClass.localizedName)")
                 .font(.headline)
 
             VStack(alignment: .leading, spacing: FocusSpace.s) {
-                summaryLine("Rasa", race.realBonusText)
-                summaryLine("Klasa", playerClass.realBonusText)
+                summaryLine(L10n.isEnglish ? "Race" : "Rasa", race.localizedBonusText)
+                summaryLine(L10n.isEnglish ? "Class" : "Klasa", playerClass.localizedBonusText)
                 summaryLine("Start", isExisting
-                            ? "+1 \(race.bonusStat.rawValue)"
-                            : "+1 \(race.bonusStat.rawValue), +1 \(playerClass.bonusStat.rawValue)")
-                summaryLine("Moc", race.ability.title + ": " + race.ability.detail)
-                summaryLine("Wygląd", "\(hair), włosy: \(hairColor), skóra: \(skin)")
+                            ? "+1 \(L10n.name(race.bonusStat.rawValue))"
+                            : "+1 \(L10n.name(race.bonusStat.rawValue)), +1 \(L10n.name(playerClass.bonusStat.rawValue))")
+                summaryLine(L10n.isEnglish ? "Power" : "Moc", race.ability.localizedTitle + ": " + race.ability.localizedDetail)
+                summaryLine(L10n.isEnglish ? "Look" : "Wygląd", "\(L10n.name(hair)), \(L10n.isEnglish ? "hair" : "włosy"): \(hairColor), \(L10n.isEnglish ? "skin" : "skóra"): \(skin)")
             }
             .padding(FocusSpace.l)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -505,11 +505,11 @@ struct CharacterSheetView: View {
                         if let race = vm.profile.race {
                             infoCard(icon: race.icon,
                                      title: L10n.isEnglish ? "Race: \(race.localizedName)" : "Rasa: \(race.rawValue)",
-                                     text: race.perk + " · +1 " + race.bonusStat.rawValue)
+                                     text: race.localizedBonusText + " · +1 " + L10n.name(race.bonusStat.rawValue))
                         }
                         infoCard(icon: vm.profile.playerClass.icon,
                                  title: L10n.isEnglish ? "Class: \(vm.profile.playerClass.localizedName)" : "Klasa: \(vm.profile.playerClass.rawValue)",
-                                 text: vm.profile.playerClass.description + " · +1 " + vm.profile.playerClass.bonusStat.rawValue)
+                                 text: vm.profile.playerClass.localizedBonusText + " · +1 " + L10n.name(vm.profile.playerClass.bonusStat.rawValue))
                     }
 
                     equippedCard
@@ -541,7 +541,7 @@ struct CharacterSheetView: View {
             bonusTile(icon: "dollarsign.circle.fill", value: "+\(gold)%", label: "Gold", tint: .orange)
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("Bonus ze sprzętu: plus \(xp) procent XP, plus \(gold) procent złota")
+        .accessibilityLabel(L10n.isEnglish ? "Equipment bonus: plus \(xp) percent XP, plus \(gold) percent gold" : "Bonus ze sprzętu: plus \(xp) procent XP, plus \(gold) procent złota")
     }
 
     private func bonusTile(icon: String, value: String, label: String, tint: Color) -> some View {
@@ -583,13 +583,13 @@ struct CharacterSheetView: View {
                         .font(FocusType.metaStrong)
                         .foregroundStyle(FocusPalette.textSecondary)
                         .frame(width: 70, alignment: .leading)
-                    Text(item == nil ? "Puste" : item!.name)
+                    Text(item == nil ? L10n.name("Puste") : L10n.name(item!.name))
                         .font(FocusType.body)
                         .foregroundStyle(item == nil ? FocusPalette.textSecondary : FocusPalette.text)
                         .lineLimit(1)
                     Spacer(minLength: 0)
                     if let item {
-                        Text(item.bonusText(for: cls))
+                        Text(L10n.name(item.bonusText(for: cls)))
                             .font(FocusType.meta)
                             .foregroundStyle(FocusPalette.textSecondary)
                     }

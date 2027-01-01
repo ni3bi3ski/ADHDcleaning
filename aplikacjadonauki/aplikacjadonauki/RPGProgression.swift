@@ -144,6 +144,10 @@ struct CategoryMastery {
         ["Nowicjusz", "Praktyk", "Zaprawiony", "Ekspert", "Mistrz"][tier(for: count)]
     }
 
+    static func englishTitle(for count: Int) -> String {
+        ["Novice", "Practitioner", "Seasoned", "Expert", "Master"][tier(for: count)]
+    }
+
     static func nextGoal(for count: Int) -> Int? {
         tiers.first { count < $0 }
     }
@@ -248,7 +252,7 @@ struct RPGSheetView: View {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("\(race?.icon ?? "🙂") \(race?.localizedName ?? (L10n.isEnglish ? "Hero" : "Bohater"))")
                             .font(FocusType.section)
-                        Text(race?.realBonusText ?? "Brak wybranej rasy.")
+                        Text(L10n.isEnglish ? (race?.localizedBonusText ?? "No race selected.") : (race?.realBonusText ?? "Brak wybranej rasy."))
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
@@ -258,18 +262,18 @@ struct RPGSheetView: View {
 
                 if let race {
                     Section {
-                        LabeledContent(race.ability.title) {
+                        LabeledContent(race.ability.localizedTitle) {
                             Text(progress.abilityReady ? "Gotowe" : "Użyte dziś")
                                 .foregroundStyle(progress.abilityReady ? Color.green : Color.secondary)
                         }
-                        Text(race.ability.detail)
+                        Text(race.ability.localizedDetail)
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                         if race.ability == .fury {
                             Toggle("Podwójne XP na następne zadanie", isOn: $progress.pendingFury)
                                 .disabled(!progress.abilityReady)
                         }
-                        Button("Użyj: \(race.ability.title)") {
+                        Button(L10n.isEnglish ? "Use: \(race.ability.localizedTitle)" : "Użyj: \(race.ability.title)") {
                             applyAbility(race.ability)
                         }
                         .disabled(!progress.abilityReady)
@@ -282,10 +286,10 @@ struct RPGSheetView: View {
 
                 Section {
                     LabeledContent(L10n.isEnglish ? "Class" : "Klasa", value: "\(cls.icon) \(cls.localizedName)")
-                    Text(cls.realBonusText)
+                    Text(cls.localizedBonusText)
                         .font(.footnote)
                         .foregroundStyle(.secondary)
-                    Text(cls.hpPenaltyText)
+                    Text(cls.localizedHpPenaltyText)
                         .font(.footnote)
                         .foregroundStyle(.orange)
                 } header: {
@@ -309,10 +313,10 @@ struct RPGSheetView: View {
                                         .foregroundStyle(progress.specialization == spec
                                                          ? Color.green : Color.secondary)
                                     VStack(alignment: .leading, spacing: 2) {
-                                        Text(L10n.name(spec.title))
+                                        Text(spec.localizedTitle)
                                             .font(.subheadline.weight(.semibold))
                                             .foregroundStyle(FocusPalette.text)
-                                        Text(spec.detail)
+                                        Text(spec.localizedDetail)
                                             .font(.caption)
                                             .foregroundStyle(.secondary)
                                             .multilineTextAlignment(.leading)
@@ -340,9 +344,9 @@ struct RPGSheetView: View {
                         if count > 0 {
                             VStack(alignment: .leading, spacing: 4) {
                                 HStack {
-                                    Text("\(cat.rawValue)")
+                                    Text(L10n.name(cat.rawValue))
                                     Spacer()
-                                    Text(CategoryMastery.title(for: count))
+                                    Text(L10n.isEnglish ? CategoryMastery.englishTitle(for: count) : CategoryMastery.title(for: count))
                                         .font(.caption.weight(.semibold))
                                         .foregroundStyle(.secondary)
                                 }
@@ -371,9 +375,9 @@ struct RPGSheetView: View {
     private func masteryLine(count: Int) -> String {
         let bonus = Int(CategoryMastery.bonus(for: count) * 100)
         if let next = CategoryMastery.nextGoal(for: count) {
-            return "\(count) zadań · +\(bonus)% XP · następny próg: \(next)"
+            return L10n.isEnglish ? "\(count) tasks · +\(bonus)% XP · next milestone: \(next)" : "\(count) zadań · +\(bonus)% XP · następny próg: \(next)"
         }
-        return "\(count) zadań · maksimum · +\(bonus)% XP"
+        return L10n.isEnglish ? "\(count) tasks · max · +\(bonus)% XP" : "\(count) zadań · maksimum · +\(bonus)% XP"
     }
 
     private func applyAbility(_ ability: RacialAbility) {
@@ -394,6 +398,6 @@ struct RPGSheetView: View {
         }
         progress.markAbilityUsed()
         vm.saveToCloud()
-        GameStore.shared.showToast("✨ \(L10n.name(ability.title)): aktywne")
+        GameStore.shared.showToast(L10n.isEnglish ? "✨ \(ability.localizedTitle): active" : "✨ \(L10n.name(ability.title)): aktywne")
     }
 }
