@@ -56,6 +56,7 @@ struct NotificationSettingsSection: View {
         .task {
             await manager.refreshStatus()
             await manager.refreshPending()
+            reconcilePermissionState()
         }
 
         #if DEBUG
@@ -89,6 +90,16 @@ struct NotificationSettingsSection: View {
             schedule()
         } else {
             self.enabled = false
+            cancel()
+        }
+    }
+
+    private func reconcilePermissionState() {
+        guard enabled else { return }
+        if !manager.authorized {
+            enabled = false
+            permissionDenied = true
+            cancel()
         }
     }
 
@@ -109,7 +120,9 @@ struct NotificationSettingsSection: View {
             identifier: identifier,
             content: content,
             trigger: UNCalendarNotificationTrigger(dateMatching: comps, repeats: true)
-        )) { _ in }
+        )) { _ in
+
+        }
 
         Task { await manager.refreshPending() }
     }

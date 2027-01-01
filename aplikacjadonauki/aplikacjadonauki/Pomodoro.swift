@@ -60,6 +60,7 @@ final class PomodoroEngine: ObservableObject {
     @Published var series = 0
     @Published var todayCount = PomodoroStats.todayCount
     private var todayKey = PomodoroStats.dayString()
+    private var cancellables = Set<AnyCancellable>()
     @Published var preset = 0 {
         didSet {
             UserDefaults.standard.set(preset, forKey: "pomo.preset")
@@ -78,6 +79,12 @@ final class PomodoroEngine: ObservableObject {
         preset = p
         remaining = TimeInterval(Self.presets[p].work * 60)
         PomodoroLive.end()
+        NotificationCenter.default.publisher(for: .NSCalendarDayChanged)
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in
+                Task { @MainActor in self?.handleDayChange() }
+            }
+            .store(in: &cancellables)
     }
 
     func duration(for phase: Phase) -> TimeInterval {
@@ -140,8 +147,6 @@ final class PomodoroEngine: ObservableObject {
     }
 
     /// Natychmiast wyrównuje stan po powrocie z tła.
-    /// Timer jest wstrzymywany przez system, więc bez tego licznik może
-    /// pokazywać stary czas do najbliższego ticku.
     func reconcile() {
         refreshTodayIfNeeded()
         guard running, let end = endDate else {
@@ -154,6 +159,11 @@ final class PomodoroEngine: ObservableObject {
         } else {
             pushLive()
         }
+    }
+
+    private func handleDayChange() {
+        refreshTodayIfNeeded()
+        pushLive()
     }
 
     private func refreshTodayIfNeeded() {

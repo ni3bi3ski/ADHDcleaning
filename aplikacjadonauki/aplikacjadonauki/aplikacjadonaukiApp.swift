@@ -6,6 +6,7 @@ import Combine
 @main
 struct aplikacjadonaukiApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+    @Environment(\.scenePhase) private var scenePhase
 
     init() {
         if FirebaseApp.app() == nil {
@@ -28,6 +29,11 @@ struct aplikacjadonaukiApp: App {
             RootView()
                 .task { PremiumStore.shared.start() }
                 .task { await NotificationManager.shared.refreshStatus() }
+                .onChange(of: scenePhase) { _, phase in
+                    guard phase == .active else { return }
+                    PomodoroEngine.shared.reconcile()
+                    Task { await NotificationManager.shared.refreshStatus() }
+                }
         }
     }
 }
