@@ -155,7 +155,7 @@ final class PomodoroEngine: ObservableObject {
         }
         remaining = max(0, end.timeIntervalSinceNow)
         if remaining <= 0 {
-            complete()
+            complete(overdue: max(0, -end.timeIntervalSinceNow))
         } else {
             pushLive()
         }
@@ -185,7 +185,7 @@ final class PomodoroEngine: ObservableObject {
         if remaining <= 0 { complete() }
     }
 
-    func complete() {
+    func complete(overdue: TimeInterval = 0) {
         guard running else { return }
         let finishedWork = (phase == .work)
         stopTicker()
@@ -204,8 +204,16 @@ final class PomodoroEngine: ObservableObject {
             } else {
                 phase = .shortBreak
             }
-            remaining = duration(for: phase)
-            start()
+            let breakLength = duration(for: phase)
+            let left = breakLength - overdue
+            if left > 0 {
+                remaining = left
+                start()
+            } else {
+                phase = .work
+                remaining = duration(for: .work)
+                PomodoroLive.end()
+            }
         case .shortBreak, .longBreak:
             phase = .work
             remaining = duration(for: .work)

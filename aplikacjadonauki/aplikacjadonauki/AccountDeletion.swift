@@ -21,33 +21,34 @@ extension AuthManager {
                     return
                 }
 
-                // Drużyny: usuń własne wiadomości i wypisz się z listy członków
-                let teams = try? await db.collection("teams").whereField("members", arrayContains: uid).getDocuments()
-                for team in teams?.documents ?? [] {
-                    let msgs = try? await team.reference.collection("messages").whereField("uid", isEqualTo: uid).getDocuments()
-                    for m in msgs?.documents ?? [] {
-                        try? await m.reference.delete()
+                // Drużyny: usuń własne wiadomości i wypisz się z listy członków.
+                // Każdy błąd przerywa całość, zanim usuniemy konto Auth.
+                let teams = try await db.collection("teams").whereField("members", arrayContains: uid).getDocuments()
+                for team in teams.documents {
+                    let msgs = try await team.reference.collection("messages").whereField("uid", isEqualTo: uid).getDocuments()
+                    for m in msgs.documents {
+                        try await m.reference.delete()
                     }
-                    try? await team.reference.updateData([
+                    try await team.reference.updateData([
                         "members": FieldValue.arrayRemove([uid]),
                         "names.\(uid)": FieldValue.delete()
                     ])
                 }
 
                 // Ligi: usuń członkostwo i dokument członka
-                let leagues = try? await db.collection("leagues")
+                let leagues = try await db.collection("leagues")
                     .whereField("memberUids", arrayContains: uid)
                     .getDocuments()
-                for league in leagues?.documents ?? [] {
+                for league in leagues.documents {
                     let batch = db.batch()
                     batch.updateData(["memberUids": FieldValue.arrayRemove([uid])], forDocument: league.reference)
                     batch.deleteDocument(league.reference.collection("members").document(uid))
-                    try? await batch.commit()
+                    try await batch.commit()
                 }
 
-                try? await db.collection("users").document(uid)
+                try await db.collection("users").document(uid)
                     .collection("data").document("state").delete()
-                try? await db.collection("users").document(uid).delete()
+                try await db.collection("users").document(uid).delete()
                 try await user.delete()
 
                 TeamBoss.shared.leave()
@@ -60,7 +61,7 @@ extension AuthManager {
                 if ns.domain == "FIRAuthErrorDomain" && ns.code == 17014 {
                     message = "Ze względów bezpieczeństwa zaloguj się ponownie, a potem usuń konto."
                 } else {
-                    message = "Nie udało się usunąć konta: \(ns.localizedDescription)"
+                    message = "Nie udało się posprzątać danych w chmurze. Konto NIE zostało usunięte. Spróbuj ponownie: \(ns.localizedDescription)"
                 }
             }
             busy = false

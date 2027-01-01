@@ -56,6 +56,7 @@ final class ReminderStore: ObservableObject {
     static let shared = ReminderStore()
 
     static let freeReminderLimit = 3
+    private static var permissionCache: Bool?
 
     @Published var specs: [String: ReminderSpec] = [:] {
         didSet {
@@ -65,6 +66,10 @@ final class ReminderStore: ObservableObject {
         }
     }
     @Published var revision = 0
+    @Published var permissionDenied = false
+
+    private var changeGeneration = 0
+    private var generalGeneration: [String: Int] = [:]
 
     init() {
         if let data = UserDefaults.standard.data(forKey: "reminders.specs"),
@@ -73,10 +78,74 @@ final class ReminderStore: ObservableObject {
         }
     }
 
+    static func ensurePermission() async -> Bool {
+        let center = UNUserNotificationCenter.current()
+        let settings = await center.notificationSettings()
+        let granted: Bool
+        switch settings.authorizationStatus {
+        case .authorized, .provisional, .ephemeral:
+            granted = true
+        case .notDetermined:
+            granted = (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
+        default:
+            granted = false
+        }
+        permissionCache = granted
+        return granted
+    }
+
     func set(_ spec: ReminderSpec?, for task: CleaningTask) {
+        changeGeneration += 1
+        let generation = changeGeneration
+        if spec == nil {
+            apply(nil, to: task)
+            return
+        }
+        if Self.permissionCache == true {
+            apply(spec, to: task)
+            return
+        }
+        Task { @MainActor in
+            let granted = await Self.ensurePermission()
+            guard generation == self.changeGeneration else { return }
+            guard granted else {
+                self.permissionDenied = true
+                return
+            }
+            self.apply(spec, to: task)
+        }
+    }
+
+    private func apply(_ spec: ReminderSpec?, to task: CleaningTask) {
         specs[task.id.uuidString] = spec
         schedule(task: task)
         NudgePlanner.shared.refreshSoon()
+    }
+
+    func setGeneral(_ id: String, _ on: Bool, vm: AppViewModel) {
+        let generation = (generalGeneration[id] ?? 0) + 1
+        generalGeneration[id] = generation
+        if !on {
+            GeneralReminders.setEnabled(id, false)
+            applyGeneral(vm: vm)
+            return
+        }
+        if Self.permissionCache == true {
+            GeneralReminders.setEnabled(id, true)
+            applyGeneral(vm: vm)
+            return
+        }
+        Task { @MainActor in
+            let granted = await Self.ensurePermission()
+            guard self.generalGeneration[id] == generation else { return }
+            if granted {
+                GeneralReminders.setEnabled(id, true)
+            } else {
+                GeneralReminders.setEnabled(id, false)
+                self.permissionDenied = true
+            }
+            self.applyGeneral(vm: vm)
+        }
     }
 
     func schedule(task: CleaningTask) {
@@ -86,23 +155,20 @@ final class ReminderStore: ObservableObject {
         guard let spec = specs[task.id.uuidString] else { return }
         let title = task.title
         let frequency = task.frequency
-        center.requestAuthorization(options: [.alert, .sound]) { granted, _ in
-            guard granted else { return }
-            let content = UNMutableNotificationContent()
-            content.title = "Quest: \(title)"
-            content.body = "Czas na: \(title). " + ReminderStore.nudge()
-            content.sound = .default
-            var comps = DateComponents()
-            comps.hour = spec.minutes / 60
-            comps.minute = spec.minutes % 60
-            switch frequency {
-            case .daily:   break
-            case .weekly:  comps.weekday = spec.weekday
-            case .monthly: comps.day = spec.day
-            }
-            let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: true)
-            center.add(UNNotificationRequest(identifier: identifier, content: content, trigger: trigger))
+        let content = UNMutableNotificationContent()
+        content.title = "Quest: \(title)"
+        content.body = "Czas na: \(title). " + ReminderStore.nudge()
+        content.sound = .default
+        var comps = DateComponents()
+        comps.hour = spec.minutes / 60
+        comps.minute = spec.minutes % 60
+        switch frequency {
+        case .daily:   break
+        case .weekly:  comps.weekday = spec.weekday
+        case .monthly: comps.day = spec.day
         }
+        let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: true)
+        center.add(UNNotificationRequest(identifier: identifier, content: content, trigger: trigger))
     }
 
     static func nudge() -> String {
@@ -214,6 +280,11 @@ struct ReminderSettingsView: View {
             .navigationBarTitleDisplayMode(.inline)
             .onChange(of: store.specs) { _, _ in vm.saveToCloud() }
             .sheet(isPresented: $showPaywall) { PremiumPaywallView() }
+            .alert("Powiadomienia są wyłączone", isPresented: $store.permissionDenied) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("Włącz powiadomienia dla aplikacji w Ustawieniach, aby zapisywać przypomnienia.")
+            }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Gotowe") { dismiss() }.bold()
@@ -250,10 +321,7 @@ struct ReminderSettingsView: View {
         return HStack {
             Toggle(isOn: Binding(
                 get: { GeneralReminders.enabled(item.id) },
-                set: { on in
-                    GeneralReminders.setEnabled(item.id, on)
-                    store.applyGeneral(vm: vm)
-                }
+                set: { on in store.setGeneral(item.id, on, vm: vm) }
             )) {
                 HStack(spacing: 6) {
                     Image(systemName: item.icon)

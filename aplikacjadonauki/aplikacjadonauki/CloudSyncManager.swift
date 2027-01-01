@@ -171,6 +171,7 @@ final class AuthManager: ObservableObject {
         do {
             try Auth.auth().signOut()
             UserDefaults.standard.set(false, forKey: "auth.startSkipped")
+            UserDefaults.standard.set(false, forKey: "sync.localDirty")
             message = "Wylogowano. Postęp zostaje na tym urządzeniu."
             vm.loadFromCloud()
         } catch {
@@ -219,27 +220,25 @@ final class AuthManager: ObservableObject {
     }
 }
 
-// MARK: - Synchronizacja (Firestore + lokalna kopia). Zasada: ostatnia zmiana wygrywa.
+// MARK: - Synchronizacja (Firestore + lokalna kopia).
+// Konflikty rozstrzyga stan „lokalna zmiana oczekuje na wysłanie”, nie zegar urządzenia.
 final class CloudSyncManager: @unchecked Sendable {
     private let queue = DispatchQueue(label: "local.backup", qos: .utility)
     private var listener: ListenerRegistration?
     private var uploadWork: DispatchWorkItem?
     private var pending: SyncPayload?
     private var adoptionUntil = Date.distantPast
-    private var remoteStamp: Double = 0
-    private var lastSeen: Double = 0
+    private var saveGeneration = 0
     private var ready = false
     private var loadDone = false
 
-    private static let stampKey = "sync.localStamp"
-
-    private var localStamp: Double {
-        get { UserDefaults.standard.double(forKey: Self.stampKey) }
-        set { UserDefaults.standard.set(newValue, forKey: Self.stampKey) }
+    private var localDirty: Bool {
+        get { UserDefaults.standard.bool(forKey: "sync.localDirty") }
+        set { UserDefaults.standard.set(newValue, forKey: "sync.localDirty") }
     }
 
     static func resetStamp() {
-        UserDefaults.standard.set(0.0, forKey: stampKey)
+        UserDefaults.standard.set(false, forKey: "sync.localDirty")
     }
 
     private var fileURL: URL? {
@@ -258,9 +257,10 @@ final class CloudSyncManager: @unchecked Sendable {
         writeBackup(payload)
         guard Auth.auth().currentUser != nil, loadDone else { return }
         if Date() < adoptionUntil { return }
-        localStamp = Date().timeIntervalSince1970
+        saveGeneration += 1
+        localDirty = true
         if ready {
-            scheduleUpload(payload)
+            scheduleUpload(payload, generation: saveGeneration)
         } else {
             pending = payload
         }
@@ -284,21 +284,23 @@ final class CloudSyncManager: @unchecked Sendable {
         return try? JSONDecoder().decode(SyncPayload.self, from: data)
     }
 
-    private func scheduleUpload(_ payload: SyncPayload) {
+    private func scheduleUpload(_ payload: SyncPayload, generation: Int) {
         uploadWork?.cancel()
-        let stamp = localStamp
-        let work = DispatchWorkItem { [weak self] in self?.upload(payload, stamp: stamp) }
+        let work = DispatchWorkItem { [weak self] in self?.upload(payload, generation: generation) }
         uploadWork = work
         DispatchQueue.main.asyncAfter(deadline: .now() + 2, execute: work)
     }
 
-    private func upload(_ payload: SyncPayload, stamp: Double) {
+    private func upload(_ payload: SyncPayload, generation: Int) {
         guard let ref = docRef,
               let data = try? JSONEncoder().encode(payload),
               let json = String(data: data, encoding: .utf8) else { return }
-        lastSeen = max(lastSeen, stamp)
-        ref.setData(["json": json, "stamp": stamp, "platform": "ios"]) { error in
+        ref.setData(["json": json,
+                     "updatedAt": FieldValue.serverTimestamp(),
+                     "platform": "ios"]) { [weak self] error in
+            guard let self else { return }
             if error == nil {
+                if self.saveGeneration == generation { self.localDirty = false }
                 Task { @MainActor in AuthManager.shared.lastSync = Date() }
             }
         }
@@ -308,44 +310,36 @@ final class CloudSyncManager: @unchecked Sendable {
         ready = true
         if let p = pending {
             pending = nil
-            if localStamp > remoteStamp { scheduleUpload(p) }
+            if localDirty { scheduleUpload(p, generation: saveGeneration) }
         }
     }
 
     // MARK: Odczyt
-    private func decode(_ dict: [String: Any]?) -> (payload: SyncPayload, stamp: Double)? {
+    private func decode(_ dict: [String: Any]?) -> SyncPayload? {
         guard let dict,
               let json = dict["json"] as? String,
-              let data = json.data(using: .utf8),
-              let payload = try? JSONDecoder().decode(SyncPayload.self, from: data) else { return nil }
-        return (payload, (dict["stamp"] as? Double) ?? 0)
+              let data = json.data(using: .utf8) else { return nil }
+        return try? JSONDecoder().decode(SyncPayload.self, from: data)
     }
 
     func load() async -> SyncPayload? {
         loadDone = false
         ready = false
         defer { loadDone = true }
+        let hasLocalChanges = localDirty
         if let ref = docRef {
             do {
                 let snap = try await ref.getDocument()
                 let fromServer = !snap.metadata.isFromCache
-                if snap.exists, let result = decode(snap.data()) {
-                    remoteStamp = result.stamp
-                    lastSeen = result.stamp
+                if snap.exists, let payload = decode(snap.data()) {
                     if fromServer { ready = true }
-                    return result.payload
+                    return hasLocalChanges ? (readBackup() ?? payload) : payload
                 }
-                if fromServer {
-                    remoteStamp = 0
-                    lastSeen = 0
-                    ready = true
-                    return nil
-                }
+                if fromServer { ready = true; return nil }
             } catch {
                 // brak sieci: korzystamy z lokalnej kopii
             }
         }
-        remoteStamp = 0
         return readBackup()
     }
 
@@ -357,10 +351,8 @@ final class CloudSyncManager: @unchecked Sendable {
         listener = ref.addSnapshotListener { [weak self] snap, _ in
             guard let self, let snap, snap.exists, !snap.metadata.hasPendingWrites else { return }
             if !snap.metadata.isFromCache && !self.ready { self.becameReady() }
-            guard let result = self.decode(snap.data()), result.stamp > self.lastSeen else { return }
-            self.lastSeen = result.stamp
-            self.remoteStamp = result.stamp
-            onChange(result.payload)
+            guard !self.localDirty, let payload = self.decode(snap.data()) else { return }
+            onChange(payload)
         }
     }
 
@@ -369,11 +361,10 @@ final class CloudSyncManager: @unchecked Sendable {
         listener = nil
     }
 
-    // MARK: Łączenie: wygrywa nowsza zmiana
+    // MARK: Łączenie: lokalna niezsynchronizowana zmiana ma pierwszeństwo.
     func merge(local: SyncPayload, remote: SyncPayload) -> SyncPayload {
-        guard Auth.auth().currentUser != nil, remoteStamp > localStamp else { return local }
+        guard Auth.auth().currentUser != nil, !localDirty else { return local }
         adoptionUntil = Date().addingTimeInterval(4)
-        localStamp = remoteStamp
         return remote
     }
 }
@@ -447,7 +438,7 @@ struct AccountSyncSection: View {
         } header: {
             Text("Synchronizacja")
         } footer: {
-            Text("Zaloguj się tym samym kontem na iPhonie, iPadzie i Macu. Wygrywa najnowsza zmiana. Przy pierwszym logowaniu dane z chmury zastępują dane na tym urządzeniu.")
+            Text("Zaloguj się tym samym kontem na iPhonie, iPadzie i Macu. Konflikt rozstrzyga kolejność synchronizacji, a nie zegar urządzenia. Przy pierwszym logowaniu dane z chmury zastępują dane na tym urządzeniu.")
         }
     }
 }
