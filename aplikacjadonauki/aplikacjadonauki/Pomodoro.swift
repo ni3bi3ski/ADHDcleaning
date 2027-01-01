@@ -59,6 +59,7 @@ final class PomodoroEngine: ObservableObject {
     @Published var remaining: TimeInterval = 25 * 60
     @Published var series = 0
     @Published var todayCount = PomodoroStats.todayCount
+    private var todayKey = PomodoroStats.dayString()
     @Published var preset = 0 {
         didSet {
             UserDefaults.standard.set(preset, forKey: "pomo.preset")
@@ -95,6 +96,7 @@ final class PomodoroEngine: ObservableObject {
 
     func start() {
         guard !running else { return }
+        refreshTodayIfNeeded()
         endDate = Date().addingTimeInterval(remaining)
         running = true
         ticker?.invalidate()
@@ -137,6 +139,13 @@ final class PomodoroEngine: ObservableObject {
                           total: duration(for: phase), series: series, endDate: endDate)
     }
 
+    private func refreshTodayIfNeeded() {
+        let key = PomodoroStats.dayString()
+        guard key != todayKey else { return }
+        todayKey = key
+        todayCount = PomodoroStats.todayCount
+    }
+
     func stopTicker() {
         ticker?.invalidate()
         ticker = nil
@@ -144,6 +153,7 @@ final class PomodoroEngine: ObservableObject {
 
     func tick() {
         guard running, let end = endDate else { return }
+        refreshTodayIfNeeded()
         remaining = max(0, end.timeIntervalSinceNow)
         if remaining <= 0 { complete() }
     }

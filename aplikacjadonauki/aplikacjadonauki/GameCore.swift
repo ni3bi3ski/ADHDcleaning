@@ -149,10 +149,15 @@ final class GameStore: ObservableObject {
         chests[tier.rawValue, default: 0] += count
     }
 
+    private var toastID = UUID()
+
     func showToast(_ text: String) {
+        let id = UUID()
+        toastID = id
         toast = text
         DispatchQueue.main.asyncAfter(deadline: .now() + 2.8) { [weak self] in
-            if self?.toast == text { self?.toast = nil }
+            guard let self, self.toastID == id else { return }
+            self.toast = nil
         }
     }
 
