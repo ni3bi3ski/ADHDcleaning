@@ -68,7 +68,7 @@ final class ReminderStore: ObservableObject {
     @Published var revision = 0
     @Published var permissionDenied = false
 
-    private var changeGeneration = 0
+    private var taskGeneration: [String: Int] = [:]
     private var generalGeneration: [String: Int] = [:]
 
     init() {
@@ -95,8 +95,9 @@ final class ReminderStore: ObservableObject {
     }
 
     func set(_ spec: ReminderSpec?, for task: CleaningTask) {
-        changeGeneration += 1
-        let generation = changeGeneration
+        let key = task.id.uuidString
+        let generation = (taskGeneration[key] ?? 0) + 1
+        taskGeneration[key] = generation
         if spec == nil {
             apply(nil, to: task)
             return
@@ -107,7 +108,7 @@ final class ReminderStore: ObservableObject {
         }
         Task { @MainActor in
             let granted = await Self.ensurePermission()
-            guard generation == self.changeGeneration else { return }
+            guard self.taskGeneration[key] == generation else { return }
             guard granted else {
                 self.permissionDenied = true
                 return

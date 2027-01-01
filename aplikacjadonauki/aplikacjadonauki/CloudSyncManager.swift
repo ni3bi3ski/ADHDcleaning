@@ -186,7 +186,7 @@ final class AuthManager: ObservableObject {
             do {
                 try await action()
                 Self.uploadPushToken()
-                CloudSyncManager.resetStamp()
+                CloudSyncManager.resetDirtyState()
                 vm.loadFromCloud()
                 message = success
             } catch {
@@ -237,8 +237,12 @@ final class CloudSyncManager: @unchecked Sendable {
         set { UserDefaults.standard.set(newValue, forKey: "sync.localDirty") }
     }
 
-    static func resetStamp() {
+    static func resetDirtyState() {
         UserDefaults.standard.set(false, forKey: "sync.localDirty")
+    }
+
+    static func resetStamp() {
+        resetDirtyState()
     }
 
     private var fileURL: URL? {
@@ -256,7 +260,6 @@ final class CloudSyncManager: @unchecked Sendable {
     func save(_ payload: SyncPayload) {
         writeBackup(payload)
         guard Auth.auth().currentUser != nil, loadDone else { return }
-        if Date() < adoptionUntil { return }
         saveGeneration += 1
         localDirty = true
         if ready {
@@ -311,6 +314,8 @@ final class CloudSyncManager: @unchecked Sendable {
         if let p = pending {
             pending = nil
             if localDirty { scheduleUpload(p, generation: saveGeneration) }
+        } else if localDirty, let backup = readBackup() {
+            scheduleUpload(backup, generation: saveGeneration)
         }
     }
 
@@ -333,9 +338,19 @@ final class CloudSyncManager: @unchecked Sendable {
                 let fromServer = !snap.metadata.isFromCache
                 if snap.exists, let payload = decode(snap.data()) {
                     if fromServer { ready = true }
-                    return hasLocalChanges ? (readBackup() ?? payload) : payload
+                    guard hasLocalChanges else { return payload }
+                    let local = readBackup() ?? payload
+                    if ready { scheduleUpload(local, generation: saveGeneration) }
+                    return local
                 }
-                if fromServer { ready = true; return nil }
+                if fromServer {
+                    ready = true
+                    if hasLocalChanges, let local = readBackup() {
+                        scheduleUpload(local, generation: saveGeneration)
+                        return local
+                    }
+                    return nil
+                }
             } catch {
                 // brak sieci: korzystamy z lokalnej kopii
             }
@@ -364,7 +379,6 @@ final class CloudSyncManager: @unchecked Sendable {
     // MARK: Łączenie: lokalna niezsynchronizowana zmiana ma pierwszeństwo.
     func merge(local: SyncPayload, remote: SyncPayload) -> SyncPayload {
         guard Auth.auth().currentUser != nil, !localDirty else { return local }
-        adoptionUntil = Date().addingTimeInterval(4)
         return remote
     }
 }

@@ -212,7 +212,7 @@ final class PomodoroEngine: ObservableObject {
             } else {
                 phase = .work
                 remaining = duration(for: .work)
-                PomodoroLive.end()
+                start()
             }
         case .shortBreak, .longBreak:
             phase = .work
