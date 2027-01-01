@@ -1,4 +1,5 @@
 import Foundation
+import Combine
 import FirebaseFirestore
 import FirebaseAuth
 
@@ -12,6 +13,7 @@ struct LeagueMember: Identifiable {
 
 struct LeagueInfo {
     var code: String
+    var name: String? = nil
     var memberUids: [String]
     var createdAt: Date?
     var maxMembers: Int
@@ -35,6 +37,15 @@ final class LeagueManager: ObservableObject {
 
     var myUid: String? { Auth.auth().currentUser?.uid }
     var isInLeague: Bool { leagueCode != nil }
+    var league: LeagueInfo? { info }
+
+    var myRank: Int? {
+        guard let uid = myUid,
+              let index = members.firstIndex(where: { $0.uid == uid }) else {
+            return nil
+        }
+        return index + 1
+    }
 
     private init() {
         leagueCode = UserDefaults.standard.string(forKey: codeKey)
@@ -245,7 +256,7 @@ final class LeagueManager: ObservableObject {
         try? await ref.setData(data, merge: true)
     }
 
-    // MARK: - Erros
+    // MARK: - Errors
 
     static func describe(_ error: Error) -> String {
         let ns = error as NSError
