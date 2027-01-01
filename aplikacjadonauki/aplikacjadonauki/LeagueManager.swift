@@ -1,118 +1,108 @@
 import Foundation
-import SwiftUI
-import Combine
-import FirebaseAuth
 import FirebaseFirestore
+import FirebaseAuth
 
-struct League: Identifiable, Equatable {
-    let id: String
-    var name: String
-    var memberUids: [String]
-    var maxMembers: Int
-    var createdAt: Date
-    var code: String { id }
-}
-
-struct LeagueMember: Identifiable, Equatable {
-    let id: String
+struct LeagueMember: Identifiable {
+    var id: String { uid }
+    var uid: String
     var displayName: String
     var weeklyXp: Int
     var level: Int
-    var joinedAt: Date
 }
 
-struct LeagueError: LocalizedError {
-    let message: String
-    var errorDescription: String? { message }
+struct LeagueInfo {
+    var code: String
+    var memberUids: [String]
+    var createdAt: Date?
+    var maxMembers: Int
 }
 
 @MainActor
 final class LeagueManager: ObservableObject {
     static let shared = LeagueManager()
 
-    @Published private(set) var league: League?
-    @Published private(set) var members: [LeagueMember] = []
-    @Published private(set) var loading = false
+    @Published var leagueCode: String?
+    @Published var members: [LeagueMember] = []
+    @Published var info: LeagueInfo?
+    @Published var loading = false
     @Published var message: String?
-
-    private var leagueListener: ListenerRegistration?
-    private var membersListener: ListenerRegistration?
 
     private let db = Firestore.firestore()
     private let codeKey = "league.code"
+    private var membersListener: ListenerRegistration?
+    private var leagueListener: ListenerRegistration?
+    private var userListener: ListenerRegistration?
 
-    private init() {}
-
-    var isInLeague: Bool { league != nil }
     var myUid: String? { Auth.auth().currentUser?.uid }
+    var isInLeague: Bool { leagueCode != nil }
 
-    var ranking: [LeagueMember] {
-        members.sorted {
-            if $0.weeklyXp == $1.weeklyXp { return $0.displayName < $1.displayName }
-            return $0.weeklyXp > $1.weeklyXp
-        }
-    }
-
-    var myRank: Int? {
-        guard let uid = myUid else { return nil }
-        return ranking.firstIndex(where: { $0.id == uid }).map { $0 + 1 }
+    private init() {
+        leagueCode = UserDefaults.standard.string(forKey: codeKey)
     }
 
     func start() {
-        stop()
-        guard let uid = myUid else { return }
-        loading = true
-        Task {
-            defer { loading = false }
-            var code = UserDefaults.standard.string(forKey: codeKey)
-            if code == nil, let snap = try? await db.collection("users").document(uid).getDocument() {
-                code = snap.data()?["leagueId"] as? String
+        if let code = leagueCode { Task { await attach(code: code) } }
+        guard userListener == nil, let uid = myUid else { return }
+        userListener = db.collection("users").document(uid)
+            .addSnapshotListener { [weak self] snap, _ in
+                guard let self else { return }
+                let code = snap?.data()?["leagueId"] as? String
+                Task { @MainActor in
+                    if let code, !code.isEmpty, code != self.leagueCode {
+                        UserDefaults.standard.set(code, forKey: self.codeKey)
+                        self.leagueCode = code
+                        await self.attach(code: code)
+                    } else if code == nil, self.leagueCode != nil {
+                        self.detach()
+                    }
+                }
             }
-            guard let resolved = code else { return }
-            await attach(code: resolved)
-        }
     }
 
     func stop() {
-        leagueListener?.remove(); leagueListener = nil
         membersListener?.remove(); membersListener = nil
-        league = nil
-        members = []
+        leagueListener?.remove(); leagueListener = nil
+        userListener?.remove(); userListener = nil
     }
 
-    func create(name: String, displayName: String, level: Int) async {
-        guard let uid = myUid else { message = "Zaloguj się, żeby założyć ligę."; return }
-        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard trimmed.count >= 2, trimmed.count <= 30 else {
-            message = "Nazwa ligi musi mieć od 2 do 30 znaków."; return
-        }
+    // MARK: - Create
+
+    func create(maxMembers: Int = 20) async -> String? {
+        guard let uid = myUid else { message = "Zaloguj się, żeby utworzyć ligię."; return nil }
+        guard let user = Auth.auth().currentUser else { return nil }
+        let code = Self.generateCode()
+        let ref = db.collection("leagues").document(code)
         loading = true
         defer { loading = false }
         do {
-            let code = try await uniqueCode()
-            let ref = db.collection("leagues").document(code)
-            let batch = db.batch()
-            batch.setData([
-                "name": trimmed,
+            try await ref.setData([
+                "ownerUid": uid,
                 "memberUids": [uid],
-                "maxMembers": 20,
-                "createdAt": FieldValue.serverTimestamp()
-            ], forDocument: ref)
-            batch.setData([
-                "displayName": displayName.isEmpty ? "Gracz" : displayName,
+                "createdAt": FieldValue.serverTimestamp(),
+                "maxMembers": maxMembers
+            ])
+            try await ref.collection("members").document(uid).setData([
+                "displayName": user.displayName ?? "Gracz",
                 "weeklyXp": 0,
-                "level": level,
+                "level": 1,
                 "joinedAt": FieldValue.serverTimestamp()
-            ], forDocument: ref.collection("members").document(uid))
-            batch.setData(["leagueId": code], forDocument: db.collection("users").document(uid), merge: true)
-            try await batch.commit()
+            ])
+            try await db.collection("users").document(uid).setData(["leagueId": code], merge: true)
             UserDefaults.standard.set(code, forKey: codeKey)
             await attach(code: code)
-            message = "Liga \(code) gotowa. Wyślij kod znajomym."
+            return code
         } catch {
             message = Self.describe(error)
+            return nil
         }
     }
+
+    static func generateCode() -> String {
+        let alphabet = Array("ABCDEFGHJKLMNPQRSTUVWXYZ23456789")
+        return String((0..<8).map { _ in alphabet.randomElement()! })
+    }
+
+    // MARK: - Join
 
     func join(code raw: String, displayName: String, level: Int) async {
         guard let uid = myUid else { message = "Zaloguj się, żeby dołączyć."; return }
@@ -122,26 +112,51 @@ final class LeagueManager: ObservableObject {
         defer { loading = false }
         do {
             let ref = db.collection("leagues").document(code)
-            let snap = try await ref.getDocument()
-            guard snap.exists else { message = "Nie ma ligi o tym kodzie."; return }
-            let uids = (snap.data()?["memberUids"] as? [String]) ?? []
-            let limit = (snap.data()?["maxMembers"] as? Int) ?? 20
-            guard !uids.contains(uid) else {
-                UserDefaults.standard.set(code, forKey: codeKey)
-                await attach(code: code)
-                return
-            }
-            guard uids.count < limit else { message = "Ta liga jest pełna."; return }
-            let batch = db.batch()
-            batch.updateData(["memberUids": FieldValue.arrayUnion([uid])], forDocument: ref)
-            batch.setData([
-                "displayName": displayName.isEmpty ? "Gracz" : displayName,
-                "weeklyXp": 0,
-                "level": level,
-                "joinedAt": FieldValue.serverTimestamp()
-            ], forDocument: ref.collection("members").document(uid))
-            batch.setData(["leagueId": code], forDocument: db.collection("users").document(uid), merge: true)
-            try await batch.commit()
+            let userRef = db.collection("users").document(uid)
+            let memberRef = ref.collection("members").document(uid)
+            let name = displayName.isEmpty ? "Gracz" : displayName
+
+            let _ = try await db.runTransaction({ (transaction, errorPointer) -> Any? in
+                let snap: DocumentSnapshot
+                do {
+                    snap = try transaction.getDocument(ref)
+                } catch {
+                    errorPointer?.pointee = error as NSError
+                    return nil
+                }
+                guard snap.exists, let data = snap.data() else {
+                    errorPointer?.pointee = NSError(
+                        domain: "League",
+                        code: 1,
+                        userInfo: [NSLocalizedDescriptionKey: "Nie ma ligi o tym kodzie."]
+                    )
+                    return nil
+                }
+                let uids = (data["memberUids"] as? [String]) ?? []
+                let limit = (data["maxMembers"] as? Int) ?? 20
+                if uids.contains(uid) { return nil }
+                guard uids.count < limit else {
+                    errorPointer?.pointee = NSError(
+                        domain: "League",
+                        code: 2,
+                        userInfo: [NSLocalizedDescriptionKey: "Ta liga jest pełna."]
+                    )
+                    return nil
+                }
+                transaction.updateData(
+                    ["memberUids": FieldValue.arrayUnion([uid])],
+                    forDocument: ref
+                )
+                transaction.setData([
+                    "displayName": name,
+                    "weeklyXp": 0,
+                    "level": level,
+                    "joinedAt": FieldValue.serverTimestamp()
+                ], forDocument: memberRef)
+                return nil
+            })
+
+            try await userRef.setData(["leagueId": code], merge: true)
             UserDefaults.standard.set(code, forKey: codeKey)
             await attach(code: code)
             message = "Dołączyłeś do ligi \(code)."
@@ -150,101 +165,98 @@ final class LeagueManager: ObservableObject {
         }
     }
 
+    // MARK: - Leave
+
     func leave() async {
-        guard let uid = myUid, let current = league else { return }
+        guard let uid = myUid, let code = leagueCode else { return }
         loading = true
         defer { loading = false }
+        let ref = db.collection("leagues").document(code)
         do {
-            let ref = db.collection("leagues").document(current.code)
-            let batch = db.batch()
-            batch.updateData(["memberUids": FieldValue.arrayRemove([uid])], forDocument: ref)
-            batch.deleteDocument(ref.collection("members").document(uid))
-            batch.setData(["leagueId": FieldValue.delete()], forDocument: db.collection("users").document(uid), merge: true)
-            try await batch.commit()
-            UserDefaults.standard.removeObject(forKey: codeKey)
-            stop()
+            try await ref.updateData(["memberUids": FieldValue.arrayRemove([uid])])
+            try await ref.collection("members").document(uid).delete()
+            try await db.collection("users").document(uid).updateData(["leagueId": FieldValue.delete()])
+            detach()
             message = "Opuściłeś ligę."
         } catch {
             message = Self.describe(error)
         }
     }
 
-    func submitWeeklyXp(_ xp: Int, displayName: String, level: Int) {
-        guard let uid = myUid, let code = league?.code else { return }
-        db.collection("leagues").document(code).collection("members").document(uid)
-            .setData([
-                "displayName": displayName.isEmpty ? "Gracz" : displayName,
-                "weeklyXp": xp,
-                "level": level
-            ], merge: true)
-    }
+    // MARK: - Attach
 
-    private func attach(code: String) async {
-        stop()
+    func attach(code: String) async {
+        leagueCode = code
+        UserDefaults.standard.set(code, forKey: codeKey)
         let ref = db.collection("leagues").document(code)
+
+        membersListener?.remove(); leagueListener?.remove()
+
         leagueListener = ref.addSnapshotListener { [weak self] snap, _ in
+            guard let self else { return }
+            guard let data = snap?.data() else {
+                Task { @MainActor in self.detach() }
+                return
+            }
             Task { @MainActor in
-                guard let self else { return }
-                guard let snap, snap.exists, let data = snap.data() else {
-                    self.league = nil
-                    self.members = []
-                    return
-                }
-                let uids = (data["memberUids"] as? [String]) ?? []
-                guard let uid = self.myUid, uids.contains(uid) else {
-                    UserDefaults.standard.removeObject(forKey: self.codeKey)
-                    self.league = nil
-                    self.members = []
-                    return
-                }
-                self.league = League(
-                    id: snap.documentID,
-                    name: (data["name"] as? String) ?? "Liga",
-                    memberUids: uids,
-                    maxMembers: (data["maxMembers"] as? Int) ?? 20,
-                    createdAt: (data["createdAt"] as? Timestamp)?.dateValue() ?? Date()
+                self.info = LeagueInfo(
+                    code: code,
+                    memberUids: data["memberUids"] as? [String] ?? [],
+                    createdAt: (data["createdAt"] as? Timestamp)?.dateValue(),
+                    maxMembers: data["maxMembers"] as? Int ?? 20
                 )
-                self.listenMembers(code: code)
             }
+        }
+
+        membersListener = ref.collection("members").addSnapshotListener { [weak self] snap, _ in
+            guard let self, let docs = snap?.documents else { return }
+            let list = docs.compactMap { doc -> LeagueMember? in
+                let d = doc.data()
+                guard let name = d["displayName"] as? String else { return nil }
+                return LeagueMember(
+                    uid: doc.documentID,
+                    displayName: name,
+                    weeklyXp: d["weeklyXp"] as? Int ?? 0,
+                    level: d["level"] as? Int ?? 1
+                )
+            }
+            .sorted { $0.weeklyXp > $1.weeklyXp }
+            Task { @MainActor in self.members = list }
         }
     }
 
-    private func listenMembers(code: String) {
-        membersListener?.remove()
-        membersListener = db.collection("leagues").document(code).collection("members")
-            .addSnapshotListener { [weak self] snap, _ in
-                guard let snap else { return }
-                let list: [LeagueMember] = snap.documents.map { doc in
-                    let d = doc.data()
-                    return LeagueMember(
-                        id: doc.documentID,
-                        displayName: (d["displayName"] as? String) ?? "Gracz",
-                        weeklyXp: (d["weeklyXp"] as? Int) ?? 0,
-                        level: (d["level"] as? Int) ?? 1,
-                        joinedAt: (d["joinedAt"] as? Timestamp)?.dateValue() ?? Date()
-                    )
-                }
-                Task { @MainActor in self?.members = list }
-            }
+    func detach() {
+        membersListener?.remove(); membersListener = nil
+        leagueListener?.remove(); leagueListener = nil
+        leagueCode = nil
+        info = nil
+        members = []
+        UserDefaults.standard.removeObject(forKey: codeKey)
     }
 
-    private func uniqueCode() async throws -> String {
-        let alphabet = Array("ABCDEFGHJKLMNPQRSTUVWXYZ23456789")
-        for _ in 0..<6 {
-            let candidate = String((0..<8).map { _ in alphabet.randomElement()! })
-            let snap = try await db.collection("leagues").document(candidate).getDocument()
-            if !snap.exists { return candidate }
-        }
-        throw LeagueError(message: "Nie udało się wygenerować kodu. Spróbuj ponownie.")
+    // MARK: - XP
+
+    func reportXP(myWeeklyXp: Int, myLevel: Int) async {
+        guard let uid = myUid, let code = leagueCode else { return }
+        let ref = db.collection("leagues").document(code)
+            .collection("members").document(uid)
+        var data: [String: Any] = ["weeklyXp": myWeeklyXp, "level": myLevel]
+        if let name = Auth.auth().currentUser?.displayName, !name.isEmpty { data["displayName"] = name }
+        try? await ref.setData(data, merge: true)
     }
 
-    private static func describe(_ error: Error) -> String {
+    // MARK: - Erros
+
+    static func describe(_ error: Error) -> String {
         let ns = error as NSError
-        if ns.domain == "FIRFirestoreErrorDomain" {
+        if ns.domain == FirestoreErrorDomain {
             switch ns.code {
-            case 7: return "Brak uprawnień. Sprawdź, czy reguły ligi są opublikowane."
-            case 14: return "Brak połączenia z internetem."
-            default: break
+            case FirestoreErrorCode.permissionDenied.rawValue:
+                return "Brak uprawnień. Sprawdź reguły Firestore."
+            case FirestoreErrorCode.unavailable.rawValue:
+                return "Brak połączenia z internetem."
+            default:
+                return ns.localizedDescription
             }
         }
         return ns.localizedDescription
