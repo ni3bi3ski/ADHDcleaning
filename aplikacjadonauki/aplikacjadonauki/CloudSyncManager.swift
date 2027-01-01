@@ -259,14 +259,14 @@ final class CloudSyncManager: @unchecked Sendable {
     // MARK: Zapis
     func save(_ payload: SyncPayload) {
         writeBackup(payload)
-        guard Auth.auth().currentUser != nil, loadDone else { return }
+        guard Auth.auth().currentUser != nil else { return }
         saveGeneration += 1
         localDirty = true
-        if ready {
-            scheduleUpload(payload, generation: saveGeneration)
-        } else {
+        if !loadDone || !ready {
             pending = payload
+            return
         }
+        scheduleUpload(payload, generation: saveGeneration)
     }
 
     private func writeBackup(_ payload: SyncPayload) {
@@ -338,14 +338,14 @@ final class CloudSyncManager: @unchecked Sendable {
                 let fromServer = !snap.metadata.isFromCache
                 if snap.exists, let payload = decode(snap.data()) {
                     if fromServer { ready = true }
-                    guard hasLocalChanges else { return payload }
+                    guard localDirty else { return payload }
                     let local = readBackup() ?? payload
                     if ready { scheduleUpload(local, generation: saveGeneration) }
                     return local
                 }
                 if fromServer {
                     ready = true
-                    if hasLocalChanges, let local = readBackup() {
+                    if localDirty, let local = readBackup() {
                         scheduleUpload(local, generation: saveGeneration)
                         return local
                     }
