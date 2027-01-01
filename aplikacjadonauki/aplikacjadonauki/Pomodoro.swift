@@ -139,6 +139,23 @@ final class PomodoroEngine: ObservableObject {
                           total: duration(for: phase), series: series, endDate: endDate)
     }
 
+    /// Natychmiast wyrównuje stan po powrocie z tła.
+    /// Timer jest wstrzymywany przez system, więc bez tego licznik może
+    /// pokazywać stary czas do najbliższego ticku.
+    func reconcile() {
+        refreshTodayIfNeeded()
+        guard running, let end = endDate else {
+            pushLive()
+            return
+        }
+        remaining = max(0, end.timeIntervalSinceNow)
+        if remaining <= 0 {
+            complete()
+        } else {
+            pushLive()
+        }
+    }
+
     private func refreshTodayIfNeeded() {
         let key = PomodoroStats.dayString()
         guard key != todayKey else { return }
@@ -159,6 +176,7 @@ final class PomodoroEngine: ObservableObject {
     }
 
     func complete() {
+        guard running else { return }
         let finishedWork = (phase == .work)
         stopTicker()
         running = false
@@ -235,6 +253,7 @@ struct PomodoroView: View {
     @ObservedObject var vm: AppViewModel
     @ObservedObject private var engine = PomodoroEngine.shared
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
 
     private func format(_ t: TimeInterval) -> String {
         let s = Int(t.rounded(.up))
@@ -320,6 +339,9 @@ struct PomodoroView: View {
                 }
             }
             .onAppear { engine.vm = vm }
+            .onChange(of: scenePhase) { _, newPhase in
+                if newPhase == .active { engine.reconcile() }
+            }
         }
     }
 }
