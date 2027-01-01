@@ -11,13 +11,15 @@ struct LeagueMember: Identifiable {
     var level: Int
 }
 
-struct LeagueInfo {
+struct League {
     var code: String
-    var name: String? = nil
+    var name: String
     var memberUids: [String]
     var createdAt: Date?
     var maxMembers: Int
 }
+
+typealias LeagueInfo = League
 
 @MainActor
 final class LeagueManager: ObservableObject {
@@ -25,7 +27,7 @@ final class LeagueManager: ObservableObject {
 
     @Published var leagueCode: String?
     @Published var members: [LeagueMember] = []
-    @Published var info: LeagueInfo?
+    @Published var info: League?
     @Published var loading = false
     @Published var message: String?
 
@@ -37,7 +39,8 @@ final class LeagueManager: ObservableObject {
 
     var myUid: String? { Auth.auth().currentUser?.uid }
     var isInLeague: Bool { leagueCode != nil }
-    var league: LeagueInfo? { info }
+    var league: League? { info }
+    var ranking: [LeagueMember] { members }
 
     var myRank: Int? {
         guard let uid = myUid,
@@ -78,24 +81,27 @@ final class LeagueManager: ObservableObject {
 
     // MARK: - Create
 
-    func create(maxMembers: Int = 20) async -> String? {
-        guard let uid = myUid else { message = "Zaloguj się, żeby utworzyć ligię."; return nil }
-        guard let user = Auth.auth().currentUser else { return nil }
+    func create(name rawName: String, displayName: String, level: Int) async -> String? {
+        guard let uid = myUid else { message = "Zaloguj się, żeby utworzyć ligę."; return nil }
+        let name = rawName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard name.count >= 2 else { message = "Nazwa ligi jest za krótka."; return nil }
         let code = Self.generateCode()
         let ref = db.collection("leagues").document(code)
+        let memberName = displayName.isEmpty ? "Gracz" : displayName
         loading = true
         defer { loading = false }
         do {
             try await ref.setData([
                 "ownerUid": uid,
+                "name": name,
                 "memberUids": [uid],
                 "createdAt": FieldValue.serverTimestamp(),
-                "maxMembers": maxMembers
+                "maxMembers": 20
             ])
             try await ref.collection("members").document(uid).setData([
-                "displayName": user.displayName ?? "Gracz",
+                "displayName": memberName,
                 "weeklyXp": 0,
-                "level": 1,
+                "level": level,
                 "joinedAt": FieldValue.serverTimestamp()
             ])
             try await db.collection("users").document(uid).setData(["leagueId": code], merge: true)
@@ -210,8 +216,9 @@ final class LeagueManager: ObservableObject {
                 return
             }
             Task { @MainActor in
-                self.info = LeagueInfo(
+                self.info = League(
                     code: code,
+                    name: (data["name"] as? String) ?? "Liga znajomych",
                     memberUids: data["memberUids"] as? [String] ?? [],
                     createdAt: (data["createdAt"] as? Timestamp)?.dateValue(),
                     maxMembers: data["maxMembers"] as? Int ?? 20
@@ -247,13 +254,20 @@ final class LeagueManager: ObservableObject {
 
     // MARK: - XP
 
-    func reportXP(myWeeklyXp: Int, myLevel: Int) async {
+    func submitWeeklyXp(_ xp: Int, displayName: String, level: Int) {
+        Task { await pushXP(xp, displayName: displayName, level: level) }
+    }
+
+    private func pushXP(_ xp: Int, displayName: String, level: Int) async {
         guard let uid = myUid, let code = leagueCode else { return }
         let ref = db.collection("leagues").document(code)
             .collection("members").document(uid)
-        var data: [String: Any] = ["weeklyXp": myWeeklyXp, "level": myLevel]
-        if let name = Auth.auth().currentUser?.displayName, !name.isEmpty { data["displayName"] = name }
-        try? await ref.setData(data, merge: true)
+        let name = displayName.isEmpty ? "Gracz" : displayName
+        try? await ref.setData([
+            "displayName": name,
+            "weeklyXp": xp,
+            "level": level
+        ], merge: true)
     }
 
     // MARK: - Errors
