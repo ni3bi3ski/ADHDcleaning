@@ -14,7 +14,8 @@ final class NotificationManager: ObservableObject {
 
     func refreshStatus() async {
         let settings = await center.notificationSettings()
-        authorized = settings.authorizationStatus == .authorized
+        let status = settings.authorizationStatus
+        authorized = status == .authorized || status == .provisional || status == .ephemeral
     }
 
     func refreshPending() async {

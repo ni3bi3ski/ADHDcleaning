@@ -13,6 +13,14 @@ extension AuthManager {
                 let uid = user.uid
                 let db = Firestore.firestore()
 
+                // Nie usuwaj danych, dopóki logowanie nie jest świeże: inaczej user.delete() może się nie udać po skasowaniu danych.
+                if let last = user.metadata.lastSignInDate,
+                   Date().timeIntervalSince(last) > 5 * 60 {
+                    message = "Ze względów bezpieczeństwa zaloguj się ponownie, a potem usuń konto."
+                    busy = false
+                    return
+                }
+
                 // Drużyny: usuń własne wiadomości i wypisz się z listy członków
                 let teams = try? await db.collection("teams").whereField("members", arrayContains: uid).getDocuments()
                 for team in teams?.documents ?? [] {
@@ -24,6 +32,17 @@ extension AuthManager {
                         "members": FieldValue.arrayRemove([uid]),
                         "names.\(uid)": FieldValue.delete()
                     ])
+                }
+
+                // Ligi: usuń członkostwo i dokument członka
+                let leagues = try? await db.collection("leagues")
+                    .whereField("memberUids", arrayContains: uid)
+                    .getDocuments()
+                for league in leagues?.documents ?? [] {
+                    let batch = db.batch()
+                    batch.updateData(["memberUids": FieldValue.arrayRemove([uid])], forDocument: league.reference)
+                    batch.deleteDocument(league.reference.collection("members").document(uid))
+                    try? await batch.commit()
                 }
 
                 try? await db.collection("users").document(uid)
