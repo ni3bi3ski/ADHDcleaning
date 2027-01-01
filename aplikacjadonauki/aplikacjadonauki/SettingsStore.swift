@@ -116,8 +116,6 @@ final class PremiumStore: ObservableObject {
     }
 
     func refreshAccess() {
-        let purchased = UserDefaults.standard.bool(forKey: purchasedKey)
-        isPurchased = purchased
         isTrialing = PremiumStore.trialActive()
     }
 
@@ -210,19 +208,15 @@ final class PremiumStore: ObservableObject {
     func refreshEntitlements() async {
         var purchased = false
         for await entitlement in Transaction.currentEntitlements {
-            if case .verified(let transaction) = entitlement,
-               transaction.revocationDate == nil,
+            guard case .verified(let transaction) = entitlement else { continue }
+            if transaction.revocationDate == nil,
                transaction.productID == Self.productID {
                 purchased = true
             }
         }
-        if purchased {
-            UserDefaults.standard.set(true, forKey: purchasedKey)
-        } else if case .verified(let latest)? = await Transaction.latest(for: Self.productID),
-                  latest.revocationDate != nil {
-            UserDefaults.standard.set(false, forKey: purchasedKey)
-        }
-        refreshAccess()
+        UserDefaults.standard.set(purchased, forKey: purchasedKey)
+        isPurchased = purchased
+        isTrialing = PremiumStore.trialActive()
         isReady = true
     }
 
